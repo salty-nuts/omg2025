@@ -7,29 +7,34 @@ A green worker ant toils away mindlessly for its queen.
 almost constantly, digging new tunnels, gathering food, and even protecting the
 hill from other bugs.  
 ~
-72 0 0 0 0 0 0 0 0 E
-70 -50 -32 210d140+86380 7d7+70
-164150 380240
-8 8 1
-MobMult: 1
+67108936 0 0 0 0 0 0 0 0 E
+30 17 9 102d102+5250 4d4+17 245d1225+12250
+0 38024
+8 8 0
+MobMult: 5
 BareHandAttack: 4
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 30
-SavingRod: 30
-SavingPetri: 30
-SavingBreath: 30
-SavingSpell: 30
-RES_0: 15
-RES_1: 15
-RES_2: 15
-RES_3: 15
-RES_4: 15
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 65
+SavingRod: 65
+SavingPetri: 65
+SavingBreath: 65
+SavingSpell: 65
+Att_0: 4
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4601
 red soldier ant~
@@ -40,245 +45,108 @@ A red soldier ant is invading the anthill.
 the red ant colony.  This red soldier ant has been sent here to eliminate the
 existing residents.  
 ~
-65612 0 0 0 16777216 0 0 0 0 E
-70 -50 -32 210d140+86380 7d7+70
-164150 380240
+268501068 0 0 0 16777216 0 0 0 0 E
+40 45 8 253d253+9000 22d11+45 405d2025+20250
+0 304192
 8 8 1
-MobMult: 1
+MobMult: 5
 BareHandAttack: 1
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 30
-SavingRod: 30
-SavingPetri: 30
-SavingBreath: 30
-SavingSpell: 30
-RES_0: 15
-RES_1: 15
-RES_2: 15
-RES_3: 15
-RES_4: 15
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 55
+SavingRod: 55
+SavingPetri: 55
+SavingBreath: 55
+SavingSpell: 55
+Att_0: 4
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4602
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
+green soldier ant patrol~
+a green soldier ant patrol~
+A green soldier ant is on patrol.
 ~
-It looks unfinished.
+   The green soldier ant was born and raised to protect the queen and the entire
+anthill.  They do no work, but will sacrifice themselves for the queen.
 ~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4603
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4604
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4605
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4606
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4607
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4608
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-15 4 1 45d30+18510 2d3+16
-35175 81480
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 84
-SavingRod: 84
-SavingPetri: 84
-SavingBreath: 84
-SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
-E
-#4609
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-15 4 1 45d30+18510 2d3+16
-35175 81480
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 84
-SavingRod: 84
-SavingPetri: 84
-SavingBreath: 84
-SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
-E
-#4610
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-E
-#4611
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 19 9 2d1+321 1d2+1
-4321 12345
-8 8 0
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
+268501068 0 0 0 0 0 0 0 0 E
+40 45 8 253d253+9000 22d11+45 405d2025+20250
+0 304192
+8 8 1
+MobMult: 5
+BareHandAttack: 1
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 55
+SavingRod: 55
+SavingPetri: 55
+SavingBreath: 55
+SavingSpell: 55
+Att_0: 4
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4616
-green soldier ant~
-a green soldier ant~
-A green soldier ant is protecting the anthill.
+green soldier ant sentinel~
+a green soldier ant sentinel~
+A green soldier ant sentinel is protecting the anthill.
 ~
    The green soldier ant was born and raised to protect the queen and the entire
 anthill.  They do no work, but will sacrifice themselves for the queen.  
 ~
 10 0 0 0 0 0 0 0 3 E
-80 -60 -38 240d160+98720 8d8+80
-187600 434560
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 434560
 8 8 1
 MobMult: 1
 BareHandAttack: 4
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 20
-SavingRod: 20
-SavingPetri: 20
-SavingBreath: 20
-SavingSpell: 20
-RES_0: 17
-RES_1: 17
-RES_2: 17
-RES_3: 17
-RES_4: 17
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 4
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4632
 huge green soldier ant~
@@ -290,23 +158,33 @@ the queen from attack.  It is by far one of the largest ants in the entire
 anthill.  
 ~
 4106 0 0 0 16777472 0 0 0 0 E
-105 -85 -53 315d210+129570 10d10+105
-246225 570360
+45 11 9 46d460+2116 5d5+23 423d2116+21160
+0 798504
 8 8 1
 MobMult: 1
 BareHandAttack: 4
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 22
-RES_1: 22
-RES_2: 22
-RES_3: 22
-RES_4: 22
+NumAttacks: 3
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 54
+SavingRod: 54
+SavingPetri: 54
+SavingBreath: 54
+SavingSpell: 54
+Att_0: 4
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 4603
 T 4605
@@ -320,29 +198,34 @@ The green queen ant is ensuring the survival of the species.
 and it doesn't look like she could ever fit through any of the tunnels.  She
 guards over her newborn larvae.  
 ~
-26214410 0 0 0 33554688 0 0 0 0 E
-80 -60 -38 240d160+98720 8d8+80
-187600 434560
+159383562 0 0 0 33554688 0 0 0 0 E
+50 25 9 216d216+2550 6d6+25 520d2601+26010
+0 434560
 8 8 2
-MobMult: 1
+MobMult: 5
 BareHandAttack: 4
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 20
-SavingRod: 20
-SavingPetri: 20
-SavingBreath: 20
-SavingSpell: 20
-RES_0: 17
-RES_1: 17
-RES_2: 17
-RES_3: 17
-RES_4: 17
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 4602
 T 4604
@@ -356,28 +239,33 @@ A large green dominant male ant scutters about, making sure the workers tend the
 is to ensure everything gets done and the queen keeps pumping out cute little
 larvae.  
 ~
-72 0 0 0 16777216 0 0 0 0 E
-95 -75 -47 285d190+117230 9d9+95
-222775 516040
+268435528 0 0 0 16777216 0 0 0 0 E
+50 55 8 378d378+13750 27d13+55 605d3025+30250
+0 722456
 8 8 1
-MobMult: 1
+MobMult: 5
 BareHandAttack: 4
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
-RES_0: 20
-RES_1: 20
-RES_2: 20
-RES_3: 20
-RES_4: 20
+NumAttacks: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 45
+SavingRod: 45
+SavingPetri: 45
+SavingBreath: 45
+SavingSpell: 45
+Att_0: 4
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

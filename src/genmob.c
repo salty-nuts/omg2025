@@ -1,9 +1,9 @@
 /**************************************************************************
-*  File: genmob.c                                          Part of tbaMUD *
-*  Usage: Generic OLC Library - Mobiles.                                  *
-*                                                                         *
-*  Copyright 1996 by Harvey Gilpin, 1997-2001 by George Greer.            *
-**************************************************************************/
+ *  File: genmob.c                                          Part of tbaMUD *
+ *  Usage: Generic OLC Library - Mobiles.                                  *
+ *                                                                         *
+ *  Copyright 1996 by Harvey Gilpin, 1997-2001 by George Greer.            *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -27,7 +27,8 @@ int add_mobile(struct char_data *mob, mob_vnum vnum)
   zone_rnum zone;
   struct char_data *live_mob;
 
-  if ((rnum = real_mobile(vnum)) != NOBODY) {
+  if ((rnum = real_mobile(vnum)) != NOBODY)
+  {
     /* Copy over the mobile and free() the old strings. */
     copy_mobile(&mob_proto[rnum], mob);
 
@@ -45,8 +46,10 @@ int add_mobile(struct char_data *mob, mob_vnum vnum)
   RECREATE(mob_index, struct index_data, top_of_mobt + 2);
   top_of_mobt++;
 
-  for (i = top_of_mobt; i > 0; i--) {
-    if (vnum > mob_index[i - 1].vnum) {
+  for (i = top_of_mobt; i > 0; i--)
+  {
+    if (vnum > mob_index[i - 1].vnum)
+    {
       mob_proto[i] = *mob;
       mob_proto[i].nr = i;
       copy_mobile_strings(mob_proto + i, mob);
@@ -60,7 +63,8 @@ int add_mobile(struct char_data *mob, mob_vnum vnum)
     mob_proto[i] = mob_proto[i - 1];
     mob_proto[i].nr++;
   }
-  if (!found) {
+  if (!found)
+  {
     mob_proto[0] = *mob;
     mob_proto[0].nr = 0;
     copy_mobile_strings(&mob_proto[0], mob);
@@ -79,7 +83,7 @@ int add_mobile(struct char_data *mob, mob_vnum vnum)
   for (zone = 0; zone <= top_of_zone_table; zone++)
     for (cmd_no = 0; ZCMD(zone, cmd_no).command != 'S'; cmd_no++)
       if (ZCMD(zone, cmd_no).command == 'M')
-	ZCMD(zone, cmd_no).arg1 += (ZCMD(zone, cmd_no).arg1 >= found);
+        ZCMD(zone, cmd_no).arg1 += (ZCMD(zone, cmd_no).arg1 >= found);
 
   /* Update shop keepers. */
   if (shop_index)
@@ -104,37 +108,40 @@ static void extract_mobile_all(mob_vnum vnum)
   struct char_data *next, *ch;
   int i;
 
-  for (ch = character_list; ch; ch = next) {
+  for (ch = character_list; ch; ch = next)
+  {
     next = ch->next;
-    if (GET_MOB_VNUM(ch) == vnum) {
-			if ((i = GET_MOB_RNUM(ch)) != NOBODY) {
-	    if (ch->player.name && ch->player.name != mob_proto[i].player.name)
+    if (GET_MOB_VNUM(ch) == vnum)
+    {
+      if ((i = GET_MOB_RNUM(ch)) != NOBODY)
+      {
+        if (ch->player.name && ch->player.name != mob_proto[i].player.name)
           free(ch->player.name);
-				ch->player.name = NULL;
-				
+        ch->player.name = NULL;
+
         if (ch->player.title && ch->player.title != mob_proto[i].player.title)
           free(ch->player.title);
-				ch->player.title = NULL;
-				
+        ch->player.title = NULL;
+
         if (ch->player.short_descr && ch->player.short_descr != mob_proto[i].player.short_descr)
           free(ch->player.short_descr);
-				ch->player.short_descr = NULL;
-				
+        ch->player.short_descr = NULL;
+
         if (ch->player.long_descr && ch->player.long_descr != mob_proto[i].player.long_descr)
           free(ch->player.long_descr);
-				ch->player.long_descr = NULL;
-				
+        ch->player.long_descr = NULL;
+
         if (ch->player.description && ch->player.description != mob_proto[i].player.description)
           free(ch->player.description);
-				ch->player.description = NULL;
-    
+        ch->player.description = NULL;
+
         /* free script proto list if it's not the prototype */
         if (ch->proto_script && ch->proto_script != mob_proto[i].proto_script)
-          free_proto_script(ch, MOB_TRIGGER);			
-				ch->proto_script = NULL;
-			}
+          free_proto_script(ch, MOB_TRIGGER);
+        ch->proto_script = NULL;
+      }
       extract_char(ch);
-		}
+    }
   }
 }
 
@@ -147,9 +154,11 @@ int delete_mobile(mob_rnum refpt)
   zone_rnum zone;
 
 #if CIRCLE_UNSIGNED_INDEX
-  if (refpt == NOBODY || refpt > top_of_mobt) {
+  if (refpt == NOBODY || refpt > top_of_mobt)
+  {
 #else
-  if (refpt < 0 || refpt > top_of_mobt) {
+  if (refpt < 0 || refpt > top_of_mobt)
+  {
 #endif
     log("SYSERR: GenOLC: delete_mobile: Invalid rnum %d.", refpt);
     return NOBODY;
@@ -157,11 +166,12 @@ int delete_mobile(mob_rnum refpt)
 
   vnum = mob_index[refpt].vnum;
   proto = &mob_proto[refpt];
-  
+
   extract_mobile_all(vnum);
   extract_char(proto);
 
-  for (counter = refpt; counter < top_of_mobt; counter++) {
+  for (counter = refpt; counter < top_of_mobt; counter++)
+  {
     mob_index[counter] = mob_index[counter + 1];
     mob_proto[counter] = mob_proto[counter + 1];
     mob_proto[counter].nr--;
@@ -178,12 +188,15 @@ int delete_mobile(mob_rnum refpt)
   /* Update zone table. */
   for (zone = 0; zone <= top_of_zone_table; zone++)
     for (cmd_no = 0; ZCMD(zone, cmd_no).command != 'S'; cmd_no++)
-      if (ZCMD(zone, cmd_no).command == 'M'){
-       if (ZCMD(zone, cmd_no).arg1 == refpt) {
-        delete_zone_command(&zone_table[zone], cmd_no);
-        } else
-          ZCMD(zone, cmd_no).arg1 -= (ZCMD(zone, cmd_no).arg1 > refpt);
+      if (ZCMD(zone, cmd_no).command == 'M')
+      {
+        if (ZCMD(zone, cmd_no).arg1 == refpt)
+        {
+          delete_zone_command(&zone_table[zone], cmd_no);
         }
+        else
+          ZCMD(zone, cmd_no).arg1 -= (ZCMD(zone, cmd_no).arg1 > refpt);
+      }
 
   /* Update shop keepers. */
   if (shop_index)
@@ -250,11 +263,14 @@ int free_mobile(struct char_data *mob)
     return FALSE;
 
   /* Non-prototyped mobile.  Also known as new mobiles. */
-  if ((i = GET_MOB_RNUM(mob)) == NOBODY) {
+  if ((i = GET_MOB_RNUM(mob)) == NOBODY)
+  {
     free_mobile_strings(mob);
     /* free script proto list */
     free_proto_script(mob, MOB_TRIGGER);
-   } else {	/* Prototyped mobile. */
+  }
+  else
+  { /* Prototyped mobile. */
     if (mob->player.name && mob->player.name != mob_proto[i].player.name)
       free(mob->player.name);
     if (mob->player.title && mob->player.title != mob_proto[i].player.title)
@@ -290,9 +306,11 @@ int save_mobiles(zone_rnum rznum)
   char mobfname[64], usedfname[64];
 
 #if CIRCLE_UNSIGNED_INDEX
-  if (rznum == NOWHERE || rznum > top_of_zone_table) {
+  if (rznum == NOWHERE || rznum > top_of_zone_table)
+  {
 #else
-  if (rznum < 0 || rznum > top_of_zone_table) {
+  if (rznum < 0 || rznum > top_of_zone_table)
+  {
 #endif
     log("SYSERR: GenOLC: save_mobiles: Invalid real zone number %d. (0-%d)", rznum, top_of_zone_table);
     return FALSE;
@@ -300,12 +318,14 @@ int save_mobiles(zone_rnum rznum)
 
   vznum = zone_table[rznum].number;
   snprintf(mobfname, sizeof(mobfname), "%s%d.new", MOB_PREFIX, vznum);
-  if ((mobfd = fopen(mobfname, "w")) == NULL) {
+  if ((mobfd = fopen(mobfname, "w")) == NULL)
+  {
     mudlog(BRF, LVL_GOD, TRUE, "SYSERR: GenOLC: Cannot open mob file for writing.");
     return FALSE;
   }
 
-  for (i = genolc_zone_bottom(rznum); i <= zone_table[rznum].top; i++) {
+  for (i = genolc_zone_bottom(rznum); i <= zone_table[rznum].top; i++)
+  {
     if ((rmob = real_mobile(i)) == NOBODY)
       continue;
     check_mobile_strings(&mob_proto[rmob]);
@@ -331,12 +351,11 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "MobMult: %d\n", GET_MOB_MULT(mob));
   if (GET_ATTACK(mob) != 0)
     fprintf(fd, "BareHandAttack: %d\n", GET_ATTACK(mob));
-	if (GET_ATTACK_NUM(mob) != 0)
-		fprintf(fd, "NumAttacks: %d\n", GET_ATTACK_NUM(mob));
+  if (GET_ATTACK_NUM(mob) != 0)
+    fprintf(fd, "NumAttacks: %d\n", GET_ATTACK_NUM(mob));
+
   if (GET_STR(mob) != 11)
     fprintf(fd, "Str: %d\n", GET_STR(mob));
-  if (GET_ADD(mob) != 0)
-    fprintf(fd, "StrAdd: %d\n", GET_ADD(mob));
   if (GET_DEX(mob) != 11)
     fprintf(fd, "Dex: %d\n", GET_DEX(mob));
   if (GET_INT(mob) != 11)
@@ -357,17 +376,86 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "SavingBreath: %d\n", GET_SAVE(mob, SAVING_BREATH));
   if (GET_SAVE(mob, SAVING_SPELL) != 0)
     fprintf(fd, "SavingSpell: %d\n", GET_SAVE(mob, SAVING_SPELL));
-	if (GET_RESISTS(mob, 0) != 0)
-		fprintf(fd, "RES_0: %d\n", GET_RESISTS(mob,RESIST_UNARMED));
-	if (GET_RESISTS(mob, 1) != 0)
-		fprintf(fd, "RES_1: %d\n", GET_RESISTS(mob,RESIST_EXOTIC));
-	if (GET_RESISTS(mob, 2) != 0)
-		fprintf(fd, "RES_2: %d\n", GET_RESISTS(mob,RESIST_BLUNT));
-	if (GET_RESISTS(mob, 3) != 0)
-		fprintf(fd, "RES_3: %d\n", GET_RESISTS(mob,RESIST_PIERCE));
-	if (GET_RESISTS(mob, 4) != 0)
-		fprintf(fd, "RES_4: %d\n", GET_RESISTS(mob,RESIST_SLASH));
+  if (GET_RESISTS(mob, 0) != 0)
+    fprintf(fd, "RES_0: %d\n", GET_RESISTS(mob, RESIST_UNARMED));
+  if (GET_RESISTS(mob, 1) != 0)
+    fprintf(fd, "RES_1: %d\n", GET_RESISTS(mob, RESIST_EXOTIC));
+  if (GET_RESISTS(mob, 2) != 0)
+    fprintf(fd, "RES_2: %d\n", GET_RESISTS(mob, RESIST_BLUNT));
+  if (GET_RESISTS(mob, 3) != 0)
+    fprintf(fd, "RES_3: %d\n", GET_RESISTS(mob, RESIST_PIERCE));
+  if (GET_RESISTS(mob, 4) != 0)
+    fprintf(fd, "RES_4: %d\n", GET_RESISTS(mob, RESIST_SLASH));
+  if (GET_RESISTS(mob, 5) != 0)
+    fprintf(fd, "RES_5: %d\n", GET_RESISTS(mob, RESIST_MAGIC));
 
+  if (NPC_ATTACK_TYPE(mob, 0) >= 0)
+    fprintf(fd, "Att_0: %d\n", NPC_ATTACK_TYPE(mob, 0));
+  if (NPC_ATTACK_NUM(mob, 0) >= 0)
+    fprintf(fd, "Num_0: %d\n", NPC_ATTACK_NUM(mob, 0));
+  if (NPC_ATTACK_X(mob, 0) >= 0)
+    fprintf(fd, "Att_0_X: %d\n", NPC_ATTACK_X(mob, 0));
+  if (NPC_ATTACK_Y(mob, 0) >= 0)
+    fprintf(fd, "Att_0_Y: %d\n", NPC_ATTACK_Y(mob, 0));
+  if (NPC_ATTACK_Z(mob, 0) >= 0)
+    fprintf(fd, "Att_0_Z: %d\n", NPC_ATTACK_Z(mob, 0));
+  if (NPC_ATTACK_TG(mob, 0) >= 0)
+    fprintf(fd, "Att_0_TG: %d\n", NPC_ATTACK_TG(mob, 0));
+
+  if (NPC_ATTACK_TYPE(mob, 1) >= 0)
+    fprintf(fd, "Att_1: %d\n", NPC_ATTACK_TYPE(mob, 1));
+  if (NPC_ATTACK_NUM(mob, 1) >= 0)
+    fprintf(fd, "Num_1: %d\n", NPC_ATTACK_NUM(mob, 1));
+  if (NPC_ATTACK_X(mob, 1) >= 0)
+    fprintf(fd, "Att_1_X: %d\n", NPC_ATTACK_X(mob, 1));
+  if (NPC_ATTACK_Y(mob, 1) >= 0)
+    fprintf(fd, "Att_1_Y: %d\n", NPC_ATTACK_Y(mob, 1));
+  if (NPC_ATTACK_Z(mob, 1) >= 0)
+    fprintf(fd, "Att_1_Z: %d\n", NPC_ATTACK_Z(mob, 1));
+  if (NPC_ATTACK_TG(mob, 1) >= 0)
+    fprintf(fd, "Att_1_TG: %d\n", NPC_ATTACK_TG(mob, 1));
+
+
+  if (NPC_ATTACK_TYPE(mob, 2) >= 0)
+    fprintf(fd, "Att_2: %d\n", NPC_ATTACK_TYPE(mob, 2));
+  if (NPC_ATTACK_NUM(mob, 2) >= 0)
+    fprintf(fd, "Num_2: %d\n", NPC_ATTACK_NUM(mob, 2));
+  if (NPC_ATTACK_X(mob, 2) >= 0)
+    fprintf(fd, "Att_2_X: %d\n", NPC_ATTACK_X(mob, 2));
+  if (NPC_ATTACK_Y(mob, 2) >= 0)
+    fprintf(fd, "Att_2_Y: %d\n", NPC_ATTACK_Y(mob, 2));
+  if (NPC_ATTACK_Z(mob, 2) >= 0)
+    fprintf(fd, "Att_2_Z: %d\n", NPC_ATTACK_Z(mob, 2));
+  if (NPC_ATTACK_TG(mob, 2) >= 0)
+    fprintf(fd, "Att_2_TG: %d\n", NPC_ATTACK_TG(mob, 2));
+    
+
+  if (NPC_ATTACK_TYPE(mob, 3) >= 0)
+    fprintf(fd, "Att_3: %d\n", NPC_ATTACK_TYPE(mob, 3));
+  if (NPC_ATTACK_NUM(mob, 3) >= 0)
+    fprintf(fd, "Num_3: %d\n", NPC_ATTACK_NUM(mob, 3));
+  if (NPC_ATTACK_X(mob, 3) >= 0)
+    fprintf(fd, "Att_3_X: %d\n", NPC_ATTACK_X(mob, 3));
+  if (NPC_ATTACK_Y(mob, 3) >= 0)
+    fprintf(fd, "Att_3_Y: %d\n", NPC_ATTACK_Y(mob, 3));
+  if (NPC_ATTACK_Z(mob, 3) >= 0)
+    fprintf(fd, "Att_3_Z: %d\n", NPC_ATTACK_Z(mob, 3));
+  if (NPC_ATTACK_TG(mob, 3) >= 0)
+    fprintf(fd, "Att_3_TG: %d\n", NPC_ATTACK_TG(mob, 3));
+
+  if (NPC_ATTACK_TYPE(mob, 4) >= 0)
+    fprintf(fd, "Att_4: %d\n", NPC_ATTACK_TYPE(mob, 4));
+  if (NPC_ATTACK_NUM(mob, 4) >= 0)
+    fprintf(fd, "Num_4: %d\n", NPC_ATTACK_NUM(mob, 4));
+  if (NPC_ATTACK_X(mob, 4) >= 0)
+    fprintf(fd, "Att_4_X: %d\n", NPC_ATTACK_X(mob, 4));
+  if (NPC_ATTACK_Y(mob, 4) >= 0)
+    fprintf(fd, "Att_4_Y: %d\n", NPC_ATTACK_Y(mob, 4));
+  if (NPC_ATTACK_Z(mob, 4) >= 0)
+    fprintf(fd, "Att_4_Z: %d\n", NPC_ATTACK_Z(mob, 4));
+  if (NPC_ATTACK_TG(mob, 4) >= 0)
+    fprintf(fd, "Att_4_TG: %d\n", NPC_ATTACK_TG(mob, 4));
+  
   fputs("E\n", fd);
   return TRUE;
 }
@@ -384,53 +472,58 @@ int write_mobile_record(mob_vnum mvnum, struct char_data *mob, FILE *fd)
   strip_cr(strncpy(ddesc, GET_DDESC(mob), MAX_STRING_LENGTH - 1));
 
   int n = snprintf(buf, MAX_STRING_LENGTH, "#%d\n"
-		"%s%c\n"
-		"%s%c\n"
-		"%s%c\n"
-		"%s%c\n",
-	mvnum,
-	GET_ALIAS(mob), STRING_TERMINATOR,
-	GET_SDESC(mob), STRING_TERMINATOR,
-	ldesc, STRING_TERMINATOR,
-	ddesc, STRING_TERMINATOR
-  );
+                                           "%s%c\n"
+                                           "%s%c\n"
+                                           "%s%c\n"
+                                           "%s%c\n",
+                   mvnum,
+                   GET_ALIAS(mob), STRING_TERMINATOR,
+                   GET_SDESC(mob), STRING_TERMINATOR,
+                   ldesc, STRING_TERMINATOR,
+                   ddesc, STRING_TERMINATOR);
 
-  if(n < MAX_STRING_LENGTH) {
+  if (n < MAX_STRING_LENGTH)
+  {
     fprintf(fd, "%s", convert_from_tabs(buf));
-  
+
     fprintf(fd, "%d %d %d %d %d %d %d %d %d E\n"
-        "%d %d %d %dd%d+%d %dd%d+%d\n",
-        MOB_FLAGS(mob)[0], MOB_FLAGS(mob)[1],
-        MOB_FLAGS(mob)[2], MOB_FLAGS(mob)[3],
-        AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
-        AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
-        GET_ALIGNMENT(mob),
-        GET_LEVEL(mob), 20 - GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
-        GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
-        GET_DAMROLL(mob));
-  
-    fprintf(fd, 	"%ld %ld\n"
-      "%d %d %d\n",
-      GET_GOLD(mob), GET_EXP(mob),
-      GET_POS(mob), GET_DEFAULT_POS(mob), GET_SEX(mob)
+                "%d %d %d %dd%d+%d %dd%d+%d %dd%d+%d\n",
+            MOB_FLAGS(mob)[0], MOB_FLAGS(mob)[1],
+            MOB_FLAGS(mob)[2], MOB_FLAGS(mob)[3],
+            AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
+            AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
+            GET_ALIGNMENT(mob),
+            GET_LEVEL(mob), GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
+            GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
+            GET_DAMROLL(mob),
+            MOB_EXP_DICE_NUM(mob),
+            MOB_EXP_DICE_SIZE(mob),
+            MOB_EXP_DICE_ADD(mob));
+
+    fprintf(fd, "%ld %ld\n"
+                "%d %d %d\n",
+            (long)0, GET_EXP(mob),
+            GET_POS(mob), GET_DEFAULT_POS(mob), GET_SEX(mob)
+
     );
-  
+
     if (write_mobile_espec(mvnum, mob, fd) < 0)
       log("SYSERR: GenOLC: Error writing E-specs for mobile #%d.", mvnum);
-  
+
     script_save_to_disk(fd, mob, MOB_TRIGGER);
-  
-  
-  #if CONFIG_GENOLC_MOBPROG
+
+#if CONFIG_GENOLC_MOBPROG
     if (write_mobile_mobprog(mvnum, mob, fd) < 0)
       log("SYSERR: GenOLC: Error writing MobProgs for mobile #%d.", mvnum);
-  #endif
-  } else {
-    mudlog(BRF,LVL_BUILDER,TRUE,
+#endif
+  }
+  else
+  {
+    mudlog(BRF, LVL_BUILDER, TRUE,
            "SYSERR: Could not save mobile #%d due to size (%d > maximum of %d)",
            mvnum, n, MAX_STRING_LENGTH);
   }
-  
+
   return TRUE;
 }
 
@@ -445,7 +538,8 @@ void check_mobile_strings(struct char_data *mob)
 
 void check_mobile_string(mob_vnum i, char **string, const char *desc)
 {
-  if (*string == NULL || **string == '\0') {
+  if (*string == NULL || **string == '\0')
+  {
     char smbuf[128];
     sprintf(smbuf, "GenOLC: Mob #%d has an invalid %s.", i, desc);
     mudlog(BRF, LVL_GOD, TRUE, "%s", smbuf);

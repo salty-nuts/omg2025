@@ -1189,7 +1189,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
           }
         }
       }
-
+      SET_BIT_AR(GET_OBJ_EXTRA(OLC_OBJ(d)), ITEM_MAGIC);      
       OLC_OBJ(d)->affected[OLC_VAL(d)].location = number - 1;
       write_to_output(d, "Modifier : ");
       OLC_MODE(d) = OEDIT_APPLYMOD;

@@ -7,23 +7,33 @@ A red dragon is curled up here.
 toward you, breathing a small cloud of smoke.  
 ~
 156426298 0 0 0 -2130697864 0 0 0 -1000 E
-105 -125 -55 6300d4200+9074100 30d30+145
-98490000 228144000
-8 8 1
-MobMult: 20
+105 65 -3 1408d1408+341250 16d16+65 3380d16900+169000
+0 22814400
+8 8 0
+MobMult: 25
 BareHandAttack: 8
 NumAttacks: 10
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 19
-RES_1: 19
-RES_2: 19
-RES_3: 19
-RES_4: 19
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 8
+Num_0: 5
+Att_1: 4
+Num_1: 5
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4201
 verdigis king green dragons~
@@ -43,139 +53,118 @@ maw, a sickly green cloud that melts flesh, withers vegetation in an instant,
 and leaves behind a lingering miasma that continues to sicken and decay long
 after it has passed.
 ~
-225683514 0 0 0 -2122309256 0 0 0 -1000 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+561228058 0 0 0 -2122309256 0 0 0 1000 E
+105 102 -121 8405d8405+8615125 20d20+102 8405d25000+250000
+0 28518000
+8 8 1
+MobMult: 100
+BareHandAttack: 8
+NumAttacks: 10
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 8
+Num_0: 5
+Att_1: 4
+Num_1: 5
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
+E
+#4204
+black dragon~
+a Black Dragon~
+A black dragon anticipates your arrival.
+~
+The black dragons scales shimmer like oil, reflecting the darkness around it.
+Its massive wings spread with a sickening hiss, as if tearing through the air itself.
+Eyes glow with a pale, ghostly light, cold and calculating, devoid of mercy.
+The air around it is thick with the scent of rot and decay, choking to inhale.
+Each movement sends ripples through the air, a subtle reminder of its inevitable power.
+Its breath is a cloud of toxic fumes, carrying the weight of death itself.
+
+~
+299098650 0 0 0 -2122317704 0 0 0 -1000 E
+105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+0 1711080
 8 8 1
 MobMult: 25
 BareHandAttack: 8
-NumAttacks: 20
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
-E
-#4202
-hatchling hatch dragon drag~
-a Dragon Hatchling~
-A dragon hatchling is lying here curled up into a ball
-~
-   It looks up at you and breathes a small tougue of flame.  
-~
-253982 0 0 0 8504 0 0 0 -10 E
-90 -74 -44 540d360+777780 11d11+94
-844200 1955520
-8 8 1
-MobMult: 2
-BareHandAttack: 3
 NumAttacks: 8
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 8
-SavingRod: 8
-SavingPetri: 8
-SavingBreath: 8
-SavingSpell: 8
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#4203
-troll~
-a Troll~
-A large, hulking troll is standing here.
-~
-   It looks big, and very hungry...  
-~
-67362842 0 0 0 -2122309256 0 0 0 -1000 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
-8 8 1
-MobMult: 15
-BareHandAttack: 7
-NumAttacks: 8
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
-E
-#4204
-dragon guard~
-a Guard Dragon~
-A dragon is here, blocking your way
-~
-   He lookes at you, and you see a dangerous glint in his eye...  
-~
-22274074 0 0 0 120 0 0 0 -1000 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
-8 8 1
-MobMult: 15
-BareHandAttack: 8
-NumAttacks: 8
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4205
-elf slave enslaved servant~
-an elven slave~
-An elf is here, mopping the floor.
+red dragon~
+a Red Dragon~
+A red dragon is on the prowl.
 ~
-   She looks up at you sadly, and you can tell by her eyes that she was broken
-by the dragons long ago.  
+he red dragon stands as a living inferno, its scales glowing like smoldering embers.
+Waves of heat ripple from its massive form, distorting the air around it.
+Its wings, vast and leathery, crackle with fire as it moves, embers trailing behind.
+Jagged horns curve from its head like blackened spikes, scorched by its own fury.
+Molten eyes burn with an ancient rage, reflecting the endless hunger of the flames.
+Each breath carries the scent of sulfur, promising destruction in a single exhale.
+Its deep, rumbling growl shakes the ground, a warning of the firestorm to come.
 ~
-256010 0 0 0 0 0 0 0 1000 E
-80 -66 -38 720d480+1037040 11d11+86
-1125600 2607360
-8 8 2
-MobMult: 3
-BareHandAttack: 5
-NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 17
-SavingRod: 17
-SavingPetri: 17
-SavingBreath: 17
-SavingSpell: 17
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+276030044 0 0 0 -1988083592 0 0 0 -1000 E
+105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+0 4780160
+8 8 1
+MobMult: 25
+BareHandAttack: 8
+NumAttacks: 15
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 8
+Num_0: 5
+Att_1: 4
+Num_1: 5
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4206
 dragon green~
@@ -185,29 +174,34 @@ A green dragon is standing here!
    The green dragon is big, strong, and dangerous, Unfortunately for you, it has
 already seen you, so there is no good in running.  
 ~
-91480188 0 0 0 176161144 0 0 0 0 E
-22 -42 -5 1320d880+1901240 22d22+62
-20636000 47801600
+32760156 0 0 0 167772536 0 0 0 750 E
+105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+0 4780160
 8 8 1
-MobMult: 20
+MobMult: 25
 BareHandAttack: 8
-NumAttacks: 15
-Str: 14
-Dex: 14
-Int: 14
-Wis: 14
-Con: 14
-Luck: 14
-SavingPara: 58
-SavingRod: 58
-SavingPetri: 58
-SavingBreath: 58
-SavingSpell: 58
-RES_0: 19
-RES_1: 19
-RES_2: 19
-RES_3: 19
-RES_4: 19
+NumAttacks: 6
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 8
+Num_0: 3
+Att_1: 4
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #4207
 cinderheart heart king dragons red~
@@ -227,49 +221,359 @@ weapon, however, is his fiery breath.  A weaponized inferno spews from his maw,
 a wave of superheated destruction that melts stone, vaporizes flesh, and turns
 entire landscapes into smoldering wastelands.
 ~
-225683514 0 0 0 -2122309256 0 0 0 -1000 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+160672282 0 0 0 -2055184008 512 0 0 -1000 E
+105 102 -42 3502d3502+2152500 25d25+102 8405d25000+250000
+0 28518000
+8 8 1
+MobMult: 100
+BareHandAttack: 8
+NumAttacks: 15
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 4
+Num_0: 4
+Att_1: 8
+Num_1: 6
+Att_2: 10
+Num_2: 4
+Att_3: 12
+Num_3: 2
+Att_4: 2
+Num_4: 2
+E
+T 4202
+#4208
+dragon copper~
+a Copper Dragon~
+A copper dragon skulks about.
+~
+The copper dragons scales shimmer like burnished metal, reflecting the light.
+Its body is sleek and serpentine, coiling with both grace and raw power.
+Horns curve back like twisted spires, and bat-like wings shimmer with sharp edges.
+Its molten copper eyes gleam with intelligence and a hint of mischief.
+The air around it crackles with electricity, charged with the magic it commands.
+~
+32760188 0 0 0 151003256 0 0 0 500 E
+105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+0 4780160
 8 8 1
 MobMult: 25
 BareHandAttack: 8
+NumAttacks: 10
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 4
+Num_0: 3
+Att_1: 8
+Num_1: 3
+Att_2: 6
+Num_2: 2
+Att_3: 14
+Num_3: 2
+Att_4: 0
+Num_4: 0
+E
+#4209
+cyprus copper dragon king~
+Cyprus, the Copper Dragon King~
+A massive dragon with shimmering copper scales rests upon his hoard.
+~
+Cyprus, the Copper Dragon King, is a towering figure with molten copper scales that
+gleam like burnished metal, shifting in color from deep bronze to fiery orange.
+His wings, wide and powerful, shimmer with sharp, metallic edges that catch the
+light with each movement, crackling with electric energy. Curved horns rise from
+his head, twisting like ancient spires, marking his dominion over both land and sky.
+His eyes, a glowing amber, reflect a wisdom earned through centuries of rule.
+When he speaks, his voice rumbles like distant thunder, a sound both commanding
+and filled with an ancient playfulness. The very air around him vibrates with raw
+energy, charged by his presence and the power of his breath.
+~
+278069530 0 0 0 100819256 512 0 0 1000 E
+105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+0 0
+8 8 1
+MobMult: 100
+BareHandAttack: 8
 NumAttacks: 20
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 10
+Num_2: 2
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 4200
-#4298
-income~
-Guldane's Income~
-Guldane's Income mob.
+T 4203
+#4210
+nekros black dragon king~
+Nekros, the King of Black Dragons~
+Nekros, the King of Black Dragons, awaits the inevitability of death.
 ~
-   I have not idea what this is for.  
+Nekros, the Black Dragon King, is a towering figure of shadow and decay.
+His scales are as dark as death itself, etched with cracks of necrotic energy.
+Cold, piercing eyes glow like dying embers, filled with the certainty of death.
+His wings unfurl like the shadow of doom, heavy with the weight of inevitability.
+Every breath he takes feels like a step closer to the end of all things.
 ~
-72 0 0 0 0 0 0 0 0 E
-3 17 14 3d3+54 6d3+2
-66666 100000
+569616954 0 0 0 67133816 512 0 0 -1000 E
+105 102 -121 8405d8405+8615125 20d20+102 8405d25000+250000
+0 28518000
+8 8 1
+MobMult: 100
+BareHandAttack: 8
+NumAttacks: 10
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 6
+Num_2: 2
+Att_3: 12
+Num_3: 2
+Att_4: 0
+Num_4: 0
+E
+#4211
+huge troll~
+a Huge Troll~
+The huge troll lumbers forward, its mottled skin reeking of filth and decay.
+~
+The huge troll towers over most creatures, its thick, mottled skin a sickly green.
+Bulging muscles ripple beneath its hide, built for crushing strength and endurance.
+Its beady eyes glint with dull cunning, scanning for its next unfortunate victim.
+Jagged, yellowed teeth protrude from its wide maw, dripping with foul-smelling drool.
+Gnarled claws, caked in grime and dried blood, flex in anticipation of carnage.
+A rancid stench clings to its massive frame, the scent of rot and damp earth.
+With each lumbering step, the ground quakes beneath its sheer, monstrous weight.
+~
+541130760 0 0 0 256 0 0 0 0 E
+105 65 -22 3380d3380+2197000 13d13+65 3380d16900+169000
+0 0
+8 8 1
+MobMult: 25
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 9
+Num_0: 4
+Att_1: 6
+Num_1: 4
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
+E
+#4212
+guardian emerald throne~
+a Guardian of the Emerald Throne~
+The Guardian of the Emerald Throne stands tall, its scales a deep, gleaming green.
+~
+The Guardian of the Emerald Throne looms, its emerald scales gleaming darkly.
+Its piercing eyes glow with menace, watching for any who dare approach.
+Massive claws dig into the stone, ready to strike with relentless fury.
+A deep, rumbling growl echoes, warning intruders of their impending doom.
+The air around it hums with ancient magic, thick with natures wrath.
+~
+1635848218 0 0 0 33554688 512 0 0 0 E
+105 77 -55 4805d4805+3723875 15d15+77 4805d24025+240250
+0 0
 8 8 0
-BareHandAttack: 3
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 10
+Num_2: 2
+Att_3: 2
+Num_3: 2
+Att_4: 0
+Num_4: 0
 E
-#4299
-shopkeeper~
-Guldane's Shopkeeper~
-Guldane's Shopkeeper stands here
+#4213
+champion copper throne~
+a Champion of the Copper Throne~
+A towering warrior clad in burnished copper stands, radiating unshakable resolve.
 ~
-   He has only 2 items....  
+His gleaming copper armor reflects the dim light with a fiery brilliance.
+Broad shoulders and a sturdy stance mark him as a seasoned, unyielding warrior.
+Etched runes glow faintly along his gauntlets, pulsing with ancient draconic power.
+His eyes burn with determination, a guardian forged in Cyprus molten legacy.
+A massive shield, dented from countless battles, rests firmly in his grip.
+Every movement carries the weight of duty, unwavering in his sacred charge.
 ~
-10 0 0 0 0 0 0 0 0 E
-3 16 14 3d3+54 6d3+4
-66666 100000
-6 6 1
+1368391706 0 0 0 33554688 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 0
+8 8 0
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 10
+Num_2: 2
+Att_3: 2
+Num_3: 2
+Att_4: 0
+Num_4: 0
+E
+#4214
+backer burning throne~
+a Backer of the Burning Throne~
+A fierce warrior, wreathed in heat and flame, stands in unwavering devotion.
+~
+His armor glows like embers, forged in the heart of an unrelenting inferno.
+Flames dance along his gauntlets, licking the air with crackling intensity.
+Molten veins of fire pulse across his chestplate, alive with burning power.
+His eyes smolder like coals, filled with the fury of unwavering loyalty.
+A great sword, its blade blackened by heat, radiates searing waves of fire.
+Each breath he takes releases a haze of smoke, as if forged from the blaze itself.
+~
+295698458 0 0 0 -2055208704 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 0
+8 8 0
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 8
+Num_0: 4
+Att_1: 4
+Num_1: 4
+Att_2: 10
+Num_2: 2
+Att_3: 2
+Num_3: 2
+Att_4: 0
+Num_4: 0
+E
+#4215
+nomarch necrotic throne~
+a Nomarch of the Necrotic Throne~
+A gaunt figure draped in tattered robes stands, radiating an aura of death.
+~
+His hollow eyes glow with eerie green light, filled with ancient malice.
+Decayed flesh clings to his bones, preserved by dark and unnatural magic.
+A blackened crown, twisted with bone and iron, rests upon his withered brow.
+The air around him is thick with whispers, voices of the long-forgotten dead.
+His staff, adorned with skulls, pulses with necrotic energy, cold and unholy.
+Each step he takes leaves behind a trail of rot, as life wilts in his wake.
+~
+1369440282 0 0 0 -2055208704 512 0 0 -1000 E
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 0
+8 8 1
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 7
+Num_0: 4
+Att_1: 12
+Num_1: 4
+Att_2: 8
+Num_2: 2
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

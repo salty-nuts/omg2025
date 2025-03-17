@@ -6,14 +6,6 @@ There is a key for the treasury lying here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 1 0 0 100
-#6501
-gold treasure coins~
-the Queen's treasure~
-A large pile of treasure has been left here, it must be the Queen's.~
-~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-2000000000 0 0 0
-20 650 0 0 0 100
 #6502
 key mine~
 a mine key~
@@ -35,8 +27,8 @@ golden dwarven hammer~
 a Golden Dwarven Hammer~
 There is a golden dwarven hammer lying here.~
 ~
-5 gimopq 0 0 0 an 0 0 0 0 0 0 0
-10 20 10 7
+5 bgi 0 0 0 an 0 0 0 0 0 0 0
+10 4 20 7
 50 550 100 0 0 50
 A
 18 5
@@ -55,7 +47,7 @@ A
 A
 19 5
 A
-33 5
+33 2
 #6506
 stick black long~
 a long, black stick~
@@ -133,7 +125,7 @@ A
 A
 19 5
 A
-33 10
+33 3
 #6513
 coal chunk~
 a chunk of coal~
@@ -148,7 +140,7 @@ a mining pick~
 There is a mining pick here.~
 ~
 5 gi 0 0 0 an 0 0 0 0 0 0 0
-0 15 6 11
+0 15 3 11
 9 300 10 0 0 100
 E
 pick mining~
@@ -227,11 +219,11 @@ A
 A
 19 5
 A
-28 25
+28 5
 A
-29 25
+29 5
 A
-30 25
+30 5
 #6523
 barrel water~
 a barrel~
@@ -246,10 +238,10 @@ the Quill of Spectral Ink~
 A quill appears as a wispy tendril of pure energy, swirling with a faint luminescence.~
 ~
 5 ginopqr 0 0 0 an 0 0 0 0 0 0 0
-0 40 4 11
+0 20 3 11
 0 0 0 0 0 10
 A
-29 50
+29 5
 A
 26 50
 A
@@ -274,7 +266,7 @@ dips their quill into the ink, faint whispers can be heard emanating from the
 well.
 ~
 A
-29 50
+29 5
 A
 26 50
 A
@@ -285,7 +277,7 @@ Grudgebearer, the Taskmaster's Whip~
 A brutal whip belonging to the taskmaster lies here.~
 ~
 5 gimnopr 0 0 0 an 0 0 0 0 0 0 0
-10 40 6 2
+10 15 4 2
 0 0 0 0 0 20
 E
 Grudgebearer taskmaster whip~
@@ -307,31 +299,50 @@ A
 A
 19 5
 A
-32 5
+32 2
 A
-33 5
+33 2
 A
-34 5
+34 2
 A
-35 5
+35 2
 A
-36 5
+36 2
 #6527
 dough punisher golden rolling pin~
 Dough Punisher, the Golden Rolling Pin~
 This solid gold rolling pin gleams with a warm luster.~
 ~
-5 gimnopq 0 0 0 an 0 0 0 0 0 0 0
-10 50 8 9
+5 bgi 0 0 0 ano 0 0 0 0 0 0 0
+10 10 7 9
 0 0 0 0 0 10
+E
+dough punisher golden rolling pin~
+   The Dough Punisher is a sight to behold.  Crafted from solid gold, its
+surface gleams with a warm luster that seems to emanate an inner heat.  It's not
+just for flattening dough it's a tool built to withstand the rigors of a busy
+bakery and the hearty appetites of Dwarvenkind.  A closer look reveals a faint
+inscription etched along the handle, worn but still discernible: "May your
+pastries rise, and your enemies crumble."  The inscription hints at a hidden past,
+perhaps a time when the Dough Punisher served a more literal purpose, flattening
+not just dough but Orcish skulls.
+~
 A
 18 10
 A
 19 10
 A
-28 25
+24 -10
 A
-30 25
+17 -10
+A
+25 100
+A
+26 100
+A
+27 100
+A
+28 20
 #6528
 stethescope dwarven doctor golden~
 the Dwarven Doctor's Stethescope~
@@ -343,7 +354,7 @@ A golden stethescope lies here.~
 A
 19 5
 A
-28 50
+28 10
 #6529
 golden medical bracelet id~
 a Golden Medical ID Bracelet~
@@ -367,15 +378,15 @@ reminder that even a healer can pack a punch, and that dwarves value both
 strength and compassion.
 ~
 A
-32 10
+32 3
 A
-33 10
+33 3
 A
-34 10
+34 3
 A
-35 10
+35 3
 A
-36 10
+36 3
 A
 18 3
 #6530
@@ -387,7 +398,7 @@ A leather doctors bag sits here.~
 0 0 0 0
 0 0 0 0 0 25
 A
-28 50
+28 10
 A
 19 5
 A
@@ -397,8 +408,8 @@ dwarven doctor's reflex hammer doctor~
 the Dwarven Doctor's Reflex Hammer~
 A marvelously crafted golden reflex hammer lies here.~
 ~
-5 gimopqr 0 0 0 an 0 0 0 0 0 0 0
-10 50 8 9
+5 gimopqr 0 0 0 ano 0 0 0 0 0 0 0
+10 6 14 9
 0 0 0 0 0 10
 E
 dwarven doctor's golden reflex hammer doctor~
@@ -416,9 +427,9 @@ A
 A
 19 10
 A
-28 25
+28 10
 A
-30 25
+30 10
 #6532
 taskmaster golden trumpet clarion~
 the Taskmaster's Golden Clarion~
@@ -449,11 +460,11 @@ A
 A
 27 100
 A
-28 100
+28 10
 A
-29 100
+29 10
 A
-30 100
+30 10
 A
 18 5
 A

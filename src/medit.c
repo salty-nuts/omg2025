@@ -34,13 +34,31 @@ static void medit_save_to_disk(zone_vnum zone_num);
 static void medit_disp_positions(struct descriptor_data *d);
 static void medit_disp_sex(struct descriptor_data *d);
 static void medit_disp_attack_types(struct descriptor_data *d);
-static void medit_disp_attack_num(struct descriptor_data *d);
+/* static void medit_disp_attack_num(struct descriptor_data *d); */
 static void medit_disp_mob_mult(struct descriptor_data *d);
 static bool medit_illegal_mob_flag(int fl);
 static int medit_get_mob_flag_by_number(int num);
 static void medit_disp_mob_flags(struct descriptor_data *d);
 static void medit_disp_aff_flags(struct descriptor_data *d);
 static void medit_disp_menu(struct descriptor_data *d);
+
+static void medit_disp_stats_menu(struct descriptor_data *d);
+static void medit_disp_attack_menu(struct descriptor_data *d);
+
+
+
+/* medit autoroll math functions */
+int square_num(int a);
+int cube_num(int a);
+int test_num(int a);
+
+struct npc_attack_tg parse_target[] =
+{
+  {"Tank"},
+  {"Attk"},
+  {"Grou"},
+  {"Room"}
+};
 
 /*  utility functions */
 ACMD(do_oasis_medit)
@@ -208,7 +226,7 @@ static void medit_setup_new(struct descriptor_data *d)
   GET_DDESC(mob) = strdup("It looks unfinished.\r\n");
   SCRIPT(mob) = NULL;
   mob->proto_script = OLC_SCRIPT(d) = NULL;
-
+  GET_MOB_MULT(mob) = 1;
   OLC_MOB(d) = mob;
   /* Has changed flag. (It hasn't so far, we just made it.) */
   OLC_VAL(d) = FALSE;
@@ -354,19 +372,12 @@ static void medit_disp_attack_types(struct descriptor_data *d)
   write_to_output(d, "Enter attack type : ");
 }
 
-/* Prompt for attack number */
-static void medit_disp_attack_num(struct descriptor_data *d)
-{
-  get_char_colors(d->character);
-  clear_screen(d);
-  write_to_output(d, "Enter number of attacks (1-30): ");
-}
 /* Prompt for mob_mult */
 static void medit_disp_mob_mult(struct descriptor_data *d)
 {
   get_char_colors(d->character);
   clear_screen(d);
-  write_to_output(d, "Enter the mob multiplier (1-25): ");
+  write_to_output(d, "Enter the mob multiplier (1-100): ");
 }
 
 /* Find mob flags that shouldn't be set by builders */
@@ -470,7 +481,7 @@ static void medit_disp_menu(struct descriptor_data *d)
   write_to_output(d,
                   "%s6%s) Position  : %s%s\r\n"
                   "%s7%s) Default   : %s%s\r\n"
-                  "%s8%s) Attack    : %s%dx %s\r\n"
+                  "%s8%s) Attack    : %s%dx %s, %dx %s, %dx %s, %dx %s, %dx %s\r\n"
                   "%s0%s) Mob Multiplier : %s%d\n\r"
                   "%s9%s) Stats Menu...\r\n"
                   "%sA%s) NPC Flags : %s%s\r\n"
@@ -483,7 +494,12 @@ static void medit_disp_menu(struct descriptor_data *d)
 
                   grn, nrm, yel, position_types[(int)GET_POS(mob)],
                   grn, nrm, yel, position_types[(int)GET_DEFAULT_POS(mob)],
-                  grn, nrm, yel, GET_ATTACK_NUM(mob), attack_hit_text[(int)GET_ATTACK(mob)].singular,
+                  //                grn, nrm, yel, GET_ATTACK_NUM(mob), attack_hit_text[(int)GET_ATTACK(mob)].singular,
+                  grn, nrm, yel, NPC_ATTACK_NUM(mob, 0), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 0)].singular,
+                  NPC_ATTACK_NUM(mob, 1), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 1)].singular,
+                  NPC_ATTACK_NUM(mob, 2), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 2)].singular,
+                  NPC_ATTACK_NUM(mob, 3), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 3)].singular,
+                  NPC_ATTACK_NUM(mob, 4), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 4)].singular,
                   grn, nrm, yel, GET_MOB_MULT(mob),
                   grn, nrm,
                   grn, nrm, cyn, flags,
@@ -495,6 +511,74 @@ static void medit_disp_menu(struct descriptor_data *d)
 
   OLC_MODE(d) = MEDIT_MAIN_MENU;
 }
+static void medit_disp_attack_menu(struct descriptor_data *d)
+{
+  struct char_data *mob;
+  mob = OLC_MOB(d);
+  get_char_colors(d->character);
+  clear_screen(d);
+
+  /* Top section - standard stats */
+  write_to_output(d,
+                  "\r\n-- Mob Number:  %s[%s%d%s]%s\r\n"
+                  "First Attack:                    Second Attack:\r\n"
+                  "  (%sA%s) Attack Type         %s[%s%4d%s]%s  (%sF%s) Attack Type         %s[%s%4d%s]%s\r\n"
+                  "  (%sB%s) Number of Attacks   %s[%s%4d%s]%s  (%sG%s) Number of Attacks   %s[%s%4d%s]%s\r\n"
+                  "  (%sC%s) Number of Dice (X)  %s[%s%4d%s]%s  (%sH%s) Number of Dice (X)  %s[%s%4d%s]%s\r\n"
+                  "  (%sD%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%sI%s) Size of Dice (Y)    %s[%s%4d%s]%s\r\n"
+                  "  (%sE%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%sJ%s) Bonus Damage (Z)    %s[%s%4d%s]%s\r\n\r\n",
+                  cyn, yel, OLC_NUM(d), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 0), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 1), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 0), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 1), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_X(mob, 0), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_X(mob, 1), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Y(mob, 0), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Y(mob, 1), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 0), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 1), cyn, nrm);
+  write_to_output(d,
+                  "Third Attack:                    Fourth Attack:\r\n"
+                  "  (%sK%s) Attack Type         %s[%s%4d%s]%s  (%sP%s) Attack Type         %s[%s%4d%s]%s\r\n"
+                  "  (%sL%s) Number of Attacks   %s[%s%4d%s]%s  (%sR%s) Number of Attacks   %s[%s%4d%s]%s\r\n"
+                  "  (%sM%s) Number of Dice (X)  %s[%s%4d%s]%s  (%sS%s) Number of Dice (X)  %s[%s%4d%s]%s\r\n"
+                  "  (%sN%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%sT%s) Size of Dice (Y)    %s[%s%4d%s]%s\r\n"
+                  "  (%sO%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%sU%s) Bonus Damage (Z)    %s[%s%4d%s]%s\r\n\r\n",
+                  cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 2), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 3), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 2), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 3), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_X(mob, 2), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_X(mob, 3), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Y(mob, 2), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Y(mob, 3), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 2), cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 3), cyn, nrm);
+  write_to_output(d,
+                  "Fifth Attack:                    Attack Hits:\r\n"
+                  "  (%sV%s) Attack Type         %s[%s%4d%s]%s  (%s1%s) 1st Attack Target   %s[%s%4s%s]%s\r\n"
+                  "  (%sW%s) Number of Attacks   %s[%s%4d%s]%s  (%s2%s) 2nd Attack Target   %s[%s%4s%s]%s\r\n"
+                  "  (%sX%s) Number of Dice (X)  %s[%s%4d%s]%s  (%s3%s) 3rd Attack Target   %s[%s%4s%s]%s\r\n"
+                  "  (%sY%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%s4%s) 4th Attack Target   %s[%s%4s%s]%s\r\n"
+                  "  (%sZ%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%s5%s) 5th Attack Target   %s[%s%4s%s]%s\r\n\r\n",
+                  cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 4), cyn, nrm,
+                  cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 0)].tg, cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 4), cyn, nrm,
+                  cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 1)].tg, cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_X(mob, 4), cyn, nrm,
+                  cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 2)].tg, cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Y(mob, 4), cyn, nrm,
+                  cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 3)].tg, cyn, nrm,
+                  cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 4), cyn, nrm,
+                  cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 4)].tg, cyn, nrm
+
+  );
+  /* Quit to previous menu option */
+  write_to_output(d, "(%sQ%s) Quit to main menu\r\nEnter choice : ", cyn, nrm);
+
+  OLC_MODE(d) = MEDIT_ATTACK_MENU;
+}
 
 /* Display main menu. */
 static void medit_disp_stats_menu(struct descriptor_data *d)
@@ -503,78 +587,79 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   char buf[MAX_STRING_LENGTH];
 
   mob = OLC_MOB(d);
+  int average_hp = ((GET_HIT(mob) + GET_MOVE(mob)) + ((GET_HIT(mob) * GET_MANA(mob)) + GET_MOVE(mob))) / 2;
+  int average_dam = ((GET_NDD(mob) + GET_DAMROLL(mob)) + ((GET_NDD(mob) * GET_SDD(mob)) + GET_DAMROLL(mob))) / 2;
+  long average_exp = ((MOB_EXP_DICE_NUM(mob) + MOB_EXP_DICE_SIZE(mob)) + ((MOB_EXP_DICE_NUM(mob) * MOB_EXP_DICE_SIZE(mob)) + MOB_EXP_DICE_ADD(mob))) / 2;
   get_char_colors(d->character);
   clear_screen(d);
 
   /* Color codes have to be used here, for count_color_codes to work */
-  sprintf(buf, "(range \ty%7d\tn to \ty%7d\tn)", GET_HIT(mob) + GET_MOVE(mob), (GET_HIT(mob) * GET_MANA(mob)) + GET_MOVE(mob));
+  sprintf(buf, "(HP range \ty%7d\tn to \ty%7d\tn)", GET_HIT(mob) + GET_MOVE(mob), (GET_HIT(mob) * GET_MANA(mob)) + GET_MOVE(mob));
 
   /* Top section - standard stats */
   write_to_output(d,
                   "-- Mob Number:  %s[%s%d%s]%s\r\n"
                   "(%s1%s) Level:       %s[%s%4d%s]%s\r\n"
                   "(%s2%s) %sAuto Set Stats (based on level)%s\r\n\r\n"
-                  "Hit Point  (xdy+z):        Bare Hand Damage (xdy+z): \r\n"
-                  "(%s3%s) HP NumDice:  %s[%s%7d%s]%s    (%s6%s) BHD NumDice:  %s[%s%5d%s]%s\r\n"
-                  "(%s4%s) HP SizeDice: %s[%s%7d%s]%s    (%s7%s) BHD SizeDice: %s[%s%5d%s]%s\r\n"
-                  "(%s5%s) HP Addition: %s[%s%7d%s]%s    (%s8%s) DamRoll:      %s[%s%5d%s]%s\r\n"
-                  "%-*s(range %s%5d%s to %s%5d%s)\r\n\r\n"
-
-                  "(%sA%s) Armor Class: %s[%s%4d%s]%s        (%sD%s) Hitroll:   %s[%s%5d%s]%s\r\n"
-                  "(%sB%s) Exp Points:  %s[%s%10ld%s]%s  (%sE%s) Alignment: %s[%s%5d%s]%s\r\n"
-                  "(%sC%s) Gold:        %s[%s%10ld%s]%s\r\n\r\n",
+                  "Hit Point  (xdy+z):           Bare Hand Damage (xdy+z): \r\n"
+                  "(%s3%s) HP NumDice:  %s[%s%9d%s]%s   (%s6%s) BHD NumDice:  %s[%s%5d%s]%s\r\n"
+                  "(%s4%s) HP SizeDice: %s[%s%9d%s]%s   (%s7%s) BHD SizeDice: %s[%s%5d%s]%s\r\n"
+                  "(%s5%s) HP Addition: %s[%s%9d%s]%s   (%s8%s) DamRoll:      %s[%s%5d%s]%s\r\n"
+                  "(%s9%s) Armor Class: %s[%s%9d%s]%s   (%sA%s) Hitroll:      %s[%s%5d%s]%s\r\n\r\n",
                   cyn, yel, OLC_NUM(d), cyn, nrm,
                   cyn, nrm, cyn, yel, GET_LEVEL(mob), cyn, nrm,
                   cyn, nrm, cyn, nrm,
                   cyn, nrm, cyn, yel, GET_HIT(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_NDD(mob), cyn, nrm,
                   cyn, nrm, cyn, yel, GET_MANA(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SDD(mob), cyn, nrm,
                   cyn, nrm, cyn, yel, GET_MOVE(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_DAMROLL(mob), cyn, nrm,
+                  cyn, nrm, cyn, yel, GET_AC(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_HITROLL(mob), cyn, nrm);
 
-                  count_color_chars(buf) + 28, buf,
-                  yel, GET_NDD(mob) + GET_DAMROLL(mob), nrm,
-                  yel, (GET_NDD(mob) * GET_SDD(mob)) + GET_DAMROLL(mob), nrm,
-
-                  cyn, nrm, cyn, yel, GET_AC(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_HITROLL(mob), cyn, nrm,
-                  cyn, nrm, cyn, yel, GET_EXP(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_ALIGNMENT(mob), cyn, nrm,
-                  cyn, nrm, cyn, yel, GET_GOLD(mob), cyn, nrm);
+  write_to_output(d,
+                  "(%sB%s) Alignment:    %s[%s%8d%s]%s\r\n"
+                  "(%sC%s) EXP NumDice:  %s[%s%8d%s]%s\r\n"
+                  "(%sD%s) EXP SizeDice: %s[%s%8d%s]%s\r\n"
+                  "(%sE%s) EXP Addition: %s[%s%8d%s]%s\r\n\r\n",
+                  cyn, nrm, cyn, yel, GET_ALIGNMENT(mob), cyn, nrm,
+                  cyn, nrm, cyn, yel, MOB_EXP_DICE_NUM(mob), cyn, nrm,
+                  cyn, nrm, cyn, yel, MOB_EXP_DICE_SIZE(mob), cyn, nrm,
+                  cyn, nrm, cyn, yel, MOB_EXP_DICE_ADD(mob), cyn, nrm);
 
   if (CONFIG_MEDIT_ADVANCED)
   {
     /* Bottom section - non-standard stats, togglable in cedit */
     write_to_output(d,
-                    "(%sF%s) Str: %s[%s%2d/%3d%s]%s   Saving Throws   \r\n"
-                    "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Paralysis     %s[%s%3d%s]%s\r\n"
-                    "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Rods/Staves   %s[%s%3d%s]%s\r\n"
-                    "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Petrification %s[%s%3d%s]%s\r\n"
-                    "(%sJ%s) Con: %s[%s%3d%s]%s      (%sO%s) Breath        %s[%s%3d%s]%s\r\n"
-                    "(%sK%s) Lck: %s[%s%3d%s]%s      (%sP%s) Spells        %s[%s%3d%s]%s\r\n\r\n",
-                    cyn, nrm, cyn, yel, GET_STR(mob), GET_ADD(mob), cyn, nrm,
+                    "(%sF%s) Str: %s[%s%3d%s]%s   Saving Throws            %s(%sR%s) Resistances\r\n"
+                    "(%sG%s) Int: %s[%s%3d%s]%s    (%sL%s) Paralysis     %s[%s%3d%s]%s   Unarmed %s[%s%3d%s]%s\r\n"
+                    "(%sH%s) Wis: %s[%s%3d%s]%s    (%sM%s) Rods/Staves   %s[%s%3d%s]%s   Exotic  %s[%s%3d%s]%s\r\n"
+                    "(%sI%s) Dex: %s[%s%3d%s]%s    (%sN%s) Petrification %s[%s%3d%s]%s   Blunt   %s[%s%3d%s]%s\r\n"
+                    "(%sJ%s) Con: %s[%s%3d%s]%s    (%sO%s) Breath        %s[%s%3d%s]%s   Pierce  %s[%s%3d%s]%s\r\n"
+                    "(%sK%s) Lck: %s[%s%3d%s]%s    (%sP%s) Spells        %s[%s%3d%s]%s   Slash   %s[%s%3d%s]%s\r\n"
+                    "                                             Magic   %s[%s%3d%s]%s\r\n\r\n",
+                    cyn, nrm, cyn, yel, GET_STR(mob), cyn, nrm, nrm, cyn, nrm,
 
-                    cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PARA), cyn, nrm,
+                    cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PARA), cyn, nrm, cyn, yel, GET_RESISTS(mob, RESIST_UNARMED), cyn, nrm,
 
-                    cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_ROD), cyn, nrm,
+                    cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_ROD), cyn, nrm, cyn, yel, GET_RESISTS(mob, RESIST_EXOTIC), cyn, nrm,
 
-                    cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PETRI), cyn, nrm,
+                    cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PETRI), cyn, nrm, cyn, yel, GET_RESISTS(mob, RESIST_BLUNT), cyn, nrm,
 
-                    cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_BREATH), cyn, nrm,
+                    cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_BREATH), cyn, nrm, cyn, yel, GET_RESISTS(mob, RESIST_PIERCE), cyn, nrm,
 
-                    cyn, nrm, cyn, yel, GET_LUCK(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_SPELL), cyn, nrm);
+                    cyn, nrm, cyn, yel, GET_LUCK(mob), cyn, nrm, cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_SPELL), cyn, nrm, cyn, yel, GET_RESISTS(mob, RESIST_SLASH), cyn, nrm,
 
-    write_to_output(d,
-                    "%s(%sR%s) Resistances		\r\n"
-                    "Unarmed %s[%s%3d%s]%s\r\n"
-                    "Exotic  %s[%s%3d%s]%s\r\n"
-                    "Blunt   %s[%s%3d%s]%s\r\n"
-                    "Pierce  %s[%s%3d%s]%s\r\n"
-                    "Slash   %s[%s%3d%s]%s\r\n",
-                    nrm, cyn, nrm,
-                    cyn, yel, GET_RESISTS(mob, RESIST_UNARMED), cyn, nrm,
-                    cyn, yel, GET_RESISTS(mob, RESIST_EXOTIC), cyn, nrm,
-                    cyn, yel, GET_RESISTS(mob, RESIST_BLUNT), cyn, nrm,
-                    cyn, yel, GET_RESISTS(mob, RESIST_PIERCE), cyn, nrm,
-                    cyn, yel, GET_RESISTS(mob, RESIST_SLASH), cyn, nrm);
+                    cyn, yel, GET_RESISTS(mob, RESIST_MAGIC), cyn, nrm);
   }
-
+  write_to_output(d,
+                  "Range:                               Average\r\n"
+                  " Hitpoints %s[%s%9d%s to %s%9d%s]%s   %s[%s%9d%s]%shp\r\n"
+                  " Exp       %s[%s%9d%s to %s%9d%s]%s   %s[%s%9ld%s]%sexp\r\n"
+                  " Damage    %s[%s%9d%s to %s%9d%s]%s   %s[%s%9d%s]%sdam\r\n\r\n",
+                  cyn, yel, GET_HIT(mob) + GET_MOVE(mob), nrm, yel, (GET_HIT(mob) * GET_MANA(mob)) + GET_MOVE(mob), cyn, nrm,
+                  cyn, yel, average_hp, cyn, nrm,
+                  cyn, yel, MOB_EXP_DICE_NUM(mob) + MOB_EXP_DICE_ADD(mob), nrm, yel, (MOB_EXP_DICE_NUM(mob) * MOB_EXP_DICE_SIZE(mob)) + MOB_EXP_DICE_ADD(mob), cyn, nrm,
+                  cyn, yel, average_exp, cyn, nrm,
+                  cyn, yel, GET_NDD(mob) + GET_DAMROLL(mob), nrm, yel, (GET_NDD(mob) * GET_SDD(mob)) + GET_DAMROLL(mob), cyn, nrm,
+                  cyn, yel, average_dam, cyn, nrm);
   /* Quit to previous menu option */
   write_to_output(d, "(%sQ%s) Quit to main menu\r\nEnter choice : ", cyn, nrm);
 
@@ -601,7 +686,8 @@ void medit_parse(struct descriptor_data *d, char *arg)
       return;
   }
   switch (OLC_MODE(d))
-  {
+  { // saltydog
+
   case MEDIT_CONFIRM_SAVESTRING:
     /* Ensure mob has MOB_ISNPC set. */
     SET_BIT_AR(MOB_FLAGS(OLC_MOB(d)), MOB_ISNPC);
@@ -686,8 +772,8 @@ void medit_parse(struct descriptor_data *d, char *arg)
       medit_disp_positions(d);
       return;
     case '8':
-      OLC_MODE(d) = MEDIT_ATTACK;
-      medit_disp_attack_types(d);
+      OLC_MODE(d) = MEDIT_ATTACK_MENU;
+      medit_disp_attack_menu(d);
       return;
     case '9':
       OLC_MODE(d) = MEDIT_STATS_MENU;
@@ -777,29 +863,37 @@ void medit_parse(struct descriptor_data *d, char *arg)
       OLC_MODE(d) = MEDIT_DAMROLL;
       i++;
       break;
+    case '9':
+      OLC_MODE(d) = MEDIT_AC;
+      i++;
+      break;
+      i++;
+      break;
+      i++;
+      break;
     case 'a':
     case 'A':
-      OLC_MODE(d) = MEDIT_AC;
+      OLC_MODE(d) = MEDIT_HITROLL;
       i++;
       break;
     case 'b':
     case 'B':
-      OLC_MODE(d) = MEDIT_EXP;
+      OLC_MODE(d) = MEDIT_ALIGNMENT;
       i++;
       break;
     case 'c':
     case 'C':
-      OLC_MODE(d) = MEDIT_GOLD;
+      OLC_MODE(d) = MEDIT_EXP_DICE_NUM;
       i++;
       break;
     case 'd':
     case 'D':
-      OLC_MODE(d) = MEDIT_HITROLL;
+      OLC_MODE(d) = MEDIT_EXP_DICE_SIZE;
       i++;
       break;
     case 'e':
     case 'E':
-      OLC_MODE(d) = MEDIT_ALIGNMENT;
+      OLC_MODE(d) = MEDIT_EXP_DICE_ADD;
       i++;
       break;
     case 'f':
@@ -939,6 +1033,203 @@ void medit_parse(struct descriptor_data *d, char *arg)
       write_to_output(d, "Oops...\r\n");
     return;
 
+  case MEDIT_ATTACK_MENU:
+    switch (*arg)
+    {
+    case 'a':
+    case 'A':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK1_TYPE;
+      medit_disp_attack_types(d);
+      return;
+    case 'b':
+    case 'B':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK1_NUM;
+      write_to_output(d, "\r\nEnter number of attacks : ");
+      return;
+    case 'c':
+    case 'C':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK1_X;
+      write_to_output(d, "\r\nEnter number of dice (X) : ");
+      return;
+    case 'd':
+    case 'D':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK1_Y;
+      write_to_output(d, "\r\nEnter size of dice (Y) : ");
+      return;
+    case 'e':
+    case 'E':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK1_Z;
+      write_to_output(d, "\r\nEnter bonus damage (Z) : ");
+      return;
+    case 'f':
+    case 'F':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK2_TYPE;
+      medit_disp_attack_types(d);
+      return;
+    case 'g':
+    case 'G':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK2_NUM;
+      write_to_output(d, "\r\nEnter number of attacks : ");
+      return;
+    case 'h':
+    case 'H':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK2_X;
+      write_to_output(d, "\r\nEnter number of dice (X) : ");
+      return;
+    case 'i':
+    case 'I':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK2_Y;
+      write_to_output(d, "\r\nEnter size of dice (Y) : ");
+      return;
+    case 'j':
+    case 'J':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK2_Z;
+      write_to_output(d, "\r\nEnter bonus damage (Z) : ");
+      return;
+    case 'k':
+    case 'K':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK3_TYPE;
+      medit_disp_attack_types(d);
+      return;
+    case 'l':
+    case 'L':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK3_NUM;
+      write_to_output(d, "\r\nEnter number of attacks : ");
+      return;
+    case 'm':
+    case 'M':
+      OLC_MODE(d) = MEDIT_ATTACK3_X;
+      write_to_output(d, "\r\nEnter number of dice (X) : ");
+      i++;
+      return;
+    case 'n':
+    case 'N':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK3_Y;
+      write_to_output(d, "\r\nEnter size of dice (Y) : ");
+      return;
+    case 'o':
+    case 'O':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK3_Z;
+      write_to_output(d, "\r\nEnter bonus damage (Z) : ");
+      return;
+    case 'p':
+    case 'P':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK4_TYPE;
+      medit_disp_attack_types(d);
+      return;
+    case 'r':
+    case 'R':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK4_NUM;
+      write_to_output(d, "\r\nEnter number of attacks : ");
+      return;
+    case 'S':
+    case 's':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK4_X;
+      write_to_output(d, "\r\nEnter number of dice (X) : ");
+      return;
+    case 't':
+    case 'T':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK4_Y;
+      write_to_output(d, "\r\nEnter size of dice (Y) : ");
+      return;
+    case 'u':
+    case 'U':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK4_Z;
+      write_to_output(d, "\r\nEnter bonus damage (Z) : ");
+      return;
+    case 'v':
+    case 'V':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK5_TYPE;
+      medit_disp_attack_types(d);
+      return;
+    case 'w':
+    case 'W':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK5_NUM;
+      write_to_output(d, "\r\nEnter number of attacks : ");
+      return;
+    case 'x':
+    case 'X':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK5_X;
+      write_to_output(d, "\r\nEnter number of dice (X) : ");
+      return;
+    case 'y':
+    case 'Y':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK5_Y;
+      write_to_output(d, "\r\nEnter size of dice (Y) : ");
+      return;
+    case 'z':
+    case 'Z':
+      i++;
+      OLC_MODE(d) = MEDIT_ATTACK5_Z;
+      write_to_output(d, "\r\nEnter bonus damage (Z) : ");
+      return;
+    case '1':
+      i++;
+      write_to_output(d,"\r\n0 = Tank, 1 = Attackers, 2 = Group, 3 = Room\r\n" 
+                        "\r\nEnter target of the attack: ");
+      OLC_MODE(d) = MEDIT_ATTACK1_TG;
+      return;
+    case '2':
+      i++;
+      write_to_output(d,"\r\n0 = Tank, 1 = Attackers, 2 = Group, 3 = Room\r\n" 
+        "\r\nEnter target of the attack: ");
+      OLC_MODE(d) = MEDIT_ATTACK2_TG;      
+      return;
+    case '3':
+      i++;
+      write_to_output(d,"\r\n0 = Tank, 1 = Attackers, 2 = Group, 3 = Room\r\n" 
+        "\r\nEnter target of the attack: ");
+      OLC_MODE(d) = MEDIT_ATTACK3_TG;     
+      return;
+    case '4':
+      i++;
+      write_to_output(d,"\r\n0 = Tank, 1 = Attackers, 2 = Group, 3 = Room\r\n" 
+        "\r\nEnter target of the attack: ");
+      OLC_MODE(d) = MEDIT_ATTACK4_TG;     
+      return;
+    case '5':
+      i++;
+      write_to_output(d,"\r\n0 = Tank, 1 = Attackers, 2 = Group, 3 = Room\r\n" 
+        "\r\nEnter target of the attack: ");
+      OLC_MODE(d) = MEDIT_ATTACK5_TG;           
+      return;
+    case 'q':
+    case 'Q':
+      medit_disp_menu(d);
+      return;
+    }
+    if (i == 0)
+      break;
+    else if (i == 1)
+      write_to_output(d, "\r\nEnter new value : ");
+    else
+      write_to_output(d, "Oops...\r\n");
+    return;
+    break;
+
   case OLC_SCRIPT_EDIT:
     if (dg_script_edit_parse(d, arg))
       return;
@@ -993,8 +1284,44 @@ void medit_parse(struct descriptor_data *d, char *arg)
     }
     else if (j <= NUM_MOB_FLAGS)
     {
+      if (j == MOB_NEWBIE)
+      {
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_CASTER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_HEALER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_MELEE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_TANK));
+      }
+      if (j == MOB_CASTER)
+      {
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_NEWBIE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_HEALER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_MELEE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_TANK));
+      }
+      if (j == MOB_HEALER)
+      {
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_NEWBIE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_CASTER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_MELEE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_TANK));
+      }
+      if (j == MOB_MELEE)
+      {
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_NEWBIE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_CASTER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_HEALER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_TANK));
+      }
+      if (j == MOB_TANK)
+      {
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_NEWBIE));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_CASTER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_HEALER));
+        REMOVE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (MOB_MELEE));
+      }
       TOGGLE_BIT_AR(MOB_FLAGS(OLC_MOB(d)), (j));
     }
+    medit_autoroll_stats(d);
     medit_disp_mob_flags(d);
     return;
 
@@ -1018,7 +1345,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case MEDIT_HITROLL:
-    GET_HITROLL(OLC_MOB(d)) = LIMIT(i, 0, 100);
+    GET_HITROLL(OLC_MOB(d)) = LIMIT(i, 0, 500);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1065,80 +1392,86 @@ void medit_parse(struct descriptor_data *d, char *arg)
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_EXP:
-    GET_EXP(OLC_MOB(d)) = LIMIT(i, 0, MAX_MOB_EXP);
+  case MEDIT_EXP_DICE_SIZE:
+    MOB_EXP_DICE_SIZE(OLC_MOB(d)) = LIMIT(i, 0, 40000);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_GOLD:
-    GET_GOLD(OLC_MOB(d)) = LIMIT(i, 0, MAX_MOB_GOLD);
+  case MEDIT_EXP_DICE_NUM:
+    MOB_EXP_DICE_NUM(OLC_MOB(d)) = LIMIT(i, 0, 40000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_stats_menu(d);
+    return;
+
+  case MEDIT_EXP_DICE_ADD:
+    MOB_EXP_DICE_ADD(OLC_MOB(d)) = LIMIT(i, 0, 2000000000);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_STR:
-    GET_STR(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_STR(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_INT:
-    GET_INT(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_INT(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_WIS:
-    GET_WIS(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_WIS(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_DEX:
-    GET_DEX(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_DEX(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_CON:
-    GET_CON(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_CON(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_LUCK:
-    GET_LUCK(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_LUCK(OLC_MOB(d)) = LIMIT(i, 1, 25);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_PARA:
-    GET_SAVE(OLC_MOB(d), SAVING_PARA) = LIMIT(i, 0, 100);
+    GET_SAVE(OLC_MOB(d), SAVING_PARA) = LIMIT(i, -200, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_ROD:
-    GET_SAVE(OLC_MOB(d), SAVING_ROD) = LIMIT(i, 0, 100);
+    GET_SAVE(OLC_MOB(d), SAVING_ROD) = LIMIT(i, -200, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_PETRI:
-    GET_SAVE(OLC_MOB(d), SAVING_PETRI) = LIMIT(i, 0, 100);
+    GET_SAVE(OLC_MOB(d), SAVING_PETRI) = LIMIT(i, -200, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_BREATH:
-    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = LIMIT(i, 0, 100);
+    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = LIMIT(i, -200, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_SPELL:
-    GET_SAVE(OLC_MOB(d), SAVING_SPELL) = LIMIT(i, 0, 100);
+    GET_SAVE(OLC_MOB(d), SAVING_SPELL) = LIMIT(i, -200, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1151,19 +1484,8 @@ void medit_parse(struct descriptor_data *d, char *arg)
     GET_DEFAULT_POS(OLC_MOB(d)) = LIMIT(i - 1, 0, NUM_POSITIONS - 1);
     break;
 
-  case MEDIT_ATTACK:
-    GET_ATTACK(OLC_MOB(d)) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
-    medit_disp_attack_num(d);
-    OLC_MODE(d) = MEDIT_ATTACK_NUM;
-    return;
-
-  case MEDIT_ATTACK_NUM:
-    GET_ATTACK_NUM(OLC_MOB(d)) = LIMIT(i, 1, 30);
-    medit_disp_mob_mult(d);
-    break;
-
   case MEDIT_MOB_MULT:
-    GET_MOB_MULT(OLC_MOB(d)) = LIMIT(i, 1, 25);
+    GET_MOB_MULT(OLC_MOB(d)) = LIMIT(i, 1, 100);
     medit_autoroll_stats(d);
     break;
 
@@ -1184,6 +1506,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     write_to_output(d, "Enter the melee resist pierce (-100 to 100):  ");
     OLC_MODE(d) = MEDIT_RESIST_3;
     return;
+
   case MEDIT_RESIST_3:
     GET_RESISTS(OLC_MOB(d), RESIST_PIERCE) = LIMIT(i, -100, 100);
     write_to_output(d, "Enter the melee resist slash (-100 to 100):  ");
@@ -1192,17 +1515,19 @@ void medit_parse(struct descriptor_data *d, char *arg)
 
   case MEDIT_RESIST_4:
     GET_RESISTS(OLC_MOB(d), RESIST_SLASH) = LIMIT(i, -100, 100);
+    write_to_output(d, "Enter the magic resist (-100 to 100):  ");
+    OLC_MODE(d) = MEDIT_RESIST_5;
+    return;
+
+  case MEDIT_RESIST_5:
+    GET_RESISTS(OLC_MOB(d), RESIST_MAGIC) = LIMIT(i, -100, 100);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
-    break;
+    return;
 
   case MEDIT_LEVEL:
     GET_LEVEL(OLC_MOB(d)) = LIMIT(i, 1, LVL_IMPL);
     OLC_VAL(d) = TRUE;
-    /*
-     Salty
-     09 NOV 2019
-     */
     medit_autoroll_stats(d);
     medit_disp_stats_menu(d);
     return;
@@ -1243,6 +1568,210 @@ void medit_parse(struct descriptor_data *d, char *arg)
       write_to_output(d, "Please answer 'Y' or 'N': ");
     break;
 
+  /* 1st Attack */
+  case MEDIT_ATTACK1_TYPE:
+    NPC_ATTACK_TYPE(OLC_MOB(d), 0) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK1_NUM:
+    NPC_ATTACK_NUM(OLC_MOB(d), 0) = LIMIT(i, 0, 25);
+    if (NPC_ATTACK_NUM(OLC_MOB(d), 0) > 0)
+    {
+      if (NPC_ATTACK_X(OLC_MOB(d), 0) == 0)
+        NPC_ATTACK_X(OLC_MOB(d), 0) = 1;
+      if (NPC_ATTACK_Y(OLC_MOB(d), 0) == 0)
+        NPC_ATTACK_Y(OLC_MOB(d), 0) = 1;
+      if (NPC_ATTACK_Z(OLC_MOB(d), 0) == 0)
+        NPC_ATTACK_Z(OLC_MOB(d), 0) = 1;
+    }
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK1_X:
+    NPC_ATTACK_X(OLC_MOB(d), 0) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK1_Y:
+    NPC_ATTACK_Y(OLC_MOB(d), 0) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK1_Z:
+    NPC_ATTACK_Z(OLC_MOB(d), 0) = LIMIT(i, 0, 5000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK1_TG:
+    NPC_ATTACK_TG(OLC_MOB(d), 0) = LIMIT(i, 0, 3);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;    
+
+  /* 2nd Attack */    
+  case MEDIT_ATTACK2_TYPE:
+    NPC_ATTACK_TYPE(OLC_MOB(d), 1) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK2_NUM:
+    NPC_ATTACK_NUM(OLC_MOB(d), 1) = LIMIT(i, 0, 25);
+    if (NPC_ATTACK_NUM(OLC_MOB(d), 1) > 0)
+    {
+      if (NPC_ATTACK_X(OLC_MOB(d), 1) == 0)
+        NPC_ATTACK_X(OLC_MOB(d), 1) = 1;
+      if (NPC_ATTACK_Y(OLC_MOB(d), 1) == 0)
+        NPC_ATTACK_Y(OLC_MOB(d), 1) = 1;
+      if (NPC_ATTACK_Z(OLC_MOB(d), 1) == 0)
+        NPC_ATTACK_Z(OLC_MOB(d), 1) = 1;
+    }
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK2_X:
+    NPC_ATTACK_X(OLC_MOB(d), 1) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK2_Y:
+    NPC_ATTACK_Y(OLC_MOB(d), 1) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK2_Z:
+    NPC_ATTACK_Z(OLC_MOB(d), 1) = LIMIT(i, 0, 5000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK2_TG:
+    NPC_ATTACK_TG(OLC_MOB(d), 1) = LIMIT(i, 0, 3);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return; 
+    
+  /* 3rd Attack */
+  case MEDIT_ATTACK3_TYPE:
+    NPC_ATTACK_TYPE(OLC_MOB(d), 2) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK3_NUM:
+    NPC_ATTACK_NUM(OLC_MOB(d), 2) = LIMIT(i, 0, 25);
+    if (NPC_ATTACK_NUM(OLC_MOB(d), 2) > 0)
+    {
+      if (NPC_ATTACK_X(OLC_MOB(d), 2) == 0)
+        NPC_ATTACK_X(OLC_MOB(d), 2) = 1;
+      if (NPC_ATTACK_Y(OLC_MOB(d), 2) == 0)
+        NPC_ATTACK_Y(OLC_MOB(d), 2) = 1;
+      if (NPC_ATTACK_Z(OLC_MOB(d), 2) == 0)
+        NPC_ATTACK_Z(OLC_MOB(d), 2) = 1;
+    }
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK3_X:
+    NPC_ATTACK_X(OLC_MOB(d), 2) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK3_Y:
+    NPC_ATTACK_Y(OLC_MOB(d), 2) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK3_Z:
+    NPC_ATTACK_Z(OLC_MOB(d), 2) = LIMIT(i, 0, 5000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK3_TG:
+    NPC_ATTACK_TG(OLC_MOB(d), 2) = LIMIT(i, 0, 3);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;     
+
+  /* 4th Attack */   
+  case MEDIT_ATTACK4_TYPE:
+    NPC_ATTACK_TYPE(OLC_MOB(d), 3) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK4_NUM:
+    NPC_ATTACK_NUM(OLC_MOB(d), 3) = LIMIT(i, 0, 25);
+    if (NPC_ATTACK_NUM(OLC_MOB(d), 3) > 0)
+    {
+      if (NPC_ATTACK_X(OLC_MOB(d), 3) == 0)
+        NPC_ATTACK_X(OLC_MOB(d), 3) = 1;
+      if (NPC_ATTACK_Y(OLC_MOB(d), 3) == 0)
+        NPC_ATTACK_Y(OLC_MOB(d), 3) = 1;
+      if (NPC_ATTACK_Z(OLC_MOB(d), 3) == 0)
+        NPC_ATTACK_Z(OLC_MOB(d), 3) = 1;
+    }
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK4_X:
+    NPC_ATTACK_X(OLC_MOB(d), 3) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK4_Y:
+    NPC_ATTACK_Y(OLC_MOB(d), 3) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK4_Z:
+    NPC_ATTACK_Z(OLC_MOB(d), 3) = LIMIT(i, 0, 5000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK4_TG:
+    NPC_ATTACK_TG(OLC_MOB(d), 3) = LIMIT(i, 0, 3);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;     
+
+  /* 5th Attack */    
+  case MEDIT_ATTACK5_TYPE:
+    NPC_ATTACK_TYPE(OLC_MOB(d), 4) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK5_NUM:
+    NPC_ATTACK_NUM(OLC_MOB(d), 4) = LIMIT(i, 0, 25);
+    if (NPC_ATTACK_NUM(OLC_MOB(d), 4) > 0)
+    {
+      if (NPC_ATTACK_X(OLC_MOB(d), 4) == 0)
+        NPC_ATTACK_X(OLC_MOB(d), 4) = 1;
+      if (NPC_ATTACK_Y(OLC_MOB(d), 4) == 0)
+        NPC_ATTACK_Y(OLC_MOB(d), 4) = 1;
+      if (NPC_ATTACK_Z(OLC_MOB(d), 4) == 0)
+        NPC_ATTACK_Z(OLC_MOB(d), 4) = 1;
+    }
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK5_X:
+    NPC_ATTACK_X(OLC_MOB(d), 4) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK5_Y:
+    NPC_ATTACK_Y(OLC_MOB(d), 4) = LIMIT(i, 0, 100);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK5_Z:
+    NPC_ATTACK_Z(OLC_MOB(d), 4) = LIMIT(i, 0, 5000);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;
+  case MEDIT_ATTACK5_TG:
+    NPC_ATTACK_TG(OLC_MOB(d), 4) = LIMIT(i, 0, 3);
+    OLC_VAL(d) = TRUE;
+    medit_disp_attack_menu(d);
+    return;    
   default:
     /* We should never get here. */
     cleanup_olc(d, CLEANUP_ALL);
@@ -1270,114 +1799,149 @@ void medit_string_cleanup(struct descriptor_data *d, int terminator)
   }
 }
 
+int square_num(int a)
+{
+  return a * a;
+}
+int cube_num(int a)
+{
+  return a * a * a;
+}
+int test_num(int a)
+{
+  return (a / 2) * a;
+}
 void medit_autoroll_stats(struct descriptor_data *d)
 {
-  int mob_lev, mult;
-  mob_lev = GET_LEVEL(OLC_MOB(d));
+  int hitpX, hitpY, hitpZ, expX, expY, expZ;
+  int damX, damY, damZ, hitroll;
+  int mob_lev = GET_LEVEL(OLC_MOB(d));
+  int mult = GET_MOB_MULT(OLC_MOB(d));
+  int mXm, mPm, ac;
+
   mob_lev = LIMIT(mob_lev, 1, LVL_IMPL);
+  mult = LIMIT(mult, 1, 100);
+  ac = GET_AC(OLC_MOB(d));
+
+  mXm = mob_lev * mult;
+  mPm = mob_lev + mult;
+  hitpX = 0;
+  hitpY = 0;
+  hitpZ = 0;
+  damX = 0;
+  damY = 0;
+  damZ = 0;
+  hitroll = 0;
+  expX = 0;
+  expY = 0;
+  expZ = 0;
 
   if (GET_MOB_MULT(OLC_MOB(d)) <= 1)
     GET_MOB_MULT(OLC_MOB(d)) = 1;
 
-  mult = GET_MOB_MULT(OLC_MOB(d));
-
-  if (GET_MOB_MULT(OLC_MOB(d)) > 1)
+  if (!GET_ATTACK_NUM(OLC_MOB(d)))
   {
-    if (MOB_FLAGGED(OLC_MOB(d), MOB_NEWBIE))
-    {
-      GET_EXP(OLC_MOB(d)) = mob_lev * 9876 * (2 * mult);
-      GET_GOLD(OLC_MOB(d)) = mob_lev * 2345 * (2 * mult);
-
-      GET_MOVE(OLC_MOB(d)) = mob_lev * 123 * mult; /* hit point bonus (mobs don't use movement points */
-      GET_HIT(OLC_MOB(d)) = mob_lev * 3 * mult;     /* number of hitpoint dice */
-      GET_MANA(OLC_MOB(d)) = mob_lev * 2 * mult;    /* size of hitpoint dice   */
-
-      GET_NDD(OLC_MOB(d)) = MAX(1, mob_lev / 10) + mult; /* number damage dice */
-      GET_SDD(OLC_MOB(d)) = MAX(2, mob_lev / 10) + mult; /* size of damage dice */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev + mult;          /* damroll (dam bonus) 0-130 */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev + mult;          /* hitroll 0-130            */
-    }
-    else
-    {
-      GET_EXP(OLC_MOB(d)) = mob_lev * 5432 * (2 * mult);
-      GET_GOLD(OLC_MOB(d)) = mob_lev * 2345 * (2 * mult);
-      
-      GET_MOVE(OLC_MOB(d)) = mob_lev * 4321 * mult; /* hit point bonus (mobs don't use movement points */
-      GET_HIT(OLC_MOB(d)) = mob_lev * 3 * mult;     /* number of hitpoint dice */
-      GET_MANA(OLC_MOB(d)) = mob_lev * 2 * mult;    /* size of hitpoint dice   */
-
-      GET_NDD(OLC_MOB(d)) = MAX(1, mob_lev / 10) + mult; /* number damage dice */
-      GET_SDD(OLC_MOB(d)) = MAX(2, mob_lev / 10) + mult; /* size of damage dice */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev + (2 * mult);          /* damroll (dam bonus) 0-130 */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev + (2 * mult);          /* hitroll 0-130            */
-    }
-    if (!GET_ATTACK_NUM(OLC_MOB(d)))
-    {
-      GET_ATTACK(OLC_MOB(d)) = 0;
-      GET_ATTACK_NUM(OLC_MOB(d)) = (1 + (int)(mult / 5));
-    }
-    GET_AC(OLC_MOB(d)) = (100 - (mob_lev * 6)) - mult; /* AC 94 to -555           */
+    GET_ATTACK(OLC_MOB(d)) = 0;
+    GET_ATTACK_NUM(OLC_MOB(d)) = 1;
   }
-  else /* mob multiplier = 1*/
+
+  if (MOB_FLAGGED(OLC_MOB(d), MOB_NEWBIE))
   {
-    if (MOB_FLAGGED(OLC_MOB(d), MOB_NEWBIE))
-    {
-      GET_EXP(OLC_MOB(d)) = mob_lev * 9876;
-      GET_GOLD(OLC_MOB(d)) = mob_lev * 2345;
-
-      GET_MOVE(OLC_MOB(d)) = mob_lev * 123; /* hit point bonus (mobs don't use movement points */
-      GET_HIT(OLC_MOB(d)) = mob_lev * 3;     /* number of hitpoint dice */
-      GET_MANA(OLC_MOB(d)) = mob_lev * 2;    /* size of hitpoint dice   */
-
-      GET_NDD(OLC_MOB(d)) = MAX(1, mob_lev / 10); /* number damage dice */
-      GET_SDD(OLC_MOB(d)) = MAX(2, mob_lev / 10); /* size of damage dice */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev; /* damroll (dam bonus) 0-130 */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev; /* hitroll 0-130            */
-    }
-    else
-    {
-      GET_EXP(OLC_MOB(d)) = mob_lev * 5432;
-      GET_GOLD(OLC_MOB(d)) = mob_lev * 2345;
-
-      GET_MOVE(OLC_MOB(d)) = mob_lev * 1234; /* hit point bonus (mobs don't use movement points */
-      GET_HIT(OLC_MOB(d)) = mob_lev * 3;     /* number of hitpoint dice */
-      GET_MANA(OLC_MOB(d)) = mob_lev * 2;    /* size of hitpoint dice   */
-
-      GET_NDD(OLC_MOB(d)) = MAX(1, mob_lev / 10) + mult; /* number damage dice */
-      GET_SDD(OLC_MOB(d)) = MAX(2, mob_lev / 10) + mult; /* size of damage dice */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev + (2 * mult);          /* damroll (dam bonus) 0-130 */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev + (2 * mult);          /* hitroll 0-130            */
-    }
-    if (!GET_ATTACK_NUM(OLC_MOB(d)))
-    {
-      GET_ATTACK(OLC_MOB(d)) = 0;
-      GET_ATTACK_NUM(OLC_MOB(d)) = 1;
-    }
-    GET_AC(OLC_MOB(d)) = (100 - (mob_lev * 6)); /* AC 94 to -530           */
+    mob_lev = MIN(GET_LEVEL(OLC_MOB(d)), 30);
+    hitpX = mXm;
+    hitpY = mXm * 10;
+    hitpZ = mXm * 100;
+    damX = MAX(1, mPm / 4);
+    damY = MAX(1, mPm / 2);
+    damZ = MAX(1, mPm / 2);
+    hitroll = MAX(1, mPm / 2);
+    expX = MIN(MAX_EXP_DICE_NUM, mXm * 5);
+    expY = MIN(MAX_EXP_DICE_SIZE, mXm * 10);
+    expZ = MIN(MAX_EXP_DICE_ADD, square_num(mob_lev) * 100);
   }
-  if (MOB_FLAGGED(OLC_MOB(d), MOB_CASTER) || MOB_FLAGGED(OLC_MOB(d), MOB_HEALER))
+  else if (MOB_FLAGGED(OLC_MOB(d), MOB_CASTER) || MOB_FLAGGED(OLC_MOB(d), MOB_HEALER))
   {
-    GET_EXP(OLC_MOB(d)) *= 10;
-    GET_GOLD(OLC_MOB(d)) *= 10;
+    GET_MOB_MULT(OLC_MOB(d)) = MAX(GET_MOB_MULT(OLC_MOB(d)), 5);
+    hitpX = (square_num(mPm) / 12);
+    hitpY = (square_num(mPm) / 12);
+    hitpZ = mXm * mPm;
+    damX = MAX(1, mPm / 8);
+    damY = MAX(1, mPm / 8);
+    damZ = MAX(1, mPm / 2);
+    hitroll = MAX(1, mPm / 2);
+    expX = MIN(MAX_EXP_DICE_NUM, square_num(mPm) / 5);
+    expY = MIN(MAX_EXP_DICE_SIZE, square_num(mPm));
+    expZ = MIN(MAX_EXP_DICE_ADD, expY * 10);
+    ac = 100 - (mXm / 20);
   }
-  if (MOB_FLAGGED(OLC_MOB(d), MOB_MELEE))
+  else if (MOB_FLAGGED(OLC_MOB(d), MOB_MELEE))
   {
-    GET_EXP(OLC_MOB(d)) *= 10;
-    GET_GOLD(OLC_MOB(d)) *= 10;   
-    GET_NDD(OLC_MOB(d)) *= 2;
-    GET_SDD(OLC_MOB(d)) *= 2;
-    GET_HITROLL(OLC_MOB(d)) *= 2;
-    GET_DAMROLL(OLC_MOB(d)) *= 2;
-  } 
-    /* 'Advanced' stats are only rolled if advanced options are enabled */
+    GET_MOB_MULT(OLC_MOB(d)) = MAX(GET_MOB_MULT(OLC_MOB(d)), 5);
+    hitpX = (square_num(mPm) / 8);
+    hitpY = (square_num(mPm) / 8);
+    hitpZ = mXm * mPm;
+    damX = MAX(1, mPm / 2);
+    damY = MAX(1, mPm / 4);
+    damZ = MAX(1, mPm);
+    hitroll = MAX(1, mPm);
+    expX = MIN(MAX_EXP_DICE_NUM, square_num(mPm) / 5);
+    expY = MIN(MAX_EXP_DICE_SIZE, square_num(mPm));
+    expZ = MIN(MAX_EXP_DICE_ADD, expY * 10);
+    ac = 100 - (mXm / 12);
+  }
+  else if (MOB_FLAGGED(OLC_MOB(d), MOB_TANK))
+  {
+    GET_MOB_MULT(OLC_MOB(d)) = MAX(GET_MOB_MULT(OLC_MOB(d)), 5);
+    hitpX = (square_num(mPm) / 5);
+    hitpY = (square_num(mPm) / 5);
+    hitpZ = cube_num(mPm);
+    damX = MAX(1, mPm / 10);
+    damY = MAX(1, mPm / 10);
+    damZ = MAX(1, mPm / 2);
+    hitroll = MAX(1, mPm / 2);
+    expX = MIN(MAX_EXP_DICE_NUM, square_num(mPm) / 5);
+    expY = MIN(MAX_EXP_DICE_SIZE, square_num(mPm));
+    expZ = MIN(MAX_EXP_DICE_ADD, expY * 10);
+    ac = 100 - (mXm / 8);
+  }
+  else
+  {
+    GET_MOB_MULT(OLC_MOB(d)) = MAX(GET_MOB_MULT(OLC_MOB(d)), 1);
+    hitpX = (mPm);
+    hitpY = (mPm * 10);
+    hitpZ = square_num(mPm);
+    damX = MAX(1, mPm / 8);
+    damY = MAX(1, mPm / 8);
+    damZ = MAX(1, mPm / 2);
+    hitroll = MAX(1, mPm / 4);
+    expX = MIN(MAX_EXP_DICE_NUM, square_num(mPm) / 5);
+    expY = MIN(MAX_EXP_DICE_SIZE, square_num(mPm));
+    expZ = MIN(MAX_EXP_DICE_ADD, expY * 10);
+    ac = 100 - (mXm / 7);
+  }
+
+  GET_LEVEL(OLC_MOB(d)) = mob_lev;
+  GET_HIT(OLC_MOB(d)) = hitpX;
+  GET_MANA(OLC_MOB(d)) = hitpY;
+  GET_MOVE(OLC_MOB(d)) = hitpZ;
+  GET_NDD(OLC_MOB(d)) = damX;
+  GET_SDD(OLC_MOB(d)) = damY;
+  GET_DAMROLL(OLC_MOB(d)) = damZ;
+  GET_HITROLL(OLC_MOB(d)) = hitroll;
+  MOB_EXP_DICE_NUM(OLC_MOB(d)) = expX;
+  MOB_EXP_DICE_SIZE(OLC_MOB(d)) = expY;
+  MOB_EXP_DICE_ADD(OLC_MOB(d)) = expZ;
+  GET_AC(OLC_MOB(d)) = ac;
+
+  /* 'Advanced' stats are only rolled if advanced options are enabled */
   if (CONFIG_MEDIT_ADVANCED)
   {
-    GET_STR(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25); /* 2/3 level in range 11 to 25 */
-    GET_INT(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25);
-    GET_WIS(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25);
-    GET_DEX(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25);
-    GET_CON(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25);
-    GET_LUCK(OLC_MOB(d)) = LIMIT((mob_lev * 2) / 3, 11, 25);
+    GET_STR(OLC_MOB(d)) = 10; /* 2/3 level in range 11 to 25 */
+    GET_INT(OLC_MOB(d)) = 10;
+    GET_WIS(OLC_MOB(d)) = 10;
+    GET_DEX(OLC_MOB(d)) = 10;
+    GET_CON(OLC_MOB(d)) = 10;
+    GET_LUCK(OLC_MOB(d)) = 10;
 
     GET_SAVE(OLC_MOB(d), SAVING_PARA) = 100 - mob_lev - mult; /* All Saving throws */
     GET_SAVE(OLC_MOB(d), SAVING_ROD) = 100 - mob_lev - mult;
@@ -1385,10 +1949,12 @@ void medit_autoroll_stats(struct descriptor_data *d)
     GET_SAVE(OLC_MOB(d), SAVING_BREATH) = 100 - mob_lev - mult;
     GET_SAVE(OLC_MOB(d), SAVING_SPELL) = 100 - mob_lev - mult;
 
-    GET_RESISTS(OLC_MOB(d), RESIST_UNARMED) = (mult-1);
-    GET_RESISTS(OLC_MOB(d), RESIST_EXOTIC) = (mult-1);
-    GET_RESISTS(OLC_MOB(d), RESIST_BLUNT) = (mult-1);
-    GET_RESISTS(OLC_MOB(d), RESIST_PIERCE) = (mult-1);
-    GET_RESISTS(OLC_MOB(d), RESIST_SLASH) = (mult-1);
-  }  
+    GET_RESISTS(OLC_MOB(d), RESIST_UNARMED) = 0;
+    GET_RESISTS(OLC_MOB(d), RESIST_EXOTIC) = 0;
+    GET_RESISTS(OLC_MOB(d), RESIST_BLUNT) = 0;
+    GET_RESISTS(OLC_MOB(d), RESIST_PIERCE) = 0;
+    GET_RESISTS(OLC_MOB(d), RESIST_SLASH) = 0;
+    GET_RESISTS(OLC_MOB(d), RESIST_MAGIC) = 0;
+  }
+  GET_GOLD(OLC_MOB(d)) = (long)0;
 }

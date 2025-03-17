@@ -1,10 +1,10 @@
 #140
-Balme~
+Balme & Salty~
 Wyvern City~
 14000 14099 15 2 0 0 0 0 60 100
 M 0 14004 1 14040 	(the guardian red dragon)
-E 1 14001 8 17 	(a red dragon orb)
-E 1 14045 100 5 	(Red Dragonscale Armor)
+E 1 14001 8 17 	(the Red Wyvern Orb of Power)
+E 1 14045 100 5 	(a Red Wyvernscale Cuirass)
 D 0 14084 3 1 	(Wyvern Wards and all things magical.)
 M 0 14011 10 14084 	(a wyvern wizard)
 M 0 14011 10 14084 	(a wyvern wizard)
@@ -44,10 +44,10 @@ M 0 14005 75 14078 	(a wyvern citizen)
 E 1 14002 200 16 	(a wyvern claw)
 D 0 14071 5 1 	(The hall of Wyverns.)
 O 0 14011 1 14071 	(a fountain flowing with blood)
-M 0 14010 1 14090 	(the Lord of the wyverns)
+M 0 14010 1 14090 	(the Lord of the Wyverns)
 E 1 14000 100 5 	(some wyvern scale armor)
 E 1 14004 100 6 	(a crested wyvern helm)
-E 1 14008 100 12 	(some wyvern wings)
+E 1 14008 100 12 	(the Wings of a Wyvern)
 E 1 14010 50 0 	(a set of glowing red eyes)
 M 0 14009 6 14087 	(a royal wyvern attendant)
 M 0 14009 6 14087 	(a royal wyvern attendant)

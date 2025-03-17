@@ -99,7 +99,8 @@ ASPELL(spell_locate_char)
 ASPELL(spell_blood_mana)
 {
   int dam, mana;
-
+  int align_loss;
+  int align_curr = GET_ALIGNMENT(ch);  
   if (IS_NPC(ch))
     return;
 
@@ -114,11 +115,19 @@ ASPELL(spell_blood_mana)
     dam = 100;
   else
   {
+    align_loss = dam / 100;
     mana = dam * 2;
     act("$n makes a blood offering unto a mortar and pestle.", TRUE, ch, 0, 0, TO_ROOM);
     send_to_char(ch, "You sacrifice some blood in your dark mana ritual.\n\r");
     GET_HIT(ch) -= dam;
     GET_MANA(ch) += mana;
+    if (align_curr > -1000)
+    {
+      align_curr -= align_loss;
+      if (align_curr <= -1000)
+        align_curr = -1000;
+      GET_ALIGNMENT(ch) = align_curr;
+    }
     update_pos(ch);
   }
 }
@@ -534,6 +543,10 @@ ASPELL(spell_identify)
 
     sprinttype(GET_OBJ_TYPE(obj), item_types, bitbuf, sizeof(bitbuf));
     send_to_char(ch, "You feel informed:\r\nObject '%s', Item type: %s, Item owner: %s\r\n", obj->short_description, bitbuf, obj->owner);
+
+    sprintbitarray(GET_OBJ_WEAR(obj), wear_bits, TW_ARRAY_MAX, buf);
+    send_to_char(ch, "Can be worn on: %s\r\n", buf);
+
     if (GET_OBJ_AFFECT(obj))
     {
       sprintbitarray(GET_OBJ_AFFECT(obj), affected_bits, AF_ARRAY_MAX, bitbuf);
@@ -618,8 +631,8 @@ ASPELL(spell_identify)
     send_to_char(ch, "Height %d cm, Weight %d pounds\r\n", GET_HEIGHT(victim), GET_WEIGHT(victim));
     send_to_char(ch, "Level: %d, Hits: %d, Mana: %d\r\n", GET_LEVEL(victim), GET_HIT(victim), GET_MANA(victim));
     send_to_char(ch, "AC: %d, Hitroll: %d, Damroll: %d\r\n", compute_armor_class(victim), GET_HITROLL(victim), GET_DAMROLL(victim));
-    send_to_char(ch, "Str: %d/%d, Int: %d, Wis: %d, Dex: %d, Con: %d, Luck: %d\r\n",
-                 GET_STR(victim), GET_ADD(victim), GET_INT(victim),
+    send_to_char(ch, "Str: %d, Int: %d, Wis: %d, Dex: %d, Con: %d, Luck: %d\r\n",
+                 GET_STR(victim), GET_INT(victim),
                  GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_LUCK(victim));
   }
 }
@@ -629,16 +642,15 @@ ASPELL(spell_identify)
 ASPELL(spell_enchant_weapon)
 {
   int i;
-
   if (ch == NULL || obj == NULL)
     return;
-
+  
   /* Either already enchanted or not a weapon. */
   if (GET_OBJ_TYPE(obj) != ITEM_WEAPON)
   {
     send_to_char(ch, "%s is not a weapon.\r\n", GET_OBJ_SHORT(obj));
     return;
-  }
+  } 
 
   if (OBJ_FLAGGED(obj, ITEM_MAGIC))
   {
@@ -650,29 +662,30 @@ ASPELL(spell_enchant_weapon)
     send_to_char(ch, "You cannot enchant newbie items.\r\n");
     return;
   }
+  level += spells_affects(ch);
+
   /* Make sure no other affections.*/
   for (i = 0; i < MAX_OBJ_AFFECT; i++)
     if (obj->affected[i].location != APPLY_NONE)
-      obj->affected[i].modifier = level / 10;
+      obj->affected[i].modifier += (level / 20);
 
-  //  if (GET_SKILL(ch, SPELL_ENCHANT_WEAPON) < rand_number(1,101))
-  SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
-
-  GET_OBJ_VAL(obj, 1) = level / 10;
-  GET_OBJ_VAL(obj, 2) = level / 20;
+  GET_OBJ_VAL(obj, 1) += level / 50;
+  GET_OBJ_VAL(obj, 2) += level / 100;
 
   if (IS_GOOD(ch))
   {
-    //    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_EVIL);
+    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_EVIL);
     act("$p glows blue.", FALSE, ch, obj, 0, TO_CHAR);
   }
   else if (IS_EVIL(ch))
   {
-    //    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_GOOD);
+    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_GOOD);
     act("$p glows red.", FALSE, ch, obj, 0, TO_CHAR);
   }
   else
     act("$p glows yellow.", FALSE, ch, obj, 0, TO_CHAR);
+
+  SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
 }
 
 ASPELL(spell_enchant_armor)
@@ -698,28 +711,30 @@ ASPELL(spell_enchant_armor)
     send_to_char(ch, "You cannot enchant newbie items.\r\n");
     return;
   }
+  level += spells_affects(ch);
+
   /* Make sure no other affections.*/
   for (i = 0; i < MAX_OBJ_AFFECT; i++)
     if (obj->affected[i].location != APPLY_NONE)
-      obj->affected[i].modifier = level / 10;
+      obj->affected[i].modifier += 3;
 
-  //  if (GET_SKILL(ch, SPELL_ENCHANT_WEAPON) < rand_number(1,101))
-  SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
-
-  GET_OBJ_VAL(obj, 1) = level / 10;
+  GET_OBJ_VAL(obj, 0) += 10;
 
   if (IS_GOOD(ch))
   {
-    //    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_EVIL);
+    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_EVIL);
     act("$p glows blue.", FALSE, ch, obj, 0, TO_CHAR);
   }
   else if (IS_EVIL(ch))
   {
-    //    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_GOOD);
+    SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_GOOD);
     act("$p glows red.", FALSE, ch, obj, 0, TO_CHAR);
   }
   else
     act("$p glows yellow.", FALSE, ch, obj, 0, TO_CHAR);
+
+  SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
+
 }
 
 ASPELL(spell_clone_object)
@@ -893,6 +908,11 @@ ASPELL(spell_astral_walk)
     send_to_char(ch, "You failed.\r\n");
     return;
   }
+  if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_ASTRAL_WALK, 0))
+  {
+    send_to_char(ch, "You fail to %s to %s.\r\n", spell_info[SPELL_ASTRAL_WALK].name, GET_SHORT(victim));
+    return;
+  }    
   act("$n opens a doorway in space and steps in.", true, ch, 0, 0, TO_ROOM);
 
   target = victim->in_room;
@@ -927,12 +947,11 @@ ASPELL(spell_portal)
     send_to_char(ch, "Something prevents you from reaching that player!\r\n");
     return;
   }
-
-  if (GET_LEVEL(ch) < GET_LEVEL(victim))
+  if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_PORTAL, 0))
   {
-    send_to_char(ch, "You are not powerful enough.\r\n");
+    send_to_char(ch, "You fail to %s to %s.\r\n", spell_info[SPELL_PORTAL].name, GET_SHORT(victim));
     return;
-  }
+  }  
 
   act("$n opens a mystical portal through spacetime.", true, ch, 0, 0, TO_ROOM);
 
@@ -974,6 +993,7 @@ ASPELL(spell_mana_transfer)
   }
   else
   {
+    send_to_char(ch, "You transfer 500 mana to %s!\r\n",GET_NAME(victim));
     send_to_char(victim, "%s transfers some mana to you!\n\r", GET_NAME(ch));
     GET_MANA(victim) += managain;
     return;
@@ -987,14 +1007,14 @@ EVENTFUNC(event_chain_lightning)
 
   if (event_obj == NULL)
     return 0;
-
+ 
   pMudEvent = (struct mud_event_data *)event_obj;
   ch = (struct char_data *)pMudEvent->pStruct;
 
   if (ch == NULL)
     return 0;
 
-  call_magic(ch, NULL, NULL, SPELL_CHAIN_LIGHTNING, GET_LEVEL(ch) + GET_SPELLS_DAMAGE(ch), CAST_SPELL);
+  call_magic(ch, NULL, NULL, SPELL_CHAIN_LIGHTNING, GET_LEVEL(ch) + spells_damage(ch), CAST_SPELL);
   return 0;
 }
 ASPELL(spell_energize)

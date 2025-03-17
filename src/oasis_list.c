@@ -24,6 +24,7 @@
 #include "quest.h"
 #include "modify.h"
 #include "spells.h"
+#include "genmob.h"
  
 #define MAX_OBJ_LIST 100
  
@@ -682,8 +683,8 @@ static void list_mobiles(struct char_data *ch, zone_rnum rnum, mob_vnum vmin, mo
   }
 
   len = strlcpy(buf,
-  "Index VNum    Mobile Name                                  Level\r\n"
-  "----- ------- -------------------------------------------- -----\r\n",
+  "Index VNum    Mobile Name                                  Level Mult\r\n"
+  "----- ------- -------------------------------------------- ----- ----\r\n",
   sizeof(buf));
 
   if (!top_of_mobt)
@@ -695,10 +696,11 @@ static void list_mobiles(struct char_data *ch, zone_rnum rnum, mob_vnum vmin, mo
     {
       counter++;
 
-      len += snprintf(buf + len, sizeof(buf) - len, "%s%4d%s) [%s%-5d%s] %s%-*s %s[%4d]%s%s\r\n",
+      len += snprintf(buf + len, sizeof(buf) - len, "%s%4d%s) [%s%-5d%s] %s%-*s %s[%3d]%s %s[%2d]%s%s\r\n",
                    QGRN, counter, QNRM, QGRN, mob_index[i].vnum, QNRM,
                    QCYN, count_color_chars(mob_proto[i].player.short_descr)+44, mob_proto[i].player.short_descr,
                    QYEL, GET_LEVEL(mob_proto + i), QNRM,
+                   QYEL, GET_MOB_MULT(mob_proto +i), QNRM,
                    mob_proto[i].proto_script ? " [TRIG]" : ""
               );
       if (len > sizeof(buf))
@@ -829,8 +831,8 @@ static void list_zones(struct char_data *ch, zone_rnum rnum, zone_vnum vmin, zon
   }
 
   len = snprintf(buf, sizeof(buf),
-  "VNum  Zone Name                      Builder(s)\r\n"
-  "----- ------------------------------ --------------------------------------\r\n");
+  "VNum  Levels    Zone Name                      Builder(s)\r\n"
+  "----- --------- -------------------------      ---------------------------\r\n");
 
   if (!top_of_zone_table)
     return;
@@ -840,8 +842,10 @@ static void list_zones(struct char_data *ch, zone_rnum rnum, zone_vnum vmin, zon
       if ((!use_name) || (is_name(name, zone_table[i].builders))) {
         counter++;
 
-        tmp_len = snprintf(buf+len, sizeof(buf)-len, "[%s%3d%s] %s%-*s %s%-1s%s\r\n",
-            QGRN, zone_table[i].number, QNRM, QCYN, count_color_chars(zone_table[i].name)+30, zone_table[i].name,
+        tmp_len = snprintf(buf+len, sizeof(buf)-len, "[%s%3d%s] [%s%3d%s-%s%3d%s] %s%-*s %s%-1s%s\r\n",
+            QGRN, zone_table[i].number, QNRM,
+            QGRN, (zone_table[i].min_level), QNRM, QGRN, (zone_table[i].max_level), QNRM,
+            QCYN, count_color_chars(zone_table[i].name)+30, zone_table[i].name,
             QYEL, zone_table[i].builders ? zone_table[i].builders : "None.", QNRM);
         len += tmp_len;
         if (len > sizeof(buf))

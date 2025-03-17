@@ -53,10 +53,17 @@ extern const char *otrig_types[];
 extern const char *wtrig_types[];
 extern const char *history_types[];
 extern const char *ibt_bits[];
-extern size_t room_bits_count;
+/* extern size_t room_bits_count;
 extern size_t action_bits_count;
 extern size_t affected_bits_count;
 extern size_t extra_bits_count;
-extern size_t wear_bits_count;
+extern size_t wear_bits_count; */
+
+extern unsigned int room_bits_count;
+extern unsigned int action_bits_count;
+extern unsigned int affected_bits_count;
+extern unsigned int extra_bits_count;
+extern unsigned int wear_bits_count;
+
 
 #endif /* _CONSTANTS_H_ */

@@ -1,0 +1,87 @@
+Name: Rick
+Pass: RiYCAxEKB0dmo
+Titl: 
+Sex : 1
+Clas: 2
+Levl: 100
+Id  : 188
+Brth: 1707927190
+Plyd: 7425598
+Last: 1733787479
+Lmot: 1717044884
+Lnew: 1717044886
+Host: 192.168.1.1
+Hite: 162
+Wate: 161
+Alin: -779
+Act : h 0 0 0
+Aff : 0 0 0 0
+Pref: aefghknoBCE abdefghi 0 0
+Thr1: 0
+Thr2: 0
+Thr3: 0
+Thr4: 0
+Thr5: 0
+RES0: 0
+RES1: 10
+RES2: -3
+RES3: 0
+RES4: 0
+Room: 65535
+Lern: 974
+Trns: 2160
+Trnd: 25
+Hung: -1
+Thir: -1
+Drnk: -1
+Hit : 492306/292306
+Mana: 112722/102722
+Move: 100106/100106
+Str : 25/100
+Int : 25
+Wis : 25
+Dex : 25
+Con : 25
+Luck: 25
+Ac  : 10
+Exp : 10964620910
+Hrol: -10
+Drol: -10
+Cpow: 599
+Dnum: 59
+Dsiz: 59
+Olc : 0
+TEXP: 18937983833848
+Rank: 274
+R_Hp: 100
+R_Mv: 100
+Skil:
+401 100
+403 80
+405 90
+408 80
+410 100
+412 100
+413 100
+417 100
+420 100
+421 100
+424 100
+427 100
+429 100
+431 100
+437 100
+442 100
+445 100
+446 100
+447 100
+448 100
+449 100
+465 80
+472 80
+476 100
+479 100
+489 100
+0 0
+Vars: 1
+teleporter_return_room 0 2109

@@ -1,9 +1,9 @@
 #10600
 Elcardo Zone Description Room~
-   Builder   : Daiko
+   Builder   : Daiko & Salty
 Zone         : 106 Elcardo
 Began        : 1999
-Player Level : 7-14
+Player Level : 1-30
 Rooms        : 58
 Mobs         : 23
 Objects      : 41
@@ -15,9 +15,7 @@ Notes        : Since the mayor of elcardo is very sick the citizens are not
    being looked after as they should, many rebel and start their own little 
    groups within the city.  
 Zone: 106 was linked to the following zones:
-200 Western Highway                at 10609 (south) ---> 20025
-175 The Cardinal Wizards           at 10613 (east ) ---> 17525
-125 Hannah                         at 10657 (north) ---> 12500
+10 ginnungagap at 10609
 ~
 106 512 0 0 0 0
 S
@@ -191,6 +189,10 @@ D0
 ~
 ~
 0 0 10608
+D4
+~
+~
+0 0 1003
 S
 #10610
 Peddler's Road~
@@ -227,10 +229,6 @@ D0
 ~
 ~
 0 0 10634
-D1
-~
-~
-0 0 10612
 D2
 ~
 ~
@@ -311,10 +309,6 @@ D1
 ~
 ~
 0 0 10614
-D3
-~
-~
-0 0 10616
 S
 #10616
 Inside the West Gate of Elcardo~

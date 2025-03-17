@@ -62,7 +62,7 @@ elseif (%cast% > 75)
 elseif (%cast% > 50)
   dg_cast 'powerheal' %self.name%
 elseif (%cast% > 25)
-  dg_cast 'heal'    %self.name% 
+  dg_cast 'heal' %self.name% 
 else
   dg_cast 'nightmare' %actor.fighting%
 end
@@ -86,7 +86,7 @@ if (%self.hitp% < %self.maxhitp% / 3)
 end
 ~
 #6505
-Wraith Caster~
+Wraith Cast Debuff~
 0 k 75
 ~
 eval rand %random.20%

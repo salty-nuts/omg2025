@@ -43,7 +43,7 @@ static void perform_put(struct char_data *ch, struct obj_data *obj, struct obj_d
 /* do_remove utility functions */
 static void perform_remove(struct char_data *ch, int pos);
 /* do_wear utility functions */
-static void perform_wear(struct char_data *ch, struct obj_data *obj, int where);
+static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, bool all);
 static void wear_message(struct char_data *ch, struct obj_data *obj, int where);
 int free_hands(struct char_data *ch);
 
@@ -234,18 +234,24 @@ static int can_take_obj(struct char_data *ch, struct obj_data *obj)
 static void get_check_money(struct char_data *ch, struct obj_data *obj)
 {
   int value = GET_OBJ_VAL(obj, 0);
-  long happyval = 0;
-  char buf[MSL];
+/*   long happyval = 0;
+  char buf[MSL]; */
 
   if (GET_OBJ_TYPE(obj) != ITEM_MONEY || value <= 0)
     return;
-
+  else
+    return;
+/*
+ *
+ * Removing gold from the game
+ * 
+ *
   extract_obj(obj);
 
   if (IS_HAPPYHOUR && IS_HAPPYGOLD)
   {
     happyval = value + (long)((float)value * ((float)HAPPY_GOLD / (float)(100)));
-    increase_gold(ch, happyval);
+//    increase_gold(ch, happyval);
 
     if (happyval == 1)
       send_to_char(ch, "There was 1 coin.\r\n");
@@ -260,7 +266,7 @@ static void get_check_money(struct char_data *ch, struct obj_data *obj)
   }
   else
   {
-    increase_gold(ch, value);
+//    increase_gold(ch, value);
 
     if (value == 1)
       send_to_char(ch, "There was 1 coin.\r\n");
@@ -272,7 +278,7 @@ static void get_check_money(struct char_data *ch, struct obj_data *obj)
       sprintf(buf, "%d", value);
       do_split(ch, buf, 0, 0);
     }
-  }
+  } */
 }
 
 static void perform_get_from_container(struct char_data *ch, struct obj_data *obj,
@@ -805,9 +811,16 @@ static struct char_data *give_find_vict(struct char_data *ch, char *arg)
 
 static void perform_give_gold(struct char_data *ch, struct char_data *vict, long amount)
 {
-  char buf[MAX_STRING_LENGTH];
+/*   char buf[MAX_STRING_LENGTH]; */
 
-  if (amount <= 0)
+  return;
+/*
+ *
+ * Removing gold from the game
+ * 
+ *
+
+   if (amount <= 0)
   {
     send_to_char(ch, "Heh heh heh ... we are jolly funny today, eh?\r\n");
     return;
@@ -828,8 +841,8 @@ static void perform_give_gold(struct char_data *ch, struct char_data *vict, long
   if (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD))
     decrease_gold(ch, amount);
 
-  increase_gold(vict, amount);
-  bribe_mtrigger(vict, ch, amount);
+//  increase_gold(vict, amount);
+  bribe_mtrigger(vict, ch, amount); */
 }
 
 ACMD(do_give)
@@ -847,7 +860,9 @@ ACMD(do_give)
   {
     amount = atol(arg);
     argument = one_argument(argument, arg);
-    if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
+
+
+     if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
     {
       one_argument(argument, arg);
       if ((vict = give_find_vict(ch, arg)) != NULL)
@@ -892,7 +907,8 @@ ACMD(do_give)
         send_to_char(ch, "All of what?\r\n");
         return;
       }
-      if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
+
+       if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
       {
         one_argument(argument, arg);
         if ((vict = give_find_vict(ch, arg)) != NULL)
@@ -1501,7 +1517,7 @@ static void wear_message(struct char_data *ch, struct obj_data *obj, int where)
   act(wear_messages[where][1], FALSE, ch, obj, 0, TO_CHAR);
 }
 
-static void perform_wear(struct char_data *ch, struct obj_data *obj, int where)
+static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, bool all)
 {
   struct obj_data *swap;
   /*
@@ -1552,47 +1568,48 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where)
     if (GET_EQ(ch, where))
       where++;
 
-  if (GET_EQ(ch, where))
+  if (!all)
   {
-    send_to_char(ch, "%s", already_wearing[where]);
-    return;
+    if (GET_EQ(ch, where))
+    {
+      swap = GET_EQ(ch, where);
+      perform_remove(ch, where);
+      wear_message(ch, obj, where);
+      obj_from_char(obj);
+      equip_char(ch, obj, where);
+      return;
+    }
+    else
+    {
+      wear_message(ch, obj, where);
+      obj_from_char(obj);
+      equip_char(ch, obj, where);
+    }
   }
-
-  if (where == WEAR_WIELD || where == WEAR_SHIELD /*|| where == WEAR_LIGHT */ || where == WEAR_HOLD || where == WEAR_OFFHAND)
+  if (all)
   {
-    /* Will switch weapons to mainhand in order to wear a shield */
-    if (where == WEAR_SHIELD && !GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+    if (GET_EQ(ch, where))
     {
-      swap = GET_EQ(ch, WEAR_OFFHAND);
-      obj_to_char(unequip_char(ch, WEAR_OFFHAND), ch);
-      wear_message(ch, swap, WEAR_WIELD);
-      obj_from_char(swap);
-      equip_char(ch, swap, WEAR_WIELD);
+      send_to_char(ch, "%s", already_wearing[where]);
+      return;
     }
-
-    /* Will switch weapons to mainhand in order to hold an item */
-    if (where == WEAR_HOLD && !GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+    else
     {
-      swap = GET_EQ(ch, WEAR_OFFHAND);
-      obj_to_char(unequip_char(ch, WEAR_OFFHAND), ch);
-      wear_message(ch, swap, WEAR_WIELD);
-      obj_from_char(swap);
-      equip_char(ch, swap, WEAR_WIELD);
-    }
-    if (free_hands(ch) < 1)
-    {
-      send_to_char(ch, "Your hands are full!\r\n");
+      wear_message(ch, obj, where);
+      obj_from_char(obj);
+      equip_char(ch, obj, where);
       return;
     }
   }
+
 
   /* See if a trigger disallows it */
   if (!wear_otrigger(obj, ch, where) || (obj->carried_by != ch))
     return;
 
-  wear_message(ch, obj, where);
+/*   wear_message(ch, obj, where);
   obj_from_char(obj);
-  equip_char(ch, obj, where);
+  equip_char(ch, obj, where); */
 }
 
 int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
@@ -1691,7 +1708,7 @@ ACMD(do_wear)
         else
         {
           items_worn++;
-          perform_wear(ch, obj, where);
+          perform_wear(ch, obj, where, TRUE);
         }
       }
     }
@@ -1714,7 +1731,7 @@ ACMD(do_wear)
       {
         next_obj = get_obj_in_list_vis(ch, arg1, NULL, obj->next_content);
         if ((where = find_eq_pos(ch, obj, 0)) >= 0)
-          perform_wear(ch, obj, where);
+          perform_wear(ch, obj, where, TRUE);
         else
           act("You can't wear $p.", FALSE, ch, obj, 0, TO_CHAR);
         obj = next_obj;
@@ -1729,7 +1746,7 @@ ACMD(do_wear)
     else
     {
       if ((where = find_eq_pos(ch, obj, arg2)) >= 0)
-        perform_wear(ch, obj, where);
+        perform_wear(ch, obj, where, FALSE);
       else if (!*arg2)
         act("You can't wear $p.", FALSE, ch, obj, 0, TO_CHAR);
     }
@@ -1752,7 +1769,7 @@ ACMD(do_release)
       send_to_char(ch, "You can't release that as a floaty.\r\n");
     else
     {
-      perform_wear(ch, obj, WEAR_FLOATING);
+      perform_wear(ch, obj, WEAR_FLOATING, FALSE);
     }
   }
 }
@@ -1805,12 +1822,34 @@ ACMD(do_wield)
       send_to_char(ch, "It's too heavy for you to use.\r\n");
     else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
       send_to_char(ch, "You are not experienced enough to use that.\r\n");
-    else if (!GET_EQ(ch, WEAR_WIELD))
-      perform_wear(ch, obj, WEAR_WIELD);
     else
-      perform_wear(ch, obj, WEAR_OFFHAND);
+      perform_wear(ch, obj, WEAR_WIELD, FALSE);
   }
 }
+ACMD(do_dualwield)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *obj;
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    send_to_char(ch, "Dual wield what?\r\n");
+  else if (!(obj = get_obj_in_list_vis(ch, arg, NULL, ch->carrying)))
+    send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
+  else
+  {
+    if (!CAN_WEAR(obj, ITEM_WEAR_OFFHAND))
+      send_to_char(ch, "It's not a weapon, you can't dual wield that.\r\n");
+    else if (GET_OBJ_WEIGHT(obj) > str_app[STRENGTH_APPLY_INDEX(ch)].wield_w)
+      send_to_char(ch, "It's too heavy for you to use.\r\n");
+    else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
+      send_to_char(ch, "You are not experienced enough to use that.\r\n");
+    else
+      perform_wear(ch, obj, WEAR_OFFHAND, FALSE);
+  }
+}
+
 
 ACMD(do_grab)
 {
@@ -1828,7 +1867,7 @@ ACMD(do_grab)
   else
   {
     if (GET_OBJ_TYPE(obj) == ITEM_LIGHT)
-      perform_wear(ch, obj, WEAR_LIGHT);
+      perform_wear(ch, obj, WEAR_LIGHT, FALSE);
     else
     {
       if (!CAN_WEAR(obj, ITEM_WEAR_HOLD) && GET_OBJ_TYPE(obj) != ITEM_WAND &&
@@ -1836,7 +1875,7 @@ ACMD(do_grab)
           GET_OBJ_TYPE(obj) != ITEM_POTION)
         send_to_char(ch, "You can't hold that.\r\n");
       else
-        perform_wear(ch, obj, WEAR_HOLD);
+        perform_wear(ch, obj, WEAR_HOLD, FALSE);
     }
   }
 }
@@ -1961,36 +2000,19 @@ ACMD(do_sac)
   Updated by Salty
   06 JAN 2019
   */
-  switch (rand_number(0, 5))
+  switch (rand_number(0, 1))
   {
   case 0:
-    send_to_char(ch, "You sacrifice %s to the Gods.\r\nYou receive one gold coin for your humility.\r\n", GET_OBJ_SHORT(j));
-    increase_gold(ch, 1);
-    break;
-  case 1:
-    send_to_char(ch, "You sacrifice %s to the Gods.\r\nThe Gods ignore your sacrifice.\r\n", GET_OBJ_SHORT(j));
-    break;
-  case 2:
     gain = 1 + 2 * GET_OBJ_LEVEL(j);
     send_to_char(ch, "You sacrifice %s to the Gods.\r\nThe gods give you %d experience points.\r\n", GET_OBJ_SHORT(j), gain);
     gain_exp(ch, gain);
     break;
-  case 3:
+  case 1:
     gain = 1 + GET_OBJ_LEVEL(j);
     send_to_char(ch, "You sacrifice %s to the Gods.\r\nYou receive %d experience points.\r\n", GET_OBJ_SHORT(j), gain);
     gain_exp(ch, gain);
     break;
-  case 4:
-    send_to_char(ch, "Your sacrifice to the Gods is rewarded with %d gold coins.\r\n", 1 + GET_OBJ_LEVEL(j));
-    increase_gold(ch, (1 + GET_OBJ_LEVEL(j)));
-    break;
-  case 5:
-    send_to_char(ch, "Your sacrifice to the Gods is rewarded with %d gold coins\r\n", (1 + 2 * GET_OBJ_LEVEL(j)));
-    increase_gold(ch, (1 + 2 * GET_OBJ_LEVEL(j)));
-    break;
   default:
-    send_to_char(ch, "You sacrifice %s to the Gods.\r\nYou receive one gold coin for your humility.\r\n", GET_OBJ_SHORT(j));
-    increase_gold(ch, 1);
     break;
   }
 

@@ -203,6 +203,11 @@ ACMD(do_track)
   {
     send_to_char(ch, "You sense no trail.\r\n");
     return;
+  } 
+  if (world[IN_ROOM(ch)].zone != world[IN_ROOM(vict)].zone)
+  {
+    send_to_char(ch, "They are too far away to track.\r\n");
+    return;
   }
   /* 101 is a complete failure, no matter what the proficiency. */
   if (rand_number(0, 101) >= GET_SKILL(ch, SKILL_TRACK))

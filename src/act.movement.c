@@ -142,7 +142,7 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   char leave_message[SMALL_BUFSIZE];
   /*---------------------------------------------------------------------*/
   /* End Local variable definitions */
-
+  struct char_data *mob;
 
   /* Begin checks that can prevent a character from leaving the was_in room. */
   /* Future checks should be implemented within this section and return 0.   */
@@ -162,6 +162,20 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
     return 0;
   if (!leave_otrigger(&world[IN_ROOM(ch)], ch, dir) || IN_ROOM(ch) != was_in) /* prevent teleport crashes */
     return 0;
+
+  for (mob = world[IN_ROOM(ch)].people;mob;mob=mob->next_in_room)
+  {
+    if (!IS_NPC(mob))
+      continue;
+    if (!MOB_FLAGGED(mob, MOB_BLOCK))
+      continue;
+    if (MOB_FLAGGED(mob, MOB_BLOCK))
+    {
+      send_to_char(ch, "%s steps in front of you and blocks your way!\r\n",GET_SHORT(mob));
+      act("$n steps in front of $N and blocks $S way!", TRUE, mob, 0, ch, TO_NOTBRIEF);
+      return (0);
+    }
+  }
 
   if (ROOM_FLAGGED(going_to, ROOM_NOMOB) && IS_NPC(ch))
     return (0);
@@ -350,7 +364,7 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
   /*
    *  Salty's Confusing Zones
    *  01 FEB 2020
-   */
+   */ 
   if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(ch)), ZONE_CONFUSING)) {
    dir = rand_number(0, DIR_COUNT - 1); /* Select a random diredction */
   }

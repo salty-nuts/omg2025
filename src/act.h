@@ -140,6 +140,7 @@ ACMD(do_remove);
 ACMD(do_sac);
 ACMD(do_wear);
 ACMD(do_wield);
+ACMD(do_dualwield);
 ACMD(do_release);
 ACMD(do_claim);
 

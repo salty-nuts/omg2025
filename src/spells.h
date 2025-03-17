@@ -136,11 +136,11 @@
 #define SPELL_GROUP_PASS_DOOR        93
 #define SPELL_RESIST_GOOD            94
 #define SPELL_RESIST_EVIL            95
-#define SPELL_UNARMED_DEBUFF1        96
-#define SPELL_UNARMED_DEBUFF2        97
+#define SPELL_HAYMAKER_DEBUFF        96
+#define SPELL_PALMSTRIKE_DEBUFF      97
 #define SPELL_SLOW                   98
 #define SPELL_FIRESHIELD             99 
-#define SPELL_DIVINE_INTERVENTION    100  
+#define SPELL_HAND_OF_GOD            100  
 #define SPELL_REND                   101
 #define SPELL_FEEBLE                 102
 #define SPELL_RITUAL                 103
@@ -160,8 +160,9 @@
 #define SPELL_CURE_SLOW              117
 #define SPELL_PORTAL                 118
 #define SPELL_CLONE_OBJECT           119
+#define SPELL_GROUP_CANCEL           120
 /** Total Number of defined spells */
-#define NUM_SPELLS                   119
+#define NUM_SPELLS                   120
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    120
 
@@ -214,7 +215,7 @@
 #define SPELL_BARD_HEAL       303
 #define SPELL_BARD_HEAL2      304
 #define SPELL_BARD_FEAST      305
-#define SPELL_BARD_UNUSED     306
+#define SPELL_BARD_SCORN      306
 #define SPELL_BARD_RECALL     307
 #define SPELL_BARD_HASTE      308
 #define SPELL_BARD_REGEN      309
@@ -222,7 +223,7 @@
 #define SPELL_BARD_FURY       311
 #define SPELL_BARD_FLY        312
 #define SPELL_BARD_ARMOR      313
-#define SPELL_BARD_UNUSED2    314
+#define SPELL_BARD_RALLY      314
 #define SPELL_BARD_UNUSED3    315
 #define SPELL_BARD_STORM      316
 #define SPELL_BARD_HARMONY    317
@@ -232,7 +233,7 @@
 #define SPELL_BARD_HEAL3      321
 
 /*  Total Number of defined songs  */
-#define NUM_SONGS              21
+#define NUM_SONGS              21 
 /*  Insert new songs here, up to 400*/
 
 /* PLAYER SKILLS - Numbered from MAX_SPELLS+1 to MAX_SKILLS */
@@ -275,7 +276,7 @@
 #define SKILL_MAGIC_RECOVERY				436
 #define SKILL_TUMBLE								437
 #define SKILL_TAUNT									438
-#define SKILL_EXECUTE	              439
+#define SKILL_EXECUTE	              439  // unused
 #define SKILL_RAGE                  440
 #define SKILL_UNARMED_COMBAT        441
 #define SKILL_DIRTY_TRICKS          442
@@ -286,23 +287,23 @@
 #define SKILL_MINCE                 447
 #define SKILL_THRUST                448
 #define SKILL_ACROBATICS            449
-#define SKILL_TWO_HAND              450
+#define SKILL_TWO_HAND              450  // unused
 #define SKILL_R_HOOK                451
 #define SKILL_L_HOOK                452
 #define SKILL_SUCKER_PUNCH          453
 #define SKILL_UPPERCUT              454
 #define SKILL_HAYMAKER              455
 #define SKILL_CLOTHESLINE           456
-#define SKILL_PILEDRVIER            457
+#define SKILL_PILEDRIVER            457
 #define SKILL_PALM_STRIKE           458
 #define SKILL_MAGICAL_MELODY        459
 #define SKILL_BARD_RITUAL           460
-#define SKILL_BARD_SCORN            461
-#define SKILL_BLOODBATH             462
-#define SKILL_BLOOD_FRENZY          463
+#define SKILL_SCORN                 461  // unused
+#define SKILL_BLOODBATH             462  // unused
+#define SKILL_BLOOD_FRENZY          463  // unused
 #define SKILL_BEDSIDE_MANNER        464
 #define SKILL_DIRT_KICK             465
-#define SKILL_ADRENALINE_RUSH       466
+#define SKILL_ADRENALINE_RUSH       466  // unused
 #define SKILL_KNEE                  467
 #define SKILL_CHOP                  468
 #define SKILL_TRIP                  469 
@@ -318,7 +319,7 @@
 #define SKILL_TWIST_OF_FATE         479
 #define SKILL_WAR_DANCE             480
 #define SKILL_SLOW_DANCE            481
-#define SKILL_GATEWAY               482
+#define SKILL_GATEWAY               482  // unused
 #define SKILL_SHIELD_BLOCK          483
 #define SKILL_SPIN_KICK             484
 #define SKILL_RAMPAGE               485
@@ -326,10 +327,15 @@
 #define SKILL_SIXTH_ATTACK          487
 #define SKILL_SEVENTH_ATTACK        488
 #define SKILL_DISEMBOWEL            489
+#define SKILL_SWORD_AND_BOARD       490
+#define SKILL_GUARD                 491
+#define SKILL_SHEPHERD              492
+#define SKILL_TONE_MASTERY          493
+
 /*
 #define SKILL_TRANCE                476  // bard
 */
-#define NUM_SKILLS 		               89
+#define NUM_SKILLS 		               93
 
 /* New skills may be added here up to MAX_SKILLS (600) */
 
@@ -347,24 +353,34 @@
 /* NEW NPC/OBJECT SPELLS can be inserted here up to 299 */
 
 /* WEAPON ATTACK TYPES */
-#define TYPE_HIT        700
-#define TYPE_STING      701
-#define TYPE_WHIP       702
-#define TYPE_SLASH      703
-#define TYPE_BITE       704
-#define TYPE_BLUDGEON   705
-#define TYPE_CRUSH      706
-#define TYPE_POUND      707
-#define TYPE_CLAW       708
-#define TYPE_MAUL       709
-#define TYPE_THRASH     710
-#define TYPE_PIERCE     711
-#define TYPE_BLAST		  712
-#define TYPE_PUNCH		  713
-#define TYPE_STAB		    714
-#define TYPE_SHIELD_SLAM 715
+#define TYPE_HIT         700 // Unarmed
+#define TYPE_STING       701 // Pierce
+#define TYPE_WHIP        702 // Slash
+#define TYPE_SLASH       703 // Slash
+#define TYPE_BITE        704 // Pierce
+#define TYPE_BLUDGEON    705 // Blunt
+#define TYPE_CRUSH       706 // Exotic
+#define TYPE_POUND       707 // Blunt
+#define TYPE_CLAW        708 // Slash
+#define TYPE_MAUL        709 // Blunt
+#define TYPE_THRASH      710 // Unarmed
+#define TYPE_PIERCE      711 // Pierce
+#define TYPE_BLAST		   712 // Exotic
+#define TYPE_PUNCH		   713 // Unarmed
+#define TYPE_STAB		     714 // Pierce
+#define TYPE_SHIELD_SLAM 715 // Exotic
+#define TYPE_SLICE       716 // Slash  (slice, slices)
+#define TYPE_CHOP        717 // Slash  (chop, chops)
+#define TYPE_SMASH       718 // Blunt  (smash, smashes)
+#define TYPE_CLUB        719 // Blunt  (club, clubs)
+#define TYPE_GORE        720 // Pierce (gore, gores)
+#define TYPE_RAM         721 // Exotic  (ram, rams)
+#define TYPE_THRUST      722 // Pierce (thrust, thrusts)
+#define TYPE_SPIKE       723 // Pierce (spike, spikes)
+#define TYPE_HAMMER      724 // Blunt  (hammer, hammers)
+
 /** The total number of attack types */
-#define NUM_ATTACK_TYPES  16
+#define NUM_ATTACK_TYPES  25
 
 /* new attack types can be added here - up to TYPE_SUFFERING */
 #define TYPE_SUFFERING		     799

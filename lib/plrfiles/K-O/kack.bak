@@ -1,0 +1,75 @@
+Name: Kack
+Pass: KafuyWO7pUpnQ
+Titl: 
+Sex : 1
+Clas: 4
+Levl: 100
+Id  : 198
+Brth: 1713469745
+Plyd: 1115128
+Last: 1718076762
+Lmot: 1717425435
+Lnew: 1717425434
+Host: 192.168.1.1
+Hite: 200
+Wate: 167
+Alin: -1000
+Act : gh 0 0 0
+Aff : 0 0 0 0
+Pref: aefghknoABCDE abdefghi 0 0
+Thr1: 0
+Thr2: 0
+Thr3: 0
+Thr4: 0
+Thr5: 0
+RES0: 0
+RES1: 0
+RES2: 0
+RES3: 0
+RES4: 0
+Wimp: 500
+Room: 1000
+Lern: 785
+Trns: 1233
+Trnd: 108
+Hung: -1
+Thir: -1
+Drnk: -1
+Hit : 390418/390418
+Mana: 63741/63741
+Move: 100247/100247
+Str : 25/100
+Int : 25
+Wis : 25
+Dex : 25
+Con : 25
+Luck: 25
+Ac  : 100
+Exp : 9718711611
+Cpow : 200
+Olc : 0
+TEXP: 11382569050300
+Rank: 212
+R_Hp: 100
+R_Mv: 100
+Skil:
+402 100
+407 70
+412 100
+416 100
+423 60
+425 95
+428 100
+431 100
+432 100
+433 88
+434 87
+438 80
+477 100
+478 100
+483 100
+485 100
+490 100
+0 0
+Vars: 1
+teleporter_return_room 0 2102

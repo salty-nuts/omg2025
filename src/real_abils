@@ -1,0 +1,2 @@
+utils.h:   (ch->desc && ch->desc->original ? GET_LEVEL(ch->desc->original) : \
+utils.h:#define GROUP(ch)            (ch->group)

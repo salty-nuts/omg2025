@@ -1047,33 +1047,13 @@ if %self.roomflag(ATRIUM)%
 end 
 ~
 #1221
-Test Trigger~
-2 c 100
-*~
-set plr %self.people%
-set plr2 0
-*
-while %plr%
-  set next %plr.next_in_room%
-  if %plr% != %actor% && %plr.is_pc%
-    if %plr2% == 0
-      set plr2 %plr%
-    end
-    %teleport% %plr% 0
-  end
-  set plr %next%
-done
-*
-return 0
-wait 1
-*
-while %plr2%
-  set next %plr2.next_in_room%
-  if %plr2.is_pc%
-    %teleport% %plr2% %self.vnum%
-  end
-  set plr2 %next%
-done
+Training Dummy restore~
+0 b 100
+~
+eval amount %self.maxhitp%
+if %self.hitp% < %self.maxhitp%
+  %damage% %self% -%amount%
+end
 ~
 #1222
 Purge Items in room on Zone Reset~

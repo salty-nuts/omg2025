@@ -585,22 +585,39 @@ static int export_mobile_record(mob_vnum mvnum, struct char_data *mob, FILE *fd)
 	ldesc, STRING_TERMINATOR,
 	ddesc, STRING_TERMINATOR
   );
+  if (MOB_EXP_DICE_NUM(mob) < 1)
+    MOB_EXP_DICE_NUM(mob) = 1;
+  if (MOB_EXP_DICE_SIZE(mob) < 1)
+    MOB_EXP_DICE_SIZE(mob) = 1;
+  if (MOB_EXP_DICE_ADD(mob) < 1)
+    MOB_EXP_DICE_ADD(mob) = 1;
+
+  if (MOB_EXP_DICE_NUM(mob) > MAX_EXP_DICE_NUM)
+    MOB_EXP_DICE_NUM(mob) = MAX_EXP_DICE_NUM;  
+  if (MOB_EXP_DICE_SIZE(mob) > MAX_EXP_DICE_SIZE)
+    MOB_EXP_DICE_SIZE(mob) = MAX_EXP_DICE_SIZE;
+  if (MOB_EXP_DICE_ADD(mob) > MAX_EXP_DICE_ADD)
+    MOB_EXP_DICE_ADD(mob) = MAX_EXP_DICE_ADD;
+
 
   fprintf(fd, "%d %d %d %d %d %d %d %d %d E\n"
-      "%d %d %d %dd%d+%d %dd%d+%d\n",
+      "%d %d %d %dd%d+%d %dd%d+%d %dd%d+%d\n",
       MOB_FLAGS(mob)[0], MOB_FLAGS(mob)[1],
       MOB_FLAGS(mob)[2], MOB_FLAGS(mob)[3],
       AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
       AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
       GET_ALIGNMENT(mob),
-      GET_LEVEL(mob), 20 - GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
-      GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
-      GET_DAMROLL(mob));
+      GET_LEVEL(mob), GET_HITROLL(mob), GET_AC(mob) / 10, 
+      GET_HIT(mob), GET_MANA(mob), GET_MOVE(mob), 
+      GET_NDD(mob), GET_SDD(mob), GET_DAMROLL(mob),
+      MOB_EXP_DICE_NUM(mob), MOB_EXP_DICE_SIZE(mob), MOB_EXP_DICE_ADD(mob)
+      );
 
   fprintf(fd, 	"%ld %ld\n"
 		"%d %d %d\n",
-		GET_GOLD(mob), GET_EXP(mob),
+		(long)0, GET_EXP(mob),
 		GET_POS(mob), GET_DEFAULT_POS(mob), GET_SEX(mob)
+
   );
 
   if (write_mobile_espec(mvnum, mob, fd) < 0)

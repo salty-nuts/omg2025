@@ -7,7 +7,8 @@ if %person.room.roomflag(PEACEFUL)%
   halt
 end
 if (%person.mana% < %person.maxmana%) && (%person.level% < 101)
-  nop %person.mana(500)%
+  nop %person.mana(25)%
+  dg_affect %person% spells_damage 5 1
   %send% %person% Some of your mana is restored by the Mark of Death so you may kill.
 end
 ~
@@ -55,7 +56,8 @@ if %person.room.roomflag(PEACEFUL)%
   halt
 end
 if (%person.mana% < %person.maxmana%)
-  nop %person.mana(500)%
+  nop %person.mana(25)%
+  dg_affect %person% spells_healing 5 1
   %send% %person% The Mark of Life restores some mana, use it wisely.
 end
 ~
@@ -172,7 +174,9 @@ if %person.room.roomflag(PEACEFUL)%
   halt
 end
 if (%person.mana% < %person.maxmana%)
-  nop %person.mana(500)%
+  nop %person.mana(25)%
+  dg_affect %person% spells_healing 5 1
+  dg_affect %person% damroll 5 1   
   %send% %person% You are blessed as The Art of Song restores some mana.
 end
 ~

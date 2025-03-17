@@ -44,7 +44,6 @@ OBJS=\
 	config.obj \
 	comm.obj \
 	class.obj \
-	castle.obj \
 	boards.obj \
 	ban.obj \
 	act.wizard.obj \

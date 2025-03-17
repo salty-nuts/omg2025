@@ -1,7 +1,10 @@
 #36
 Exxon~
 Chessboard of Midgaard~
-3600 3699 15 1 d 0 0 0 10 50
+3600 3699 15 1 d 0 0 0 1 30
+M 0 3601 8 3656 	(the Pawn of the White Court)
+E 1 3601 8 5 	(some White Pawn Armour)
+E 1 3603 8 16 	(a White Pawn's Sword)
 M 0 3600 8 3609 	(the Pawn of the Black Court)
 E 1 3600 8 5 	(some Black Pawn Armour)
 E 1 3602 8 16 	(a Black Pawn's Sword)
@@ -47,9 +50,6 @@ E 1 3603 8 16 	(a White Pawn's Sword)
 M 0 3601 8 3655 	(the Pawn of the White Court)
 E 1 3601 8 5 	(some White Pawn Armour)
 E 1 3603 8 16 	(a White Pawn's Sword)
-M 0 3601 8 3656 	(the Pawn of the White Court)
-E 1 3601 8 5 	(some White Pawn Armour)
-E 1 3603 8 16 	(a White Pawn's Sword)
 M 0 3602 2 3601 	(the Black Rook)
 E 1 3604 2 5 	(some Black Rook Armour)
 M 0 3602 2 3608 	(the Black Rook)
@@ -84,8 +84,8 @@ G 1 3614 1 -1 	(the Key to the Black Treasury)
 M 0 3611 1 3661 	(the White King)
 E 1 3613 1 17 	(the White King's Sceptre)
 G 1 3615 1 -1 	(the Key to the White Treasury)
-O 0 3616 1 3665 	(the Black Royal Treasure)
-O 0 3617 1 3666 	(the White Royal Treasure)
+O 0 3616 1 3665 	(the Theory of Chess)
+O 0 3617 1 3666 	(the Theory of Chess)
 D 0 3604 5 2 	(A Black Square)
 D 0 3665 4 2 	(The Black Treasury)
 D 0 3660 5 2 	(A White Square)

@@ -1,7 +1,7 @@
 #53
-Andersen~
+Andersen & Salty~
 Great Pyramid~
-5300 5399 20 2 0 0 0 0 5 30
+5300 5399 10 2 0 0 0 0 30 70
 M 0 5300 6 5302 	(the horrible asp)
 M 0 5300 6 5305 	(the horrible asp)
 M 0 5300 6 5313 	(the horrible asp)
@@ -76,12 +76,10 @@ G 1 5316 2 -1 	(a lion's paw)
 M 0 5316 1 5358 	(the great sphinx)
 E 1 5317 1 17 	(the answer)
 M 0 5317 1 5332 	(Ramses the Damned)
-G 1 5319 1 -1 	(a pile of sand)
 G 1 5320 3 -1 	(the curse of the mummy)
 G 1 5321 2 -1 	(a small elixir)
 G 1 5321 2 -1 	(a small elixir)
 E 1 5322 1 6 	(a golden mask)
-O 1 5318 1 5359 	(the treasure of the sphinx)
 O 1 5324 1 5359 	(a blazing sun wand)
 O 1 5325 1 5359 	(a sandy-coloured ring)
 O 1 5326 1 5359 	(a small golden sphinx)

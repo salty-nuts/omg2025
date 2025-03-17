@@ -61,6 +61,14 @@ A red laquered staff with gold inlay. ~
 4 0 0 0 0 ap 0 0 0 0 0 0 0
 105 999 999 56
 1 1 0 100 0 100
+#1206
+weight big~
+a big weight~
+This is a big weight, it looks heavy!~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+10000 1 0 0 0 0
 #1207
 neon sign~
 a neon sign~
@@ -216,12 +224,12 @@ It looks like a half finished spell~
 12 51 -1 -1
 1 250 10 0 0 100
 #1231
-test backpack~
+bag pack backpack test~
 a test backpack~
 A backpack for testing.~
 ~
 15 0 0 0 0 ak 0 0 0 0 0 0 0
--1 1 -1 0
+100000 1 -1 0
 1 1 0 0 0 100
 #1232
 icy manipulator~
@@ -356,9 +364,30 @@ uniform~
 a Builder Academy uniform~
 A Builder Academy uniform has been left here.~
 ~
-11 0 0 0 0 ad 0 0 0 0 0 0 0
+11 f 0 0 0 ad 0 0 0 AC 0 0 0
 0 0 0 0
 1 1 0 0 0 50
+T 1230
+#1288
+dex~
+a dex buff~
+An increase to dexterity is lying here.~
+~
+1 ag 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 0
+A
+2 20
+#1289
+wooden sword~
+wooden sword~
+A wooden sword is lying here.~
+~
+5 0 0 0 0 ano 0 0 0 0 0 0 0
+10 100 100 3
+0 0 0 0 0 0
+A
+37 10
 #1290
 fountain poisoned~
 poisoned fountain~
@@ -373,7 +402,7 @@ an unpoisoned fountain~
 An unpoisoned fountain is here.~
 ~
 23 0 0 0 0 0 0 0 0 0 0 0 0
-500 500 0 0
+-1 10000 0 0
 505 0 0 0 0 50
 #1292
 american flag~

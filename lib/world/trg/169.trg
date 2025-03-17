@@ -4,8 +4,7 @@ shaman miracle~
 ~
 if (%self.hitp% < %self.maxhitp% / 4)
   if (%num% < 5)
-    %echo% The num is %self.mana%.
-    %echo% A heavenly angel descends and miraculously heals %self.name% !
+    %echo% A %self.name% calls on %self.hisher% gods for healing!
     dg_cast 'miracle' %self%
     eval num %num% + 1
     global num

@@ -23,12 +23,14 @@
 #include "fight.h"
 #include "mud_event.h"
 #include "salty.h"
+#include "screen.h"
 
 #define SINFO spell_info[spellnum]
 /* local file scope function prototypes */
 static int mag_materials(struct char_data *ch, IDXTYPE item0, IDXTYPE item1, IDXTYPE item2, int extract, int verbose);
 static void perform_mag_groups(int level, struct char_data *ch, struct char_data *tch, int spellnum, int savetype);
 void check_spell_twinning(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam);
+void check_spell_tripling(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam);
 void check_spell_leech(struct char_data *ch, struct char_data *victim, int spellnum, int dam);
 
 /* Negative apply_saving_throw[] values make saving throws better! So do
@@ -42,47 +44,72 @@ int mag_savingthrow(struct char_data *victim, struct char_data *caster, int type
 {
   /*
    * RETURNS TRUE IF VICTIM IS SUCCESSFUL
-   *
+   * modifier helps caster
    * Salty
    *
    */
   /* NPCs use warrior tables according to some book */
-  int save = saving_throws(victim, type, GET_LEVEL(victim)); // saving_throws() is the effective saving throws
+  int save = saving_throws(victim, type, GET_LEVEL(victim)); // saving_throws() is the effective saving throws, lower is better
+  save += GET_SAVE(victim, type);
   int rand = rand_number(0, 101);
-  int caster_bonus = 0;
+  int caster_bonus = 0; // Gives caster greater success
 
-  //  send_to_char(caster, "save is %d, rand is %d\r\n", save, rand);
+  // send_to_char(caster, "spellnum is %d, spellname is %s\r\n",spellnum,spell_info[spellnum].name);
+  /* Anti-Magic shell makes save easier for victim */
+  if (IS_NPC(victim) && IS_AFFECTED(victim, AFF_SPELL_SHIELD))
+    save -= victim->mob_specials.mob_mult;
+
+  // send_to_char(caster, "MULT: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
+
   if (!IS_NPC(caster))
   {
-    caster_bonus = GET_SKILL(caster, spellnum) / 10;
-    //    send_to_char(caster, "spellnum is %d, GET_SKILL IS %d, caster bonus is %d\r\n", spellnum, GET_SKILL(caster, spellnum),caster_bonus);
+    caster_bonus += (int)(GET_SKILL(caster, spellnum) / 10);
+    save += (int)(GET_SKILL(caster, spellnum) / 10);
+
+    // send_to_char(caster, "SKILL: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
+
     if (IS_AFFECTED(caster, AFF_DISSONANCE))
     {
       caster_bonus += 10;
-      //      send_to_char(caster, "caster bonus is %d\r\n", caster_bonus);
+      save += 10;
+
+      // send_to_char(caster, "DISS: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
+    }
+    if (IS_SET(spell_info[spellnum].routines, MAG_AFFECTS))
+    {
+      caster_bonus += (int)(spells_affects(caster) / 25);
+      save += (int)(spells_affects(caster) / 25);
+
+      // send_to_char(caster, "AFF: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
+    }
+    if (IS_SET(spell_info[spellnum].routines, MAG_DAMAGE))
+    {
+      caster_bonus += (int)(spells_damage(caster) / 25);
+      save += (int)(spells_damage(caster) / 25);
+
+      // send_to_char(caster, "DAM: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
+    }
+    if (ROOM_FLAGGED(IN_ROOM(caster), ROOM_CONSECRATE))
+    {
+      caster_bonus += 10;
+      save += 10;
+
+      // send_to_char(caster, "CONSEC: caster is %d, save is %d, rand is %d\r\n", caster_bonus, save, rand);
     }
   }
-  //  send_to_char(caster, "GET_SAVE is %d\r\n",GET_SAVE(victim, type));
-  save += caster_bonus;
+  if (IS_NPC(caster))
+    caster_bonus += caster->mob_specials.mob_mult;
+
+
+  /* Smaller value for save is better for victim, positive bonus is better for caster */
   save += modifier;
-  save += GET_SAVE(victim, type);
 
-  //  send_to_char(caster, "save is %d, rand is %d\r\n", save, rand);
-
-  /* Anti-Magic shell is a automatic victim success */
-  if (IS_AFFECTED(victim, AFF_NODEBUFF))
-    return (TRUE);
-
-  /* Disrupt penetrates save, unless victim has AMS */
-  if (spellnum == SPELL_DISRUPT)
-    return (FALSE);
-
-  if (MAX(1, save) < rand)
+  // send_to_char(caster, "TOTAL: caster is %d, save is %d, rand is %d, modifier is %d\r\n", caster_bonus, save,rand, modifier);
+  if (MAX(1,save) < rand)
   {
     // caster failed the save
     return (TRUE);
   }
-
   /* victim failed */
   return (FALSE);
 }
@@ -231,8 +258,9 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 {
   const char *to_char = NULL, *to_room = NULL;
   int dam = 0;
+  int wdam = 0;
   int mult = 0;
-  int bomb = 0;
+  int base = 0;
   struct affected_type *aff;
 
   if (victim == NULL || ch == NULL)
@@ -242,81 +270,91 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     return (0);
 
   if (!IS_NPC(ch))
-    dam += GET_RANK(ch);
-
-  for (aff = victim->affected; aff; aff = aff->next)
   {
-    if (aff->spell == spell_type(victim, SPELL_DISRUPT))
-    {
-      if (aff->modifier > 0)
-      {
-//        game_info("Disruption is %d", aff->modifier);
-        bomb = aff->modifier;
-      }
-    }
+    if (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_INT(ch), GET_INT(ch) / 5);
+
+    else if (GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    else if (!GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 2));
+
+    else if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    wdam += GET_DAMROLL(ch) + GET_COMBAT_POWER(ch);
   }
+
   switch (spellnum)
   {
   case SPELL_DISRUPT:
-
     to_char = "Tendrils of arcane disruption eminate from you!";
     to_room = "You are horrified as tendrils of arcane disruption float toward you.";
-    mult += 30;
+    base = 1000;
+    for (aff = victim->affected; aff; aff = aff->next)
+    {
+      if (aff->spell == spell_type(victim, SPELL_DISRUPT))
+        if (aff->modifier > 0)
+          mult += aff->modifier;
+    }
     break;
   case SPELL_ELDRITCH_BLAST:
     to_char = "You unleash a crackling bolt of eldritch energy!";
     to_room = "A shadowy blast erupts from $n's outstretched hand!";
-    mult += 30;
+    base = 2000;
     break;
   case SPELL_MAGIC_MISSILE:
     to_char = "A magic missile shoots from your fingertip!";
     to_room = "A magic misisle shoots from $n's fingertip!";
-    mult += 15;
+    base = 500;
     break;
   case SPELL_FIREBALL:
     to_char = "You weave an incantation, flames gather and condense into a fireball!";
     to_room = "With a gesture, $n conjures a swirling orb of flame!";
-    mult += 25;
+    base = 750;
     break;
   case SPELL_ENERGY_DRAIN:
     to_char = "You focus, channeling energy to drain the life force of others!";
     to_room = "$n whispesr an incantation and dark energy gathers to seek out life force!";
-    mult += 10;
+    base = 500;
     break;
   case SPELL_NIGHTMARE:
     to_char = "You call upon dark dreams, to torment the mind of your enemy!";
     to_room = "With a prayer, $n unleashes a torrent of dark visions!";
-    mult += 20;
+    base = 1000;
     break;
   // Area spells have cast messages in mag_areas();
   case SPELL_MISSILE_SPRAY:
-    mult += 15;
+    base = 400;
     break;
   case SPELL_BARD_STORM:
-    mult += 30;
+    base = 1000;
     break;
   case SPELL_FIREBLAST:
-    mult += 25;
+    base = 600;
     break;
   case SPELL_SYMBOL_OF_PAIN:
-    mult += 30;
+    base = 800;
     break;
   case SPELL_EARTHQUAKE:
-    mult += 15;
+    base = 250;
     break;
   case SPELL_CONCUSSIVE_WAVE:
-    mult += 15;
+    base = 1000;
     break;
   case SPELL_CHAIN_LIGHTNING:
-    mult += 25;
+    base = 1000;
     break;
   case SPELL_NOVA:
-    mult += 35;
+    base = 1000;
     break;
   default:
-    mult += 1;
+    base = 100;
     break;
   }
+  if (IS_NPC(ch))
+    base *= 25;
 
   if (to_char != NULL)
     act(to_char, FALSE, ch, 0, 0, TO_CHAR);
@@ -324,7 +362,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     act(to_room, FALSE, ch, 0, 0, TO_NOTVICT);
 
   /*  Magical melody improves damage  */
-  if (!IS_NPC(ch) && GET_SKILL(ch, SKILL_MAGICAL_MELODY))
+  if (IS_BARD(ch))
   {
     if (rand_number(1, 101) > GET_SKILL(ch, SKILL_MAGICAL_MELODY))
     {
@@ -333,64 +371,63 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     else
     {
       check_improve(ch, SKILL_MAGICAL_MELODY, TRUE);
-      if (GET_SKILL(ch, SKILL_MAGICAL_MELODY) > rand_number(1, 300))
-      {
-        send_to_char(ch, "The magical melody greatly increases your damage!\n\r");
-        mult += 2;
-      }
-      else
-      {
-        mult += 1;
-      }
+      send_to_char(ch, "The magical melody greatly increases your damage!\n\r");
+
+      mult += 5;
     }
   }
+  if (!IS_NPC(ch) && IS_AFFECTED(ch, AFF_DISSONANCE))
+    base += spells_damage(ch); // Dissonance allows double dipping on spells_damage
+
   /* and finally, inflict the damage */
 
-  /* Spell twinnning */
+  
   if (IS_NPC(ch))
   {
     if (!IS_NPC(victim))
     {
-      dam = (dice(level, level / 10) + level) * mult;
+      dam = base + wdam + dice(mult, level / 10);
       return (damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum));
     }
     else
       return (0);
   }
-  if (!IS_NPC(ch))
+  if (!IS_NPC(ch))/* Spell twinnning */
   {
-    if (spellnum == SPELL_DISRUPT)
-      dam = dice( (level + bomb), (mult + bomb));
-    else
-      dam = dice(level, mult);
+    dam = base + wdam + level + dice(mult, level);
 
+/*         send_to_char(ch, "dam is %d, level is %d, mult is %d, wdam is %d\r\n", dam, level, mult,wdam);  */
+ 
     if (GET_CLASS(ch) == CLASS_WIZARD) /* Wizards have spell critical & spell twinning */
     {
       if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
       {
-        if (rand_number(1, 301) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch))) /* Failed spell critical */
+        if (rand_number(1, 501) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch))) /* Failed spell critical */
           check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
         else
         {
-          send_to_char(ch, "Your skill and intellect empower your spell!\r\n");
+          send_to_char(ch, "%sYour skill and intellect empower your spell!%s\r\n", QBBLU, CNRM);
           dam = dam * 2;
           check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
         }
-        if (spellnum == SPELL_DISRUPT)
-          damage(ch, victim, dam, spellnum);
-        else
-          damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
+      }
+      else
+      {
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
       }
       if (GET_SKILL(ch, SKILL_SPELL_TWINNING) && IS_SET(SINFO.routines, MAG_DAMAGE) && GET_POS(victim) > POS_DEAD)
         check_spell_twinning(ch, victim, spellnum, savetype, dam);
       return (1);
     }
-    else /* No spell twinning or critical skill */
+    else /* Only Wizard can spell twin/triple or spell critical */
     {
-      if (spellnum == SPELL_DISRUPT)
-        damage(ch, victim, dam, spellnum);
-      else
-        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+      damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+      check_spell_leech(ch, victim, spellnum, dam);
+      if (IS_BARD(ch) && spellnum == SPELL_BARD_STORM)
+        call_magic(ch, victim, NULL, SPELL_FEEBLE, level, CAST_SPELL);
       return (1);
     }
   }
@@ -399,7 +436,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
 void check_spell_twinning(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
 {
-  int tdam = dam;
+  dam /= 2;
   if (IS_NPC(ch))
     return;
   if (GET_POS(victim) == POS_DEAD)
@@ -407,90 +444,98 @@ void check_spell_twinning(struct char_data *ch, struct char_data *victim, int sp
   if (GET_SKILL(ch, SKILL_SPELL_TWINNING) && IS_SET(SINFO.routines, MAG_DAMAGE))
   {
     /* Spell Twinning failure exits function */
-    if (rand_number(1, 201) > GET_SKILL(ch, SKILL_SPELL_TWINNING))
+    if (rand_number(1, 201) > GET_SKILL(ch, SKILL_SPELL_TWINNING) + GET_INT(ch) + GET_LUCK(ch))
     {
       check_improve(ch, SKILL_SPELL_TWINNING, FALSE);
       return;
     }
     else /* Successful Twinning */
     {
-      tdam = dam;
+      /*       send_to_char(ch, "dam is %d, level is %d, mult is %d\r\n", dam, level, mult); */
+
       check_improve(ch, SKILL_SPELL_TWINNING, TRUE);
       if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
       {
-        if (rand_number(1, 301) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch))) /* Failed spell critical, half damage */
+        if (rand_number(1, 501) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch))) /* Failed spell critical, half damage */
           check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
         else
         {
-          send_to_char(ch, "Your skill and intellect empower your spell!\r\n");
-          tdam = dam * 2; /* Critical second spell is double tdam */
+          send_to_char(ch, "%sYour skill and intellect empower your spell!%s\r\n", QBBLU, CNRM);
+          dam *= 2; /* Critical second spell is double tdam */
           check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
         }
-        if (spellnum == SPELL_DISRUPT)
-          damage(ch, victim, tdam, spellnum);
-        else
-          damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? tdam / 2 : tdam, spellnum);
-        check_spell_leech(ch, victim, spellnum, tdam);
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
       }
       else /* No spell critical skill, half damage */
       {
-        if (spellnum == SPELL_DISRUPT)
-          damage(ch, victim, tdam, spellnum);
-        else
-          damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? tdam / 2 : tdam, spellnum);
-        check_spell_leech(ch, victim, spellnum, tdam);
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
       }
-      if (GET_SKILL(ch, SKILL_SPELL_TRIPLING) && IS_SET(SINFO.routines, MAG_DAMAGE)) /* Only triple after successful twin */
+      if (GET_SKILL(ch, SKILL_SPELL_TRIPLING) && IS_SET(SINFO.routines, MAG_DAMAGE) && GET_POS(victim) > POS_DEAD)
+        check_spell_tripling(ch, victim, spellnum, savetype, dam);
+    }
+  }
+}
+void check_spell_tripling(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
+{
+  dam /= 2;
+  if (IS_NPC(ch))
+    return;
+  if (GET_POS(victim) == POS_DEAD)
+    return;
+  if (GET_SKILL(ch, SKILL_SPELL_TRIPLING) && IS_SET(SINFO.routines, MAG_DAMAGE))
+  {
+    /* Spell Tripling failure exits function */
+    if (rand_number(1, 201) > GET_SKILL(ch, SKILL_SPELL_TRIPLING) + GET_INT(ch) + GET_LUCK(ch))
+    {
+      check_improve(ch, SKILL_SPELL_TRIPLING, FALSE);
+      return;
+    }
+    else
+    {
+      /*       send_to_char(ch, "dam is %d, level is %d, mult is %d\r\n", dam, level, mult); */
+
+      check_improve(ch, SKILL_SPELL_TRIPLING, TRUE);
+      if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
       {
-        tdam = dam;
-        /* Spell tripling failure exits function */
-        if (rand_number(1, 301) > GET_SKILL(ch, SKILL_SPELL_TRIPLING))
-        {
-          check_improve(ch, SKILL_SPELL_TRIPLING, FALSE);
-          return;
-        }
+        /* Failed spell critical */
+        if (rand_number(1, 501) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch)))
+          check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
         else
         {
-          check_improve(ch, SKILL_SPELL_TRIPLING, TRUE);
-          if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
-          {
-            /* Failed spell critical */
-            if (rand_number(1, 301) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch)))
-              check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
-            else
-            {
-              send_to_char(ch, "Your skill and intellect empower your spell!\r\n");
-              tdam = dam * 2; /* critical third spell equals second spell damage, 1/2 of first */
-              check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
-            }
-            if (spellnum == SPELL_DISRUPT)
-              damage(ch, victim, tdam, spellnum);
-            else
-              damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? tdam / 2 : tdam, spellnum);
-            check_spell_leech(ch, victim, spellnum, tdam);
-          }
-          else /* No spell critical skill */
-          {
-            tdam = dam;
-            if (spellnum == SPELL_DISRUPT)
-              damage(ch, victim, tdam, spellnum);
-            else
-              damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? tdam / 2 : tdam, spellnum);
-            check_spell_leech(ch, victim, spellnum, tdam);
-          }
+          send_to_char(ch, "%sYour skill and intellect empower your spell!%s\r\n", QBBLU, CNRM);
+          dam *= 2; /* critical third spell equals second spell damage, 1/2 of first */
+          check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
         }
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
+      }
+      else /* No spell critical skill */
+      {
+        damage(ch, victim, mag_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
       }
     }
   }
 }
-
 void check_spell_leech(struct char_data *ch, struct char_data *victim, int spellnum, int dam)
 {
+  int align_loss = (dam/10);
+  int align_curr = GET_ALIGNMENT(ch);  
   if (!IS_NPC(ch) && (spellnum == SPELL_NIGHTMARE || spellnum == SPELL_ENERGY_DRAIN))
   {
+    if (align_curr > -1000)
+    {
+      align_curr -= align_loss;
+      if (align_curr <= -1000)
+        align_curr = -1000;
+      GET_ALIGNMENT(ch) = align_curr;
+    }
     if (GET_HIT(ch) < GET_MAX_HIT(ch) && !mag_savingthrow(victim, ch, SAVING_PETRI, spellnum, 0))
     {
-      GET_HIT(ch) += (dam / 10);
+      /* We don't reduce healing because we're checking against save */
+      GET_HIT(ch) += dam;
       if (GET_HIT(ch) > GET_MAX_HIT(ch))
         GET_HIT(ch) = GET_MAX_HIT(ch);
     }
@@ -525,22 +570,37 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   switch (spellnum)
   {
-  case SPELL_DISRUPT:
+
+  case SPELL_FEEBLE:
     af[0].duration = 0;
-    af[0].modifier = 1;
-    SET_BIT_AR(af[0].bitvector, AFF_DISRUPT);
-    accum_duration = TRUE;
+    af[0].location = APPLY_AC;
+    af[0].modifier = 100;
     accum_affect = TRUE;
-    to_vict = "Your soul is disrupted!";
+    break;
+
+  case SPELL_DISRUPT:
+    if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_DISRUPT, 0))
+    {
+      send_to_char(ch, "%s resists your attempt to disrupt %s soul.\r\n", GET_SHORT(victim), HSHR(victim));
+      return;
+    }
+    else
+    {
+      af[0].duration = 1;
+      af[0].modifier = 1;
+      SET_BIT_AR(af[0].bitvector, AFF_DISRUPT);
+      accum_affect = TRUE;
+      to_vict = "Your soul is disrupted!";
+    }
     break;
 
   case SPELL_RITUAL:
     af[0].duration = 0;
-    af[0].location = APPLY_DAMROLL;
+    af[0].location = APPLY_HITROLL;
     af[0].modifier = 10;
     SET_BIT_AR(af[0].bitvector, AFF_RITUAL);
     accum_duration = TRUE;
-    to_vict = "The battle ritual drives you into a frenzy!";
+    to_vict = "The battle ritual heightens your senses.";
     break;
 
   case SPELL_BARD_REGEN:
@@ -564,11 +624,15 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_BARD_SANC:
-    af[0].duration = level;
-    af[0].location = APPLY_SANCTUARY;
-    SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
-    accum_duration = TRUE;
-    to_vict = "A white aura momentarily surrounds you.";
+    if (PLR_FLAGGED(victim, PLR_RANK_SANC))
+      break;
+    else
+    {
+      af[0].duration = level;
+      accum_duration = TRUE;
+      to_vict = "A white aura momentarily surrounds you.";
+      SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
+    }
     break;
 
   case SPELL_BARD_BLESS:
@@ -586,24 +650,28 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_BARD_RESISTS:
     af[0].location = APPLY_RESIST_UNARMED;
-    af[0].modifier = 10;
+    af[0].modifier = 5;
     af[0].duration = level;
 
     af[1].location = APPLY_RESIST_SLASH;
-    af[1].modifier = 10;
+    af[1].modifier = 5;
     af[1].duration = level;
 
     af[2].location = APPLY_RESIST_PIERCE;
-    af[2].modifier = 10;
+    af[2].modifier = 5;
     af[2].duration = level;
 
     af[3].location = APPLY_RESIST_EXOTIC;
-    af[3].modifier = 10;
+    af[3].modifier = 5;
     af[3].duration = level;
 
     af[4].location = APPLY_RESIST_BLUNT;
-    af[4].modifier = 10;
+    af[4].modifier = 5;
     af[4].duration = level;
+
+    af[5].location = APPLY_RESIST_MAGIC;
+    af[5].modifier = 5;
+    af[5].duration = level;
 
     accum_duration = TRUE;
     to_vict = "You feel ready for battle!";
@@ -643,11 +711,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_BLINDNESS:
-    if (IS_AFFECTED(victim, AFF_NODEBUFF))
-    {
-      send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n",spell_info[spellnum].name, GET_SHORT(victim));
-      return;
-    }
     if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
     {
       send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
@@ -669,11 +732,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You have been blinded!";
     break;
   case SPELL_WITHER:
-    if (IS_AFFECTED(victim, AFF_NODEBUFF))
-    {
-      send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n",spell_info[spellnum].name, GET_SHORT(victim));
-      return;
-    }
     if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
     {
       send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
@@ -694,11 +752,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_CURSE:
-    if (IS_AFFECTED(victim, AFF_NODEBUFF))
-    {
-      send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n",spell_info[spellnum].name, GET_SHORT(victim));
-      return;
-    }
     if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
     {
       send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
@@ -761,7 +814,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].duration = level;
     af[0].location = APPLY_AC;
     af[0].modifier = -20;
-    SET_BIT_AR(af[0].bitvector, AFF_HASTE);
+    if (!IS_AFFECTED(victim, AFF_HASTE))
+      SET_BIT_AR(af[0].bitvector, AFF_HASTE);
     accum_duration = TRUE;
     to_vict = "You feel yourself speed up.";
     break;
@@ -769,19 +823,14 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_SLOW:
     if (!IS_NPC(ch))
     {
-      if (IS_AFFECTED(victim, AFF_NODEBUFF))
-      {
-        send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n", spell_info[spellnum].name, GET_SHORT(victim));
-        return;
-      }
       if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
       {
         send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
         //        send_to_char(ch, "%s", CONFIG_NOEFFECT);
         return;
-      } 
+      }
       if (IS_AFFECTED(victim, AFF_HASTE))
-      {   
+      {
         REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_HASTE);
         affect_from_char(victim, AFF_HASTE);
         SET_BIT_AR(af[0].bitvector, AFF_SLOW);
@@ -815,8 +864,15 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_BARD_FURY:
     af[0].duration = level;
     af[0].location = APPLY_AC;
-    af[0].modifier = 100;
-    SET_BIT_AR(af[0].bitvector, AFF_FURY);
+    af[0].modifier = 10;
+    af[1].duration = level;
+    af[1].location = APPLY_DAMROLL;
+    af[1].modifier = 10;
+    af[2].duration = level;
+    af[2].location = APPLY_HITROLL;
+    af[2].modifier = 10;
+    if (!IS_AFFECTED(victim, AFF_FURY))
+      SET_BIT_AR(af[0].bitvector, AFF_FURY);
     accum_duration = TRUE;
     to_vict = "The fury of the bards empowers you.";
     break;
@@ -824,7 +880,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_BARD_HARMONY:
     af[0].duration = level;
     af[0].location = APPLY_SPELLS_HEALING;
-    af[0].modifier = 10;
+    af[0].modifier = (int)(level / 10);
     SET_BIT_AR(af[0].bitvector, AFF_HARMONY);
     accum_duration = FALSE;
     to_vict = "You feel harmonic.";
@@ -833,7 +889,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_BARD_DISSONANCE:
     af[0].duration = level;
     af[0].location = APPLY_SPELLS_DAMAGE;
-    af[0].modifier = 10;
+    af[0].modifier = (int)(level / 10);
     SET_BIT_AR(af[0].bitvector, AFF_DISSONANCE);
     accum_duration = FALSE;
     to_vict = "You feel dissonant.";
@@ -847,7 +903,19 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel someone protecting you.";
     break;
 
-  case SPELL_UNARMED_DEBUFF1:
+  case SPELL_BARD_RALLY:
+    if (!IS_NPC(victim) && FIGHTING(victim))
+    {
+      af[0].location = APPLY_AC;
+      af[0].modifier = -(int)(level / 10);
+      af[0].duration = 0;
+      SET_BIT_AR(af[0].bitvector, AFF_RALLY);
+      accum_duration = FALSE;
+      act("$N's courage is boosted by your heroic rallying cry!", FALSE, ch, 0, victim, TO_CHAR);
+    }
+    break;
+
+  case SPELL_HAYMAKER_DEBUFF:
     af[0].location = APPLY_HITROLL;
     af[0].modifier = -10;
     af[0].duration = 1;
@@ -859,7 +927,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_room = "$n seems rattled by the haymaker!";
     break;
 
-  case SPELL_UNARMED_DEBUFF2:
+  case SPELL_PALMSTRIKE_DEBUFF:
     to_room = "$n needs a minute after being laid out by a clothesline.";
     to_vict = "You look for the referee after taking a clothesline from hell!";
     af[0].location = APPLY_AC;
@@ -926,7 +994,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     if (!victim)
       victim = ch;
 
-    af[0].duration = level;
+    af[0].duration = 2;
     af[0].modifier = -40;
     af[0].location = APPLY_AC;
     SET_BIT_AR(af[0].bitvector, AFF_IMPROVED_INVIS);
@@ -1011,24 +1079,25 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_SANCTUARY:
-    af[0].duration = level;
-    af[0].location = APPLY_SANCTUARY;
-    SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
-    accum_duration = TRUE;
-    to_vict = "A white aura momentarily surrounds you.";
+    if (PLR_FLAGGED(victim, PLR_RANK_SANC))
+      break;
+    else
+    {
+      af[0].duration = level;
+      accum_duration = TRUE;
+      to_vict = "A white aura momentarily surrounds you.";
+      SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
+    }
     break;
+
   case SPELL_BETRAYAL:
     if (IS_AFFECTED(victim, AFF_SANCTUARY))
     {
-      if (IS_AFFECTED(victim, AFF_NODEBUFF))
-      {
-        send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n", spell_info[spellnum].name, GET_SHORT(victim));
-        return;
-      }
       if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
       {
         send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
-        //        send_to_char(ch, "%s", CONFIG_NOEFFECT);
+        if (IS_NPC(ch))
+          send_to_char(victim, "%s tried to betray your sanctuary!\r\n",GET_SHORT(ch));
         return;
       }
       for (afr = victim->affected; afr; afr = afr->next)
@@ -1049,11 +1118,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_CALM:
     if (IS_AFFECTED(victim, AFF_FURY))
     {
-      if (IS_AFFECTED(victim, AFF_NODEBUFF))
-      {
-        send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n",spell_info[spellnum].name, GET_SHORT(victim));
-        return;
-      }
       if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
       {
         send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
@@ -1079,8 +1143,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].duration = level;
     af[0].location = APPLY_MANA_REGEN;
     af[0].modifier = 50;
-    SET_BIT_AR(af[0].bitvector, AFF_QUICKCAST);
-
+    if (!IS_AFFECTED(victim, AFF_QUICKCAST))
+      SET_BIT_AR(af[0].bitvector, AFF_QUICKCAST);
     accum_duration = TRUE;
     to_vict = "Your mental alacrity increases.";
     break;
@@ -1105,9 +1169,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_STRENGTH:
-    if (GET_ADD(victim) == 100)
-      return;
-
     af[0].location = APPLY_STR;
     af[0].duration = level;
     af[0].modifier = 1 + (level > 18);
@@ -1132,11 +1193,11 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_STONE_SKIN:
     af[0].location = APPLY_RESIST_PIERCE;
-    af[0].modifier = 10;
+    af[0].modifier = 5;
     af[0].duration = level;
 
     af[1].location = APPLY_RESIST_SLASH;
-    af[1].modifier = 10;
+    af[1].modifier = 5;
     af[1].duration = level;
     accum_duration = TRUE;
     to_vict = "Your skin turns hard as stone.";
@@ -1144,11 +1205,11 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_STEEL_SKIN:
     af[0].location = APPLY_RESIST_BLUNT;
-    af[0].modifier = 10;
+    af[0].modifier = 5;
     af[0].duration = level;
 
     af[1].location = APPLY_RESIST_UNARMED;
-    af[1].modifier = 10;
+    af[1].modifier = 5;
     af[1].duration = level;
 
     accum_duration = TRUE;
@@ -1176,11 +1237,6 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       break;
     }
   case SPELL_PARALYZE:
-    if (IS_AFFECTED(victim, AFF_NODEBUFF))
-    {
-      send_to_char(ch, "Your %s cannot penetrate %s's anti-magic shell\r\n",spell_info[spellnum].name, GET_SHORT(victim));
-      return;
-    }
     if (mag_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
     {
       send_to_char(ch, "Your attempt at %s fails.\r\n", spell_info[spellnum].name);
@@ -1211,16 +1267,22 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_BARD_WAR_DANCE:
     af[0].location = APPLY_DAMROLL;
     af[0].duration = 0;
-    af[0].modifier = 1;
+    af[0].modifier = (int)(level / 100);
     accum_duration = TRUE;
     accum_affect = TRUE;
     to_vict = "The war dance strengthens you!";
     break;
 
   case SPELL_BARD_SLOW_DANCE:
-    af[0].location = APPLY_HITP_REGEN;
+    af[0].location = APPLY_MANA_REGEN;
     af[0].duration = 0;
-    af[0].modifier = 5;
+    af[0].modifier = (int)(level / 10);
+    af[1].location = APPLY_HITP_REGEN;
+    af[1].duration = 0;
+    af[1].modifier = (int)(level / 10);
+    af[2].location = APPLY_SPELLS_HEALING;
+    af[2].duration = 0;
+    af[2].modifier = (int)(level / 10);
     accum_duration = TRUE;
     accum_affect = TRUE;
     to_vict = "The slow dance fortifies your soul.";
@@ -1284,7 +1346,9 @@ static void perform_mag_groups(int level, struct char_data *ch,
   case SPELL_GROUP_MIRACLE:
     mag_points(level, ch, tch, SPELL_MIRACLE, savetype);
     break;
-
+  case SPELL_GROUP_CANCEL:
+    spell_cancellation(level, ch, tch, NULL);
+    break;
   case SPELL_GROUP_SATIATE:
     spell_satiate(level, ch, tch, NULL);
     break;
@@ -1367,6 +1431,12 @@ void mag_bard(int level, struct char_data *ch, int spellnum, int savetype)
 {
   struct char_data *tch, *tch_next;
 
+  if (spellnum == SPELL_BARD_RALLY)
+  {
+    send_to_char(ch, "You shout a courageous rallying cry and charge the enemy!\r\n");
+    act("You are encouraged by $n's heroic rallying cry!", FALSE, ch, 0, NULL, TO_NOTBRIEF);
+  }
+
   for (tch = world[IN_ROOM(ch)].people; tch; tch = tch_next)
   {
     tch_next = tch->next_in_room;
@@ -1421,6 +1491,9 @@ void mag_bard(int level, struct char_data *ch, int spellnum, int savetype)
     case SPELL_BARD_ARMOR:
       mag_affects(level, ch, tch, SPELL_BARD_ARMOR, savetype);
       break;
+    case SPELL_BARD_RALLY:
+      mag_affects(level, ch, tch, SPELL_BARD_RALLY, savetype);
+      break;
     default:
       break;
     }
@@ -1441,8 +1514,8 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
 
   if (!IS_NPC(ch))
   {
-    level += GET_SPELLS_DAMAGE(ch);
-    level += GET_RANK(ch);
+    level += spells_damage(ch);
+    level += GET_SKILL(ch, spellnum);
   }
 
   /* to add spells just add the message here plus an entry in mag_damage for
@@ -1452,37 +1525,30 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   case SPELL_BARD_STORM:
     to_char = "A storm of swords eminates from your insturment.";
     to_room = "$n plays note and a storm of swords burst from $s instrument!";
-    level += GET_SKILL(ch, SPELL_BARD_STORM);
     break;
   case SPELL_EARTHQUAKE:
     to_char = "You gesture and the earth begins to shake all around you!";
     to_room = "$n gracefully gestures and the earth begins to shake violently!";
-    level += GET_SKILL(ch, SPELL_EARTHQUAKE);
     break;
   case SPELL_MISSILE_SPRAY:
     to_char = "You gesture, a flick of the wrist, missiles fire in every direction!";
     to_room = "$n gestures and fires magic missiles across the room!";
-    level += GET_SKILL(ch, SPELL_MISSILE_SPRAY);
     break;
   case SPELL_FIREBLAST:
     to_char = "You gesture and flames erupt from your hands!";
     to_room = "$n gestures and and flames erupt from $s hands!";
-    level += GET_SKILL(ch, SPELL_FIREBLAST);
     break;
   case SPELL_SYMBOL_OF_PAIN:
     to_char = "You channel divine wrath, a surge of pain strikes the heretic! ";
     to_room = "With a prayer, $n brandishes $s holy symbol, unleashing pain upon the wicked!";
-    level += GET_SKILL(ch, SPELL_SYMBOL_OF_PAIN);
     break;
   case SPELL_CHAIN_LIGHTNING:
     to_char = "Arcing bolts of lightning flare from your fingertips!";
     to_room = "Arcing bolts of lightning fly from the fingers of $n!";
-    level += GET_SKILL(ch, SPELL_ENERGIZE);
     break;
   case SPELL_NOVA:
     to_char = "You explode in a shining nova of eldritch energy!";
     to_room = "Reflexively, you cover your eyes as $n explodes in a nova of eldritch energy!";
-    level += GET_SKILL(ch, SPELL_ENERGIZE);
     break;
   default:
     break;
@@ -1553,9 +1619,9 @@ static const char *mag_summon_fail_msgs[] = {
     "There is no corpse!\r\n"};
 
 /* Defines for Mag_Summons */
-#define MOB_CLONE 1299  /**< vnum for the clone mob. */
+#define MOB_CLONE 1299 /**< vnum for the clone mob. */
 #define OBJ_CLONE 1213 /**< vnum for clone material. */
-#define MOB_ZOMBIE 11 /**< vnum for the zombie mob. */
+#define MOB_ZOMBIE 11  /**< vnum for the zombie mob. */
 #define MOB_JUJU_ZOMBIE 1299
 void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
                  int spellnum, int savetype)
@@ -1670,12 +1736,13 @@ void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
 void mag_points(int level, struct char_data *ch, struct char_data *victim,
                 int spellnum, int savetype)
 {
-  int healing = 0, skill = GET_LEVEL(ch);
+  int healing = 0, skill = GET_SKILL(ch, spellnum);
   int modifier = 0;
   int ritual = 0;
+  bool dampen = FALSE;
 
   if (!IS_NPC(ch))
-    skill = GET_SKILL(ch, spellnum);
+    skill += GET_COMBAT_POWER(ch);
   else
     skill *= 5;
 
@@ -1685,47 +1752,54 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   switch (spellnum)
   {
   case SPELL_HEAL:
-    modifier = 5;
+    modifier = 25;
     send_to_char(victim, "Your wounds are healed!\n\r");
     act("$n utters a prayer and $N is healed!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You utter a prayer and $N is healed!", FALSE, ch, 0, victim, TO_CHAR);
     break;
   case SPELL_POWERHEAL:
-    modifier = 15;
+    modifier = 35;
     send_to_char(victim, "Your wounds are powerfully healed!\n\r");
     act("$n utters a prayer and $N is powerfully healed!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You utter a prayer and $N is powerfully healed!", FALSE, ch, 0, victim, TO_CHAR);
     break;
   case SPELL_MIRACLE:
-    modifier = 30;
+    modifier = 50;
     send_to_char(victim, "Your wounds are miraculously healed!\n\r");
     act("$n utters a prayer and $N is miraculously healed!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You utter a prayer and $N is miraculously healed!", FALSE, ch, 0, victim, TO_CHAR);
     break;
   case SPELL_BARD_HEAL:
-    modifier = 2;
+    modifier = 10;
     send_to_char(victim, "You wounds are mended!\n\r");
     act("$n plays a soft minuet and $N's wounds are mended!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You play a soft minuet and $N's wounds are mended!", FALSE, ch, 0, victim, TO_CHAR);
     break;
   case SPELL_BARD_HEAL2:
-    modifier = 7;
+    modifier = 20;
     send_to_char(victim, "You wounds are healed!\n\r");
     act("$n sings a harmonic hymn and $N is healed!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You sing a harmonic hymn and $N is healed!", FALSE, ch, 0, victim, TO_CHAR);
     break;
   case SPELL_BARD_HEAL3:
-    modifier = 15;
+    modifier = 45;
     send_to_char(victim, "You are miraculously healed!\n\r");
     act("$n plays a military march and $N is miraculously healed!", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You play a military march and $N is miraculously healed!", FALSE, ch, 0, victim, TO_CHAR);
     break;
-  case SPELL_DIVINE_INTERVENTION:
+  case SPELL_HAND_OF_GOD:
     modifier = 1;
     send_to_char(victim, "The hand of God descends from heaven and bathes you in healing light.\r\n");
     act("The hand of God descends from heaven and bathes $N in healing light.", FALSE, ch, 0, victim, TO_NOTBRIEF);
     act("You call upon the hand of God to touch $N with healing!", FALSE, ch, 0, victim, TO_CHAR);
     break;
+/*   case SPELL_SHEPHERD:
+    modifier = 1;
+    send_to_char(victim, "%s takes your hand and calmly shepherds you back into %s flock.\r\n", GET_NAME(ch), HSHR(ch));
+    act("$n takes $N's hand and calmly shepherds $M back into $s flock.", FALSE, ch, 0, victim, TO_NOTBRIEF);
+    act("You take $N's hand and calmly shepherd $M back into your flock.", FALSE, ch, 0, victim, TO_CHAR);
+    break; */
+
   default:
     modifier = 1;
     send_to_char(victim, "Default healing spell used on you!!\n\r");
@@ -1757,7 +1831,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     if (AFF_FLAGGED(ch, AFF_HARMONY))
     {
       send_to_char(ch, "Your harmonic chant warms %s's heart!\n\r", GET_NAME(victim));
-      modifier += 2;
+      modifier += 5;
     }
     if (GET_SKILL(ch, SKILL_BEDSIDE_MANNER))
     {
@@ -1772,7 +1846,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
         modifier += 2;
       }
     }
-    if (AFF_FLAGGED(victim, AFF_SLOW_DANCE)) // Slow Dance aff
+    if (AFF_FLAGGED(ch, AFF_SLOW_DANCE)) // Slow Dance aff
     {
       modifier += 5;
       send_to_char(ch, "The slow dance makes healing %s easier!\n\r", GET_NAME(victim));
@@ -1782,29 +1856,70 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   if (IS_NPC(ch))
     modifier *= 25;
 
-  if (spellnum == SPELL_BARD_HEAL || spellnum == SPELL_BARD_HEAL2 || spellnum == SPELL_BARD_HEAL3)
+  if (spellnum == SPELL_BARD_HEAL3)
+  {
     if (IS_NPC(victim))
+    {
       modifier *= 25;
-
-  if (spellnum == SPELL_DIVINE_INTERVENTION && !IS_NPC(victim))
-    healing = GET_MAX_HIT(victim) - GET_HIT(victim);
+      healing = (level + skill) * modifier;
+    }
+    else
+      healing = (level + skill) * modifier;
+  }
+  else if (spellnum == SPELL_BARD_HEAL2)
+  {
+    if (IS_NPC(victim))
+    {
+      modifier *= 15;
+      healing = (level + skill) * modifier;
+    }
+    else
+      healing = (GET_MAX_HIT(victim) / 20);
+  }
+  else if (spellnum == SPELL_BARD_HEAL)
+  {
+    if (IS_NPC(victim))
+    {
+      modifier *= 15;
+      healing = (level + skill) * modifier;
+    }
+    else
+      healing = (GET_MAX_HIT(victim) / 30);
+  }
+  else if ((spellnum == SPELL_HAND_OF_GOD) && !IS_NPC(victim))
+    healing = GET_MAX_HIT(victim)/*  - GET_HIT(victim) */;
   else
     healing = (level + skill) * modifier;
-/*  if (!IS_NPC(ch))
-  {
-  game_info("Spell level: %d, Skill was %d!\n\r", level + GET_SKILL(ch, spellnum),skill);
-    game_info("modifier was %d, Healing was %d!\n\r", modifier, healing); 
-  }*/
+
+/*   if (healing + GET_HIT(victim) >= GET_MAX_HIT(victim))
+    healing = GET_MAX_HIT(victim) - GET_HIT(victim); */
+
+  /*  if (!IS_NPC(ch))
+    {
+      send_to_char(ch, "Spell level: %d, Skill was %d!\n\r", level + GET_SKILL(ch, spellnum),skill);
+      send_to_char(ch, "modifier was %d, Healing was %d!\n\r", modifier, healing);
+    } */
   if (IS_AFFECTED(ch, AFF_RITUAL) && !IS_NPC(ch))
   {
-    if (IS_NPC(victim) && (GET_HIT(victim) < GET_MAX_HIT(victim)))
+    if (!IS_NPC(victim) && (GET_HIT(victim) < GET_MAX_HIT(victim)))
     {
-      ritual = healing * 100;
+      if (!IS_BARD(ch))
+        ritual = 1500;
+      else
+        ritual = 1000;
+
       gain_exp(ch, ritual);
-      increase_gold(ch, ritual);
       send_to_char(ch, "You learn a lot from the battle ritual!\n\r");
     }
   }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGIC_DAMPEN))
+    dampen = TRUE;
+  else if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_MAGIC_DAMPEN))
+    dampen = TRUE;
+  
+  if (dampen)
+    healing /= 2;
+
   GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing);
   GET_MOVE(victim) = MIN(GET_MAX_MOVE(victim), GET_MOVE(victim) + healing);
   update_pos(victim);
@@ -1821,6 +1936,7 @@ void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
 
   switch (spellnum)
   {
+  case SPELL_HAND_OF_GOD:
   case SPELL_POWERHEAL:
   case SPELL_MIRACLE:
   case SPELL_HEAL:

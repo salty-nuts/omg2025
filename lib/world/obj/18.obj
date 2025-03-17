@@ -1,3 +1,71 @@
+#1800
+Resistance Schematics Data Chip~
+a Data Chip of Resistance Schematics~
+A small, battered data chip, rumored to hold schematics for weapons crucial to the future human resistance.~
+~
+11 bg 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 10
+E
+Resistance Schematics Data Chip~
+   This data chip, no larger than a fingernail and encased in a battered metal
+shell, is rumored to hold schematics for advanced weaponry technology
+desperately needed by the human resistance in Kyle's war-torn future.  The chip
+itself bears the scars of its journey nicks, scratches, and a faint scorch mark
+hinting at a close call.  Its true value lies within, a repository of knowledge
+that could tip the scales in the fight against the machines.  In the right
+hands, this data chip is a beacon of hope, a blueprint for survival in a world
+teetering on the brink of oblivion.
+~
+A
+18 10
+A
+19 10
+A
+17 -10
+A
+25 100
+#1801
+Prototype Plasma Rifle~
+a Prototype Plasma Rifle~
+John Connor's Prototype Plasma Rifle crackles with raw power.~
+~
+5 abgop 0 0 0 ano 0 0 0 0 0 0 0
+0 20 4 12
+10 0 0 0 0 10
+A
+18 5
+A
+19 5
+#1802
+battered leather jacket~
+a Battered Leather Jacket~
+A worn leather jacket lies here.~
+~
+9 bgmnr 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 10
+E
+battered leather jacket~
+   John Connor's most recognizable possession isn't a high-tech weapon or a
+tactical map.  It's a worn leather jacket, its surface etched with a thousand
+stories.  The once-smooth hide is marred with scratches, burns, and even a few
+crude repairs.  Each mark whispers of narrow escapes, daring raids, and the
+harsh realities of life on the run.  The jacket's black color has faded to a
+dusty grey in some places, while others gleam with the faint sheen of countless
+nights spent huddled around sputtering campfires.  Despite the wear and tear,
+the jacket retains a rugged dignity, a perfect reflection of John himself.
+~
+A
+18 10
+A
+19 10
+A
+34 3
+A
+24 -5
+A
+17 -10
 #1803
 key~
 a password key~
@@ -19,11 +87,117 @@ battle rifle~
 a battle rifle~
 A wicked looking rifle is lying here.~
 ~
-5 mn 0 0 0 ano 0 0 0 0 0 0 0
-0 25 2 12
+5 gmn 0 0 0 ano 0 0 0 0 0 0 0
+0 14 4 12
 10 1000 0 0 0 100
 A
 18 5
 A
 19 5
+#1806
+Resistance Uniform Trousers~
+Uniform Trousers of the Resistance~
+Faded and worn, these uniform trousers of the resistance tell a story of struggle and unwavering resolve.~
+~
+9 bgmn 0 0 0 af 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 10
+E
+Resistance Uniform Trousers~
+   These trousers are a far cry from the crisp uniforms of a bygone era.  Once a
+standard olive drab, they're now a faded tapestry of browns and greys, each
+discoloration a testament to the harsh realities of resistance life.  Patches of
+worn fabric reveal glimpses of a past life, hastily replaced with scavenged
+material.  Pockets sag with the weight of essentials tools, rations, ammunition
+the constant companions of a soldier on the run.  The knees, perpetually scraped
+and reinforced, speak of countless crawls through dusty ruins and desperate
+scrambles for cover.  These Resistance Uniform Trousers are more than just
+clothing they're a badge of honor, a chronicle of battles fought and victories
+clawed from the jaws of defeat.  They are the uniform not of a polished army,
+but of a determined people clinging to hope in a world teetering on the brink.
+~
+A
+18 5
+A
+19 7
+#1807
+Military Surplus Gas Mask~
+a Military Surplus Gas Mask~
+A worn military surplus gas mask, a relic of a bygone era lies here.~
+~
+9 bgi 0 0 0 ar 0 0 0 0 0 0 0
+5 0 0 0
+10 0 0 0 0 10
+E
+Military Surplus Gas Mask~
+   The faint scent of aged rubber and the dull sheen of olive drab paint hint at
+the gas mask's long and storied past.  It's a relic of a bygone era, salvaged
+from forgotten stockpiles and pressed back into service in a desperate fight for
+survival.  Scratches and scuffs mar the surface, each mark a whisper of past
+conflicts and the harsh realities of war.  The thick rubber of the facepiece
+feels cool and slightly clammy against the skin, a constant reminder of the
+barrier it provides between the wearer and a The scratched and cloudy glass
+visor offers a distorted view of the world, a necessary sacrifice for a filtered
+breath of air.  Straps, once pristine, are now frayed and weathered, hinting at
+countless times the mask has been donned and doffed in haste.  Despite its worn
+appearance, the gas mask retains a strange sense of purpose.
+~
+A
+18 5
+A
+19 5
+A
+33 5
+A
+24 -5
+#1808
+Resistance Insignia Necklace~
+a Resistance Insignia Necklace~
+A worn leather cord suspends a weathered metal pendant etched with the Resistance insignia lies here.~
+~
+11 bgi 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 0
+E
+Resistance Insignia Necklace~
+   The Resistance insignia necklace whispers of a long and brutal struggle.  A
+length of worn leather, its surface imbued with the sweat and grime of countless
+battles, serves as the cord.  From it hangs a simple pendant, crafted from a
+piece of scavenged metal.  The once-bright sheen has been dulled by time and the
+elements, etched with a network of scratches and faint scorch marks each a story
+waiting to be told.  Yet, upon its surface, a proud symbol remains the insignia
+of the Resistance.  Though weathered and worn, the emblem retains its sharp
+definition, a defiant spark against the backdrop of hardship.  This necklace is
+more than an ornament it's a badge of honor, a silent testament to the
+sacrifices made and the unwavering resolve that fuels the fight for freedom.
+~
+A
+18 3
+A
+19 5
+#1809
+sharpened rebar shiv~
+a Sharpened Rebar Shiv~
+A length of scavenged rebar, a testament to Kyle Reese's resourcefulness lies here.~
+~
+5 bgmnpqr 0 0 0 an 0 0 0 0 0 0 0
+10 16 4 14
+25 0 0 0 0 0
+E
+sharpened rebar shiv~
+   This weapon is a brutal testament to Kyle Reese's ingenuity and the harsh
+realities of his situation.  A simple metal rod, once intended for reinforcing
+concrete, has been transformed into a weapon through sheer necessity.  Salvaged
+from a construction site or scavenged from debris, the rebar shiv bears the
+marks of its past life stains of dried concrete and the faint ridges left by
+manufacturing rollers.  Now, however, its most prominent feature is the deadly
+point.  Hours of scraping and grinding on scavenged materials have honed the end
+of the rod to a vicious sharpness, a glint of cold steel catching the light.  
+The grip is a desperate attempt at control rags or scavenged electrical tape
+offer a precarious hold, but necessity outweighs comfort.
+~
+A
+19 10
+A
+17 10
 $~

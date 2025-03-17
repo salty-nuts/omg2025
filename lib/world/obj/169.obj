@@ -1,19 +1,23 @@
 #16901
 intricate gold ring~
-an intricate gold ring~
+an Intricate Gold Ring~
 An intricate gold ring is lying here, sinking into the dirt.~
 ~
-13 0 0 0 0 ab 0 0 0 0 0 0 0
-0 0 0 0
-1 400 40 0 0
+9 g 0 0 0 ab 0 0 0 0 0 0 0
+5 0 0 0
+1 400 40 0 0 100
+A
+18 2
+A
+19 1
 #16902
-gibberling shortsword~
-a bluish shortsword~
+gibberling shortsword bluish~
+a Bluish Shortsword~
 A bluish shortsword is lying here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
-0 0 1 0
-1 10 0 0 0
+5 g 0 0 0 ano 0 0 0 0 0 0 0
+0 10 5 3
+1 10 0 0 0 100
 E
 gibberling shortsword~
    You see a crudely constructed shortsword, made exclusively for dismembering
@@ -21,6 +25,10 @@ and disemboweling foes, with little regard to artistic detail.  The metal has a
 dark, blue and purple hue, and the blade itself has many irregularities and
 grooves.    
 ~
+A
+18 3
+A
+19 3
 #16903
 small carcass~
 a small carcass~
@@ -28,7 +36,7 @@ A corpse is decaying here on the ground.~
 ~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-20 200 20 0 0
+20 200 20 0 0 100
 E
 small carcass~
    You look closely and realize this stinking mass of flesh is actually the
@@ -43,24 +51,28 @@ A small twig litters the ground here.~
 ~
 13 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-1 1 0 0 0
+1 1 0 0 0 100
 E
 brittle twig stick branch~
    A small twig litters the ground here. It's just a small, useless, dry twig.
 ~
 #16905
 butcher knife~
-a butcher knife~
+a Butcher Knife~
 A wicked looking butcher knife is lying here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 2 3
-3 90 9 0 0
+5 g 0 0 0 an 0 0 0 0 0 0 0
+5 5 15 3
+3 90 9 0 0 100
 E
 knife~
    It's an extra large, chipped butcher knife that looks like it has chopped
 much more than it's share of flesh and bone.  
 ~
+A
+18 1
+A
+19 6
 #16906
 slab of meat~
 a slab of mystery meat~
@@ -68,7 +80,7 @@ A shapeless mass of meat has been thrown here.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 2 0 0 0
-1 10 0 0 0
+1 10 0 0 0 100
 E
 meat~
    It is the meat of some poor animal ripped into large chunks.  You can't even
@@ -76,18 +88,30 @@ begin to guess what type of meat this is, you only know that it is extremely
 bloody.    
 ~
 #16907
-gibberling shaman's wand~
-a gibberling wand of power~
+gibberling wand power~
+a Gibberling Wand of Power~
 A bejeweled, gnarled, stick is lying here.~
 ~
-3 b 0 0 0 an 0 0 0 0 0 0 0
-12 5 5 -1
-2 10 1 0 0
+5 bg 0 0 0 an 0 0 0 0 0 0 0
+0 20 2 12
+2 10 1 0 0 100
 E
 gibberling shaman's wand~
    It's a long, gnarled staff encrusted with jewels around one end and a large,
 blood red stone rests at the end.    
 ~
+A
+29 2
+A
+30 2
+A
+26 10
+A
+12 1000
+A
+3 1
+A
+24 -2
 #16908
 berries~
 some wild berries~
@@ -95,7 +119,7 @@ Some wild berries are lying on the ground.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 1 0 0 0
-1 1 0 0 0
+1 1 0 0 0 100
 E
 berries ~
    You see a small bunch of fresh wild berries gathered in the mountains.  
@@ -107,7 +131,7 @@ A large wooden keg is here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 35 20 4 0
-25 15 1 0 0
+25 15 1 0 0 100
 E
 keg~
    You observe a large, iron banded, wooden keg of gibberling workmanship,
@@ -115,17 +139,23 @@ which beckons you to taste its contents.
 ~
 #16910
 hide trousers~
-a pair of hide trousers~
+a Pair of Hide Trousers~
 Some hide trousers have been thrown on the ground here.~
 ~
-9 0 0 0 0 af 0 0 0 0 0 0 0
-0 0 0 0
-2 10 1 0 0
+9 g 0 0 0 af 0 0 0 0 0 0 0
+10 0 0 0
+2 10 1 0 0 100
 E
 hide trousers~
    You see a ruggedly constructed pair of comfortable hide pants, apparently
 worn previously in a few battles, judging from the dried blood stains.    
 ~
+A
+18 3
+A
+19 1
+A
+2 1
 #16911
 pine tree~
 a pine tree~
@@ -133,7 +163,7 @@ A tall pine tree is growing here along the trail.~
 ~
 12 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 0 0
+0 0 0 0 0 100
 E
 carvings inscription patch scratch~
    The inscription is a strange series of symbols written in the language of
@@ -157,7 +187,7 @@ An animal carcass is rotting in the dirt.~
 ~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-3 3 0 0 0
+3 3 0 0 0 100
 E
 rotting animal carcass~
    It is the mangled, half-eaten carcass, of some poor, hapless creature, torn
@@ -167,43 +197,55 @@ the bones.
 ~
 #16913
 brass skullcap~
-a brass skullcap~
+a Brass Skullcap~
 A shiny brass skullcap is on the ground here.~
 ~
-9 a 0 0 0 ae 0 0 0 0 0 0 0
-0 0 0 0
-5 100 10 0 0
+9 ag 0 0 0 ae 0 0 0 0 0 0 0
+20 0 0 0
+5 100 10 0 0 100
 E
 brass skullcap~
    You see a shiny brass skullcap with spikes arranged in a cirle around the
 crown, and the royal seal of the gibberling chieftain on the right temple.    
 ~
+A
+18 5
 #16914
 tough leather trousers~
-some tough leather trousers~
+a Pair of Tough Leather Trousers~
 Some tough leather trousers have been tossed here.~
 ~
-9 a 0 0 0 af 0 0 0 0 0 0 0
-4 0 0 0
-2 20 2 0 0
+9 ag 0 0 0 af 0 0 0 0 0 0 0
+20 0 0 0
+2 20 2 0 0 100
 E
 leather tough trousers~
    You see a thick pair of leather pants, made of 4 different kinds of leather
 sewn together with the sinew of a dragon.    
 ~
+A
+18 5
+A
+19 1
 #16915
 gibberling imperial sword~
-a gibberling imperial sword~
+a Gibberling Imperial Sword~
 A great bluish imperial sword lies here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
-6 2 6 3
-12 545 55 0 0
+5 8 8 3
+12 545 55 0 0 100
 E
 sword imperial~
    It is a very large battlesword bearing many magical symbols, and apparently
 forged by gibberling smiths, judging by the rare bluish hue of the alloy.    
 ~
+A
+18 3
+A
+19 3
+A
+17 -5
 #16916
 dead elf~
 a dead elf~
@@ -211,7 +253,7 @@ A dead elf is shackled to the north wall.~
 ~
 13 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 0 0
+0 0 0 0 0 100
 E
 dead elf body ~
    You see the rotting corpse of an unfortunate elf adventurer, still chained to
@@ -224,7 +266,7 @@ A stone shelf has been dug into the wall.~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 0 0
+0 0 0 0 0 100
 E
 stone shelf shelves~
    Crude shelves of a primitive sort have been dug into the walls here, however
@@ -238,7 +280,7 @@ A hand-made bowl or pot is laying in the dirt.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 4 0 0 0
-2 2 0 0 0
+2 2 0 0 0 100
 #16919
 gib potion~
 a gib potion~
@@ -246,20 +288,21 @@ A gibberling potion is lying here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
 12 28 -1 -1
-1 1 0 0 0
+1 1 0 0 0 100
 E
 potion~
    It's a small, painted, clay bottle of gibberling energy tonic, the only
 gibberling medicine known to exist!    
 ~
 #16920
-small fortune~
-a small fortune~
-A small fortune is lying here, sparkling!~
+small trash~
+a small piece of trash~
+A small piece of trash is lying here.~
+Nothing.
 ~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-1000 0 0 0
-1 1 0 0 0
+13 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 1 0 0 0 100
 E
 fortune~
    You see a pile of coins.    
@@ -271,10 +314,32 @@ A large green bottle of whiskey has been left here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 10 10 5 5
-15 50 0 0 0
+15 50 0 0 0 100
 E
 bottle whisky whiskey~
    The bottle is large and green!  The label on the side says, 'XXX'.  Only the
 most hardcore drinkers would even dare drink this!  
 ~
+#16922
+tomahawk terror~
+the Tomahawk of Terror~
+A terrible tomahawk lies here, growling.~
+~
+5 g 0 0 0 ano 0 0 0 0 0 0 0
+5 10 6 4
+0 0 0 0 0 50
+E
+tomahawk terror~
+   A jagged black iron axe bound in sinew, etched with bloody glyphs.  It
+gibbers with an eerie wail, unnerving all who hear its chilling cries.  Strikes
+inflict fear, making foes falter as terror grips their hearts.  Wielded by the
+frenzied Gibberling Chieftain in chaotic, wild fury.  Its cursed edge spreads
+madness, sowing panic with every brutal swing.
+~
+A
+18 5
+A
+19 5
+A
+29 5
 $~

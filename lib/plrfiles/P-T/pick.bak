@@ -1,0 +1,107 @@
+Name: Pick
+Pass: PiauAKViYl5pI
+Titl: 
+Sex : 1
+Clas: 1
+Levl: 100
+Id  : 191
+Brth: 1707927190
+Plyd: 7820786
+Last: 1733787479
+Lmot: 1717044884
+Lnew: 1717044886
+Host: 192.168.1.1
+Hite: 185
+Alin: -779
+Act : h 0 0 0
+Aff : 0 0 0 0
+Pref: aefghnoABCDE abdefghiko 0 0
+Thr1: 0
+Thr2: 0
+Thr3: 0
+Thr4: 0
+Thr5: 0
+RES0: 0
+RES1: 3
+RES2: 0
+RES3: 0
+RES4: 0
+Room: 65535
+Lern: 955
+Trns: 1808
+Trnd: 20
+Hung: -1
+Thir: -1
+Drnk: -1
+Hit : 341708/341708
+Mana: 300559/300559
+Move: 100148/100148
+Str : 25/100
+Int : 25
+Wis : 25
+Dex : 25
+Con : 25
+Luck: 25
+Ac  : 10
+Exp : 10679947715
+Hrol: -10
+Drol: -10
+Cpow: 590
+Dnum: 59
+Dsiz: 59
+Olc : 0
+TEXP: 18773613052236
+Rank: 14
+R_Hp: 100
+R_Ma: 100
+R_Mv: 100
+SHea: 150
+SDam: 100
+SAff: 150
+Skil:
+1 83
+3 100
+14 95
+27 80
+28 94
+31 100
+34 80
+35 86
+36 87
+40 100
+42 80
+43 80
+47 100
+49 80
+55 100
+56 100
+57 100
+60 100
+61 100
+62 80
+67 100
+68 81
+72 100
+77 80
+78 80
+79 100
+87 90
+88 89
+90 96
+93 94
+94 80
+95 71
+100 100
+105 100
+111 100
+113 100
+115 75
+116 81
+117 70
+412 100
+413 100
+436 100
+464 100
+0 0
+Vars: 1
+teleporter_return_room 0 2109

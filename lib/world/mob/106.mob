@@ -7,15 +7,33 @@ An Elcardorian orthodox priest stands here with a stern look on his face.
 with.  Than again, with the aura of calmness oozing out of him.  Maybe taking a
 rest next to him would not be such a big risk.  
 ~
-188426 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+33742858 0 0 0 0 0 0 0 1000 E
+25 13 1 25d250+2500 6d13+13 125d250+62500
+0 19600
 8 8 1
-BareHandAttack: 12
-Str: 3
-Dex: 3
-Int: 3
-Wis: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10603
 executioner~
@@ -26,15 +44,33 @@ The Executioner stands here waiting for his next beheading.
 dark cloth.  The eyes peering out behind the mask look to be slightly crazed and
 definitely blood thirsty.  
 ~
-254010 0 0 0 8312 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33808442 0 0 0 8312 0 0 0 0 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 8 8 1
-BareHandAttack: 6
-Str: 20
-Dex: 20
-Int: 20
-Wis: 20
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10605
 suncas rebel foot soldier~
@@ -46,9 +82,32 @@ of the Elcardian Empire.  No more than a boy this teenager stands before you
 waiting for the overthrow of the Elcardorian Empire.  
 ~
 6220 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+20 5 9 21d210+441 2d2+10 88d441+4410
+0 4900
 8 7 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10606
 elite Suncas rebel soldier~
@@ -60,9 +119,32 @@ fact may actually be the case.  The Suncas rebels have been known to hire help
 when they need it.  
 ~
 10316 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+30 7 9 31d310+961 3d3+15 192d961+9610
+0 4900
 8 8 0
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10607
 suncas rebel commando~
@@ -72,10 +154,33 @@ A rebel commando from the Suncas clan stands here.
    Scars seem to cover this middle-aged man from head to toe.  He appears to be
 missing a few fingers and he walks with a favoring to his left leg.  
 ~
-72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554504 0 0 0 0 0 0 0 0 E
+25 13 5 25d250+2500 6d13+13 125d250+62500
+0 4900
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10608
 rebel leader Sujin Suncas~
@@ -87,10 +192,33 @@ young, but a brilliant fire burns in his eyes that some people would call
 craziness, but he calls eccentricity.  He is the motivation behind all the
 rebels.  
 ~
-254474 0 0 0 0 0 0 0 -350 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33808906 0 0 0 0 0 0 0 -350 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 6 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10609
 elcardorian infantry~
@@ -101,10 +229,33 @@ An Elcardorian infantry man stands here.
 maybe take a few enemies out in the pursuit of that end.  He is heavily muscled
 and adequately trained.  
 ~
-72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554504 0 0 0 0 0 0 0 0 E
+20 10 5 20d200+2000 5d10+10 100d200+40000
+0 4900
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10610
 officer elcardorian military~
@@ -115,10 +266,33 @@ An officer of the Elcardorian military guards his township here.
 years of experience and training.  He has probably led more men into battle than
 you've ever met.  
 ~
-72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554504 0 0 0 0 0 0 0 0 E
+25 13 4 25d250+2500 6d13+13 125d250+62500
+0 10000
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10611
 elcardorian military captain~
@@ -129,10 +303,33 @@ An Elcardorian military captain struts his sword around here.
 the Captain's responsibility that everyone within the city behaves.  More often
 than not this includes crushing any rebel uprisings.  
 ~
-328 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554760 0 0 0 0 0 0 0 0 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10613
 sick dying man~
@@ -143,28 +340,70 @@ A man is slowly dying from loss of blood.
 others from piercing weapons and hot brands.  This poor soul looks to have been
 broken with pain to spill his guts and tell his story.  
 ~
-10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554442 0 0 0 0 0 0 0 0 E
+10 5 5 10d100+1000 2d5+5 50d100+10000
+0 4900
 2 6 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10614
-grandfather sunshine~
-grandfather sunshine~
-Grandfather sunshine is here tending the cash.
+Grandfather Sunshine~
+Grandfather Sunshine~
+Grandfather Sunshine is here tending the cash.
 ~
    His beaming smile seems to brighten everyone's day.  The typical elderly
 grandfather he looks very trusting and kind.  White hair, beard, and mustache
 give him a jovial look.  
 ~
-172046 0 0 0 0 0 0 0 10 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33726478 0 0 0 0 0 0 0 10 E
+30 15 5 30d300+3000 7d15+15 150d300+90000
+0 4900
 8 8 1
-Str: 15
-Dex: 15
-Int: 15
-Wis: 15
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10615
 political prisoner parliaments elcardorian~
@@ -175,10 +414,33 @@ A member of the Elcardorian parliaments stands before you, now as a prisoner.
 was above the law because of his position he held within the government.  Now he
 has been humbled by chains and torture.  
 ~
-10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554442 0 0 0 0 0 0 0 0 E
+20 10 4 20d200+2000 5d10+10 100d200+40000
+0 10000
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10616
 suncas prison guard~
@@ -189,10 +451,33 @@ The Suncas prison guard is here making sure that no one leaves the dungeons.
 bored and lax.  Of course so few of the prisoners stay long enough down here to
 even attempt to escape so a guard is more for looks than need.  
 ~
-260168 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33814600 0 0 0 0 0 0 0 0 E
+20 10 4 20d200+2000 5d10+10 100d200+40000
+0 10000
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10617
 panhandler bum begger~
@@ -203,10 +488,33 @@ A panhandler broke off her ass, begging for your charity is sitting here.
 her soul body.  That will probably come later.  She looks up at you with those
 pitiful puppy-dog eyes trying to find a little sympathy.  
 ~
-10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554440 0 0 0 0 0 0 0 0 E
+10 5 5 10d100+1000 2d5+5 50d100+10000
+0 4900
 6 6 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10632
 brack~
@@ -218,14 +526,33 @@ only word to describe him.  He definitely knows his metal-working though.  He
 holds his tools and works the forge with a love for the craft that only the
 gifted can possess.  
 ~
-10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554442 0 0 0 0 0 0 0 1000 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 8 8 2
-Str: 20
-Dex: 20
-Int: 15
-Wis: 15
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10633
 penny teller~
@@ -237,14 +564,33 @@ counter.  She does not look like the kind of person you would want to trust your
 fortune with.  She immediately puts on a facade when she realizes you are
 staring.  
 ~
-10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554442 0 0 0 0 0 0 0 0 E
+25 13 5 25d250+2500 6d13+13 125d250+62500
+0 4900
 8 8 2
+MobMult: 1
+NumAttacks: 1
 Str: 10
 Dex: 10
-Int: 20
-Wis: 20
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10634
 tring armourer~
@@ -255,14 +601,33 @@ Tring, the armourer pounds away at a stubborn cast.
 realm.  It is just about as famous as its outrageous prices.  This stocky old
 man makes some of the finest in the city, and he prices it that way too.  
 ~
-10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554442 0 0 0 0 0 0 0 1000 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 8 8 1
-Str: 20
-Dex: 20
-Int: 20
-Wis: 20
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 10600
 #10635
@@ -273,10 +638,33 @@ The mayor's wife is here hinting at you to leave.
    They say behind every great man there is a woman, and she is one of those
 women.  She has long black here with green eyes and looks deceivingly frail.  
 ~
-10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33554442 0 0 0 0 0 0 0 0 E
+20 10 5 20d200+2000 5d10+10 100d200+40000
+0 4900
 8 8 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10636
 elcardorian mayor~
@@ -287,46 +675,107 @@ Coughing in bed, the Elcadorian mayor really doesn't want to fight any more.
 and will has been drained from him.  Too bad it will soon be too late for you to
 know what happened to him.  
 ~
-10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554442 0 0 0 0 0 0 0 0 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 5 5 1
-Str: 5
-Dex: 5
-Int: 5
-Wis: 5
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10637
-grandmother sunshine~
-grandmother sunshine~
-Grandmother sunshine is here baking goodies.
+Grandmother Sunshine~
+Grandmother Sunshine~
+Grandmother Sunshine is here baking goodies.
 ~
    Her mere presence brightens the room.  She treats everyone like a long lost
 grandson and immediately makes you feel at home.  Her kindness and sincerity
 puts you to ease immediately.  The cookies she is baking smell delicious.  
 ~
-188430 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33742862 0 0 0 0 0 0 0 1000 E
+30 15 5 30d300+3000 7d15+15 150d300+90000
+0 4900
 8 8 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10638
 grocer elcardorian~
-the elcardorian grocer~
-The grocer of Elcardo smiles at you in hopes of a sale.
+the Elcardorian Grocer~
+The Grocer of Elcardo smiles at you in hopes of a sale.
 ~
    His bussiness continues to do well no matter who is fighting who, or who is
 running what.  The grocer could care less about rebels.  As long as people need
 food and suppies, he's happy.  
 ~
-10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+33554442 0 0 0 0 0 0 0 1000 E
+30 15 4 30d300+3000 7d15+15 150d300+90000
+0 10000
 8 8 1
-Str: 15
-Dex: 25
-Int: 25
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
 Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10639
 lara~
@@ -337,14 +786,33 @@ Lara is here looking you up and down.
 was caught up in some horrible feud and had no choice but to flee.  So she setup
 shop in Elcardo and seems happy and successful with the change.  
 ~
-188430 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+33742862 0 0 0 0 0 0 0 0 E
+30 15 5 30d300+3000 7d15+15 150d300+90000
+0 4900
 8 8 2
-Str: 15
-Dex: 20
-Int: 20
-Wis: 20
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #10640
 Shape Dark Hooded Man~
@@ -357,9 +825,32 @@ eyes.  Odds are this man would like to be left alone.  He is almost certainly a
 rebel which is apperant by the symbol on the head hilt of the dagger.  Who is he
 stalking?  
 ~
-76 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+33554508 0 0 0 0 0 0 0 0 E
+30 15 1 30d300+3000 7d15+15 150d300+90000
+0 19600
 8 8 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

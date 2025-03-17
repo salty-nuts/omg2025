@@ -92,7 +92,7 @@
 #define CCWHT(ch,lvl)  (clr((ch),(lvl))?KWHT:KNUL) 
 
 /* Bright colors */ 
-#define CBRED(ch,lvl)  (clr((ch),(lvl))?BRED:CNUL) 
+#define CBRED(ch,lvl)  (clr((ch),(lvl))?BRED:CNUL)  
 #define CBGRN(ch,lvl)  (clr((ch),(lvl))?BGRN:CNUL) 
 #define CBYEL(ch,lvl)  (clr((ch),(lvl))?BYEL:CNUL) 
 #define CBBLU(ch,lvl)  (clr((ch),(lvl))?BBLU:CNUL) 

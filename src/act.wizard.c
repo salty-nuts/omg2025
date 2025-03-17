@@ -112,9 +112,9 @@ ACMD(do_wizhelp)
       if (complete_cmd_info[i].minimum_level != level)
         continue;
 
-      send_to_char(ch, "%-14s%s", complete_cmd_info[i].command, no++ % 7 == 0 ? "\r\n" : "");
+      send_to_char(ch, "%-14s%s", complete_cmd_info[i].command, no++ % 6 == 0 ? "\r\n" : "");
     }
-    if (no % 7 != 1)
+    if (no % 6 != 1)
       send_to_char(ch, "\r\n");
     if (level != LVL_IMMORT)
       send_to_char(ch, "\r\n");
@@ -806,6 +806,8 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
 static void do_stat_character(struct char_data *ch, struct char_data *k)
 {
   char buf[MAX_STRING_LENGTH];
+  char class[MAX_STRING_LENGTH];
+  char race[MAX_STRING_LENGTH];
   int i, i2, column, found = FALSE;
   struct obj_data *j;
   struct follow_type *fol;
@@ -828,12 +830,38 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "D-Des: %s", k->player.description ? k->player.description : "<None>\r\n");
 
   sprinttype(k->player.chclass, pc_class_types, buf, sizeof(buf));
-  send_to_char(ch, "%s%s, Lev: [%s%2d%s], XP: [%s%7ld%s], Align: [%4d]\r\n",
-               IS_NPC(k) ? "Mobile" : "Class: ", IS_NPC(k) ? "" : buf, CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
-               CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM), GET_ALIGNMENT(k));
+
+  if (IS_NPC(k))
+  {
+    send_to_char(ch, "MOBILE, Level: [%s%2d%s], Mult: [%s%2d%s], XP: [%s%d%sd%s%d%s+%s%d%s, %s%9ld%s], Align: [%s%5d%s]\r\n",
+                 CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), k->mob_specials.mob_mult, CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), MOB_EXP_DICE_NUM(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), MOB_EXP_DICE_SIZE(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), MOB_EXP_DICE_ADD(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_ALIGNMENT(k), CCNRM(ch, C_NRM));
+  }
+  else
+  {
+    send_to_char(ch, "Mobile: Lev: [%s%2d%s], XP: [%s%7ld%s], Align: [%s%4d%s]\r\n",
+                 CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_ALIGNMENT(k), CCNRM(ch, C_NRM));
+  }
 
   if (!IS_NPC(k))
   {
+    sprinttype(k->player.chclass, pc_class_types, class, sizeof(class));
+    sprinttype(k->player.chrace, pc_race_types, race, sizeof(race));
+
+    send_to_char(ch, "Class: %s, Race: %s, Lev: [%s%2d%s], XP: [%s%7ld%s], Align: [%s%4d%s]\r\n",
+                 class,
+                 race,
+                 CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_TOTAL_EXP(k), CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), GET_ALIGNMENT(k), CCNRM(ch, C_NRM));
+
     char buf1[64], buf2[64];
 
     strftime(buf1, sizeof(buf1), "%a %b %d %Y", localtime(&(k->player.time.birth)));
@@ -861,30 +889,41 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
     }
     send_to_char(ch, "\r\n");
   }
-  send_to_char(ch, "Str: [%s%d/%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
+  send_to_char(ch, "Effective Attributes:\r\n");
+  send_to_char(ch, "Str: [%s%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
                    "Dex: [%s%d%s]  Con: [%s%d%s]  Luck: [%s%d%s]\r\n",
-               CCCYN(ch, C_NRM), GET_STR(k), GET_ADD(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_STR(k), CCNRM(ch, C_NRM),
                CCCYN(ch, C_NRM), GET_INT(k), CCNRM(ch, C_NRM),
                CCCYN(ch, C_NRM), GET_WIS(k), CCNRM(ch, C_NRM),
                CCCYN(ch, C_NRM), GET_DEX(k), CCNRM(ch, C_NRM),
                CCCYN(ch, C_NRM), GET_CON(k), CCNRM(ch, C_NRM),
                CCCYN(ch, C_NRM), GET_LUCK(k), CCNRM(ch, C_NRM));
 
+  send_to_char(ch, "Natural Attributes:\r\n");
+  send_to_char(ch, "Str: [%s%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
+                   "Dex: [%s%d%s]  Con: [%s%d%s]  Luck: [%s%d%s]\r\n",
+               CCCYN(ch, C_NRM), GET_REAL_STR(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_REAL_INT(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_REAL_WIS(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_REAL_DEX(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_REAL_CON(k), CCNRM(ch, C_NRM),
+               CCCYN(ch, C_NRM), GET_REAL_LUCK(k), CCNRM(ch, C_NRM));
+
   send_to_char(ch, "Hit p.:[%s%d/%d+%d%s]  Mana p.:[%s%d/%d+%d%s]  Move p.:[%s%d/%d+%d%s]\r\n",
                CCGRN(ch, C_NRM), GET_HIT(k), GET_MAX_HIT(k), hit_gain(k), CCNRM(ch, C_NRM),
                CCGRN(ch, C_NRM), GET_MANA(k), GET_MAX_MANA(k), mana_gain(k), CCNRM(ch, C_NRM),
                CCGRN(ch, C_NRM), GET_MOVE(k), GET_MAX_MOVE(k), move_gain(k), CCNRM(ch, C_NRM));
 
-  send_to_char(ch, "Gold: [%12ld], Bank: [%12ld] (Total: %12ld), ",
-               GET_GOLD(k), GET_BANK_GOLD(k), GET_GOLD(k) + GET_BANK_GOLD(k));
+  /*   send_to_char(ch, "Gold: [%12ld], Bank: [%12ld] (Total: %12ld), ",
+                 GET_GOLD(k), GET_BANK_GOLD(k), GET_GOLD(k) + GET_BANK_GOLD(k)); */
 
   if (!IS_NPC(k))
     send_to_char(ch, "Screen %s[%s%d%sx%s%d%s]%s\r\n",
                  CCCYN(ch, C_NRM), CCYEL(ch, C_NRM), GET_SCREEN_WIDTH(k), CCNRM(ch, C_NRM),
                  CCYEL(ch, C_NRM), GET_PAGE_LENGTH(k), CCCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
-  send_to_char(ch, "AC: [%d%+d/10], Hitroll: [%2d], Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
-               GET_AC(k), dex_app[GET_DEX(k)].defensive, GET_HITROLL(k),
+  send_to_char(ch, "Effective AC: [%d], Hitroll: [%2d], Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
+               effective_armor_class(k), GET_HITROLL(k),
                GET_DAMROLL(k), GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
                GET_SAVE(k, 3), GET_SAVE(k, 4));
 
@@ -896,12 +935,22 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   int t4 = saving_throws(k, GET_SAVE(k, 4), tmp_level) + GET_SAVE(k, 4);
   send_to_char(ch, "Effective Saving Throws: [%d/%d/%d/%d/%d]\n\r", t0, t1, t2, t3, t4);
 
-  send_to_char(ch, "Melee Resistances: [%3d/%3d/%3d/%3d/%3d]\n\r",
+  send_to_char(ch, "Resistances: [%4d/%4d/%4d/%4d/%4d/%4d]\n\r",
                GET_RESISTS(k, RESIST_UNARMED),
                GET_RESISTS(k, RESIST_EXOTIC),
                GET_RESISTS(k, RESIST_BLUNT),
                GET_RESISTS(k, RESIST_PIERCE),
-               GET_RESISTS(k, RESIST_SLASH));
+               GET_RESISTS(k, RESIST_SLASH),
+               GET_RESISTS(k, RESIST_MAGIC));
+  if (IS_NPC(k))
+  {
+    send_to_char(ch, "Attacks: [%dx %s, %dx %s, %dx %s, %dx %s, %dx %s]\r\n",
+                 NPC_ATTACK_NUM(k, 0), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 0)].singular,
+                 NPC_ATTACK_NUM(k, 1), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 1)].singular,
+                 NPC_ATTACK_NUM(k, 2), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 2)].singular,
+                 NPC_ATTACK_NUM(k, 3), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 3)].singular,
+                 NPC_ATTACK_NUM(k, 4), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 4)].singular);
+  }
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
   send_to_char(ch, "Pos: %s, Fighting: %s", buf, FIGHTING(k) ? GET_NAME(FIGHTING(k)) : "Nobody");
@@ -1750,8 +1799,6 @@ ACMD(do_advance)
   else if (oldlevel >= LVL_IMMORT && newlevel >= LVL_IMMORT)
     run_autowiz();
 
-  //  gain_exp_regardless(victim, level_exp(GET_CLASS(victim), newlevel) - GET_EXP(victim));
-
   save_char(victim);
 }
 
@@ -1803,13 +1850,12 @@ ACMD(do_restore)
 
       if (GET_LEVEL(vict) >= LVL_GRGOD)
       {
-        vict->real_abils.str_add = 100;
-        vict->real_abils.intel = 25;
-        vict->real_abils.wis = 25;
-        vict->real_abils.dex = 25;
-        vict->real_abils.str = 25;
-        vict->real_abils.con = 25;
-        vict->real_abils.luck = 25;
+        vict->real_abils.intel = 50;
+        vict->real_abils.wis = 50;
+        vict->real_abils.dex = 50;
+        vict->real_abils.str = 50;
+        vict->real_abils.con = 50;
+        vict->real_abils.luck = 50;
       }
     }
     update_pos(vict);
@@ -2619,8 +2665,8 @@ ACMD(do_wizutil)
       send_to_char(ch, "Rerolled...\r\n");
       roll_real_abils(vict);
       log("(GC) %s has rerolled %s.", GET_NAME(ch), GET_NAME(vict));
-      send_to_char(ch, "New stats: Str %d/%d, Int %d, Wis %d, Dex %d, Con %d, Luck %d\r\n",
-                   GET_STR(vict), GET_ADD(vict), GET_INT(vict), GET_WIS(vict),
+      send_to_char(ch, "New stats: Str %d, Int %d, Wis %d, Dex %d, Con %d, Luck %d\r\n",
+                   GET_STR(vict), GET_INT(vict), GET_WIS(vict),
                    GET_DEX(vict), GET_CON(vict), GET_LUCK(vict));
       break;
     case SCMD_PARDON:
@@ -2690,7 +2736,7 @@ ACMD(do_wizutil)
           affect_remove(vict, vict->affected);
         for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
           AFF_FLAGS(vict)
-          [taeller] = 0;
+        [taeller] = 0;
         send_to_char(vict, "There is a brief flash of light!\r\nYou feel slightly different.\r\n");
         send_to_char(ch, "All spells removed.\r\n");
       }
@@ -3093,11 +3139,11 @@ ACMD(do_show)
     for (i = 1; i < LVL_IMMORT; i++)
     {
       nlen = snprintf(buf + len, sizeof(buf) - len, "%-3d - %-6d %-6d %-6d %-6d %-6d\r\n", i,
-                      level_exp(CLASS_WIZARD, i) - level_exp(CLASS_WIZARD, i - 1),
-                      level_exp(CLASS_PRIEST, i) - level_exp(CLASS_PRIEST, i - 1),
-                      level_exp(CLASS_ROGUE, i) - level_exp(CLASS_ROGUE, i - 1),
-                      level_exp(CLASS_FIGHTER, i) - level_exp(CLASS_FIGHTER, i - 1),
-                      level_exp(CLASS_BARD, i) - level_exp(CLASS_BARD, i - 1));
+                      level_exp(i) - level_exp(i - 1),
+                      level_exp(i) - level_exp(i - 1),
+                      level_exp(i) - level_exp(i - 1),
+                      level_exp(i) - level_exp(i - 1),
+                      level_exp(i) - level_exp(i - 1));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -3232,7 +3278,19 @@ static struct set_struct
     {"spells_damage", LVL_IMPL, PC, NUMBER},
     {"spells_affects", LVL_IMPL, PC, NUMBER},
     {"combat_power", LVL_IMPL, PC, NUMBER},
-
+    {"resist_magic", LVL_IMPL, PC, NUMBER},
+    {"race", LVL_IMPL, PC, MISC},
+    {"rank_regen", LVL_IMPL, PC, BINARY},
+    {"rank_resist", LVL_IMPL, PC, BINARY},
+    {"rank_spells", LVL_IMPL, PC, BINARY},
+    {"rank_fury", LVL_IMPL, PC, BINARY},
+    {"rank_haste", LVL_IMPL, PC, BINARY},
+    {"rank_recall", LVL_IMPL, PC, BINARY},
+    {"rank_reloc", LVL_IMPL, PC, BINARY},
+    {"rank_quickcast", LVL_IMPL, PC, BINARY},
+    {"rank_truesight", LVL_IMPL, PC, BINARY},
+    {"rank_identify", LVL_IMPL, PC, BINARY},
+    {"rank_sanctuary", LVL_IMPL, PC, BINARY},
     {"\n", 0, BOTH, MISC}};
 
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg)
@@ -3320,11 +3378,11 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
   case 5: /* brief */
     SET_OR_REMOVE(PRF_FLAGS(vict), PRF_BRIEF);
     break;
-  case 6: /* cha */
+  case 6: /* luck */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.luck = value;
     affect_total(vict);
     break;
@@ -3342,9 +3400,9 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 9: /* con */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.con = value;
     affect_total(vict);
     break;
@@ -3357,9 +3415,9 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 12: /* dex */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.dex = value;
     affect_total(vict);
     break;
@@ -3429,9 +3487,9 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 21: /* int */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.intel = value;
     affect_total(vict);
     break;
@@ -3626,16 +3684,14 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 48: /* str */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.str = value;
     affect_total(vict);
     break;
   case 49: /* stradd */
-    vict->real_abils.str_add = RANGE(0, 100);
-    if (value > 0)
-      vict->real_abils.str = 25;
+    send_to_char(ch, "str_add is removed\r\n");
     affect_total(vict);
     break;
   case 50: /* thief */
@@ -3672,9 +3728,9 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 55: /* wis */
     if (!IS_NPC(vict))
-      RANGE(3, 25);
+      RANGE(3, 50);
     else
-      RANGE(3, 18);
+      RANGE(3, 25);
     vict->real_abils.wis = value;
     affect_total(vict);
     break;
@@ -3778,6 +3834,152 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     RANGE(0, 1000);
     GET_COMBAT_POWER(vict) = value;
     affect_total(vict);
+    break;
+  case 74:
+    RANGE(-1000, 1000);
+    GET_RESISTS(vict, RESIST_MAGIC) = value;
+    affect_total(vict);
+    break;
+  case 75: /* race */
+    if ((i = parse_race(*val_arg)) == RACE_UNDEFINED)
+    {
+      send_to_char(ch, "That is not a race.\r\n");
+      return (0);
+    }
+    GET_RACE(vict) = i;
+    add_race_abils(vict);
+    break;
+  case 76:
+    if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
+    {
+      send_to_char(ch, "You remove rank_regen flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_REGENS);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_regen flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_REGENS);
+    }
+    break;
+  case 77:
+    if (PLR_FLAGGED(vict, PLR_RANK_RESIST))
+    {
+      send_to_char(ch, "You remove rank_resist flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RESIST);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_resist flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RESIST);
+    }
+    break;
+  case 78:
+    if (PLR_FLAGGED(vict, PLR_RANK_SPELLS))
+    {
+      send_to_char(ch, "You remove rank_spells flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SPELLS);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_spells flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SPELLS);
+    }
+    break;
+  case 79:
+    if (PLR_FLAGGED(vict, PLR_RANK_FURY))
+    {
+      send_to_char(ch, "You remove rank_fury flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_FURY);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_fury flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_FURY);
+    }
+    break;
+  case 80:
+    if (PLR_FLAGGED(vict, PLR_RANK_HASTE))
+    {
+      send_to_char(ch, "You remove rank_haste flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_HASTE);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_haste flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_HASTE);
+    }
+    break;
+  case 81:
+    if (PLR_FLAGGED(vict, PLR_RANK_RECALL))
+    {
+      send_to_char(ch, "You remove rank_recall flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RECALL);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_recall flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RECALL);
+    }
+    break;
+  case 82:
+    if (PLR_FLAGGED(vict, PLR_RANK_RELOC))
+    {
+      send_to_char(ch, "You remove rank_reloc flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RELOC);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_reloc flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_RELOC);
+    }
+    break;
+  case 83:
+    if (PLR_FLAGGED(vict, PLR_RANK_QUICKCAST))
+    {
+      send_to_char(ch, "You remove rank_quickcast flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_QUICKCAST);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_quickcast flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_QUICKCAST);
+    }
+    break;
+  case 84:
+    if (PLR_FLAGGED(vict, PLR_RANK_TRUESIGHT))
+    {
+      send_to_char(ch, "You remove rank_truesight flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_TRUESIGHT);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_truesight flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_TRUESIGHT);
+    }
+    break;
+  case 85:
+    if (PLR_FLAGGED(vict, PLR_RANK_IDENTIFY))
+    {
+      send_to_char(ch, "You remove rank_identify flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_IDENTIFY);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_identify flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_IDENTIFY);
+    }
+    break;
+  case 86:
+    if (PLR_FLAGGED(vict, PLR_RANK_SANC))
+    {
+      send_to_char(ch, "You remove rank_sanctuary flag on %s\r\n", GET_NAME(vict));
+      REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SANC);
+    }
+    else
+    {
+      send_to_char(ch, "You add rank_sanctuary flag on %s\r\n", GET_NAME(vict));
+      SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SANC);
+    }
     break;
   default:
     send_to_char(ch, "Can't set that!\r\n");
@@ -4096,7 +4298,8 @@ static struct zcheck_affs
     {APPLY_RESIST_EXOTIC, 0, 20, "resist exotic"},
     {APPLY_RESIST_BLUNT, 0, 20, "resist blunt"},
     {APPLY_RESIST_PIERCE, 0, 20, "resist pierce"},
-    {APPLY_RESIST_SLASH, 0, 20, "resist slash"}};
+    {APPLY_RESIST_SLASH, 0, 20, "resist slash"},
+    {APPLY_RESIST_MAGIC, 0, 20, "resist magic"}};
 
 /* These are ABS() values. */
 #define MAX_APPLY_HITROLL_TOTAL 5
@@ -4239,7 +4442,7 @@ ACMD(do_zcheck)
       found = 0;
       len = 0;
     } /* mob is in zone */
-  }   /* check mobs */
+  } /* check mobs */
 
   /* Check objects */
   send_to_char(ch, "\r\nChecking Objects for limits...\r\n");
@@ -4381,7 +4584,7 @@ ACMD(do_zcheck)
       len = 0;
       found = 0;
     } /*object is in zone*/
-  }   /*check objects*/
+  } /*check objects*/
 
   /* Check rooms */
   send_to_char(ch, "\r\nChecking Rooms for limits...\r\n");
@@ -4409,7 +4612,7 @@ ACMD(do_zcheck)
                             "- Exit %s cannot connect to %d (zone off limits).\r\n",
                             dirs[j], world[exroom].number);
         } /* for (k.. */
-      }   /* cycle directions */
+      } /* cycle directions */
 
       if (ROOM_FLAGGED(i, ROOM_ATRIUM) || ROOM_FLAGGED(i, ROOM_HOUSE) || ROOM_FLAGGED(i, ROOM_HOUSE_CRASH) || ROOM_FLAGGED(i, ROOM_OLC) || ROOM_FLAGGED(i, ROOM_BFS_MARK))
         len += snprintf(buf + len, sizeof(buf) - len,
@@ -4453,7 +4656,7 @@ ACMD(do_zcheck)
         found = 0;
       }
     } /*is room in this zone?*/
-  }   /*checking rooms*/
+  } /*checking rooms*/
 
   for (i = 0; i < top_of_world; i++)
   {
@@ -4578,8 +4781,8 @@ static void obj_checkload(struct char_data *ch, obj_vnum ovnum)
                        world[lastroom_r].name);
         break;
       } /* switch */
-    }   /*for cmd_no......*/
-  }     /*for zone...*/
+    } /*for cmd_no......*/
+  } /*for zone...*/
 }
 
 static void trg_checkload(struct char_data *ch, trig_vnum tvnum)
@@ -4661,8 +4864,8 @@ static void trg_checkload(struct char_data *ch, trig_vnum tvnum)
         }
         break;
       } /* switch */
-    }   /*for cmd_no......*/
-  }     /*for zone...*/
+    } /*for cmd_no......*/
+  } /*for zone...*/
 
   for (i = 0; i < top_of_mobt; i++)
   {

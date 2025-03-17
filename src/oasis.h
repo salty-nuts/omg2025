@@ -255,6 +255,7 @@ extern const char *nrm, *grn, *cyn, *yel;
 #define MEDIT_AFF_FLAGS             6
 #define MEDIT_CONFIRM_SAVESTRING    7
 #define MEDIT_STATS_MENU            8
+#define MEDIT_ATTACK_MENU           9
 
 /* Numerical responses. */
 #define MEDIT_NUMERICAL_RESPONSE	10
@@ -271,7 +272,8 @@ extern const char *nrm, *grn, *cyn, *yel;
 #define MEDIT_GOLD			21
 #define MEDIT_POS			22
 #define MEDIT_DEFAULT_POS		23
-#define MEDIT_ATTACK			24
+//#define MEDIT_ATTACK			24
+#define MEDIT_UNUSED1 24
 #define MEDIT_LEVEL			25
 #define MEDIT_ALIGNMENT			26
 #define MEDIT_DELETE                    27
@@ -287,13 +289,62 @@ extern const char *nrm, *grn, *cyn, *yel;
 #define MEDIT_PETRI                     37
 #define MEDIT_BREATH                    38
 #define MEDIT_SPELL                     39
-#define MEDIT_ATTACK_NUM			40
+//#define MEDIT_ATTACK_NUM			40
+#define MEDIT_UNUSED2 40
 #define MEDIT_RESIST_0 41
 #define MEDIT_RESIST_1 42
 #define MEDIT_RESIST_2 43
 #define MEDIT_RESIST_3 44
 #define MEDIT_RESIST_4 45
 #define MEDIT_MOB_MULT 46
+#define MEDIT_EXP_DICE_NUM 47
+#define MEDIT_EXP_DICE_SIZE 48
+#define MEDIT_EXP_DICE_ADD 49
+#define MEDIT_RESIST_5 50
+
+/* Attack Type */
+#define MEDIT_ATTACK1_TYPE 51
+#define MEDIT_ATTACK2_TYPE 52
+#define MEDIT_ATTACK3_TYPE 53
+#define MEDIT_ATTACK4_TYPE 54
+#define MEDIT_ATTACK5_TYPE 55
+/* Number of Attack */
+#define MEDIT_ATTACK1_NUM 56
+#define MEDIT_ATTACK2_NUM 57
+#define MEDIT_ATTACK3_NUM 58
+#define MEDIT_ATTACK4_NUM 59
+#define MEDIT_ATTACK5_NUM 60
+/* Xdy+z of Attack */
+#define MEDIT_ATTACK1_X 61
+#define MEDIT_ATTACK2_X 62
+#define MEDIT_ATTACK3_X 63
+#define MEDIT_ATTACK4_X 64
+#define MEDIT_ATTACK5_X 65
+/* xdY+z of Attack */
+#define MEDIT_ATTACK1_Y 66
+#define MEDIT_ATTACK2_Y 67
+#define MEDIT_ATTACK3_Y 68
+#define MEDIT_ATTACK4_Y 69
+#define MEDIT_ATTACK5_Y 70
+/* xdy+Z of Attack */
+#define MEDIT_ATTACK1_Z 71
+#define MEDIT_ATTACK2_Z 72
+#define MEDIT_ATTACK3_Z 73
+#define MEDIT_ATTACK4_Z 74
+#define MEDIT_ATTACK5_Z 75
+
+/* Target of Attack */
+#define MEDIT_ATTACK1_TG 76
+#define MEDIT_ATTACK2_TG 77
+#define MEDIT_ATTACK3_TG 78
+#define MEDIT_ATTACK4_TG 79
+#define MEDIT_ATTACK5_TG 80
+
+struct npc_attack_tg {
+   const char *tg;
+};
+
+
 
 /* Submodes of SEDIT connectedness. */
 #define SEDIT_MAIN_MENU              	0

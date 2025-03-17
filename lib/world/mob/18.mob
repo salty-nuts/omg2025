@@ -1,219 +1,49 @@
 #1800
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
+fireteam whisky soldier~
+a Soldier of Fireteam Whisky~
+The soldier of Fireteam Whisky you see before you is a testament to both resilience and unwavering dedication.
 ~
-It looks unfinished.
+   Their face, etched with the lines of hardship and determination, is partially
+obscured by a combat mask that mutes their expression but leaves eyes that gleam
+with a steely resolve.  Their head is shaved close, practicality overriding
+vanity in this brutal war.  Every detail about this soldier speaks of their
+elite status within the resistance.  Their movements are practiced and
+efficient, honed through countless hours of grueling training and real-world
+experience.  A worn leather band holding a dog tag with the Fireteam Whisky
+symbol peeks out from beneath their flak jacket a mark of unit pride and a
+reminder of the comrades they fight alongside.  They are a living shield, a
+bulwark against the machines, and a symbol of hope for a future yet to be won.
 ~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
+275775562 0 0 0 -2063597568 0 0 0 -1000 E
+105 110 5 1512d1512+57750 55d27+110 2420d12100+121000
+0 4562880
 8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+MobMult: 5
+BareHandAttack: 12
+NumAttacks: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -10
+SavingRod: -10
+SavingPetri: -10
+SavingBreath: -10
+SavingSpell: -10
+Att_0: 12
+Num_0: 4
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-#1801
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1802
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1803
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1804
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1805
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1806
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1807
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1808
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 19 9 3d2+1234 1d2+1
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 99
-SavingRod: 99
-SavingPetri: 99
-SavingBreath: 99
-SavingSpell: 99
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
+T 1801
 #1809
 john connor resistance~
 John Connor~
@@ -222,27 +52,38 @@ John Connor is giving orders here.
    The leader of the Resistance Force he is a hardened veteran with the scars
 to prove it.    
 ~
-237834 0 0 0 33579344 0 0 0 1000 E
-105 -90 -53 1575d1050+2268525 20d20+110
-2462250 5703600
+293845274 0 0 0 125845840 512 0 0 1000 E
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 5
-BareHandAttack: 13
-NumAttacks: 7
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+MobMult: 50
+BareHandAttack: 12
+NumAttacks: 8
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 12
+Num_0: 8
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
+T 1800
 #1810
-series terminator~
+series 800 temrinator~
 a series 800 terminator~
 A terminator is looking for a human to kill.
 ~
@@ -250,153 +91,178 @@ A terminator is looking for a human to kill.
 eyes scan the area for anything living.    
 ~
 72 0 0 0 0 0 0 0 -1000 E
-105 -88 -53 945d630+1361115 16d16+108
-1477350 3422160
+105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+0 342216
 8 8 0
-MobMult: 3
+MobMult: 1
 BareHandAttack: 12
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -6
+SavingRod: -6
+SavingPetri: -6
+SavingBreath: -6
+SavingSpell: -6
+Att_0: 12
+Num_0: 3
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1811
 flying hunter killer aerial terminator~
-a aerial hunter killer~
+an Aerial Hunter Killer~
 A flying hunter killer zooms past you, it's turbines whining.
 ~
    This flying metal machine has a mind of it's own and was made for the sole
 purpose of hunting down humans and killing them.    
 ~
-72 0 0 0 25165824 0 0 0 -1000 E
-105 -90 -53 1575d1050+2268525 20d20+110
-2462250 5703600
+269484104 0 0 0 25165824 0 0 0 -1000 E
+105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+0 1140720
 8 8 0
-MobMult: 5
+MobMult: 25
 BareHandAttack: 12
 NumAttacks: 10
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 12
+Num_0: 10
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1812
 hunter killer tank terminator~
-a hunter killer tank~
+a Hunter Killer Tank~
 A huge metal tank rolls past, bones crunching under it's weight.
 ~
    Yet another machine made by machines to purge the world of humans.    
 ~
-72 0 0 0 33579264 0 0 0 -1000 E
-105 -89 -53 1260d840+1814820 18d18+109
-1969800 4562880
+536870984 0 0 0 33579264 0 0 0 -1000 E
+105 57 -3 2645d2645+1520875 11d11+57 2645d13225+132250
+0 11407200
 8 8 0
-MobMult: 4
+MobMult: 10
 BareHandAttack: 5
 NumAttacks: 12
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -15
+SavingRod: -15
+SavingPetri: -15
+SavingBreath: -15
+SavingSpell: -15
+Att_0: 12
+Num_0: 5
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1813
 centurion terminator~
-a centurion~
+a Centurion~
 A centurion runs past.
 ~
    This four legged gun pod is fast and deadly accurate.    
 ~
-2136 0 0 0 16777472 0 0 0 -1000 E
-105 -90 -53 1575d1050+2268525 20d20+110
-2462250 5703600
+269490264 0 0 0 16777592 512 0 0 -1000 E
+105 110 5 1512d1512+57750 55d27+110 2420d12100+121000
+0 570360
 8 8 0
 MobMult: 5
 BareHandAttack: 12
 NumAttacks: 10
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -10
+SavingRod: -10
+SavingPetri: -10
+SavingBreath: -10
+SavingSpell: -10
+Att_0: 12
+Num_0: 10
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1814
 silverfish terminator~
-a silverfish~
+a Silverfish~
 A silverfish is trying to sneak up on you.
 ~
    This small centipede like robot finds it's way into the resistance force
 hideouts and explodes, sending razor sharp shrapnel in all directions.    
 ~
 72 0 0 0 524288 0 0 0 -1000 E
-90 -72 -44 540d360+777780 13d13+92
-844200 1955520
-8 8 0
-MobMult: 2
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 8
-SavingRod: 8
-SavingPetri: 8
-SavingBreath: 8
-SavingSpell: 8
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
-E
-#1815
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-105 -86 -53 315d210+129570 11d11+106
-246225 570360
+90 22 8 91d910+8281 11d11+45 1656d8281+82810
+0 195552
 8 8 0
 MobMult: 1
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 9
+SavingRod: 9
+SavingPetri: 9
+SavingBreath: 9
+SavingSpell: 9
+Att_0: 12
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1816
 t1000 terminator~
@@ -406,49 +272,69 @@ A T1000 is shapeshifting before you.
    A poly-alloy or liquid medal, this is the latest and greatest invention of
 the robots.    
 ~
-237578 0 0 0 93388872 0 0 0 -1000 E
-105 -95 -54 3150d2100+4537050 30d30+115
-4924500 11407200
+279158798 0 0 0 92274760 0 0 0 -1000 E
+105 140 -20 2450d2450+514500 70d35+140 3920d19600+196000
+0 22814400
 8 8 0
-MobMult: 10
+MobMult: 35
 BareHandAttack: 10
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 9
-RES_1: 9
-RES_2: 9
-RES_3: 9
-RES_4: 9
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -40
+SavingRod: -40
+SavingPetri: -40
+SavingBreath: -40
+SavingSpell: -40
+Att_0: 0
+Num_0: 0
+Att_1: 10
+Num_1: 5
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1817
 guerilla soldier resistance~
-a guerilla soldier~
+a Guerilla Soldier~
 A soldier of the resistance force is looking for a terminator to kill.
 ~
    Born in battle, it's all this soldier has ever known.    
 ~
 72 0 0 0 0 0 0 0 1000 E
-105 -87 -53 630d420+907410 14d14+107
-984900 2281440
+105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+0 228144
 8 8 0
-MobMult: 2
+MobMult: 1
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -6
+SavingRod: -6
+SavingPetri: -6
+SavingBreath: -6
+SavingSpell: -6
+Att_0: 12
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1818
 autonomous terminator~
@@ -459,27 +345,37 @@ An autonomous terminator is guarding skynet.
 laboratories.    
 ~
 10 0 0 0 33554688 0 0 0 -1000 E
-105 -88 -53 945d630+1361115 16d16+108
-1477350 3422160
+105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+0 342216
 8 8 0
-MobMult: 3
+MobMult: 1
 BareHandAttack: 12
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -6
+SavingRod: -6
+SavingPetri: -6
+SavingBreath: -6
+SavingSpell: -6
+Att_0: 12
+Num_0: 5
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1819
 guerilla child~
-a guerilla child~
+a Guerilla Child~
 A child is learning helping the soldiers with their wounds.
 ~
    Even the children take part in this war with the machines.  They care for
@@ -487,80 +383,105 @@ the wounded, run messages, help with the equipment.  No one is free until the
 machines are destroyed.    
 ~
 14 0 0 0 0 0 0 0 1000 E
-90 -72 -44 540d360+777780 13d13+92
-844200 1955520
+90 22 8 91d910+8281 11d11+45 1656d8281+82810
+0 195552
 8 8 0
-MobMult: 2
+MobMult: 1
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 8
-SavingRod: 8
-SavingPetri: 8
-SavingBreath: 8
-SavingSpell: 8
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 9
+SavingRod: 9
+SavingPetri: 9
+SavingBreath: 9
+SavingSpell: 9
+Att_0: 2
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1820
 guerilla officer resistance~
-a guerilla officer~
+a Guerilla Officer~
 An officer of the resistance force is leading his soldiers into battle.
 ~
    His eyes tell you what he dares not say to his troops, this battle is
 hopless, lives are waster killing machines that can just be rebuilt.    
 ~
 72 0 0 0 8388864 0 0 0 1000 E
-105 -87 -53 630d420+907410 14d14+107
-984900 2281440
+105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+0 228144
 8 8 0
-MobMult: 2
+MobMult: 1
 BareHandAttack: 12
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -6
+SavingRod: -6
+SavingPetri: -6
+SavingBreath: -6
+SavingSpell: -6
+Att_0: 12
+Num_0: 5
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1821
 german shepherd resistance~
-a german shepherd~
+a German Shepherd~
 A german shepherd sniffs your hand.
 ~
    The resistance uses this dog to detect terminators.    
 ~
 42 0 0 0 -2063597448 0 0 0 1000 E
-105 -87 -53 630d420+907410 14d14+107
-984900 2281440
+105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+0 228144
 8 8 0
-MobMult: 2
+MobMult: 1
 BareHandAttack: 4
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -6
+SavingRod: -6
+SavingPetri: -6
+SavingBreath: -6
+SavingSpell: -6
+Att_0: 4
+Num_0: 2
+Att_1: 8
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #1822
 kyle reese resistance~
@@ -569,61 +490,33 @@ Kyle Reese is hiding from the terminators.
 ~
    If only he knew what the future held for him.    
 ~
-2376 0 0 0 33579088 0 0 0 1000 E
-105 -90 -53 1575d1050+2268525 20d20+110
-2462250 5703600
+294652232 0 0 0 167772496 512 0 0 1000 E
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 5
-BareHandAttack: 13
-NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
-E
-#1823
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 18 9 3d2+1234 2d3+2
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
-E
-#1824
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-0 18 9 3d2+1234 2d3+2
-2345 5432
-8 8 0
-MobMult: 1
-NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
+MobMult: 50
+BareHandAttack: 12
+NumAttacks: 8
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 12
+Num_0: 8
+Att_1: 13
+Num_1: 4
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

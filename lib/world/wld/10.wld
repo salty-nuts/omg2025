@@ -17,11 +17,11 @@ D2
 D4
 ~
 ~
-0 0 1099
+0 0 1098
 S
 T 1008
 #1001
-Something For Everyone~
+The Arcade of Adventure~
 You have found something for everyone!  Here you have many
 different places to be, and many interesting times for which to
 be.  Whatever may be.  So be it.  But only if you choose.
@@ -54,180 +54,49 @@ D0
 ~
 ~
 0 0 1000
-D5
-~
-~
-0 0 1020
 S
 #1003
-The Pathway of Novices~
+Alcove of the Low Level~
 Novices, follow this path and you will find the knowledge you seek.
 ~
 10 20 0 0 0 0
-D0
-~
-~
-0 0 401
 D1
 ~
 ~
 0 0 1001
-D2
-~
-~
-0 0 3600
-D3
-~
-~
-0 0 500
 S
+T 1010
 #1004
-The Avenue of Adventurers~
+Alcove of the Mid Level~
 Adventurers, along this avenue you may find what feeds the burning
 desire in your soul.  You may also meet your maker.
 ~
 10 20 0 0 0 0
-D0
-~
-~
-0 0 2200
-D1
-~
-~
-0 0 1008
-D2
-~
-~
-0 0 16999
 D3
 ~
 ~
 0 0 1001
-D5
-~
-~
-0 0 4600
 S
+T 1011
 #1005
-The Parkway of Power~
+Alcove of the High Level~
 Is it power you seek, adventurer?  Absolute power corrupts, absolutely.
 You shall find your corruption on this parkway, if you manage to survive.
 Just know, adventurer, that you have been warned to META and TRAIN prior to
 seeking out the Parkway of Power.
 ~
 10 20 0 0 0 0
-D1
-~
-~
-0 0 1006
 D2
 ~
 ~
 0 0 1001
-D3
-~
-~
-0 0 1007
 S
-#1006
-The Parkway of Power~
-Is it power you seek, adventurer?  Absolute power corrupts, absolutely.
-You shall find your corruption on this parkway, if you manage to survive.
-Just know, adventurer, that you have been warned to META and TRAIN prior to
-seeking out the Parkway of Power.
-~
-10 20 0 0 0 0
-D0
-~
-~
-0 0 2100
-D1
-~
-~
-0 0 6500
-D2
-~
-~
-0 0 6200
-D3
-~
-~
-0 0 1005
-S
-#1007
-The Parkway of Power~
-Is it power you seek, adventurer?  Absolute power corrupts, absolutely.
-You shall find your corruption on this parkway, if you manage to survive.
-Just know, adventurer, that you have been warned to META and TRAIN prior to
-seeking out the Parkway of Power.
-~
-10 20 0 0 0 0
-D0
-~
-~
-0 0 1800
-D1
-~
-~
-0 0 1005
-S
-#1008
-The Avenue of Adventurers~
-Adventurers, along this avenue you may find what feeds the burning
-desire in your soul.  You may also meet your maker.
-~
-10 20 0 0 0 0
-D3
-~
-~
-0 0 1004
-S
-#1020
-Outside the Ick~
-You are in an unfinished room.
-~
-10 8192 0 0 0 0
-D4
-~
-~
-0 0 1002
-D5
-~
-~
-0 0 1021
-S
-#1021
-The Ick House~
-You are in an unfinished room.
-~
-10 2560 0 0 0 0
-D4
-~
-~
-0 0 1020
-S
+T 1012
 #1098
 Training Room~
 This room is for learning stuff.
 ~
 10 0 0 0 0 1
-D4
-~
-~
-0 0 1099
-D5
-~
-~
-0 0 1000
-S
-#1099
-The Morgue~
-   A cold dread hangs heavy in the air of The Morgue, a stark contrast to the
-vibrant life that once pulsed through its halls.  Here, the weight of mortality
-settles upon you like a shroud.  The very air feels thick with the lingering
-essence of those who have passed.
-~
-10 4194320 0 0 0 0
 D5
 ~
 ~

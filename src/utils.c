@@ -45,6 +45,24 @@ int rand_number(int from, int to)
    * identity) if the rand() implementation is non-broken. */
   return ((circle_random() % (to - from + 1)) + from);
 }
+int rand_long(long from, long to)
+{
+  /* error checking in case people call this incorrectly */
+  if (from > to) {
+    long tmp = from;
+    from = to;
+    to = tmp;
+    log("SYSERR: rand_number() should be called with lowest, then highest. (%ld, %ld), not (%ld, %ld).", from, to, to, from);
+  }
+
+  /* This should always be of the form: ((float)(to - from + 1) * rand() /
+   * (float)(RAND_MAX + from) + from); If you are using rand() due to historical
+   * non-randomness of the lower bits in older implementations.  We always use
+   * circle_random() though, which shouldn't have that problem. Mean and
+   * standard deviation of both are identical (within the realm of statistical
+   * identity) if the rand() implementation is non-broken. */
+  return ((circle_random() % (to - from + 1)) + from);
+}
 
 /** Simulates a single dice roll from one to many of a certain sized die.
  * @param num The number of dice to roll.
@@ -62,6 +80,19 @@ int dice(int num, int size)
 
   return (sum);
 }
+int ldice(long num, long size)
+{
+  long sum = 0;
+
+  if (size <= 0 || num <= 0)
+    return (0);
+
+  while (num-- > 0)
+    sum += rand_long(1, size);
+
+  return (sum);
+}
+
 
 /** Return the smaller number. Original note: Be wary of sign issues with this.
  * @param a The first number.
@@ -541,7 +572,7 @@ void stop_follower(struct char_data *ch)
 
   /* Makes sure this function is not called when it shouldn't be called. */
   if (ch->master == NULL) {
-    core_dump();
+  //  core_dump(); Salty, 30 JAN 2025
     return;
   }
 
@@ -619,8 +650,9 @@ void add_follower(struct char_data *ch, struct char_data *leader)
 {
   struct follow_type *k;
 
-  if (ch->master) {
-    core_dump();
+  if (ch->master) 
+  {
+//    core_dump(); Salty, 30 JAN 2025
     return;
   }
 

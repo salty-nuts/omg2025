@@ -1,10 +1,10 @@
 #2200
 scimitar sword saber~
-a curved scimitar~
+a Curved Scimitar~
 An old rusted sword that barely looks usable is lying here.~
 ~
-5 mn 0 0 0 an 0 0 0 0 0 0 0
-6 12 5 3
+5 gmn 0 0 0 an 0 0 0 0 0 0 0
+0 6 12 3
 4 300 30 20 0 50
 E
 scimitar sword~
@@ -12,14 +12,12 @@ scimitar sword~
 rusty.  The blade is miraculously sharp for its condition
 ~
 A
-18 2
+18 -2
 A
-19 2
-A
-1 2
+19 5
 #2201
 black chainmail~
-the black chainmail~
+the Black Chainmail~
 A dark chainmail shirt covered in grime was left here.~
 ~
 9 g 0 0 0 ad 0 0 0 0 0 0 0
@@ -41,7 +39,7 @@ A
 5 1
 #2202
 ferret pelt~
-a ferret pelt~
+a Ferret Pelt~
 A ferret skin is lying here.~
 ~
 9 p 0 0 0 ac 0 0 0 0 0 0 0
@@ -81,7 +79,7 @@ A
 4 2
 #2204
 gloves ferret~
-a pair of ferret skin gloves~
+a Pair of Ferret Skin Gloves~
 A pair of gloves made of fine fur lay here.~
 ~
 9 gjp 0 0 0 ah 0 0 0 0 0 0 0
@@ -103,7 +101,7 @@ A
 19 2
 #2205
 gloves~
-the animators gloves~
+the Animators Gloves~
 A pair of black velvet gloves are lying here.~
 ~
 9 op 0 0 0 ah 0 0 0 0 0 0 0
@@ -123,12 +121,12 @@ A
 A
 26 50
 A
-30 10
+30 5
 A
 12 1000
 #2206
 stiletto~
-a stiletto~
+a Stiletto~
 A finely crafted stiletto is lying on the ground.~
 ~
 5 an 0 0 0 ano 0 0 0 0 0 0 0
@@ -150,7 +148,7 @@ A
 19 2
 #2207
 corset~
-a queens corset~
+a Queen's Corset~
 A smelly and stained corset was discarded here.~
 ~
 9 jp 0 0 0 ad 0 0 0 0 0 0 0
@@ -169,20 +167,20 @@ A
 A
 18 2
 A
-28 10
+28 5
 A
-29 10
+29 5
 A
-30 10
+30 5
 A
 26 50
 #2208
 zombie sword~
-a zombie sword~
+a Zombie Sword~
 An old sword was left here.~
 ~
-5 n 0 0 0 an 0 0 0 0 0 0 0
-3 8 8 14
+5 gn 0 0 0 ano 0 0 0 0 0 0 0
+10 8 8 3
 4 300 30 12 0 50
 E
 sword~
@@ -190,19 +188,19 @@ sword~
 as a symbol of honor or authority.    
 ~
 A
-18 1
+18 2
 A
-19 1
+19 2
 A
 1 2
 A
 5 2
 #2209
 zombie boots~
-the zombie boots~
+the Zombie Boots~
 A pair of old leather boots lie here.~
 ~
-9 j 0 0 0 ag 0 0 0 0 0 0 0
+9 g 0 0 0 ag 0 0 0 0 0 0 0
 10 0 0 0
 4 240 30 4 0 50
 E
@@ -211,19 +209,15 @@ leather boots~
 come loose and the left boots heel flops about annoyingly.    
 ~
 A
-18 2
+18 1
 A
-19 1
-A
-1 1
-A
-5 1
+19 4
 #2210
 zombie helm~
-a zombie helm~
+a Zombie Helm~
 An old dented helm is lying here, with a head still in it.~
 ~
-9 j 0 0 0 ae 0 0 0 0 0 0 0
+9 g 0 0 0 ae 0 0 0 0 0 0 0
 10 0 0 0
 2 40 4 3 0 50
 E
@@ -232,16 +226,12 @@ helm~
 Chunks of scalp and hair cover the chin strap that appears to be broken.    
 ~
 A
-1 2
-A
-5 2
-A
-18 2
+18 5
 A
 19 1
 #2211
 grey robe~
-a grey robe~
+a Grey Robe~
 A grey robe with two lightning bolts crossed on the chest is hanging here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
@@ -260,16 +250,16 @@ A
 A
 24 -5
 A
-29 10
+29 5
 A
 12 1000
 #2212
 masters sword~
-a masters sword~
+a Master's sword~
 C~
 ~
 5 kmn 0 0 0 an 0 0 0 0 0 0 0
-4 12 5 5
+4 10 6 5
 10 900 300 30 0 50
 E
 masters sword~
@@ -283,7 +273,7 @@ A
 19 2
 #2213
 brass knuckles~
-the brass knuckles~
+the Brass Knuckles~
 A pair of brass knuckles are lying here.~
 ~
 9 gj 0 0 0 ah 0 0 0 0 0 0 0
@@ -328,7 +318,7 @@ they look human.
 ~
 #2216
 emerald ring~
-an emerald ring~
+an Emerald Ring~
 A beatiful ring with a large emerald set in it's face.~
 ~
 12 g 0 0 0 ab 0 0 0 0 0 0 0
@@ -346,7 +336,7 @@ A
 19 1
 #2217
 flickering candle~
-a flickering candle~
+a Flickering Candle~
 A candle lies here~
 ~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
@@ -362,7 +352,7 @@ A
 18 3
 #2218
 leg plates steel~
-some steel leg plates~
+a Pair of Steel Leg Plates~
 Some steel leg plates are in need of some legs to protect.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
@@ -379,10 +369,10 @@ A
 19 1
 #2219
 steel arm plates~
-some steel arm plates~
+a Pair of Steel Arm Plates~
 Some steel arm plates have been abandoned.~
 ~
-9 0 0 0 0 ai 0 0 0 0 0 0 0
+9 g 0 0 0 ai 0 0 0 0 0 0 0
 15 0 0 0
 5 375 37 20 0 50
 E
@@ -396,7 +386,7 @@ A
 19 1
 #2220
 shield blackened~
-a blackened shield~
+a Blackened Shield~
 A blackened shield is propped up here, waiting to be carried into battle.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
@@ -417,7 +407,7 @@ A
 5 2
 #2221
 thick braided twine~
-some thick braided twine~
+Some Thick Braided Twine~
 Some twine that has been braided into a belt.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
@@ -436,7 +426,7 @@ A
 18 3
 #2222
 leather wristguard~
-a leather wristguard~
+a Leather Wristguard~
 A leather wristguard lies in the dirt.~
 ~
 9 0 0 0 0 am 0 0 0 0 0 0 0

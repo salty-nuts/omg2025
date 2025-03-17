@@ -17,10 +17,12 @@
 void do_start(struct char_data *ch);
 bitvector_t find_class_bitvector(const char *arg);
 int invalid_class(struct char_data *ch, struct obj_data *obj);
-int level_exp(int chclass, int level);
+int level_exp(int level);
 int parse_class(char arg);
+int parse_race(char arg);
 int parse_reroll(char arg);
 void roll_real_abils(struct char_data *ch);
+void add_race_abils(struct char_data *ch);
 int saving_throws(struct char_data *ch,  int type, int level);
 int thaco(int class_num, int level);
 const char *title_female(int chclass, int level);
@@ -31,8 +33,10 @@ const char *title_male(int chclass, int level);
 
 extern const char *class_abbrevs[];
 extern const char *pc_class_types[];
+extern const char *pc_race_types[];
 extern const char *class_menu;
 extern const char *reroll_menu;
+extern const char *race_menu;
 extern int prac_params[][NUM_CLASSES];
 extern struct guild_info_type guild_info[];
 

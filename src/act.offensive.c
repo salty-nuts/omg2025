@@ -299,30 +299,39 @@ ACMD(do_flee)
             return;
         }
       }
-      if (do_simple_move(ch, attempt, TRUE))
+      if (!IS_NPC(ch))
       {
-        send_to_char(ch, "You flee head over heels.\r\n");
-        if (was_fighting && !IS_NPC(ch))
+        if (FIGHTING(ch) && MOB_FLAGGED(FIGHTING(ch), MOB_BLOCK))
         {
-          loss = GET_MAX_HIT(was_fighting) - GET_HIT(was_fighting);
-          loss *= GET_LEVEL(was_fighting);
-          gain_exp(ch, -loss);
+          act("$N tried to flee, but $n blocked $S way!", false, FIGHTING(ch), 0, ch, TO_NOTVICT);
+          act("You tried to flee, but $N blocked your way!", false, ch, 0, FIGHTING(ch), TO_CHAR);
+          act("$N tried to flee, and you blocked $S way!", false, FIGHTING(ch), 0, ch, TO_CHAR);
+          return;          
         }
-        if (FIGHTING(ch))
-          stop_fighting(ch);
-        if (was_fighting && ch == FIGHTING(was_fighting))
-          stop_fighting(was_fighting);
-      }
-      else
-      {
-        act("$n tries to flee, but can't!", TRUE, ch, 0, 0, TO_ROOM);
+        if (do_simple_move(ch, attempt, TRUE))
+        {
+          send_to_char(ch, "You flee head over heels.\r\n");
+          if (was_fighting && !IS_NPC(ch))
+          {
+            loss = GET_MAX_HIT(was_fighting) - GET_HIT(was_fighting);
+            loss *= GET_LEVEL(was_fighting);
+            gain_exp(ch, -loss);
+          }
+          if (FIGHTING(ch))
+            stop_fighting(ch);
+          if (was_fighting && ch == FIGHTING(was_fighting))
+            stop_fighting(was_fighting);
+        }
+        else
+        {
+          act("$n tries to flee, but can't!", TRUE, ch, 0, 0, TO_ROOM);
+        }
       }
       return;
     }
   }
   send_to_char(ch, "PANIC!  You couldn't escape!\r\n");
 }
-
 
 /*
   Recoded to fix bad list management

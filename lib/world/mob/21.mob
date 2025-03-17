@@ -7,24 +7,34 @@ A jaguar warrior stands before you, his face painted with war paint and adorned
 with a fearsome jaguar pelt.  His obsidian spear is polished to a deadly sheen,
 and his eyes hold the ferocity of a jungle predator.
 ~
-8392776 0 0 0 17301504 0 0 0 1000 E
-100 -82 -50 600d400+864200 14d14+102
-938000 2172800
-8 8 1
-MobMult: 2
+276828232 0 0 0 17301504 0 0 0 1000 E
+105 110 5 1512d1512+57750 55d27+110 2420d12100+121000
+0 217280
+8 8 0
+MobMult: 5
 BareHandAttack: 11
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -10
+SavingRod: -10
+SavingPetri: -10
+SavingBreath: -10
+SavingSpell: -10
+Att_0: 11
+Num_0: 3
+Att_1: 14
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2101
 howling shaman hs~
@@ -36,22 +46,32 @@ femur.  His chanting fills the air with an unsettling energy, and his eyes glow
 with a strange light.  You sense a dark power at his command.
 ~
 67108936 0 0 0 24832 0 0 0 1000 E
-100 -82 -50 600d400+864200 14d14+102
-9380000 21728000
+105 55 7 1008d1008+57750 13d13+55 2420d12100+121000
+0 2172800
 8 8 1
-MobMult: 2
+MobMult: 5
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -10
+SavingRod: -10
+SavingPetri: -10
+SavingBreath: -10
+SavingSpell: -10
+Att_0: 5
+Num_0: 3
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 2106
 #2102
@@ -65,28 +85,33 @@ with venom.  His eyes are filled with fanatic zeal, and his lips move in a
 silent prayer to the feathered serpent god.
 ~
 147849288 0 0 0 25165824 512 0 0 1000 E
-105 -91 -53 945d630+1361115 13d13+111
-14773500 34221600
+105 57 4 1102d1102+120750 14d14+57 2645d13225+132250
+0 3422160
 8 8 1
-MobMult: 3
+MobMult: 10
 BareHandAttack: 11
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -8
-SavingRod: -8
-SavingPetri: -8
-SavingBreath: -8
-SavingSpell: -8
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -15
+SavingRod: -15
+SavingPetri: -15
+SavingBreath: -15
+SavingSpell: -15
+Att_0: 11
+Num_0: 4
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 2106
 #2103
@@ -99,24 +124,34 @@ slithers menacingly towards you.  Razor-sharp fangs drip with a potent venom,
 and its eyes, like molten gold, fixate on you with predatory hunger.  This
 minion of Quetzalcoatl, the wind serpent god, seems ready to strike.
 ~
-9437256 0 0 0 33579264 0 0 0 1000 E
-105 -88 -53 945d630+1361115 16d16+108
-1477350 3422160
+277872712 0 0 0 33579264 0 0 0 1000 E
+105 115 1 1653d1653+120750 57d28+115 2645d13225+132250
+0 342216
 8 8 1
-MobMult: 3
+MobMult: 10
 BareHandAttack: 4
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -15
+SavingRod: -15
+SavingPetri: -15
+SavingBreath: -15
+SavingSpell: -15
+Att_0: 4
+Num_0: 6
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2104
 molten jaguar warrior mjw~
@@ -129,28 +164,33 @@ searing energy.  This elite warrior, seemingly blessed (or cursed) by the fire
 god, appears unstoppable.
 ~
 282067016 0 0 0 -2055208960 0 0 0 1000 E
-105 -210 -53 1575d1050+2268525 30d30+230
-24622500 57036000
+105 120 -3 1800d1800+189000 60d30+120 2880d14400+144000
+0 5703600
 8 8 1
-MobMult: 5
+MobMult: 15
 BareHandAttack: 11
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -10
-SavingRod: -10
-SavingPetri: -10
-SavingBreath: -10
-SavingSpell: -10
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 11
+Num_0: 4
+Att_1: 14
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2105
 Cinders Sacrifice~
@@ -162,24 +202,34 @@ fiery elemental.  Its body flickers with an infernal glow, radiating intense
 heat that distorts the air.  This Cinder of Sacrifice, born from the sacrifices
 offered to the fire god, seems poised to consume you in its fiery wrath.
 ~
-1048648 0 0 0 256 0 0 0 0 E
-105 -90 -53 1575d1050+2268525 20d20+110
-2462250 5703600
+269484104 0 0 0 256 0 0 0 0 E
+105 120 -3 1800d1800+189000 60d30+120 2880d14400+144000
+0 570360
 8 8 0
-MobMult: 5
+MobMult: 15
 BareHandAttack: 12
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 3
+Att_1: 10
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2106
 Xochiquetzal goddess love flowers~
@@ -198,28 +248,33 @@ fiercely protective of these delicate blooms, a symbol of fertility and the
 vibrant life force that courses through the natural world.
 ~
 278921306 0 0 0 -2139070208 512 0 0 1000 E
-105 -230 -54 3150d2100+4537050 40d40+250
-49245000 114072000
+105 125 -7 1953d1953+262500 62d31+125 3125d15625+156250
+0 11407200
 8 8 1
-MobMult: 10
+MobMult: 20
 BareHandAttack: 8
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -15
-SavingRod: -15
-SavingPetri: -15
-SavingBreath: -15
-SavingSpell: -15
-RES_0: 9
-RES_1: 9
-RES_2: 9
-RES_3: 9
-RES_4: 9
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -25
+SavingRod: -25
+SavingPetri: -25
+SavingBreath: -25
+SavingSpell: -25
+Att_0: 8
+Num_0: 5
+Att_1: 1
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2107
 Ehecatl wind serpent~
@@ -233,28 +288,33 @@ the very wind around him, creating whirling cyclones that threaten to tear you
 apart.
 ~
 281018378 0 0 0 100688128 512 0 0 1000 E
-105 -230 -54 3150d2100+4537050 40d40+250
-49245000 114072000
+105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+0 11407200
 8 8 0
-MobMult: 10
+MobMult: 25
 BareHandAttack: 12
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -15
-SavingRod: -15
-SavingPetri: -15
-SavingBreath: -15
-SavingSpell: -15
-RES_0: 9
-RES_1: 9
-RES_2: 9
-RES_3: 9
-RES_4: 9
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 4
+Num_0: 4
+Att_1: 12
+Num_1: 4
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2108
 Huitzilopochtli god~
@@ -269,28 +329,33 @@ overwhelming power of a god coursing through his veins.  Prepare yourself for an
 epic battle!
 ~
 294649882 0 0 0 -2130681600 512 0 0 1000 E
-105 -250 -54 4725d3150+6805575 50d50+270
-73867500 171108000
+105 135 -16 2278d2278+425250 67d33+135 3645d18225+182250
+0 17110800
 8 8 1
-MobMult: 15
+MobMult: 30
 BareHandAttack: 11
 NumAttacks: 6
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -20
-SavingRod: -20
-SavingPetri: -20
-SavingBreath: -20
-SavingSpell: -20
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -35
+SavingRod: -35
+SavingPetri: -35
+SavingBreath: -35
+SavingSpell: -35
+Att_0: 11
+Num_0: 4
+Att_1: 14
+Num_1: 4
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2109
 Mictlantecuhtli god death~
@@ -305,28 +370,33 @@ reminder of the sacrifices he claims.  His hollow eyes, burning with an eerie
 green light, seem to pierce your very soul.
 ~
 294653962 0 0 0 16802048 512 0 0 -1000 E
-105 -290 -55 7875d5250+11342625 70d70+310
-123112500 285180000
+105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 100
 BareHandAttack: 7
 NumAttacks: 10
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 7
+Num_0: 5
+Att_1: 10
+Num_1: 5
+Att_2: 8
+Num_2: 5
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 2108
 #2110
@@ -342,28 +412,33 @@ Xolotl's presence evokes a sense of both fear and hope.  He is a reminder of
 mortality, the inevitable journey to the underworld.
 ~
 294649866 0 0 0 -2128584448 0 0 0 -1000 E
-105 -290 -55 7875d5250+11342625 70d70+310
-123112500 285180000
+105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 100
 BareHandAttack: 7
 NumAttacks: 15
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -105
+SavingRod: -105
+SavingPetri: -105
+SavingBreath: -105
+SavingSpell: -105
+Att_0: 4
+Num_0: 8
+Att_1: 8
+Num_1: 4
+Att_2: 10
+Num_2: 4
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 2101
 #2111
@@ -380,23 +455,33 @@ darkness.  Her gaze, devoid of pupils, seems to pierce through all illusions,
 seeing the truth that lies beneath the surface.
 ~
 92278794 0 0 0 33579264 512 0 0 -1000 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+0 28518000
 8 8 2
-MobMult: 25
+MobMult: 50
 BareHandAttack: 7
 NumAttacks: 15
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 7
+Num_0: 7
+Att_1: 10
+Num_1: 5
+Att_2: 8
+Num_2: 2
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 2110
 $

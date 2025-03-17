@@ -1,0 +1,1694 @@
+#QQ00
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus prevent any light from 
+coming through.  Heaps of fire-blackened human bones and skulls are 
+scattered amid shattered concrete and fire-gutted cars.  Something is 
+scratched onto the hood of one of the burnt cars.    
+~
+QQ 4 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ01
+D2
+~
+~
+0 QQ00 ZZ07
+D3
+~
+~
+0 QQ00 QQ25
+E
+hood sign info credits~
+   This area created by the warped imagination of Rumble.
+Builder      : Rumble
+Zone         : 18 Nuclear Wasteland
+Began        : 1997, one of my first zones.
+Player Level : 30-34
+Rooms        : 82
+Mobs         : 13
+Objects      : 3
+Shops        : 0
+Triggers     : 0
+Theme        : Futuristic Fantasy
+Plot         : After the book/movie the Terminator.
+Links        : 00es
+~
+S
+#QQ01
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ02
+D2
+~
+~
+0 QQ00 QQ00
+D3
+~
+~
+0 QQ00 QQ26
+S
+#QQ02
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ03
+D2
+~
+~
+0 QQ00 QQ01
+D3
+~
+~
+0 QQ00 QQ28
+S
+#QQ03
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ04
+D2
+~
+~
+0 QQ00 QQ02
+D3
+~
+~
+0 QQ00 QQ28
+S
+#QQ04
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ05
+D2
+~
+~
+0 QQ00 QQ03
+D3
+~
+~
+0 QQ00 QQ29
+S
+#QQ05
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ06
+D2
+~
+~
+0 QQ00 QQ04
+D3
+~
+~
+0 QQ00 QQ30
+S
+#QQ06
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ07
+D2
+~
+~
+0 QQ00 QQ05
+D3
+~
+~
+0 QQ00 QQ31
+S
+#QQ07
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ08
+D2
+~
+~
+0 QQ00 QQ06
+D3
+~
+~
+0 QQ00 QQ32
+S
+#QQ08
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ09
+D2
+~
+~
+0 QQ00 QQ07
+D3
+~
+~
+0 QQ00 QQ33
+S
+#QQ09
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ10
+D2
+~
+~
+0 QQ00 QQ08
+D3
+~
+~
+0 QQ00 QQ34
+S
+#QQ10
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ11
+D2
+~
+~
+0 QQ00 QQ09
+D3
+~
+~
+0 QQ00 QQ35
+S
+#QQ11
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ12
+D2
+~
+~
+0 QQ00 QQ10
+D3
+~
+~
+0 QQ00 QQ36
+S
+#QQ12
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The path east 
+is blocked by collapsed buildings.
+~
+QQ 0 0 0 0 0
+D2
+~
+~
+0 QQ00 QQ11
+D3
+~
+~
+0 QQ00 QQ37
+S
+#QQ13
+Resistance Force Headquarters~
+   This army lives in a eternal state of war, a few soldiers are sleeping 
+on the floor around you.  Weapons still in hand.  Some of them don't even 
+look old enough to shave.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ14
+D3
+~
+~
+0 QQ00 QQ38
+S
+#QQ14
+Resistance Force Headquarters~
+   Two children sit here watching a fire flickering in the blown out case 
+of an old television set, they are covered in dirt and grime.  They look
+hopeless.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ15
+D2
+~
+~
+0 QQ00 QQ13
+D3
+~
+~
+0 QQ00 QQ39
+S
+#QQ15
+Resistance Force Headquarters~
+   More soldiers are sleeping in any available spot on the floor, a few are even
+huddled around a fire barrel.  A slogan has been scratched into the east wall.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ16
+D2
+~
+~
+0 QQ00 QQ14
+D3
+~
+~
+0 QQ00 QQ40
+E
+slogans wall east~
+   Live free or die.  
+~
+S
+#QQ16
+Resistance Force Headquarters~
+   The wounded are stretched out before you, it looks like they are losing this
+war.  Even in their worst hour some still seem to have hope.  Another slogan is
+on the east wall.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ17
+D2
+~
+~
+0 QQ00 QQ15
+D3
+~
+~
+0 QQ00 QQ41
+E
+slogan wall east~
+   We created them, we can destroy them.  We created them, we can destroy them.
+~
+S
+#QQ17
+Resistance Force Headquarters~
+   More of the wounded are being cared for here.  A few of them look up at you
+hopefully as you pass.  They are becoming desperate and need all the help they
+can get.  
+~
+QQ 0 0 0 0 0
+D2
+~
+~
+0 QQ00 QQ16
+D3
+~
+~
+0 QQ00 QQ42
+S
+#QQ25
+Nuclear Wasteland~
+   The nuclear tundra continues in all directions but to the south, which is
+blocked by a river overflowing with dead fish, animals, and human remains.  The
+smell is sickening.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ26
+D1
+~
+~
+0 QQ00 QQ00
+D3
+~
+~
+0 QQ00 QQ50
+S
+#QQ26
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ27
+D1
+~
+~
+0 QQ00 QQ01
+D2
+~
+~
+0 QQ00 QQ25
+D3
+~
+~
+0 QQ00 QQ51
+S
+#QQ27
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ28
+D1
+~
+~
+0 QQ00 QQ02
+D2
+~
+~
+0 QQ00 QQ26
+D3
+~
+~
+0 QQ00 QQ52
+S
+#QQ28
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ29
+D1
+~
+~
+0 QQ00 QQ03
+D2
+~
+~
+0 QQ00 QQ27
+D3
+~
+~
+0 QQ00 QQ53
+S
+#QQ29
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ30
+D1
+~
+~
+0 QQ00 QQ04
+D2
+~
+~
+0 QQ00 QQ28
+D3
+~
+~
+0 QQ00 QQ54
+S
+#QQ30
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ31
+D1
+~
+~
+0 QQ00 QQ05
+D2
+~
+~
+0 QQ00 QQ29
+D3
+~
+~
+0 QQ00 QQ55
+S
+#QQ31
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ32
+D1
+~
+~
+0 QQ00 QQ06
+D2
+~
+~
+0 QQ00 QQ30
+D3
+~
+~
+0 QQ00 QQ56
+S
+#QQ32
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ33
+D1
+~
+~
+0 QQ00 QQ07
+D2
+~
+~
+0 QQ00 QQ31
+D3
+~
+~
+0 QQ00 QQ57
+S
+#QQ33
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ34
+D1
+~
+~
+0 QQ00 QQ08
+D2
+~
+~
+0 QQ00 QQ32
+D3
+~
+~
+0 QQ00 QQ58
+S
+#QQ34
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ35
+D1
+~
+~
+0 QQ00 QQ09
+D2
+~
+~
+0 QQ00 QQ33
+D3
+~
+~
+0 QQ00 QQ59
+S
+#QQ35
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ36
+D1
+~
+~
+0 QQ00 QQ10
+D2
+~
+~
+0 QQ00 QQ34
+D3
+~
+~
+0 QQ00 QQ60
+S
+#QQ36
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ37
+D1
+~
+~
+0 QQ00 QQ11
+D2
+~
+~
+0 QQ00 QQ35
+D3
+~
+~
+0 QQ00 QQ61
+S
+#QQ37
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+door~
+1 QQ03 QQ38
+D1
+~
+~
+0 QQ00 QQ12
+D2
+~
+~
+0 QQ00 QQ36
+D3
+~
+~
+0 QQ00 QQ62
+S
+#QQ38
+Resistance Force Headquarters~
+   Your eyes sting from the haze of smoke as you enter the Guerilla 
+hideout.   A pair of German Shephards sniff you urgently, then ignore you.  
+The Guerilla Officer waves you on.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ39
+D1
+~
+~
+0 QQ00 QQ13
+D2
+~
+door~
+1 QQ03 QQ37
+S
+#QQ39
+Resistance Force Headquarters~
+   Soldiers are standing here in precise rows.  It looks like they are 
+getting ready for an invasion.  They look at you with a glimmer of hope 
+in their eyes that maybe you'll help them.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ40
+D1
+~
+~
+0 QQ00 QQ14
+D2
+~
+~
+0 QQ00 QQ38
+S
+#QQ40
+Resistance Force Headquarters~
+   More soldiers are here preparing for an invasion.  They look already
+defeated.  Some children stand close by, carrying equipment, weapons and 
+ammo for the troops.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ41
+D1
+~
+~
+0 QQ00 QQ15
+D2
+~
+~
+0 QQ00 QQ39
+S
+#QQ41
+Resistance Force Headquarters~
+   The wounded are being tended for here.  Some who are beyond help are being
+led outside to fight their final battle.  Better to die fighting than slowly in
+a hospital bed.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ42
+D1
+~
+~
+0 QQ00 QQ16
+D2
+~
+~
+0 QQ00 QQ40
+S
+#QQ42
+Resistance Force Headquarters~
+   More wounded are gathered here.  Any who are no longer fit to fight or carry
+equipment are being led outside.  Easier to dispose of a body in a battle field
+than having to remove them from here to prevent the spread of disease.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ43
+D1
+~
+~
+0 QQ00 QQ17
+D2
+~
+~
+0 QQ00 QQ41
+S
+#QQ43
+Resistance Force Headquarters~
+   Computers line the walls and technicians are punching away at 
+keyboards.  They seem to be trying to decipher something on their 
+screens.  To the north you hear people arguing.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ44
+D2
+~
+~
+0 QQ00 QQ42
+S
+#QQ44
+Resistance Force Headquarters~
+   A map of the area lays on a large table in the middle of the room.  
+Several officers are looking over the map and listening intently to every 
+word that one man tells them.  The leader of this force is standing over 
+the map giving orders.    
+~
+QQ 0 0 0 0 0
+D2
+~
+~
+0 QQ00 QQ43
+S
+#QQ50
+Nuclear Wasteland~
+   The nuclear tundra continues in all directions but to the south, which is
+blocked by a river overflowing with dead fish, animals, and human remains.  A
+thick black smoke enshrouds everything.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ51
+D1
+~
+~
+0 QQ00 QQ25
+D3
+~
+~
+0 QQ00 QQ75
+S
+#QQ51
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ52
+D1
+~
+~
+0 QQ00 QQ26
+D2
+~
+~
+0 QQ00 QQ50
+D3
+~
+~
+0 QQ00 QQ76
+S
+#QQ52
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ53
+D1
+~
+~
+0 QQ00 QQ27
+D2
+~
+~
+0 QQ00 QQ51
+D3
+~
+~
+0 QQ00 QQ77
+S
+#QQ53
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ54
+D1
+~
+~
+0 QQ00 QQ78
+D2
+~
+~
+0 QQ00 QQ52
+S
+#QQ54
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ55
+D1
+~
+~
+0 QQ00 QQ29
+D2
+~
+~
+0 QQ00 QQ53
+D3
+~
+~
+0 QQ00 QQ79
+S
+#QQ55
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ56
+D1
+~
+~
+0 QQ00 QQ30
+D2
+~
+~
+0 QQ00 QQ54
+D3
+~
+~
+0 QQ00 QQ80
+S
+#QQ56
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ57
+D1
+~
+~
+0 QQ00 QQ31
+D2
+~
+~
+0 QQ00 QQ55
+D3
+~
+~
+0 QQ00 QQ81
+S
+#QQ57
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ58
+D1
+~
+~
+0 QQ00 QQ32
+D2
+~
+~
+0 QQ00 QQ56
+D3
+~
+~
+0 QQ00 QQ82
+S
+#QQ58
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ59
+D1
+~
+~
+0 QQ00 QQ33
+D2
+~
+~
+0 QQ00 QQ57
+D3
+~
+~
+0 QQ00 QQ83
+S
+#QQ59
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ60
+D1
+~
+~
+0 QQ00 QQ34
+D2
+~
+~
+0 QQ00 QQ58
+D3
+~
+~
+0 QQ00 QQ84
+S
+#QQ60
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ61
+D1
+~
+~
+0 QQ00 QQ35
+D2
+~
+~
+0 QQ00 QQ59
+D3
+~
+~
+0 QQ00 QQ85
+S
+#QQ61
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ62
+D1
+~
+~
+0 QQ00 QQ37
+D2
+~
+~
+0 QQ00 QQ60
+D3
+~
+~
+0 QQ00 QQ87
+S
+#QQ62
+Nuclear Wasteland~
+   Thick layers of slightly radioactive cumulus, black as iron, prevent any
+light from coming through.  Heaps of fire-blackened human bones and skulls 
+are scattered amid shattered concrete and fire-gutted cars.  The nuclear 
+desert continues in all directions
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ63
+D1
+~
+~
+0 QQ00 QQ37
+D2
+~
+~
+0 QQ00 QQ61
+D3
+~
+~
+0 QQ00 QQ87
+S
+#QQ63
+Nuclear Wasteland~
+   You walk between two toppled sky scrapers, a path leads north and 
+south.  You see the remains of a playground, the outlines of playing 
+children are flash-burned into the concrete.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ64
+D2
+~
+~
+0 QQ00 QQ62
+S
+#QQ64
+Entrance~
+   The fallen sky scrapers are closing the path to the north, but you see a open
+door, partially covered by a large granite slab with some writing on it.  It is
+unreadable.  
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ65
+D2
+~
+~
+0 QQ00 QQ63
+S
+#QQ65
+Cyberdyne Building~
+   A massive office lays in ruins, dozens of computers are in ruins.  Once
+precisely cluttered cubicles are shredded and blocking all paths except to 
+the north or south.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ66
+D2
+~
+~
+0 QQ00 QQ64
+S
+#QQ66
+Cyberdyne Building~
+   You walk deeper into the complex, past broken security cameras and 
+through open security doors.  Not a single sound reaches your ears.  Not 
+much point on walking to the end of this building, is there?    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ67
+D2
+~
+~
+0 QQ00 QQ65
+S
+#QQ67
+Cyberdyne Building~
+   More computers and technical gadgetry lie throughout the room.  All 
+broken and useless.  Charred human bodies still sit at the desks, the 
+building was almost thick enough to save them.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ68
+D2
+~
+~
+0 QQ00 QQ66
+S
+#QQ68
+Cyberdyne Building~
+   You work your way deeper into the complex, less and less damage is 
+evident.  Except for the fact that every piece of electronic equipment is 
+fried beyond repair.  A few bodies lay in the middle of the room.  Strange, 
+they should have survived the blast this deep in the building.    
+~
+QQ 32768 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ69
+D2
+~
+~
+0 QQ00 QQ67
+S
+#QQ69
+Cyberdyne Building~
+   Besides from some small fires caused by the computers in the room, this 
+area was unaffected by the blast.  But there are still bodies laying 
+everywhere.  
+~
+QQ 32768 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ70
+D2
+~
+~
+0 QQ00 QQ68
+S
+#QQ70
+Cyberdyne Lab~
+   You enter through a large door that was blasted open into a huge lab with
+mechanical wonders from this era.  All seem to powerless and unused for quiet
+some time.  
+~
+QQ 32768 0 0 0 0
+D2
+~
+~
+0 QQ00 QQ69
+S
+#QQ71
+Skynet Storage~
+   There are rows upon rows of naked human bodies, hanging on steel racks
+suspended from the ceiling.  They are all absolutely identical.  All are
+Terminators.  
+~
+QQ 0 0 0 0 0
+D3
+~
+~
+0 QQ00 QQ96
+S
+#QQ75
+Nuclear Wasteland~
+   The nuclear tundra continues to the north and east the south is blocked 
+by a river overflowing with dead fish, animals and human bodies.  To the 
+west is the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ76
+D1
+~
+~
+0 QQ00 QQ50
+S
+#QQ76
+Nuclear Wasteland~
+   The nuclear tundra continues in all directions but west, which is blocked by
+the open ocean, dead fish line the beach for miles.  The silence is unnerving.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ77
+D1
+~
+~
+0 QQ00 QQ51
+D2
+~
+~
+0 QQ00 QQ75
+S
+#QQ77
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ78
+D1
+~
+~
+0 QQ00 QQ52
+D2
+~
+~
+0 QQ00 QQ76
+S
+#QQ78
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ79
+D1
+~
+~
+0 QQ00 QQ53
+D2
+~
+~
+0 QQ00 QQ77
+S
+#QQ79
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ80
+D1
+~
+~
+0 QQ00 QQ54
+D2
+~
+~
+0 QQ00 QQ78
+S
+#QQ80
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ81
+D1
+~
+~
+0 QQ00 QQ55
+D2
+~
+~
+0 QQ00 QQ79
+S
+#QQ81
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ82
+D1
+~
+~
+0 QQ00 QQ56
+D2
+~
+~
+0 QQ00 QQ80
+S
+#QQ82
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ83
+D1
+~
+~
+0 QQ00 QQ57
+D2
+~
+~
+0 QQ00 QQ81
+S
+#QQ83
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ84
+D1
+~
+~
+0 QQ00 QQ58
+D2
+~
+~
+0 QQ00 QQ82
+S
+#QQ84
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ85
+D1
+~
+~
+0 QQ00 QQ59
+D2
+~
+~
+0 QQ00 QQ83
+S
+#QQ85
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ86
+D1
+~
+~
+0 QQ00 QQ60
+D2
+~
+~
+0 QQ00 QQ84
+S
+#QQ86
+Nuclear Wasteland~
+   Sky scrapers, shattered by some unimaginable force, lay in rubble all 
+around you.  The nuclear tundra continues in all directions but west, 
+which is blocked by the open ocean, dead fish line the beach for miles.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ87
+D1
+~
+~
+0 QQ00 QQ61
+D2
+~
+~
+0 QQ00 QQ85
+S
+#QQ87
+Nuclear Wasteland~
+   The nuclear tundra continues in all directions but west, which is 
+blocked by the open ocean.  A massive building in ruins still partially 
+stands to the north.  A massive marble sign is laying on it's side in 
+front of it.    
+~
+QQ 0 0 0 0 0
+D0
+~
+door~
+2 QQ04 QQ88
+D1
+~
+~
+0 QQ00 QQ62
+D2
+~
+~
+0 QQ00 QQ86
+E
+sign~
+   The word "Skynet" can still be read even though the marble has been heavily
+tarnished with age and abuse.
+~
+S
+#QQ88
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ89
+D2
+~
+door~
+1 QQ04 QQ87
+S
+#QQ89
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ90
+D2
+~
+~
+0 QQ00 QQ88
+S
+#QQ90
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ91
+D2
+~
+~
+0 QQ00 QQ89
+S
+#QQ91
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ92
+D2
+~
+~
+0 QQ00 QQ90
+S
+#QQ92
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ93
+D2
+~
+~
+0 QQ00 QQ91
+S
+#QQ93
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ94
+D2
+~
+~
+0 QQ00 QQ92
+S
+#QQ94
+Skynet~
+   A bizarre world designed by machines for machines continues to the 
+north.   The architecture is alien, without such human basics as doorknobs 
+and lighting.
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ95
+D2
+~
+~
+0 QQ00 QQ93
+S
+#QQ95
+Skynet~
+   Before you is a time displacement generator with 2 enormous chrome 
+rings, one inside the other, suspended over a circular hole in the center 
+of the floor, freely floating on humming magnetic fields.  You smell a 
+strong odor of ozone.    
+~
+QQ 0 0 0 0 0
+D0
+~
+~
+0 QQ00 QQ96
+D2
+~
+~
+0 QQ00 QQ94
+S
+#QQ96
+Skynet Laboratories~
+   A massive machine press fills the room floor to ceiling.  Still warm 
+feeder pipes from all directions connect to the press.  The plates have an 
+indentation in the shape of a man.  Gleaming drops of what appears to be 
+mercury are scattered on the floor.    
+~
+QQ 0 0 0 0 0
+D1
+~
+~
+0 QQ00 QQ71
+D2
+~
+~
+0 QQ00 QQ95
+S
+$~

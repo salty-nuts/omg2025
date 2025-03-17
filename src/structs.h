@@ -93,9 +93,9 @@
 #define ROOM_CONFUSING 21
 #define ROOM_REGEN 22 // Regen Room, Salty 08 JAN 2019
 #define ROOM_CONSECRATE 23
-
+#define ROOM_MAGIC_DAMPEN 24
 /** The total number of Room Flags */
-#define NUM_ROOM_FLAGS 24
+#define NUM_ROOM_FLAGS 25
 
 /* Zone info: Used in zone_data.zone_flags */
 #define ZONE_CLOSED 0    /**< Zone is closed - players cannot enter */
@@ -163,6 +163,23 @@
 #define CLASS_BARD 5
 #define NUM_CLASSES 6
 
+/* PC races */
+#define RACE_UNDEFINED (-1)
+#define RACE_HUMAN 0
+#define RACE_DWARF 1
+#define RACE_ELF   2
+#define RACE_HOBBIT 3
+#define RACE_ORC   4
+#define RACE_GOBLIN 5
+#define RACE_GNOME 6
+#define RACE_DROW 7
+#define RACE_FAIRY 8
+
+#define NUM_RACES 6
+
+
+
+
 /* NPC classes (currently unused - feel free to implement!) */
 #define NPC_CLASS_OTHER 0    /**< NPC Class Other (or undefined) */
 #define NPC_CLASS_UNDEAD 1   /**< NPC Class Undead */
@@ -213,6 +230,18 @@
 #define PLR_IDEA 18       /**< Player is writing an idea */
 #define PLR_TYPO 19       /**< Player is writing a typo */
 #define PLR_MULTICLASS 20 /* Salty's Multiclass */
+#define PLR_RANK_REGENS 21
+#define PLR_RANK_RESIST 22
+#define PLR_RANK_SPELLS 23
+#define PLR_RANK_FURY 24
+#define PLR_RANK_SANC 25
+#define PLR_RANK_HASTE 26
+#define PLR_RANK_RECALL 27
+#define PLR_RANK_RELOC 28
+#define PLR_RANK_QUICKCAST 29
+#define PLR_RANK_TRUESIGHT 30
+#define PLR_RANK_IDENTIFY 31
+
 
 /* Mobile flags: used by char_data.char_specials.act */
 #define MOB_SPEC 0          /**< Mob has a callable spec-proc */
@@ -244,7 +273,9 @@
 #define MOB_HEALER 26
 #define MOB_CASTER 27
 #define MOB_MELEE 28
-#define NUM_MOB_FLAGS 29
+#define MOB_TANK 29
+#define MOB_BLOCK 30
+#define NUM_MOB_FLAGS 31
 
 /* Preference flags: used by char_data.player_specials.pref */
 #define PRF_BRIEF 0       /**< Room descs won't normally be shown */
@@ -313,15 +344,15 @@
 #define AFF_CURSE 10           /**< Char is cursed */
 #define AFF_INFRAVISION 11     /**< Char can see in dark */  // remove for truesight
 #define AFF_POISON 12          /**< (R) Char is poisoned */
-#define AFF_RESIST_EVIL 13    /**< Char protected from evil */ // remove entirely
-#define AFF_RESIST_GOOD 14    /**< Char protected from good */ // remove entirely
+#define AFF_RESIST_EVIL 13    /**< Char protected from evil */ 
+#define AFF_RESIST_GOOD 14    /**< Char protected from good */
 #define AFF_SLEEP 15           /**< (R) Char magically asleep */
 #define AFF_NOTRACK 16         /**< Char can't be tracked */
 #define AFF_FLYING 17          /**< Char is flying */
 #define AFF_PASS_DOOR 18       /**< Pass through unlocked doors */
 #define AFF_SNEAK 19           /**< Char can move quietly */
 #define AFF_HIDE 20            /**< Char is hidden */
-#define AFF_IMP_PASS_DOOR 21   /**< Pass through locked doors */  // remove entirely
+#define AFF_IMP_PASS_DOOR 21   /**< Pass through locked doors */
 #define AFF_CHARM 22           /**< Char is charmed */
 #define AFF_FURY 23            // Fury spell
 #define AFF_OFFENSE 24         // Offence Fighting Style
@@ -341,12 +372,16 @@
 #define AFF_SLOW_DANCE 38      // (R) bard slow dance
 #define AFF_WITHER 39          // (R) wither spell
 #define AFF_DISRUPT 40         // (R) Disruption spell
-#define AFF_NODEBUFF 41        // (R) NPC/PC cannot be debuffed
+#define AFF_SPELL_SHIELD 41    // (R) NPC/PC cannot be debuffed
+#define AFF_DAZED 42           // Increases incoming damage
+#define AFF_GUARD 43           // PC is guarding their group members
+#define AFF_RALLY 44           // PC is rallied by Bard
+#define AFF_EXPGAIN 45
 
 /** Total number of affect flags including the don't use flag.
  *  Zero indexed.
  */
-#define NUM_AFF_FLAGS 42
+#define NUM_AFF_FLAGS 46
 
 /* Modes of connectedness: used by descriptor_data.state 		*/
 #define CON_PLAYING 0       /**< Playing - Nominal state 		*/
@@ -382,7 +417,8 @@
 #define CON_IBTEDIT 30      /**< OLC mode - idea/bug/typo edit */
 #define CON_MSGEDIT 31      /**< OLC mode - message editor */
 #define CON_GET_PROTOCOL 32 /**< Used at log-in while attempting to get protocols > */
-#define CON_REROLL 33       // Reroll stats at login
+#define CON_REROLL 33       /* Reroll stats at login */
+#define CON_RACE 34         /* Choose race at login */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT  /**< The first CON_ state that is an OLC */
@@ -531,12 +567,13 @@
 #define APPLY_SPELLS_DAMAGE 29
 #define APPLY_SPELLS_AFFECTS 30
 #define APPLY_MIRROR_IMAGE 31
-#define APPLY_RESIST_UNARMED 32
+#define APPLY_RESIST_UNARMED 32 
 #define APPLY_RESIST_EXOTIC 33
 #define APPLY_RESIST_BLUNT 34
 #define APPLY_RESIST_PIERCE 35
 #define APPLY_RESIST_SLASH 36
-#define APPLY_SANCTUARY 37
+#define APPLY_RESIST_MAGIC 37
+//#define APPLY_SANCTUARY 38
 /** Total number of applies  (ZERO INDEXED) */
 #define NUM_APPLIES 38
 
@@ -681,11 +718,11 @@
 #define MSL MAX_STRING_LENGTH
 #define MAX_INPUT_LENGTH 512             /**< Max length per *line* of input */
 #define MAX_RAW_INPUT_LENGTH (12 * 1024) /**< Max size of *raw* input */
-#define MAX_MESSAGES 60                  /**< Max Different attack message types */
+#define MAX_MESSAGES 100                 /**< Max Different attack message types */
 #define MAX_NAME_LENGTH 20               /**< Max PC/NPC name length */
 #define MAX_PWD_LENGTH 30                /**< Max PC password length */
 #define MAX_TITLE_LENGTH 40              /**< Max PC title length */
-#define HOST_LENGTH 40                   /**< Max hostname resolution length */
+#define HOST_LENGTH 100                   /**< Max hostname resolution length */
 #define PLR_DESC_LENGTH 4096             /**< Max length for PC description */
 #define MAX_SKILLS 600                   /**< Max number of skills/spells */
 #define MAX_AFFECT 50                    /**< Max number of player affections */
@@ -708,7 +745,8 @@
 #define RESIST_BLUNT 2
 #define RESIST_PIERCE 3
 #define RESIST_SLASH 4
-#define NUM_RESISTS 5
+#define RESIST_MAGIC 5
+#define NUM_RESISTS 6
 
 /* Type Definitions */
 typedef signed char sbyte;          /**< 1 byte; vals = -127 to 127 */
@@ -966,6 +1004,7 @@ struct char_player_data
   struct time_data time;           /**< PC AGE in days */
   ubyte weight;                    /**< PC / NPC weight */
   ubyte height;                    /**< PC / NPC height */
+  byte chrace;                     /**< PC / NPC race */
 };
 
 /** Character abilities. Different instances of this structure are used for
@@ -1005,7 +1044,13 @@ struct char_point_data
   int hitroll;      /**< Any bonus or penalty to the hit roll */
   int damroll;      /**< Any bonus or penalty to the damage roll */
   int combat_power; /* Level based combat power */
+  int kills;  /* Number of kills */
+  int deaths; /* Number of deaths */
+  int exp_dice_num;  /* Number of exp dice */
+  int exp_dice_size; /* Size of exp dice */
+  int exp_dice_add;  /* Additional exp added to dice roll, ie: exp = dice(exp_dice_num, exp_dice_size) + exp_dice_add */
   int resists[NUM_RESISTS];
+  int shepherd;  /* shepherd spell */
 };
 
 /** char_special_data_saved: specials which both a PC and an NPC have in
@@ -1090,6 +1135,7 @@ struct player_special_data
 };
 
 /** Special data used by NPCs, not PCs */
+#define MAX_ATTACKS 5
 struct mob_special_data
 {
   memory_rec *memory; /**< List of PCs to remember */
@@ -1099,7 +1145,20 @@ struct mob_special_data
   int damsizedice;   /**< The size of each die rolled for damage. */
   byte attack_num;    /* The number of our xdy+z attacks we are making*/
   byte mob_mult;      /* medit.c mob multiplier */
+  sh_int type_attacks[MAX_ATTACKS]; /* definable NPC attack types */
+  sh_int num_attacks[MAX_ATTACKS]; /* number of definable attack types */
+  sh_int x_attacks[MAX_ATTACKS];
+  sh_int y_attacks[MAX_ATTACKS];
+  sh_int z_attacks[MAX_ATTACKS];
+  sh_int attack_tg[MAX_ATTACKS];
 };
+#define NPC_ATTACK_TYPE(mob,i) ((mob)->mob_specials.type_attacks[i])
+#define NPC_ATTACK_NUM(mob,i) ((mob)->mob_specials.num_attacks[i])
+#define NPC_ATTACK_X(mob,i) ((mob)->mob_specials.x_attacks[i])
+#define NPC_ATTACK_Y(mob,i) ((mob)->mob_specials.y_attacks[i])
+#define NPC_ATTACK_Z(mob,i) ((mob)->mob_specials.z_attacks[i])
+#define NPC_ATTACK_TG(mob,i) ((mob)->mob_specials.attack_tg[i])
+
 
 /** An affect structure. */
 struct affected_type
@@ -1312,7 +1371,7 @@ struct str_app_type
 {
   sh_int tohit;   /**< To Hit (THAC0) Bonus/Penalty        */
   sh_int todam;   /**< Damage Bonus/Penalty                */
-  sh_int carry_w; /**< Maximum weight that can be carrried */
+  int carry_w; /**< Maximum weight that can be carrried */
   sh_int wield_w; /**< Maximum weight that can be wielded  */
 };
 

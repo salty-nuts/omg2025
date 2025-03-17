@@ -56,9 +56,9 @@ A
 A
 19 5
 A
-29 25
+29 5
 A
-30 25
+30 5
 #6204
 club~
 a club~
@@ -76,8 +76,8 @@ eternal blade~
 the Eternal Blade~
 A knife hums with eternal energy here.~
 ~
-5 bgnopqr 0 0 0 an 0 0 0 0 0 0 0
-5 25 8 3
+5 bgnopqr 0 0 0 ano 0 0 0 0 0 0 0
+5 8 8 3
 10 1000000 200 0 0 25
 E
 starkblade knife dagger blade~
@@ -87,9 +87,9 @@ constantly, and your hand stings a bit when you touch it.
 A
 18 10
 A
-29 40
+29 5
 A
-30 40
+30 5
 A
 26 50
 #6206
@@ -119,8 +119,8 @@ war club orc chief~
 the War Club of the Orc Chief~
 A massive club crafted from gnarled ironwood and tipped with jagged obsidian lies here.~
 ~
-5 gmo 0 0 0 a 0 0 0 0 0 0 0
-0 16 20 7
+5 gmo 0 0 0 an 0 0 0 0 0 0 0
+0 5 18 7
 20 100000 0 0 0 25
 E
 war club orc chief~

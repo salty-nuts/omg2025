@@ -7,22 +7,33 @@ A dwarven guard is here.
 like he hasn't bathed in over a month.  
 ~
 30476298 0 0 0 109060432 0 0 0 1000 E
-90 -100 -45 4050d2700+5833350 24d24+120
-6331500 14666400
+90 26 -9 105d1050+11025 13d13+52 2205d11025+110250
+0 1466640
 8 8 1
 MobMult: 15
+BareHandAttack: 9
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -5
+SavingRod: -5
+SavingPetri: -5
+SavingBreath: -5
+SavingSpell: -5
+Att_0: 7
+Num_0: 1
+Att_1: 5
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6501
 worker dwarven dwarf mining~
@@ -32,27 +43,33 @@ A dwarven mining worker is here.
    He is very dirty, and looks extremely over-worked.  
 ~
 2120 0 0 0 80 0 0 0 900 E
-90 -74 -44 540d360+777780 11d11+94
-844200 1955520
+90 22 8 91d910+8281 11d11+45 1656d8281+82810
+0 488880
 8 8 1
-MobMult: 2
-NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 8
-SavingRod: 8
-SavingPetri: 8
-SavingBreath: 8
-SavingSpell: 8
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+MobMult: 1
+BareHandAttack: 6
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 9
+SavingRod: 9
+SavingPetri: 9
+SavingBreath: 9
+SavingSpell: 9
+Att_0: 7
+Num_0: 2
+Att_1: 5
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6502
 wraith~
@@ -62,23 +79,33 @@ A wraith is awaiting your first move here.
    A black, almost transparent wraith.  
 ~
 148037674 0 0 0 92291328 512 0 0 -900 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 10
 NumAttacks: 5
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 10
+Num_0: 3
+Att_1: 12
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6500
 T 6505
@@ -90,22 +117,33 @@ The Hide & Tooth storekeeper is standing here, waiting patiently.
    The storekeeper is very rotund, but looks in excellent condition.  
 ~
 28313610 0 0 0 109052176 0 0 0 1000 E
-105 -135 -55 7875d5250+11342625 35d35+155
-12311250 28518000
+105 38 -65 155d1550+24025 19d19+77 4805d24025+240250
+0 2851800
 8 8 1
-MobMult: 25
+MobMult: 50
+BareHandAttack: 9
 NumAttacks: 6
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 7
+Num_0: 3
+Att_1: 5
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6502
 #6504
@@ -116,22 +154,33 @@ Granite Head, the baker, is waiting for a customer here.
    Granite Head is covered with flour and grains.  
 ~
 97519626 0 0 0 109068560 512 0 0 900 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 50
+BareHandAttack: 7
 NumAttacks: 6
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 5
+Num_0: 3
+Att_1: 7
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6503
 #6505
@@ -143,22 +192,33 @@ A giant lizard is foraging for food along the cavern floor here.
 He looks very powerful.  
 ~
 32505928 0 0 0 92274704 0 0 0 100 E
-105 -95 -53 1575d1050+2268525 15d15+115
-2462250 5703600
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 570360
 8 8 1
-MobMult: 5
+MobMult: 15
+BareHandAttack: 4
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 4
+Num_0: 2
+Att_1: 8
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6506
 giant~
@@ -169,23 +229,33 @@ A giant is wandering around the mountainside here.
 physical condition.  
 ~
 16844808 0 0 0 -2130704384 0 0 0 600 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 1
 MobMult: 15
-BareHandAttack: 7
-NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+BareHandAttack: 6
+NumAttacks: 3
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 6
+Num_0: 3
+Att_1: 5
+Num_1: 3
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6507
 mineworker dwarven dwarf miner worker~
@@ -195,27 +265,33 @@ A dwarven mineworker is here.
    The mineworker is very tired, and very dirty, and he has bulging muscles.  
 ~
 2056 0 0 0 0 0 0 0 500 E
-90 -80 -44 1350d900+1944450 14d14+100
-2110500 4888800
+90 22 8 91d910+8281 11d11+45 1656d8281+82810
+0 488880
 8 8 1
-MobMult: 5
+MobMult: 1
+BareHandAttack: 13
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 9
+SavingRod: 9
+SavingPetri: 9
+SavingBreath: 9
+SavingSpell: 9
+Att_0: 11
+Num_0: 2
+Att_1: 7
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6508
 mineleader dwarven dwarf mine leader taskmaster~
@@ -226,23 +302,33 @@ The Taskmaster, leader of the dwarven mines, is here supervising.
 also, to have gotten this job.  
 ~
 297801738 0 0 0 -2055208704 0 0 0 700 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 2
 NumAttacks: 10
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 2
+Num_0: 2
+Att_1: 1
+Num_1: 2
+Att_2: 10
+Num_2: 1
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6506
 #6509
@@ -253,23 +339,33 @@ The dwarven doctor is here, aiding the sick of his people.
    He is a very skilled healer, and extremely faithful to his god.  
 ~
 92276746 0 0 0 176177464 512 0 0 999 E
-105 -135 -55 7875d5250+11342625 35d35+155
-123112500 285180000
+105 52 -16 2002d2002+813750 9d19+77 4805d24025+240250
+0 28518000
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 13
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 13
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6504
 #6510
@@ -281,22 +377,33 @@ A dwarven peon is awaiting help here.
 awaiting orders.  
 ~
 4104 0 0 0 0 0 0 0 500 E
-70 -52 -32 210d140+86380 8d8+72
-164150 380240
+70 17 9 71d710+5041 8d8+35 1008d5041+50410
+0 38024
 8 8 1
 MobMult: 1
+BareHandAttack: 13
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 29
 SavingRod: 29
 SavingPetri: 29
 SavingBreath: 29
 SavingSpell: 29
+Att_0: 13
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6511
 off-duty off duty dwarf~
@@ -306,51 +413,33 @@ An off-duty dwarf is here.
    He is short and stout as their kind is famed to be.  
 ~
 8 0 0 0 0 0 0 0 500 E
-90 -80 -44 1350d900+1944450 14d14+100
-2110500 4888800
+90 22 8 91d910+8281 11d11+45 1656d8281+82810
+0 488880
 8 8 1
-MobMult: 5
+MobMult: 1
+BareHandAttack: 13
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
-E
-#6512
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 18 9 25d1+25 1d2+2
-12 25
-8 8 0
-E
-#6513
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 18 9 25d1+25 1d2+2
-12 25
-8 8 0
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 9
+SavingRod: 9
+SavingPetri: 9
+SavingBreath: 9
+SavingSpell: 9
+Att_0: 13
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6514
 guard barrack~
@@ -360,34 +449,33 @@ A barrack guard is here, lounging around while off duty.
    This middle aged man seems lost without something to guard.  
 ~
 4106 0 0 0 0 0 0 0 100 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 1
 MobMult: 15
+BareHandAttack: 7
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
-E
-#6515
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
-~
-It looks unfinished.
-~
-8 0 0 0 0 0 0 0 0 E
-1 18 9 25d1+25 1d2+2
-12 25
-8 8 0
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 5
+Num_0: 2
+Att_1: 7
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6516
 mazekeeper keeper~
@@ -397,22 +485,33 @@ A mazekeeper is here.
    He looks VERY tough.  
 ~
 16779306 0 0 0 -2130689992 0 0 0 -1000 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 38 -65 155d1550+24025 19d19+77 4805d24025+240250
+0 1711080
 8 8 2
-MobMult: 15
+MobMult: 50
+BareHandAttack: 10
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -55
+SavingRod: -55
+SavingPetri: -55
+SavingBreath: -55
+SavingSpell: -55
+Att_0: 10
+Num_0: 2
+Att_1: 2
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6500
 #6517
@@ -425,23 +524,33 @@ The scaly skin is a mottled brown, black, and grey that blends into the
 surrounding terrain.  
 ~
 1114154 0 0 0 16777216 0 0 0 -1000 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 1
 MobMult: 15
 BareHandAttack: 4
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 4
+Num_0: 3
+Att_1: 6
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6518
 Dwarven Mine Guard~
@@ -452,27 +561,32 @@ A guard of the dwarven mine is here looking for intruders.
 beard.  
 ~
 23074858 0 0 0 2168 0 0 0 600 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 1
 MobMult: 15
 BareHandAttack: 7
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: -20
 SavingRod: -20
 SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Att_0: 7
+Num_0: 2
+Att_1: 9
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

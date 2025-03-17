@@ -3,7 +3,7 @@ The Great Eastern Desert~
    A vast desert stretches for miles, the sands constantly shifting around
 you.  Rising out of the sand to the north you see a mighty pyramid.
 ~
-53 0 0 0 0 2
+53 4 0 0 0 2
 D0
 The sands of the desert continue onward towards the pyramid.
 ~
@@ -13,17 +13,21 @@ D1
 Sand as far as the eye can see.
 ~
 ~
-0 -1 5040
+0 -1 -1
 D2
 Sand as far as the eye can see.
 ~
 ~
-0 -1 5050
+0 -1 -1
 D3
 Sand as far as the eye can see.
 ~
 ~
-0 -1 5035
+0 -1 -1
+D4
+~
+~
+0 0 1004
 E
 pyramid~
    The massive pyramid rises out of the sand, a monument to long-dead pharoahs.
@@ -239,9 +243,8 @@ You tumble down the side of the pyramid, and fall to your death!
 SPLAT.
 Ouch.
 ~
-53 12 0 0 0 0
+53 14 0 0 0 0
 S
-T 5300
 #5308
 A Ladder~
    You are climbing an ancient ladder that leads down into the depths of
@@ -1429,7 +1432,7 @@ Through The Hole In The Sand~
 white chamber.  Above you is a small hole, reachable by climbing up
 the small sandy slope down which you slid.
 ~
-53 13 0 0 0 0
+53 524301 0 0 0 0
 D4
 You see a sand dune.
 ~

@@ -207,19 +207,27 @@ There is a bright white key lying here.~
 3615 0 0 0
 1 1000 300 0 0 100
 #3616
-coins gold black royal treasure~
-the Black Royal Treasure~
-There are a LOT of coins here.~
+theory chess manual~
+the Theory of Chess~
+A chess manual lies here.~
 ~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-1000000 0 0 0
+12 g 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
 10 1000 0 0 0 100
+A
+18 3
+A
+19 3
 #3617
-coins gold white royal treasure~
-the White Royal Treasure~
-There are a LOT of coins here.~
+theory chess manual~
+the Theory of Chess~
+A chess manual lies here.~
 ~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-1000000 0 0 0
+12 g 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
 10 1000 0 0 0 100
+A
+18 3
+A
+19 3
 $~

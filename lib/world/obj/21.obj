@@ -68,13 +68,13 @@ a single, jagged obsidian shard protrudes, its sharp edge glinting menacingly.
 100 0 0 0
 0 0 0 0 0 100
 #2105
-death treasure hoard~
-the Treasure of Death~
-The combined treasure of the dead.~
+bag souls~
+a Bag of Souls~
+A bag of souls lies here, wailing.~
 ~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-2000000000 0 0 0
-0 0 0 0 0 100
+15 ab 0 0 0 a 0 0 0 0 0 0 0
+-1 1 -1 0
+0 0 0 0 2 100
 #2106
 Mictlantecuhtli bone sceptre~
 Mictlantecuhtli's Bone Sceptre~
@@ -82,7 +82,7 @@ A polished femur imbued with an icy luminescence, serving as the scepter of the 
 The air crackles with an unnatural energy, and the scent of decay hangs heavy in the air.
 ~
 5 gijlmopq 0 0 0 an 0 0 0 0 0 0 0
-0 100 4 6
+0 5 15 6
 0 0 0 0 0 40
 E
 Mictlantecuhtli Bone Sceptre~
@@ -95,9 +95,9 @@ into the living world with an insatiable hunger, and the gaping maw appears
 ready to devour any who dare approach.
 ~
 A
-28 50
+28 10
 A
-30 50
+30 10
 A
 26 1000
 A
@@ -112,7 +112,7 @@ Huitzilopochtli's obsidian spear shimmers with an inner fire!
 
 ~
 5 g 0 0 0 ano 0 0 0 0 0 0 0
-10 20 10 4
+10 15 5 4
 10 0 0 100 0 25
 E
 spear fire serpent xiuhcoatl~
@@ -179,10 +179,9 @@ aura war~
 the Aura of War~
 A crimson mist tinged with the clang of steel and the roars of combatants floats here.~
 ~
-9 gi 0 0 0 aq 0 0 0 def 0 0 0
+9 gi 0 0 0 aq 0 0 0 0 0 0 0
 10 0 0 0
 0 0 0 100 0 25
-T 1005
 E
 aura war~
 As the drums of war thunder and the clash of steel echoes across the
@@ -236,7 +235,7 @@ of the wearer.
 A
 26 100
 A
-29 100
+29 10
 #2112
 sigil blood moon~
 the Sigil of the Blood Moon~
@@ -409,15 +408,15 @@ their fate.  The glyphs etched upon them, said to be the laments of the damned,
 writhe and shift like living things, adding to the unsettling spectacle.
 ~
 A
-32 5
+32 3
 A
-33 5
+33 3
 A
-34 5
+34 3
 A
-35 5
+35 3
 A
-36 5
+36 3
 A
 24 -5
 A
@@ -468,9 +467,9 @@ A
 A
 19 3
 A
-29 10
-A
 28 10
+A
+29 10
 A
 30 10
 A
@@ -518,7 +517,7 @@ of the wearer.
 A
 26 100
 A
-28 100
+28 10
 #2125
 obsidian paws xolotl~
 the Obsidian Paws of Xolotl~
@@ -565,9 +564,9 @@ Cuicatlamatiliztli, the Art of Song, is lying here.~
 0 0 0 0 0 10
 T 2111
 A
-28 100
+28 10
 A
-30 100
+30 10
 A
 26 100
 $~

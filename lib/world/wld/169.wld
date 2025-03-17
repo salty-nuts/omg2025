@@ -519,15 +519,15 @@ D4
 ~
 0 0 16928
 E
-ladder~
-   It's a surprisingly sturdy looking makeshift, braided, rope ladder, swinging
-from an opening in the ceiling above your head.    
-~
-E
 hides cots~
    Animal hides are piled up in the corners, obviously meant for use as
 blankets during cold nights spent on the hard, cold, cave floors.  Strangely
 the heads of the animals have not been removed from the hides.    
+~
+E
+ladder~
+   It's a surprisingly sturdy looking makeshift, braided, rope ladder, swinging
+from an opening in the ceiling above your head.    
 ~
 S
 #16928
@@ -574,16 +574,16 @@ D2
 ~
 0 0 16930
 E
+chasm~
+   It is too deep and dark, to see much more than what appears to be a
+bottomless pit, reaching far into the subterranean regions.  
+~
+E
 bridge~
    The bridge is crafted from thick, wide planks of wood, bound together by
 many lengths of salvaged rope, of various types and thickness.  It's connected
 to the ground on either side of the chasm by large wood posts, each roughly the
 same thickness as a pine tree, planted in deep holes dug into the stone floor.
-~
-E
-chasm~
-   It is too deep and dark, to see much more than what appears to be a
-bottomless pit, reaching far into the subterranean regions.  
 ~
 S
 #16930
@@ -652,18 +652,18 @@ D3
 passage~
 1 0 16935
 E
-hides skins~
-   The stretched and dried skins of warriors and adventurers killed in battle,
-adorn the throne itself, as well as many of the walls in the room.  The heads
-have not been removed, as the gibberlings wish to preserve the indescribable
-horror frozen in the faces of thier many victims, when they die.    
-~
-E
 throne bones giant~
    The gibberling throne is crafted from the bones of a slain giant, who met his
 fate at the hands of gibberling raiders years ago in battle.  The bones are
 bound together by the dried sinew of a dragon, and the seat is covered with
 various hides skinned from all the myriad races.  
+~
+E
+hides skins~
+   The stretched and dried skins of warriors and adventurers killed in battle,
+adorn the throne itself, as well as many of the walls in the room.  The heads
+have not been removed, as the gibberlings wish to preserve the indescribable
+horror frozen in the faces of thier many victims, when they die.    
 ~
 S
 #16935
@@ -688,13 +688,13 @@ blowing in from the east, and you think you can make out rocky mountains in the
 distance, if you look through the fog to the east.    
 ~
 169 0 0 0 0 0
-D0
-~
-~
-0 0 1004
 D1
 ~
 ~
 0 0 16901
+D4
+~
+~
+0 0 1004
 S
 $~

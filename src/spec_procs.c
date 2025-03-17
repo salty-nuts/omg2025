@@ -59,59 +59,6 @@ static const char *prac_types[] = {
     "spell",
     "skill"};
 
-/* void list_train(struct char_data *ch)
-{
-  char buf[MAX_STRING_LENGTH];
-
-  send_to_char(ch, "You have %d training session%s remaining.\n\r",  GET_TRAINS(ch), GET_TRAINS(ch) == 1 ? "" : "s");
-
-  strcpy(buf, "\n\rPermanent increase of:\n\r");
-  if (GET_REAL_STR(ch) < 24 ) strcat(buf, "str");
-  if (GET_REAL_ADD(ch) < 100 ) strcat(buf, " str%");
-  if (GET_REAL_INT(ch) < 24 ) strcat(buf, " int");
-  if (GET_REAL_WIS(ch) < 24 ) strcat(buf, " wis");
-  if (GET_REAL_DEX(ch) < 24 ) strcat(buf, " dex");
-  if (GET_REAL_CON(ch) < 24 ) strcat(buf, " con");
-  if (GET_REAL_LUCK(ch) < 24 ) strcat(buf, " luck");
-
-  strcat(buf,"\n\r\n\r");
-  strcat(buf, "Regeneration speed of:\n\r");
-
-  if (GET_HITP_REGEN(ch) < 100 ) strcat(buf, "hp");
-  if (GET_MANA_REGEN(ch) < 100 ) strcat(buf, " mana");
-  if (GET_MOVE_REGEN(ch) < 100 ) strcat(buf, " move");
-
-  strcat(buf,"\n\r\n\r");
-  strcat(buf, "Melee damage resistances:\n\r");
-
-  if (GET_RESISTS(ch, RESIST_UNARMED) < 100) strcat(buf, "unarmed");
-  if (GET_RESISTS(ch, RESIST_EXOTIC) < 100) strcat(buf, " exotic");
-  if (GET_RESISTS(ch, RESIST_BLUNT) < 100) strcat(buf, " blunt");
-  if (GET_RESISTS(ch, RESIST_SLASH) < 100) strcat(buf, " slash");
-  if (GET_RESISTS(ch, RESIST_PIERCE) < 100) strcat(buf, " pierce");
-
-  strcat(buf,"\n\r\n\r");
-  strcat(buf,"Magical power increases:\n\r");
-
-  if (GET_SPELLS_HEALING(ch) < 100 ) strcat(buf, "healing");
-  if (GET_SPELLS_DAMAGE(ch) < 100 ) strcat(buf, " damage");
-  if (GET_SPELLS_AFFECTS(ch) < 100 ) strcat(buf, " affects");
-
-  strcat(buf,"\n\r\n\r");
-  strcat(buf,"Combat Power:\n\r");
-
-  if (GET_COMBAT_POWER(ch) < 200) strcat(buf, "power");
-
-
-  if (buf[strlen(buf) - 1] != ':')
-  {
-    strcat(buf, "\n\r");
-    send_to_char(ch, "%s",buf);
-  }
-  else
-    send_to_char(ch,"You have nothing left to train.\n\r");
-} */
-
 /*
 Redone to be percentage based.
 Salty
@@ -122,35 +69,40 @@ void list_skills(struct char_data *ch)
   int i, num = 0;
 
   send_to_char(ch, "You have %d practice session%s remaining.\r\n", GET_PRACTICES(ch), GET_PRACTICES(ch) == 1 ? "" : "s");
-  send_to_char(ch, "\n\rYou know of the following spells:\r\n");
-  send_to_char(ch, "---------------------------------------------------------------------------\n\r");
 
-  /* Begin counting Spells */
-  for (i = 1; i <= NUM_SPELLS; i++)
+  if (!IS_BARD(ch) || GET_LEVEL(ch) > LVL_MAX_MORTAL)
   {
-    if ((GET_LEVEL(ch) >= spell_info[i].min_level[GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
+    send_to_char(ch, "\n\rYou know of the following spells:\r\n");
+    send_to_char(ch, "---------------------------------------------------------------------------\n\r");
+
+    /* Begin counting Spells */
+    for (i = 1; i <= NUM_SPELLS; i++)
     {
-      send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
-      num += 1;
-      if ((num % 3) == 0)
-        send_to_char(ch, "\n\r");
+      if ((GET_LEVEL(ch) >= spell_info[i].min_level[GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
+      {
+        send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
+        num += 1;
+        if ((num % 3) == 0)
+          send_to_char(ch, "\n\r");
+      }
     }
   }
   num = 0;
-  send_to_char(ch, "\n\r\n\rYou know of the following songs:\r\n");
-  send_to_char(ch, "---------------------------------------------------------------------------\n\r");
-  for (i = ZERO_SONGS + 1; i <= ZERO_SONGS + NUM_SONGS; i++)
+  if (IS_BARD(ch) || GET_LEVEL(ch) > LVL_MAX_MORTAL)
   {
-    if ((GET_LEVEL(ch) >= spell_info[i].min_level[(int)GET_CLASS(ch)]) ||
-        GET_LEVEL(ch) > LVL_IMMORT)
+    send_to_char(ch, "\n\r\n\rYou know of the following songs:\r\n");
+    send_to_char(ch, "---------------------------------------------------------------------------\n\r");
+    for (i = ZERO_SONGS + 1; i <= ZERO_SONGS + NUM_SONGS; i++)
     {
-      send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
-      num += 1;
-      if ((num % 3) == 0)
-        send_to_char(ch, "\n\r");
+      if ((GET_LEVEL(ch) >= spell_info[i].min_level[GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
+      {
+        send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
+        num += 1;
+        if ((num % 3) == 0)
+          send_to_char(ch, "\n\r");
+      }
     }
   }
-
   send_to_char(ch, "\n\r\n\rYou know of the following skills:\r\n");
   send_to_char(ch, "---------------------------------------------------------------------------\n\r");
 
@@ -198,6 +150,8 @@ SPECIAL(guild)
     }
     if ((GET_LEVEL(ch) < spell_info[skill_num].min_level[(int)GET_CLASS(ch)]))
     {
+      send_to_char(ch, "%s, %d\r\n",spell_info[skill_num].name, skill_num);
+
       send_to_char(ch, "You do not know of that %s.\r\n", SPLSKL(ch));
       return (TRUE);
     }
@@ -261,7 +215,8 @@ SPECIAL(dump)
 
 SPECIAL(mayor)
 {
-  char actbuf[MAX_INPUT_LENGTH];
+  return (FALSE);
+/*   char actbuf[MAX_INPUT_LENGTH];
 
   const char open_path[] =
       "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S.";
@@ -338,13 +293,13 @@ SPECIAL(mayor)
     break;
 
   case 'O':
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_UNLOCK); /* strcpy: OK */
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_OPEN);   /* strcpy: OK */
+    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_UNLOCK); 
+    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_OPEN); 
     break;
 
   case 'C':
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_CLOSE); /* strcpy: OK */
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_LOCK);  /* strcpy: OK */
+    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_CLOSE);
+    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_LOCK);
     break;
 
   case '.':
@@ -353,7 +308,7 @@ SPECIAL(mayor)
   }
 
   path_index++;
-  return (FALSE);
+  return (FALSE); */
 }
 
 /* General special procedures for mobiles. */

@@ -551,13 +551,14 @@ void aedit_parse(struct descriptor_data * d, char *arg) {
       return;
 
     case AEDIT_ACTION_NAME:
-      if (!*arg || strchr(arg,' ')) {
+      if (!*arg || strchr(arg, ' '))
+      {
         aedit_disp_menu(d);
         return;
       }
       if (OLC_ACTION(d)->command)
         free(OLC_ACTION(d)->command);
-        OLC_ACTION(d)->command = strdup(arg);
+      OLC_ACTION(d)->command = strdup(arg);
 
       break;
 
@@ -568,7 +569,7 @@ void aedit_parse(struct descriptor_data * d, char *arg) {
       }
       if (OLC_ACTION(d)->sort_as) {
         free(OLC_ACTION(d)->sort_as);
-        OLC_ACTION(d)->sort_as = strdup(arg);
+      OLC_ACTION(d)->sort_as = strdup(arg);
       }
       break;
 

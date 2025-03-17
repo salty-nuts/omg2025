@@ -3,7 +3,7 @@ dandelion~
 a dandelion~
 A dandelion is growing here.~
 ~
-12 0 0 0 0 ao 0 0 0 0 0 0 0
+12 x 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
 1 25 0 0 0 100
 E
@@ -11,6 +11,10 @@ dandelion flower~
    The flower is yellow and as bright as the sun.  The stem is a pale green
 that blends in with the grass.    
 ~
+A
+6 2
+A
+18 2
 #501
 apple red~
 a red apple~
@@ -81,19 +85,25 @@ small sword~
 a small sword~
 A small sword of little value was abandoned here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 2 14
+5 x 0 0 0 an 0 0 0 0 0 0 0
+7 7 8 3
 1 10 0 0 0 100
 E
 small sword~
    The sword is poorly crafted and worn with age.  
 ~
+A
+2 2
+A
+6 2
+A
+18 2
 #507
 gem~
 a sapphire gem~
 A sapphire gem was left here.~
 ~
-8 b 0 0 0 ao 0 0 0 0 0 0 0
+8 b 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
 2 125 0 0 0 100
 E
@@ -101,19 +111,27 @@ sapphire gem~
    The blue gem sparkles in the light.  It's a pretty little thing.  You may
 want to hold onto it for good luck.  
 ~
+A
+3 2
+A
+29 2
 #508
 hunters knife~
 a hunters knife~
 A hunters knife was left here.~
 ~
-5 0 0 0 0 ano 0 0 0 0 0 0 0
-3 3 2 3
+5 x 0 0 0 ano 0 0 0 0 0 0 0
+5 5 12 3
 4 250 0 0 0 100
 E
 hunter hunters knife~
    The knife is large with a rigid blade.  The handle is made from ivory and is
 quite heavy in your hand.    
 ~
+A
+5 2
+A
+18 2
 #509
 puddle water~
 a puddle of water~
@@ -200,19 +218,21 @@ straw hat~
 a thick straw hat~
 A hat composed of thick straw has been discarded here.~
 ~
-9 0 0 0 0 a 0 0 0 0 0 0 0
-3 0 0 0
+9 x 0 0 0 a 0 0 0 0 0 0 0
+10 0 0 0
 1 50 0 0 0 100
 A
-4 1
+4 2
 A
-18 1
+3 2
+A
+18 2
 #517
 paint can~
 an empty paint can~
 An empty paint can has been left here.~
 ~
-12 0 0 0 0 ao 0 0 0 0 0 0 0
+12 x 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
 3 80 0 0 0 100
 E
@@ -220,27 +240,33 @@ empty paint can~
    The can did at one time contain red paint.  It must have been used on the
 barn.    
 ~
+A
+19 2
 #518
 an empty wicker basket~
 an empty wicker basket~
 An empty wicker basket has been left on the ground.~
 ~
 15 0 0 0 0 a 0 0 0 0 0 0 0
-5 0 -1 0
+100 0 -1 0
 0 0 0 0 0 100
 #520
 pitchfork~
 a pitchfork~
 A pitchfork was left here.~
 ~
-5 0 0 0 0 ano 0 0 0 0 0 0 0
-3 2 2 14
+5 x 0 0 0 an 0 0 0 0 0 0 0
+5 6 10 14
 5 300 0 0 0 100
 E
 pitchfork~
    The fork looks fairly new.  The prongs on the end are very shiny and sharp.
 They could easily pierce someone.    
 ~
+A
+5 2
+A
+1 2
 #521
 potato~
 a potato~
@@ -259,14 +285,22 @@ sewing needle~
 a sewing needle~
 A sewing needle was left here.~
 ~
-12 0 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
+5 nopqrx 0 0 0 ano 0 0 0 0 0 0 0
+5 7 8 11
 1 100 0 0 0 100
 E
 sewing needle~
    The needle is quite large!  It must be a quilting needle.  Be careful not
 to prick yourself.    
 ~
+A
+3 2
+A
+4 2
+A
+29 2
+A
+30 2
 #527
 muddy footprints~
 some muddy footprints~
@@ -285,14 +319,18 @@ rake~
 a rake~
 A rake was left here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
-2 2 3 3
+5 x 0 0 0 an 0 0 0 0 0 0 0
+5 4 20 8
 5 200 0 0 0 100
 E
 rake~
    The rake appears to be in good condition.  There is some dirt stuck to its
 tines, but could be easily washed away.  
 ~
+A
+18 -1
+A
+19 2
 #537
 jerky~
 a piece of jerky~

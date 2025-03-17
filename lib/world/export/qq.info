@@ -1,0 +1,30 @@
+tbaMUD Area file.
+The files accompanying this info file contain the area: Nuclear Wasteland
+It was written by: Rumble.
+
+The author has given permission to distribute the area, provided credit is
+given. The area may be modified as you see fit, except you are not allowed to
+remove the builder name or credits.
+
+Implementation:
+1. All the files have been QQ'ed. This means all occurences of the zone number
+   have been changed to QQ. In other words, if you decide to have this zone as
+   zone 123, replace all occurences of QQ with 123 and rename the qq.zon file
+   to 123.zon (etc.). And of course add 123.zon to the respective index file.
+2. This area doesn't have any exits _out_ of the zone.
+   More info on connections can be found in the zone description room (QQ00).
+
+Additional zone information is available in the zone description room QQ00.
+The Builder's Academy is maintaining and improving these zones. Any typo or
+bug reports should be reported to rumble@tbamud.com or stop by The Builder Academy
+port telnet://tbamud.com:9091
+
+Anyone interested in submitting areas or helping improve the existing ones
+please stop by TBA and talk to Rumble.
+
+We at The Builder's Academy hope you will enjoy using the area.
+
+Rumble - Admin of TBA
+Welcor - Coder of TBA
+
+telnet://tbamud.com:9091/

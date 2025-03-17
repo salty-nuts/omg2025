@@ -8,21 +8,32 @@ His armor is shiny and black.  He stands ready to give his life for the Crown.
 
 ~
 33554510 0 0 0 16 0 0 0 -400 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+5 17 9 5d50+500 1d3+3 25d50+2500
+0 1975
 8 8 0
 MobMult: 1
 NumAttacks: 1
-SavingPara: 97
-SavingRod: 97
-SavingPetri: 97
-SavingBreath: 97
-SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 94
+SavingRod: 94
+SavingPetri: 94
+SavingBreath: 94
+SavingSpell: 94
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3601
 pawn white~
@@ -34,21 +45,32 @@ His armor is spotless and white.  He stands ready to give his life for the
 Crown.  
 ~
 33554510 0 0 0 16 0 0 0 400 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+5 17 9 5d50+500 1d3+3 25d50+2500
+0 1975
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 97
-SavingRod: 97
-SavingPetri: 97
-SavingBreath: 97
-SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 94
+SavingRod: 94
+SavingPetri: 94
+SavingBreath: 94
+SavingSpell: 94
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3602
 black rook castle~
@@ -59,21 +81,33 @@ In the corner you see a large, black, stone castle on wheels.
 of it, it will probably be YOUR tomb.  
 ~
 33783818 0 0 0 16 0 0 0 -600 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+15 12 4 15d150+1500 4d8+8 75d150+22500
+0 39504
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 89
-SavingRod: 89
-SavingPetri: 89
-SavingBreath: 89
-SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+BareHandAttack: 6
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3603
 white rook castle~
@@ -84,21 +118,33 @@ In the corner you see a large, white, stone castle on wheels.
 of it, it will probably be YOUR tomb.  
 ~
 33783818 0 0 0 16 0 0 0 600 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+15 12 4 15d150+1500 4d8+8 75d150+22500
+0 39504
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 89
-SavingRod: 89
-SavingPetri: 89
-SavingBreath: 89
-SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+BareHandAttack: 6
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3604
 black knight~
@@ -109,21 +155,33 @@ Here stands a magnificent knight of the dark realm.
 behind his visor in vengence.  
 ~
 33554474 0 0 0 16 0 0 0 -400 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+15 12 8 15d150+1500 4d8+8 75d150+22500
+0 4938
 8 8 0
 MobMult: 1
+BareHandAttack: 3
 NumAttacks: 1
-SavingPara: 94
-SavingRod: 94
-SavingPetri: 94
-SavingBreath: 94
-SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3605
 white knight~
@@ -134,21 +192,33 @@ Here stands a magnificent knight of the light realm.
 behind his visor in joy.  
 ~
 33554474 0 0 0 16 0 0 0 400 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+15 12 8 15d150+1500 4d8+8 75d150+22500
+0 4938
 8 8 0
 MobMult: 1
+BareHandAttack: 3
 NumAttacks: 1
-SavingPara: 94
-SavingRod: 94
-SavingPetri: 94
-SavingBreath: 94
-SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3606
 black bishop priest~
@@ -159,21 +229,33 @@ A dark priest stands here.
 bless you properly.  
 ~
 33554442 0 0 0 16 0 0 0 -500 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+15 12 6 15d150+1500 4d8+8 75d150+22500
+0 27652
 8 8 0
 MobMult: 1
+BareHandAttack: 10
 NumAttacks: 1
-SavingPara: 92
-SavingRod: 92
-SavingPetri: 92
-SavingBreath: 92
-SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3607
 white bishop priest~
@@ -184,21 +266,33 @@ A light priest stands here.
 attain a higher spirituality.  
 ~
 33554442 0 0 0 16 0 0 0 500 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+15 12 6 15d150+1500 4d8+8 75d150+22500
+0 27652
 8 8 0
 MobMult: 1
+BareHandAttack: 10
 NumAttacks: 1
-SavingPara: 92
-SavingRod: 92
-SavingPetri: 92
-SavingBreath: 92
-SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3608
 black queen~
@@ -210,21 +304,33 @@ dark hair that crowns her head like a black cloud.  If looks could kill, you
 would already be dead.  
 ~
 33556526 0 0 0 16 0 0 0 -750 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+25 7 2 25d250+2500 6d13+13 125d250+62500
+0 88884
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 84
-SavingRod: 84
-SavingPetri: 84
-SavingBreath: 84
-SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+BareHandAttack: 11
+NumAttacks: 2
+Str: 16
+Dex: 16
+Int: 16
+Wis: 16
+Con: 16
+Luck: 16
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3609
 white queen~
@@ -236,21 +342,33 @@ light hair that frames her head like the sun.  This is surely love at first
 sight for you.  
 ~
 33556526 0 0 0 16 0 0 0 750 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+25 7 2 25d250+2500 6d13+13 125d250+62500
+0 88884
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 84
-SavingRod: 84
-SavingPetri: 84
-SavingBreath: 84
-SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+BareHandAttack: 11
+NumAttacks: 2
+Str: 16
+Dex: 16
+Int: 16
+Wis: 16
+Con: 16
+Luck: 16
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3610
 black king~
@@ -261,21 +379,33 @@ The Black King stands here.
 king and you are not.  
 ~
 33556542 0 0 0 16 0 0 0 -999 E
-12 8 2 36d24+1476 1d2+12
-28140 118512
+20 10 3 20d200+2000 5d10+10 100d200+40000
+0 118512
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 87
-SavingRod: 87
-SavingPetri: 87
-SavingBreath: 87
-SavingSpell: 87
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+BareHandAttack: 3
+NumAttacks: 2
+Str: 13
+Dex: 13
+Int: 13
+Wis: 13
+Con: 13
+Luck: 13
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #3611
 white king~
@@ -286,20 +416,32 @@ The White King stands here.
 king and you are not.  
 ~
 33556542 0 0 0 16 0 0 0 999 E
-12 8 2 36d24+1476 1d2+12
-28140 118512
+20 10 3 20d200+2000 5d10+10 100d200+40000
+0 118512
 8 8 0
 MobMult: 1
-NumAttacks: 1
-SavingPara: 87
-SavingRod: 87
-SavingPetri: 87
-SavingBreath: 87
-SavingSpell: 87
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+BareHandAttack: 3
+NumAttacks: 2
+Str: 13
+Dex: 13
+Int: 13
+Wis: 13
+Con: 13
+Luck: 13
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

@@ -1,0 +1,83 @@
+Name: Rack
+Pass: RayJgp2vaOgbo
+Titl: 
+Sex : 1
+Clas: 2
+Levl: 100
+Id  : 199
+Brth: 1713469846
+Plyd: 1097931
+Last: 1718076762
+Lmot: 1717425435
+Lnew: 1717425434
+Host: 192.168.1.1
+Hite: 192
+Wate: 161
+Alin: -1000
+Act : h 0 0 0
+Aff : 0 0 0 0
+Pref: aefghknoABCDE abdefghi 0 0
+Thr1: 0
+Thr2: 0
+Thr3: 0
+Thr4: 0
+Thr5: 0
+RES0: 0
+RES1: 7
+RES2: 0
+RES3: 0
+RES4: 0
+Wimp: 500
+Room: 65535
+Lern: 684
+Trns: 1134
+Trnd: 108
+Hung: -1
+Thir: -1
+Drnk: -1
+Hit : 312167/312167
+Mana: 33137/33137
+Move: 100170/100170
+Str : 25/100
+Int : 25
+Wis : 25
+Dex : 25
+Con : 25
+Luck: 25
+Ac  : 100
+Exp : 9778883636
+Cpow : 200
+Olc : 0
+TEXP: 11403248555000
+Rank: 213
+R_Hp: 100
+R_Mv: 100
+Skil:
+401 91
+403 60
+405 60
+408 60
+410 80
+412 100
+413 100
+417 100
+420 100
+421 100
+424 100
+427 100
+429 80
+431 100
+437 100
+442 100
+445 100
+446 100
+447 100
+448 100
+449 100
+465 60
+476 100
+479 100
+489 100
+0 0
+Vars: 1
+teleporter_return_room 0 2102

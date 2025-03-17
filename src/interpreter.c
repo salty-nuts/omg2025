@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: interpreter.c                                     Part of tbaMUD *
-*  Usage: Parse user commands, search for specials, call ACMD functions.  *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: interpreter.c                                     Part of tbaMUD *
+ *  Usage: Parse user commands, search for specials, call ACMD functions.  *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -63,374 +63,383 @@ struct command_info *complete_cmd_info;
  * dangerously destructive commands should have low priority. */
 
 cpp_extern const struct command_info cmd_info[] = {
-  { "RESERVED", "", 0, 0, 0, 0 }, /* this must be first -- for specprocs */
+    {"RESERVED", "", 0, 0, 0, 0}, /* this must be first -- for specprocs */
 
-  /* directions must come before other commands but after RESERVED */
-  { "north"    , "n"       , POS_STANDING, do_move     , 0, SCMD_NORTH },
-  { "east"     , "e"       , POS_STANDING, do_move     , 0, SCMD_EAST },
-  { "south"    , "s"       , POS_STANDING, do_move     , 0, SCMD_SOUTH },
-  { "west"     , "w"       , POS_STANDING, do_move     , 0, SCMD_WEST },
-  { "up"       , "u"       , POS_STANDING, do_move     , 0, SCMD_UP },
-  { "down"     , "d"       , POS_STANDING, do_move     , 0, SCMD_DOWN },
-  { "northwest", "northw"  , POS_STANDING, do_move     , 0, SCMD_NW },
-  { "nw"       , "nw"      , POS_STANDING, do_move     , 0, SCMD_NW },
-  { "northeast", "northe"  , POS_STANDING, do_move     , 0, SCMD_NE },
-  { "ne"       , "ne"      , POS_STANDING, do_move     , 0,  SCMD_NE },
-  { "southeast", "southe"  , POS_STANDING, do_move     , 0, SCMD_SE },
-  { "se"       , "se"      , POS_STANDING, do_move     , 0, SCMD_SE },
-  { "southwest", "southw"  , POS_STANDING, do_move     , 0, SCMD_SW },
-  { "sw"       , "sw"      , POS_STANDING, do_move     , 0, SCMD_SW },
-  
-  /* now, the main list */
-  { "at"       , "at"      , POS_DEAD    , do_at       , LVL_IMMORT, 0 },
-  { "advance"  , "adv"     , POS_DEAD    , do_advance  , LVL_GRGOD, 0 },
-  { "aedit"    , "aed"     , POS_DEAD    , do_oasis_aedit, LVL_GOD, 0 },
-  { "alias"    , "ali"     , POS_DEAD    , do_alias    , 0, 0 },
-  { "affects"  , "aff"     , POS_DEAD    , do_affect   , 0, 0 },
-  { "afk"      , "afk"     , POS_DEAD    , do_gen_tog  , 0, SCMD_AFK },
-  { "areas"    , "are"     , POS_DEAD    , do_areas    , 0, 0 },
-	
-  { "assault"   , "assa"   , POS_STANDING, do_assault   , 1, 0 },
-  { "assist"   , "as"      , POS_FIGHTING, do_assist   , 1, 0 },
-  { "ask"      , "ask"     , POS_RESTING , do_spec_comm, 0, SCMD_ASK },
-  { "astat"    , "ast"     , POS_DEAD    , do_astat    , 0, 0 },
-  { "attach"   , "attach"  , POS_DEAD    , do_attach   , LVL_BUILDER, 0 },
-  { "auction"  , "auc"     , POS_SLEEPING, do_gen_comm , 0, SCMD_AUCTION },
-  { "autoexit" , "autoexit"  , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOEXIT },
-  { "autoexitl", "autoexitl" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOEXIT_L },
-  { "autoassist","autoass" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOASSIST },
-  { "autodoor" , "autodoor", POS_DEAD    , do_gen_tog , 0, SCMD_AUTODOOR },
-  { "autogold" , "autogold", POS_DEAD    , do_gen_tog , 0, SCMD_AUTOGOLD },
-  { "autokey"  , "autokey" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOKEY },
-  { "autoloot" , "autoloot", POS_DEAD    , do_gen_tog , 0, SCMD_AUTOLOOT },
-  { "automap"  , "automap" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOMAP },
-  { "autosac"  , "autosac" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOSAC },
-  { "autosplit", "autospl" , POS_DEAD    , do_gen_tog , 0, SCMD_AUTOSPLIT },
-  { "backstab" , "ba"      , POS_STANDING, do_backstab , 1, 0 },
-  { "ban"      , "ban"     , POS_DEAD    , do_ban      , LVL_GRGOD, 0 },
-  { "bandage"  , "band"    , POS_RESTING , do_bandage  , 1, 0 },
-  { "balance"  , "bal"     , POS_STANDING, do_not_here , 1, 0 },
-	{ "bash"     , "bas"     , POS_FIGHTING, do_bash  , 1, 0 },
-  { "brief"    , "br"      , POS_DEAD    , do_gen_tog  , 0, SCMD_BRIEF },
-  { "buildwalk", "buildwalk", POS_STANDING, do_gen_tog , LVL_BUILDER, SCMD_BUILDWALK },
-  { "buy"      , "bu"      , POS_STANDING, do_not_here , 0, 0 },
-  { "bug"      , "bug"     , POS_DEAD    , do_ibt      , 0, SCMD_BUG },
-  
-  { "cast"     , "c"       , POS_SITTING , do_cast     , 1, 0 },
-  { "cedit"    , "cedit"   , POS_DEAD    , do_oasis_cedit, LVL_IMPL, 0 },
-  { "chant"    , "chan"    , POS_STANDING, do_chant    ,   1,  0},
-  { "changelog", "cha"     , POS_DEAD    , do_changelog, LVL_IMPL, 0 },
-  { "check"    , "ch"      , POS_STANDING, do_not_here , 1, 0 },
-  { "checkload", "checkl"  , POS_DEAD    , do_checkloadstatus, LVL_GOD, 0 },
-  { "circle"   , "circ"    , POS_FIGHTING, do_circle   , 1, 0 },
-  { "claim"    , "claim"   , POS_STANDING, do_claim    , 0, 0 },
-//  { "climb"    , "climb"   , POS_STANDING, do_climb    , 0, 0 },
-  { "close"    , "cl"      , POS_SITTING , do_gen_door , 0, SCMD_CLOSE },
-  { "clear"    , "cle"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
-  { "cls"      , "cls"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
-  { "consider" , "con"     , POS_RESTING , do_consider , 0, 0 },
-  { "commands" , "com"     , POS_DEAD    , do_commands , 0, SCMD_COMMANDS },
-  { "compact"  , "comp"    , POS_DEAD    , do_gen_tog  , 0, SCMD_COMPACT },
-  { "copyover" , "copyover", POS_DEAD    , do_copyover , LVL_GRGOD, 0 },
-  { "credits"  , "cred"    , POS_DEAD    , do_gen_ps   , 0, SCMD_CREDITS },
+    /* directions must come before other commands but after RESERVED */
+    {"north", "n", POS_STANDING, do_move, 0, SCMD_NORTH},
+    {"east", "e", POS_STANDING, do_move, 0, SCMD_EAST},
+    {"south", "s", POS_STANDING, do_move, 0, SCMD_SOUTH},
+    {"west", "w", POS_STANDING, do_move, 0, SCMD_WEST},
+    {"up", "u", POS_STANDING, do_move, 0, SCMD_UP},
+    {"down", "d", POS_STANDING, do_move, 0, SCMD_DOWN},
+    {"northwest", "northw", POS_STANDING, do_move, 0, SCMD_NW},
+    {"nw", "nw", POS_STANDING, do_move, 0, SCMD_NW},
+    {"northeast", "northe", POS_STANDING, do_move, 0, SCMD_NE},
+    {"ne", "ne", POS_STANDING, do_move, 0, SCMD_NE},
+    {"southeast", "southe", POS_STANDING, do_move, 0, SCMD_SE},
+    {"se", "se", POS_STANDING, do_move, 0, SCMD_SE},
+    {"southwest", "southw", POS_STANDING, do_move, 0, SCMD_SW},
+    {"sw", "sw", POS_STANDING, do_move, 0, SCMD_SW},
 
-  { "date"     , "da"      , POS_DEAD    , do_date     , LVL_IMMORT, SCMD_DATE },
-  { "dance"    , "dance"   , POS_STANDING, do_dance    , 1, 0},
-  { "dc"       , "dc"      , POS_DEAD    , do_dc       , LVL_GOD, 0 },
-  { "deposit"  , "depo"    , POS_STANDING, do_not_here , 1, 0 },
-  { "detach"   , "detach"  , POS_DEAD    , do_detach   , LVL_BUILDER, 0 },
-  { "diagnose" , "diag"    , POS_RESTING , do_diagnose , 0, 0 },
-  { "dig"      , "dig"     , POS_DEAD    , do_dig      , LVL_BUILDER, 0 },
-  { "dirtkick" , "dirt"    , POS_FIGHTING, do_dirt_kick, 0, 0 },
-  { "display"  , "disp"    , POS_DEAD    , do_display  , 0, 0 },
-  { "donate"   , "don"     , POS_RESTING , do_drop     , 0, SCMD_DONATE },
-  { "drink"    , "dri"     , POS_RESTING , do_drink    , 0, SCMD_DRINK },
-  { "drop"     , "dro"     , POS_RESTING , do_drop     , 0, SCMD_DROP },
+    /* now, the main list */
+    {"at", "at", POS_DEAD, do_at, LVL_IMMORT, 0},
+    {"advance", "adv", POS_DEAD, do_advance, LVL_GRGOD, 0},
+    {"aedit", "aed", POS_DEAD, do_oasis_aedit, LVL_GOD, 0},
+    {"alias", "ali", POS_DEAD, do_alias, 0, 0},
+    {"affects", "aff", POS_DEAD, do_affect, 0, 0},
+    {"afk", "afk", POS_DEAD, do_gen_tog, 0, SCMD_AFK},
+    {"areas", "are", POS_DEAD, do_areas, 0, 0},
 
-  { "eat"      , "ea"      , POS_RESTING , do_eat      , 0, SCMD_EAT },
-  { "echo"     , "ec"      , POS_SLEEPING, do_echo     , LVL_IMMORT, SCMD_ECHO },
-  { "emote"    , "em"      , POS_RESTING , do_echo     , 0, SCMD_EMOTE },
-  { ":"        , ":"       , POS_RESTING, do_echo      , 1, SCMD_EMOTE },
-  { "enter"    , "ent"     , POS_STANDING, do_enter    , 0, 0 },
-  { "equipment", "eq"      , POS_SLEEPING, do_equipment, 0, 0 },
-  { "exits"    , "ex"      , POS_RESTING , do_exits    , 0, 0 },
-  { "examine"  , "exa"     , POS_SITTING , do_examine  , 0, 0 },
-  { "export"   , "export"  , POS_DEAD    , do_export_zone, LVL_IMPL, 0 },
+    {"assault", "assa", POS_STANDING, do_assault, 1, 0},
+    {"assist", "as", POS_FIGHTING, do_assist, 1, 0},
+    {"ask", "ask", POS_RESTING, do_spec_comm, 0, SCMD_ASK},
+    {"astat", "ast", POS_DEAD, do_astat, 0, 0},
+    {"attach", "attach", POS_DEAD, do_attach, LVL_BUILDER, 0},
+    {"auction", "auc", POS_SLEEPING, do_gen_comm, 0, SCMD_AUCTION},
+    {"autoexit", "autoexit", POS_DEAD, do_gen_tog, 0, SCMD_AUTOEXIT},
+    {"autoexitl", "autoexitl", POS_DEAD, do_gen_tog, 0, SCMD_AUTOEXIT_L},
+    {"autoassist", "autoass", POS_DEAD, do_gen_tog, 0, SCMD_AUTOASSIST},
+    {"autodoor", "autodoor", POS_DEAD, do_gen_tog, 0, SCMD_AUTODOOR},
+    {"autogold", "autogold", POS_DEAD, do_gen_tog, 0, SCMD_AUTOGOLD},
+    {"autokey", "autokey", POS_DEAD, do_gen_tog, 0, SCMD_AUTOKEY},
+    {"autoloot", "autoloot", POS_DEAD, do_gen_tog, 0, SCMD_AUTOLOOT},
+    {"automap", "automap", POS_DEAD, do_gen_tog, 0, SCMD_AUTOMAP},
+    {"autosac", "autosac", POS_DEAD, do_gen_tog, 0, SCMD_AUTOSAC},
+    {"autosplit", "autospl", POS_DEAD, do_gen_tog, 0, SCMD_AUTOSPLIT},
+    {"backstab", "ba", POS_STANDING, do_backstab, 1, 0},
+    {"ban", "ban", POS_DEAD, do_ban, LVL_GRGOD, 0},
+    {"bandage", "band", POS_RESTING, do_bandage, 1, 0},
+    //  { "balance"  , "bal"     , POS_STANDING, do_not_here , 1, 0 },
+    {"bash", "bas", POS_FIGHTING, do_bash, 1, 0},
+    {"brief", "br", POS_DEAD, do_gen_tog, 0, SCMD_BRIEF},
+    {"buildwalk", "buildwalk", POS_STANDING, do_gen_tog, LVL_BUILDER, SCMD_BUILDWALK},
+    {"buy", "bu", POS_STANDING, do_not_here, 0, 0},
+    {"bug", "bug", POS_DEAD, do_ibt, 0, SCMD_BUG},
 
-  { "force"    , "force"   , POS_SLEEPING, do_force    , LVL_GOD, 0 },
-  { "fill"     , "fil"     , POS_STANDING, do_pour     , 0, SCMD_FILL },
-  { "file"     , "file"    , POS_SLEEPING, do_file     , LVL_GOD, 0 },
-  { "flee"     , "fl"      , POS_FIGHTING, do_flee     , 1, 0 },
-  { "follow"   , "fol"     , POS_RESTING , do_follow   , 0, 0 },
-  { "freeze"   , "freeze"  , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_FREEZE },
+    {"cast", "c", POS_SITTING, do_cast, 1, 0},
+    {"cedit", "cedit", POS_DEAD, do_oasis_cedit, LVL_IMPL, 0},
+    {"chant", "chan", POS_STANDING, do_chant, 1, 0},
+    {"changelog", "cha", POS_DEAD, do_changelog, LVL_IMPL, 0},
+    //  { "check"    , "ch"      , POS_STANDING, do_not_here , 1, 0 },
+    {"checkload", "checkl", POS_DEAD, do_checkloadstatus, LVL_GOD, 0},
+    {"circle", "circ", POS_FIGHTING, do_circle, 1, 0},
+    {"claim", "claim", POS_STANDING, do_claim, 0, 0},
+    //  { "climb"    , "climb"   , POS_STANDING, do_climb    , 0, 0 },
+    {"close", "cl", POS_SITTING, do_gen_door, 0, SCMD_CLOSE},
+    {"clear", "cle", POS_DEAD, do_gen_ps, 0, SCMD_CLEAR},
+    {"cls", "cls", POS_DEAD, do_gen_ps, 0, SCMD_CLEAR},
+    {"consider", "con", POS_RESTING, do_consider, 0, 0},
+    {"commands", "com", POS_DEAD, do_commands, 0, SCMD_COMMANDS},
+    {"compact", "comp", POS_DEAD, do_gen_tog, 0, SCMD_COMPACT},
+    {"copyover", "copyover", POS_DEAD, do_copyover, LVL_GRGOD, 0},
+    {"credits", "cred", POS_DEAD, do_gen_ps, 0, SCMD_CREDITS},
 
-  { "garrotte" , "gar"     , POS_FIGHTING, do_garrotte , 0, 0 },
-  { "gateway"  , "gate"    , POS_STANDING, do_gateway  , 0, 0 },
-  { "get"      , "g"       , POS_RESTING , do_get      , 0, 0 },
-  { "gecho"    , "gecho"   , POS_DEAD    , do_gecho    , LVL_GOD, 0 },
-  { "gemote"   , "gem"     , POS_SLEEPING, do_gen_comm , 0, SCMD_GEMOTE },
-  { "give"     , "giv"     , POS_RESTING , do_give     , 0, 0 },
-  { "goto"     , "go"      , POS_SLEEPING, do_goto     , LVL_IMMORT, 0 },
-  { "gold"     , "gol"     , POS_RESTING , do_gold     , 0, 0 },
-  { "gossip"   , "gos"     , POS_SLEEPING, do_gen_comm , 0, SCMD_GOSSIP },
-  { "group"    , "gr"      , POS_SLEEPING , do_group    , 1, 0 },
-  { "grab"     , "grab"    , POS_RESTING , do_grab     , 0, 0 },
-  { "grats"    , "grat"    , POS_SLEEPING, do_gen_comm , 0, SCMD_GRATZ },
-  { "gsay"     , "gsay"    , POS_SLEEPING, do_gsay     , 0, 0 },
-  { "gtell"    , "gt"      , POS_SLEEPING, do_gsay     , 0, 0 },
+    {"date", "da", POS_DEAD, do_date, LVL_IMMORT, SCMD_DATE},
+    {"dance", "dance", POS_STANDING, do_dance, 1, 0},
+    {"dc", "dc", POS_DEAD, do_dc, LVL_GOD, 0},
+    //  { "deposit"  , "depo"    , POS_STANDING, do_not_here , 1, 0 },
+    {"detach", "detach", POS_DEAD, do_detach, LVL_BUILDER, 0},
+    {"diagnose", "diag", POS_RESTING, do_diagnose, 0, 0},
+    {"dig", "dig", POS_DEAD, do_dig, LVL_BUILDER, 0},
+    {"dirtkick", "dirt", POS_FIGHTING, do_dirt_kick, 0, 0},
+    {"display", "disp", POS_DEAD, do_display, 0, 0},
+    {"donate", "don", POS_RESTING, do_drop, 0, SCMD_DONATE},
+    {"drink", "dri", POS_RESTING, do_drink, 0, SCMD_DRINK},
+    {"drop", "dro", POS_RESTING, do_drop, 0, SCMD_DROP},
+    {"dualwield", "dua", POS_RESTING, do_dualwield, 0, 0},
 
-  { "help"     , "h"       , POS_DEAD    , do_help     , 0, 0 },
-  { "happyhour", "ha"      , POS_DEAD    , do_happyhour, 0, 0 },
-	{ "headbutt" , "head"		 , POS_FIGHTING, do_headbutt, 1,0},
-  { "hedit"    , "hedit"   , POS_DEAD    , do_oasis_hedit, LVL_GOD , 0 },
-  { "helpcheck", "helpch"  , POS_DEAD    , do_helpcheck, LVL_GOD, 0 },
-  { "hide"     , "hi"      , POS_RESTING , do_hide     , 1, 0 },
-  { "hindex"   , "hind"    , POS_DEAD    , do_hindex   , 0, 0 },
-  { "handbook" , "handb"   , POS_DEAD    , do_gen_ps   , LVL_IMMORT, SCMD_HANDBOOK },
-  { "hcontrol" , "hcontrol", POS_DEAD    , do_hcontrol , LVL_GRGOD, 0 },
-  { "history"  , "history" , POS_DEAD    , do_history, 0, 0},
-  { "hit"      , "hit"     , POS_FIGHTING, do_hit      , 0, SCMD_HIT },
-  { "hold"     , "hold"    , POS_RESTING , do_grab     , 1, 0 },
-  { "holler"   , "holler"  , POS_RESTING , do_gen_comm , 1, SCMD_HOLLER },
-  { "holylight", "holy"    , POS_DEAD    , do_gen_tog  , LVL_IMMORT, SCMD_HOLYLIGHT },
-  { "house"    , "house"   , POS_RESTING , do_house    , 0, 0 },
+    {"eat", "ea", POS_RESTING, do_eat, 0, SCMD_EAT},
+    {"echo", "ec", POS_SLEEPING, do_echo, LVL_IMMORT, SCMD_ECHO},
+    {"emote", "em", POS_RESTING, do_echo, 0, SCMD_EMOTE},
+    {":", ":", POS_RESTING, do_echo, 1, SCMD_EMOTE},
+    {"enter", "ent", POS_STANDING, do_enter, 0, 0},
+    {"equipment", "eq", POS_SLEEPING, do_equipment, 0, 0},
+    {"exits", "ex", POS_RESTING, do_exits, 0, 0},
+    {"examine", "exa", POS_SITTING, do_examine, 0, 0},
+    {"export", "export", POS_DEAD, do_export_zone, LVL_IMPL, 0},
 
-  { "inventory", "i"       , POS_DEAD    , do_inventory, 0, 0 },
-  { "identify" , "id"      , POS_STANDING, do_not_here , 1, 0 },
-  { "idea"     , "ide"      , POS_DEAD    , do_ibt      , 0, SCMD_IDEA },
-  { "imotd"    , "imo"     , POS_DEAD    , do_gen_ps   , LVL_IMMORT, SCMD_IMOTD },
-  { "immlist"  , "imm"     , POS_DEAD    , do_gen_ps   , 0, SCMD_IMMLIST },
-  { "info"     , "info"    , POS_SLEEPING, do_gen_ps   , 0, SCMD_INFO },
-  { "invis"    , "invi"    , POS_DEAD    , do_invis    , LVL_IMMORT, 0 },
+    {"force", "force", POS_SLEEPING, do_force, LVL_GOD, 0},
+    {"fill", "fil", POS_STANDING, do_pour, 0, SCMD_FILL},
+    {"file", "file", POS_SLEEPING, do_file, LVL_GOD, 0},
+    {"flee", "fl", POS_FIGHTING, do_flee, 1, 0},
+    {"follow", "fol", POS_RESTING, do_follow, 0, 0},
+    {"freeze", "freeze", POS_DEAD, do_wizutil, LVL_GRGOD, SCMD_FREEZE},
+    {"fury", "fury", POS_STANDING, do_fury, LVL_MAX_MORTAL, 0},
 
-  { "junk"     , "j"       , POS_RESTING , do_drop     , 0, SCMD_JUNK },
+    {"garrotte", "gar", POS_FIGHTING, do_garrotte, 0, 0},
+    {"get", "g", POS_RESTING, do_get, 0, 0},
+    {"gecho", "gecho", POS_DEAD, do_gecho, LVL_GOD, 0},
+    {"gemote", "gem", POS_SLEEPING, do_gen_comm, 0, SCMD_GEMOTE},
+    {"give", "giv", POS_RESTING, do_give, 0, 0},
+    {"goto", "go", POS_SLEEPING, do_goto, LVL_IMMORT, 0},
+    {"gossip", "gos", POS_SLEEPING, do_gen_comm, 0, SCMD_GOSSIP},
+    {"group", "gr", POS_SLEEPING, do_group, 1, 0},
+    {"grab", "grab", POS_RESTING, do_grab, 0, 0},
+    {"grats", "grat", POS_SLEEPING, do_gen_comm, 0, SCMD_GRATZ},
+    {"gsay", "gsay", POS_SLEEPING, do_gsay, 0, 0},
+    {"gtell", "gt", POS_SLEEPING, do_gsay, 0, 0},
+    {"guard", "guard", POS_FIGHTING, do_guard, 0, 0},
 
-  { "kill"     , "k"       , POS_FIGHTING, do_kill     , 0, 0 },
-  { "kick"     , "ki"      , POS_FIGHTING, do_kick     , 1, 0 },
+    {"help", "h", POS_DEAD, do_help, 0, 0},
+    {"happyhour", "ha", POS_DEAD, do_happyhour, 0, 0},
+    {"headbutt", "head", POS_FIGHTING, do_headbutt, 1, 0},
+    {"hedit", "hedit", POS_DEAD, do_oasis_hedit, LVL_GOD, 0},
+    {"helpcheck", "helpch", POS_DEAD, do_helpcheck, LVL_GOD, 0},
+    {"hide", "hi", POS_RESTING, do_hide, 1, 0},
+    {"hindex", "hind", POS_DEAD, do_hindex, 0, 0},
+    {"handbook", "handb", POS_DEAD, do_gen_ps, LVL_IMMORT, SCMD_HANDBOOK},
+    {"hcontrol", "hcontrol", POS_DEAD, do_hcontrol, LVL_GRGOD, 0},
+    {"history", "history", POS_DEAD, do_history, 0, 0},
+    {"hit", "hit", POS_FIGHTING, do_hit, 0, SCMD_HIT},
+    {"hold", "hold", POS_RESTING, do_grab, 1, 0},
+    {"holler", "holler", POS_RESTING, do_gen_comm, 1, SCMD_HOLLER},
+    {"holylight", "holy", POS_DEAD, do_gen_tog, LVL_IMMORT, SCMD_HOLYLIGHT},
+    {"house", "house", POS_RESTING, do_house, 0, 0},
 
-  { "look"     , "l"       , POS_RESTING , do_look     , 0, SCMD_LOOK },
-  { "ls"       , "ls"      , POS_RESTING , do_look_short, 0, 0},
-  { "last"     , "last"    , POS_DEAD    , do_last     , LVL_GOD, 0 },
-  { "leave"    , "lea"     , POS_STANDING, do_leave    , 0, 0 },
-  { "levels"   , "lev"     , POS_DEAD    , do_levels   , 0, 0 },
-  { "list"     , "lis"     , POS_STANDING, do_not_here , 0, 0 },
-  { "listrank" , "listr"   , POS_STANDING, do_listrank , LVL_GOD, 0 },
-  { "links"    , "lin"     , POS_STANDING, do_links    , LVL_GOD, 0 },
-  { "lock"     , "loc"     , POS_SITTING , do_gen_door , 0, SCMD_LOCK },
-  { "load"     , "load"    , POS_DEAD    , do_load     , LVL_BUILDER, 0 },
-  { "lookshort", "looks"      , POS_RESTING , do_look_short, 0, 0},  
-  { "ls"       , "ls"      , POS_RESTING , do_look_short, 0, 0},
-  { "motd"     , "motd"    , POS_DEAD    , do_gen_ps   , 0, SCMD_MOTD },
-  { "mail"     , "mail"    , POS_STANDING, do_not_here , 1, 0 },
-  { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
-  { "medit"    , "med"     , POS_DEAD    , do_oasis_medit, LVL_BUILDER, 0 },
-  { "metagame" , "meta"    , POS_RESTING , do_metagame , 1, 0 },
-  { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
-  { "mcopy"    , "mcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_MEDIT },
-  { "msgedit"  , "msgedit" , POS_DEAD    , do_msgedit,   LVL_GOD, 0 },
-  { "mute"     , "mute"    , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_MUTE },
-  { "news"     , "news"    , POS_SLEEPING, do_gen_ps   , 0, SCMD_NEWS },
-  { "noauction", "noauction",POS_DEAD    , do_gen_tog  , 0, SCMD_NOAUCTION },
-  { "nogossip" , "nogossip", POS_DEAD    , do_gen_tog  , 0, SCMD_NOGOSSIP },
-  { "nograts"  , "nograts" , POS_DEAD    , do_gen_tog  , 0, SCMD_NOGRATZ },
-  { "nohassle" , "nohassle", POS_DEAD    , do_gen_tog  , LVL_IMMORT, SCMD_NOHASSLE },
-  { "norepeat" , "norepeat", POS_DEAD    , do_gen_tog  , 0, SCMD_NOREPEAT },
-  { "noshout"  , "noshout" , POS_SLEEPING, do_gen_tog  , 1, SCMD_NOSHOUT },
-  { "nosummon" , "nosummon", POS_DEAD    , do_gen_tog  , 1, SCMD_NOSUMMON },
-  { "notell"   , "notell"  , POS_DEAD    , do_gen_tog  , 1, SCMD_NOTELL },
-  { "notitle"  , "notitle" , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_NOTITLE },
-  { "nowiz"    , "nowiz"   , POS_DEAD    , do_gen_tog  , LVL_IMMORT, SCMD_NOWIZ },
+    {"inventory", "i", POS_DEAD, do_inventory, 0, 0},
+    //  { "identify" , "id"      , POS_STANDING, do_not_here , 1, 0 },
+    {"identify", "id", POS_STANDING, do_identify, LVL_MAX_MORTAL, 0},
+    {"idea", "ide", POS_DEAD, do_ibt, 0, SCMD_IDEA},
+    {"imotd", "imo", POS_DEAD, do_gen_ps, LVL_IMMORT, SCMD_IMOTD},
+    {"immlist", "imm", POS_DEAD, do_gen_ps, 0, SCMD_IMMLIST},
+    {"info", "info", POS_SLEEPING, do_gen_ps, 0, SCMD_INFO},
+    {"invis", "invi", POS_DEAD, do_invis, LVL_IMMORT, 0},
 
-  { "open"     , "o"       , POS_SITTING , do_gen_door , 0, SCMD_OPEN },
-  { "order"    , "ord"     , POS_RESTING , do_order    , 1, 0 },
-  { "offer"    , "off"     , POS_STANDING, do_not_here , 1, 0 },
-  { "olc"      , "olc"     , POS_DEAD    , do_show_save_list, LVL_BUILDER, 0 },
-  { "olist"    , "olist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_OLIST },
-  { "oedit"    , "oedit"   , POS_DEAD    , do_oasis_oedit, LVL_BUILDER, 0 },
-  { "oset"     , "oset"    , POS_DEAD    , do_oset,        LVL_BUILDER, 0 },  
-  { "ocopy"    , "ocopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_OEDIT },
+    {"junk", "j", POS_RESTING, do_drop, 0, SCMD_JUNK},
 
-  { "put"      , "p"       , POS_RESTING , do_put      , 0, 0 },
-  { "peace"    , "pe"      , POS_DEAD    , do_peace    , LVL_BUILDER, 0 },
-  { "pick"     , "pi"      , POS_STANDING, do_gen_door , 1, SCMD_PICK },
-  { "practice" , "pr"      , POS_RESTING , do_practice , 1, 0 },
-  { "train"    , "trai"    , POS_RESTING , do_train    , 1, 0 },
-  { "page"     , "pag"     , POS_DEAD    , do_page     , 1, 0 },
-  { "pardon"   , "pardon"  , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_PARDON },
-  { "plist"    , "plist"   , POS_DEAD    , do_plist    , LVL_GOD, 0 },
-  { "policy"   , "pol"     , POS_DEAD    , do_gen_ps   , 0, SCMD_POLICIES },
-  { "pour"     , "pour"    , POS_STANDING, do_pour     , 0, SCMD_POUR },
-  { "prompt"   , "pro"     , POS_DEAD    , do_display  , 0, 0 },
-  { "prefedit" , "pre"     , POS_DEAD    , do_oasis_prefedit , 0, 0 },
-  { "purge"    , "purge"   , POS_DEAD    , do_purge    , LVL_BUILDER, 0 },
+    {"kill", "k", POS_FIGHTING, do_kill, 0, 0},
+    {"kick", "ki", POS_FIGHTING, do_kick, 1, 0},
 
-  { "qedit"    , "qedit"   , POS_DEAD    , do_oasis_qedit, LVL_BUILDER, 0 },
-  { "qlist"    , "qlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_QLIST },
-  { "quaff"    , "qua"     , POS_RESTING , do_use      , 0, SCMD_QUAFF },
-  { "qecho"    , "qec"     , POS_DEAD    , do_qcomm    , LVL_GOD, SCMD_QECHO },
-  { "quest"    , "que"     , POS_DEAD    , do_quest    , 0, 0 },
-  { "qui"      , "qui"     , POS_DEAD    , do_quit     , 0, 0 },
-  { "quit"     , "quit"    , POS_DEAD    , do_quit     , 0, SCMD_QUIT },
-  { "qsay"     , "qsay"    , POS_RESTING , do_qcomm    , 0, SCMD_QSAY },
+    {"look", "l", POS_RESTING, do_look, 0, SCMD_LOOK},
+    {"ls", "ls", POS_RESTING, do_look_short, 0, 0},
+    {"last", "last", POS_DEAD, do_last, LVL_GOD, 0},
+    {"leave", "lea", POS_STANDING, do_leave, 0, 0},
+    {"levels", "lev", POS_DEAD, do_levels, 0, 0},
+    {"list", "lis", POS_STANDING, do_not_here, 0, 0},
+    {"listrank", "listr", POS_STANDING, do_listrank, LVL_GOD, 0},
+    {"links", "lin", POS_STANDING, do_links, LVL_GOD, 0},
+    {"lock", "loc", POS_SITTING, do_gen_door, 0, SCMD_LOCK},
+    {"load", "load", POS_DEAD, do_load, LVL_BUILDER, 0},
+    {"lookshort", "looks", POS_RESTING, do_look_short, 0, 0},
+    {"ls", "ls", POS_RESTING, do_look_short, 0, 0},
+    {"motd", "motd", POS_DEAD, do_gen_ps, 0, SCMD_MOTD},
+    {"mail", "mail", POS_STANDING, do_not_here, 1, 0},
+    {"map", "map", POS_STANDING, do_map, 1, 0},
+    {"medit", "med", POS_DEAD, do_oasis_medit, LVL_BUILDER, 0},
+    {"metagame", "meta", POS_RESTING, do_metagame, 1, 0},
+    {"mlist", "mlist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST},
+    {"mcopy", "mcopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_MEDIT},
+    {"msgedit", "msgedit", POS_DEAD, do_msgedit, LVL_GOD, 0},
+    {"mute", "mute", POS_DEAD, do_wizutil, LVL_GOD, SCMD_MUTE},
+    {"news", "news", POS_SLEEPING, do_gen_ps, 0, SCMD_NEWS},
+    {"noauction", "noauction", POS_DEAD, do_gen_tog, 0, SCMD_NOAUCTION},
+    {"nogossip", "nogossip", POS_DEAD, do_gen_tog, 0, SCMD_NOGOSSIP},
+    {"nograts", "nograts", POS_DEAD, do_gen_tog, 0, SCMD_NOGRATZ},
+    {"nohassle", "nohassle", POS_DEAD, do_gen_tog, LVL_IMMORT, SCMD_NOHASSLE},
+    {"norepeat", "norepeat", POS_DEAD, do_gen_tog, 0, SCMD_NOREPEAT},
+    {"noshout", "noshout", POS_SLEEPING, do_gen_tog, 1, SCMD_NOSHOUT},
+    {"nosummon", "nosummon", POS_DEAD, do_gen_tog, 1, SCMD_NOSUMMON},
+    {"notell", "notell", POS_DEAD, do_gen_tog, 1, SCMD_NOTELL},
+    {"notitle", "notitle", POS_DEAD, do_wizutil, LVL_GOD, SCMD_NOTITLE},
+    {"nowiz", "nowiz", POS_DEAD, do_gen_tog, LVL_IMMORT, SCMD_NOWIZ},
 
-  { "reply"    , "r"       , POS_SLEEPING, do_reply    , 0, 0 },
-  { "rage"     , "rage"    , POS_FIGHTING, do_rage     , 0, 0 },
-  { "rampage"    , "ramp"     , POS_FIGHTING, do_rampage, 1, 0 },
-  { "rest"     , "res"     , POS_RESTING , do_rest     , 0, 0 },
-  { "read"     , "rea"     , POS_RESTING , do_look     , 0, SCMD_READ },
-  { "reload"   , "reload"  , POS_DEAD    , do_reboot   , LVL_IMPL, 0 },
-  { "recite"   , "reci"    , POS_RESTING , do_use      , 0, SCMD_RECITE },
-  { "receive"  , "rece"    , POS_STANDING, do_not_here , 1, 0 },
-  { "recent"   , "recent"  , POS_DEAD    , do_recent   , LVL_IMMORT, 0 },
-  //{ "recover"  , "recover" , POS_STANDING, do_recover  , 0, 0},
-  { "release"  , "rel"     , POS_RESTING , do_release  , 0, 0},
-  { "remove"   , "rem"     , POS_RESTING , do_remove   , 0, 0 },
-  { "rent"     , "rent"    , POS_STANDING, do_not_here , 1, 0 },
-  { "report"   , "repo"    , POS_RESTING , do_report   , 0, 0 },
-  { "reroll"   , "rero"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_REROLL },
-  { "rescue"   , "resc"    , POS_FIGHTING, do_rescue   , 1, 0 },
-  { "restore"  , "resto"   , POS_DEAD    , do_restore  , LVL_GOD, 0 },
-  { "return"   , "retu"    , POS_DEAD    , do_return   , 0, 0 },
-  { "redit"    , "redit"   , POS_DEAD    , do_oasis_redit, LVL_BUILDER, 0 },
-  { "ritual"   , "ritual"  , POS_FIGHTING, do_ritual   , 0, 0 },
-  { "rlist"    , "rlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_RLIST },
-  { "rcopy"    , "rcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_REDIT },
-  { "roomflags", "roomflags", POS_DEAD   , do_gen_tog  , LVL_IMMORT, SCMD_SHOWVNUMS },
+    {"open", "o", POS_SITTING, do_gen_door, 0, SCMD_OPEN},
+    {"order", "ord", POS_RESTING, do_order, 1, 0},
+    //  { "offer"    , "off"     , POS_STANDING, do_not_here , 1, 0 },
+    {"olc", "olc", POS_DEAD, do_show_save_list, LVL_BUILDER, 0},
+    {"olist", "olist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_OLIST},
+    {"oedit", "oedit", POS_DEAD, do_oasis_oedit, LVL_BUILDER, 0},
+    {"oset", "oset", POS_DEAD, do_oset, LVL_BUILDER, 0},
+    {"ocopy", "ocopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_OEDIT},
 
-  { "sacrifice", "sac"     , POS_RESTING , do_sac      , 0, 0 },
-  { "say"      , "s"       , POS_RESTING , do_say      , 0, 0 },
-  { "score"    , "sc"      , POS_DEAD    , do_score    , 0, 0 },
-  { "scopy"    , "scopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_SEDIT },
-  { "scan"     , "sca"     , POS_RESTING , do_scan     , 0, 0 },
-  { "sing"     , "sing"    , POS_SITTING , do_sing     , 1, 0 },
-  { "sit"      , "si"      , POS_RESTING , do_sit      , 0, 0 },
-  { "'"        , "'"       , POS_RESTING , do_say      , 0, 0 },
-  { "save"     , "sav"     , POS_SLEEPING, do_save     , 0, 0 },
-  { "saveall"  , "saveall" , POS_DEAD    , do_saveall  , LVL_BUILDER, 0},
-  { "sell"     , "sell"    , POS_STANDING, do_not_here , 0, 0 },
-  { "sedit"    , "sedit"   , POS_DEAD    , do_oasis_sedit, LVL_BUILDER, 0 },
-  { "send"     , "send"    , POS_SLEEPING, do_send     , LVL_GOD, 0 },
-  { "set"      , "set"     , POS_DEAD    , do_set      , LVL_IMMORT, 0 },
-  { "short-look", "shor"   , POS_DEAD    , do_gen_tog  , 0, SCMD_SHORT_LOOK},
-  { "shout"    , "sho"     , POS_RESTING , do_gen_comm , 0, SCMD_SHOUT },
-  { "show"     , "show"    , POS_DEAD    , do_show     , LVL_IMMORT, 0 },
-  { "shutdow"  , "shutdow" , POS_DEAD    , do_shutdown , LVL_IMPL, 0 },
-  { "shutdown" , "shutdown", POS_DEAD    , do_shutdown , LVL_IMPL, SCMD_SHUTDOWN },
-//  { "shriek"   , "shriek"  , POS_FIGHTING, do_shriek   , 0, 0 },
-  { "sip"      , "sip"     , POS_RESTING , do_drink    , 0, SCMD_SIP },
-  { "skills"   , "skil"    , POS_SLEEPING, do_practice , 0, 0 },
-  { "skillset" , "skillset", POS_SLEEPING, do_skillset , LVL_IMPL, 0 },
-  { "sleep"    , "sl"      , POS_SLEEPING, do_sleep    , 0, 0 },
-  { "slist"    , "slist"   , POS_SLEEPING, do_oasis_list, LVL_BUILDER, SCMD_OASIS_SLIST },
-  { "sneak"    , "sneak"   , POS_STANDING, do_sneak    , 1, 0 },
-  { "snoop"    , "snoop"   , POS_DEAD    , do_snoop    , LVL_GOD, 0 },
-  { "socials"  , "socials" , POS_DEAD    , do_commands , 0, SCMD_SOCIALS },
-  { "spells"   , "spel"    , POS_SLEEPING, do_practice , 0, 0 },
-  { "spinkick" , "spin"    , POS_FIGHTING, do_spin_kick, 1, 0 },
-  { "split"    , "split"   , POS_SITTING , do_split    , 1, 0 },
-  { "stand"    , "st"      , POS_RESTING , do_stand    , 0, 0 },
-	{ "stance"	 , "stan"		 , POS_FIGHTING,	 do_stance	 , 0, 0 },
-  { "stat"     , "stat"    , POS_DEAD    , do_stat     , LVL_IMMORT, 0 },
-  { "steal"    , "ste"     , POS_STANDING, do_steal    , 1, 0 },
-  { "switch"   , "switch"  , POS_DEAD    , do_switch   , LVL_GOD, 0 },
+    {"put", "p", POS_RESTING, do_put, 0, 0},
+    {"peace", "pe", POS_DEAD, do_peace, LVL_BUILDER, 0},
+    {"pick", "pi", POS_STANDING, do_gen_door, 1, SCMD_PICK},
+    {"practice", "pr", POS_RESTING, do_practice, 1, 0},
+    {"train", "trai", POS_RESTING, do_train, 1, 0},
+    {"textxp", "testx", POS_RESTING, do_testxp, LVL_IMMORT, 0},
+    {"page", "pag", POS_DEAD, do_page, 1, 0},
+    {"pardon", "pardon", POS_DEAD, do_wizutil, LVL_GOD, SCMD_PARDON},
+    {"plist", "plist", POS_DEAD, do_plist, LVL_GOD, 0},
+    {"policy", "pol", POS_DEAD, do_gen_ps, 0, SCMD_POLICIES},
+    {"pour", "pour", POS_STANDING, do_pour, 0, SCMD_POUR},
+    {"prompt", "pro", POS_DEAD, do_display, 0, 0},
+    {"prefedit", "pre", POS_DEAD, do_oasis_prefedit, 0, 0},
+    {"purge", "purge", POS_DEAD, do_purge, LVL_BUILDER, 0},
 
-  { "tell"     , "t"       , POS_DEAD    , do_tell     , 0, 0 },
-  { "take"     , "ta"      , POS_RESTING , do_get      , 0, 0 },
-  { "taste"    , "tas"     , POS_RESTING , do_eat      , 0, SCMD_TASTE },
-	{ "taunt"		 , "taun"    , POS_FIGHTING, do_taunt		 , 1, 0 },
-  { "teleport" , "tele"    , POS_DEAD    , do_teleport , LVL_BUILDER, 0 },
-  { "tedit"    , "tedit"   , POS_DEAD    , do_tedit    , LVL_GOD, 0 },  /* XXX: Oasisify */
-  { "testcmd"  , "testcmd" , POS_DEAD    , do_testcmd  , LVL_IMPL, 0 },
-  { "testgroup", "testg"   , POS_DEAD    , do_testgroup, LVL_IMPL, 0 },
-  { "thaw"     , "thaw"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_THAW },
-  { "title"    , "title"   , POS_DEAD    , do_title    , 0, 0 },
-  { "time"     , "time"    , POS_DEAD    , do_time     , 0, 0 },
-  { "toggle"   , "toggle"  , POS_DEAD    , do_toggle   , 0, 0 },
-  { "track"    , "track"   , POS_STANDING, do_track    , 0, 0 },
-  { "transfer" , "transfer", POS_SLEEPING, do_trans    , LVL_GOD, 0 },
-  { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
-	{ "tumble"	 , "tum"		 , POS_FIGHTING, do_tumble	 , 0, 0 },
-  { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
-  { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
-  { "tcopy"    , "tcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_TRIGEDIT },
-  { "tstat"    , "tstat"   , POS_DEAD    , do_tstat    , LVL_BUILDER, 0 },
+    {"qedit", "qedit", POS_DEAD, do_oasis_qedit, LVL_BUILDER, 0},
+    {"qlist", "qlist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_QLIST},
+    {"quaff", "qua", POS_RESTING, do_use, 0, SCMD_QUAFF},
+    {"qecho", "qec", POS_DEAD, do_qcomm, LVL_GOD, SCMD_QECHO},
+    {"quest", "que", POS_DEAD, do_quest, 0, 0},
+    {"qui", "qui", POS_DEAD, do_quit, 0, 0},
+    {"quit", "quit", POS_DEAD, do_quit, 0, SCMD_QUIT},
+    {"qsay", "qsay", POS_RESTING, do_qcomm, 0, SCMD_QSAY},
 
-  { "unlock"   , "unlock"  , POS_SITTING , do_gen_door , 0, SCMD_UNLOCK },
-  { "unban"    , "unban"   , POS_DEAD    , do_unban    , LVL_GRGOD, 0 },
-  { "unaffect" , "unaffect", POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_UNAFFECT },
-  { "unfollow" , "unf"     , POS_RESTING , do_unfollow , 0, 0 },
-  { "uptime"   , "uptime"  , POS_DEAD    , do_date     , LVL_GOD, SCMD_UPTIME },
-  { "use"      , "use"     , POS_SITTING , do_use      , 1, SCMD_USE },
-  { "users"    , "users"   , POS_DEAD    , do_users    , LVL_GOD, 0 },
+    {"reply", "r", POS_SLEEPING, do_reply, 0, 0},
+    {"rage", "rage", POS_FIGHTING, do_rage, 0, 0},
+    {"rampage", "ramp", POS_FIGHTING, do_rampage, 1, 0},
+    {"rest", "res", POS_RESTING, do_rest, 0, 0},
+    {"read", "rea", POS_RESTING, do_look, 0, SCMD_READ},
+    {"reload", "reload", POS_DEAD, do_reboot, LVL_IMPL, 0},
+    {"recall", "rec", POS_FIGHTING, do_recall, LVL_MAX_MORTAL, 0},
 
-  { "value"    , "val"     , POS_STANDING, do_not_here , 0, 0 },
-  { "version"  , "ver"     , POS_DEAD    , do_gen_ps   , 0, SCMD_VERSION },
-  { "visible"  , "vis"     , POS_RESTING , do_visible  , 1, 0 },
-  { "vnum"     , "vnum"    , POS_DEAD    , do_vnum     , LVL_IMMORT, 0 },
-  { "vstat"    , "vstat"   , POS_DEAD    , do_vstat    , LVL_IMMORT, 0 },
-  { "vdelete"  , "vdelete" , POS_DEAD    , do_vdelete  , LVL_BUILDER, 0 },
+    {"recite", "reci", POS_RESTING, do_use, 0, SCMD_RECITE},
+    {"receive", "rece", POS_STANDING, do_not_here, 1, 0},
+    {"recent", "recent", POS_DEAD, do_recent, LVL_IMMORT, 0},
+    {"release", "rel", POS_RESTING, do_release, 0, 0},
+    {"relocate", "reloc", POS_FIGHTING, do_relocate, LVL_MAX_MORTAL, 0},
 
-  { "wake"     , "wake"    , POS_SLEEPING, do_wake     , 0, 0 },
-  { "wear"     , "wea"     , POS_RESTING , do_wear     , 0, 0 },
-  { "weather"  , "weather" , POS_RESTING , do_weather  , 0, 0 },
-  { "who"      , "wh"      , POS_DEAD    , do_who      , 0, 0 },
-  { "whois"    , "whoi"    , POS_DEAD    , do_whois    , 0, 0 },
-  { "whoami"   , "whoami"  , POS_DEAD    , do_gen_ps   , 0, SCMD_WHOAMI },
-  { "where"    , "where"   , POS_RESTING , do_where    , 1, 0 },
-  { "whirlwind", "whirl"   , POS_FIGHTING, do_whirlwind, 0, 0 },
-  { "whisper"  , "whisper" , POS_RESTING , do_spec_comm, 0, SCMD_WHISPER },
-  { "wield"    , "wie"     , POS_RESTING , do_wield    , 0, 0 },
-  { "withdraw" , "withdraw", POS_STANDING, do_not_here , 1, 0 },
-  { "wiznet"   , "wiz"     , POS_DEAD    , do_wiznet   , LVL_IMMORT, 0 },
-  { ";"        , ";"       , POS_DEAD    , do_wiznet   , LVL_IMMORT, 0 },
-  { "wizhelp"  , "wizhelp" , POS_DEAD    , do_wizhelp  , LVL_IMMORT, 0 },
-  { "wizlist"  , "wizlist" , POS_DEAD    , do_gen_ps   , 0, SCMD_WIZLIST },
-  { "wizupdate", "wizupde" , POS_DEAD    , do_wizupdate, LVL_GRGOD, 0 },
-  { "wizlock"  , "wizlock" , POS_DEAD    , do_wizlock  , LVL_IMPL, 0 },
-  { "write"    , "write"   , POS_STANDING, do_write    , 1, 0 },
+    {"remove", "rem", POS_RESTING, do_remove, 0, 0},
+    {"rent", "rent", POS_STANDING, do_rent, 1, 0},
+    {"report", "repo", POS_RESTING, do_report, 0, 0},
+    {"reroll", "rero", POS_DEAD, do_wizutil, LVL_GRGOD, SCMD_REROLL},
+    {"rescue", "resc", POS_FIGHTING, do_rescue, 1, 0},
+    {"restore", "resto", POS_DEAD, do_restore, LVL_GOD, 0},
+    {"return", "retu", POS_DEAD, do_return, 0, 0},
+    {"redit", "redit", POS_DEAD, do_oasis_redit, LVL_BUILDER, 0},
+    {"ritual", "ritual", POS_FIGHTING, do_ritual, 0, 0},
+    {"rlist", "rlist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_RLIST},
+    {"rcopy", "rcopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_REDIT},
+    {"roomflags", "roomflags", POS_DEAD, do_gen_tog, LVL_IMMORT, SCMD_SHOWVNUMS},
 
-  { "zoneresets", "zoner" ,  POS_DEAD    , do_gen_tog , LVL_IMPL, SCMD_ZONERESETS },
-  { "zreset"   , "zreset"  , POS_DEAD    , do_zreset   , LVL_BUILDER, 0 },
-  { "zedit"    , "zedit"   , POS_DEAD    , do_oasis_zedit, LVL_BUILDER, 0 },
-  { "zlist"    , "zlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_ZLIST },
-  { "zlock"    , "zlock"   , POS_DEAD    , do_zlock    , LVL_GOD, 0 },
-  { "zunlock"  , "zunlock" , POS_DEAD    , do_zunlock  , LVL_GOD, 0 },
-  { "zcheck"   , "zcheck"  , POS_DEAD    , do_zcheck   , LVL_BUILDER, 0 },
-  { "zpurge"   , "zpurge"  , POS_DEAD    , do_zpurge   , LVL_BUILDER, 0 },
+    {"sacrifice", "sac", POS_RESTING, do_sac, 0, 0},
+    {"say", "s", POS_RESTING, do_say, 0, 0},
+    {"score", "sc", POS_DEAD, do_score, 0, 0},
+    {"scorn", "scorn", POS_FIGHTING, do_scorn, 1, 0},
 
-  { "\n", "zzzzzzz", 0, 0, 0, 0 } };    /* this must be last */
+    {"scopy", "scopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_SEDIT},
+    {"scan", "sca", POS_RESTING, do_scan, 0, 0},
+    {"sing", "sing", POS_SITTING, do_sing, 1, 0},
+    {"sit", "si", POS_RESTING, do_sit, 0, 0},
+    {"'", "'", POS_RESTING, do_say, 0, 0},
+    {"save", "sav", POS_SLEEPING, do_save, 0, 0},
+    {"saveall", "saveall", POS_DEAD, do_saveall, LVL_BUILDER, 0},
+    //  { "sell"     , "sell"    , POS_STANDING, do_not_here , 0, 0 },
+    {"sedit", "sedit", POS_DEAD, do_oasis_sedit, LVL_BUILDER, 0},
+    {"send", "send", POS_SLEEPING, do_send, LVL_GOD, 0},
+    {"set", "set", POS_DEAD, do_set, LVL_IMMORT, 0},
+    {"shepherd", "shep", POS_FIGHTING, do_shepherd, 0, 0},
+    {"short-look", "shor", POS_DEAD, do_gen_tog, 0, SCMD_SHORT_LOOK},
+    {"shout", "sho", POS_RESTING, do_gen_comm, 0, SCMD_SHOUT},
+    {"show", "show", POS_DEAD, do_show, LVL_IMMORT, 0},
+    {"shutdow", "shutdow", POS_DEAD, do_shutdown, LVL_IMPL, 0},
+    {"shutdown", "shutdown", POS_DEAD, do_shutdown, LVL_IMPL, SCMD_SHUTDOWN},
+    //  { "shriek"   , "shriek"  , POS_FIGHTING, do_shriek   , 0, 0 },
+    {"sip", "sip", POS_RESTING, do_drink, 0, SCMD_SIP},
+    {"skills", "skil", POS_SLEEPING, do_practice, 0, 0},
+    {"skillset", "skillset", POS_SLEEPING, do_skillset, LVL_IMPL, 0},
+    {"sleep", "sl", POS_SLEEPING, do_sleep, 0, 0},
+    {"slist", "slist", POS_SLEEPING, do_oasis_list, LVL_BUILDER, SCMD_OASIS_SLIST},
+    {"sneak", "sneak", POS_STANDING, do_sneak, 1, 0},
+    {"snoop", "snoop", POS_DEAD, do_snoop, LVL_GOD, 0},
+    {"socials", "socials", POS_DEAD, do_commands, 0, SCMD_SOCIALS},
+    {"spells", "spel", POS_SLEEPING, do_practice, 0, 0},
+    {"spinkick", "spin", POS_FIGHTING, do_spin_kick, 1, 0},
+    {"split", "split", POS_SITTING, do_split, 1, 0},
+    {"stand", "st", POS_RESTING, do_stand, 0, 0},
+    {"stance", "stan", POS_FIGHTING, do_stance, 0, 0},
+    {"stat", "stat", POS_DEAD, do_stat, LVL_IMMORT, 0},
+    {"steal", "ste", POS_STANDING, do_steal, 1, 0},
+    {"switch", "switch", POS_DEAD, do_switch, LVL_GOD, 0},
 
+    {"tell", "t", POS_DEAD, do_tell, 0, 0},
+    {"take", "ta", POS_RESTING, do_get, 0, 0},
+    {"taste", "tas", POS_RESTING, do_eat, 0, SCMD_TASTE},
+    {"taunt", "taun", POS_FIGHTING, do_taunt, 1, 0},
+    {"teleport", "tele", POS_DEAD, do_teleport, LVL_BUILDER, 0},
+    {"tedit", "tedit", POS_DEAD, do_tedit, LVL_GOD, 0}, /* XXX: Oasisify */
+    {"testcmd", "testcmd", POS_DEAD, do_testcmd, LVL_IMPL, 0},
+    {"testgroup", "testg", POS_DEAD, do_testgroup, LVL_IMPL, 0},
+    {"thaw", "thaw", POS_DEAD, do_wizutil, LVL_GRGOD, SCMD_THAW},
+    {"title", "title", POS_DEAD, do_title, 0, 0},
+    {"time", "time", POS_DEAD, do_time, 0, 0},
+    {"toggle", "toggle", POS_DEAD, do_toggle, 0, 0},
+    {"track", "track", POS_STANDING, do_track, 0, 0},
+    {"transfer", "transfer", POS_SLEEPING, do_trans, LVL_GOD, 0},
+    {"trigedit", "trigedit", POS_DEAD, do_oasis_trigedit, LVL_BUILDER, 0},
+    {"tumble", "tum", POS_FIGHTING, do_tumble, 0, 0},
+    {"typo", "typo", POS_DEAD, do_ibt, 0, SCMD_TYPO},
+    {"tlist", "tlist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST},
+    {"tcopy", "tcopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_TRIGEDIT},
+    {"tstat", "tstat", POS_DEAD, do_tstat, LVL_BUILDER, 0},
 
-  /* Thanks to Melzaren for this change to allow DG Scripts to be attachable
-   *to player's while still disallowing them to manually use the DG-Commands. */
+    {"unlock", "unlock", POS_SITTING, do_gen_door, 0, SCMD_UNLOCK},
+    {"unban", "unban", POS_DEAD, do_unban, LVL_GRGOD, 0},
+    {"unaffect", "unaffect", POS_DEAD, do_wizutil, LVL_GOD, SCMD_UNAFFECT},
+    {"unfollow", "unf", POS_RESTING, do_unfollow, 0, 0},
+    {"uptime", "uptime", POS_DEAD, do_date, LVL_GOD, SCMD_UPTIME},
+    {"use", "use", POS_SITTING, do_use, 1, SCMD_USE},
+    {"users", "users", POS_DEAD, do_users, LVL_GOD, 0},
+
+    //  { "value"    , "val"     , POS_STANDING, do_not_here , 0, 0 },
+    {"version", "ver", POS_DEAD, do_gen_ps, 0, SCMD_VERSION},
+    {"visible", "vis", POS_RESTING, do_visible, 1, 0},
+    {"vnum", "vnum", POS_DEAD, do_vnum, LVL_IMMORT, 0},
+    {"vstat", "vstat", POS_DEAD, do_vstat, LVL_IMMORT, 0},
+    {"vdelete", "vdelete", POS_DEAD, do_vdelete, LVL_BUILDER, 0},
+
+    {"wake", "wake", POS_SLEEPING, do_wake, 0, 0},
+    {"wear", "wea", POS_RESTING, do_wear, 0, 0},
+    {"weather", "weather", POS_RESTING, do_weather, 0, 0},
+    {"who", "wh", POS_DEAD, do_who, 0, 0},
+    {"whois", "whoi", POS_DEAD, do_whois, 0, 0},
+    {"whoami", "whoami", POS_DEAD, do_gen_ps, 0, SCMD_WHOAMI},
+    {"where", "where", POS_RESTING, do_where, 1, 0},
+    {"whirlwind", "whirl", POS_FIGHTING, do_whirlwind, 0, 0},
+    {"whisper", "whisper", POS_RESTING, do_spec_comm, 0, SCMD_WHISPER},
+    {"wield", "wie", POS_RESTING, do_wield, 0, 0},
+    //  { "withdraw" , "withdraw", POS_STANDING, do_not_here , 1, 0 },
+    {"wiznet", "wiz", POS_DEAD, do_wiznet, LVL_IMMORT, 0},
+    {";", ";", POS_DEAD, do_wiznet, LVL_IMMORT, 0},
+    {"wizhelp", "wizhelp", POS_DEAD, do_wizhelp, LVL_IMMORT, 0},
+    {"wizlist", "wizlist", POS_DEAD, do_gen_ps, 0, SCMD_WIZLIST},
+    {"wizupdate", "wizupde", POS_DEAD, do_wizupdate, LVL_GRGOD, 0},
+    {"wizlock", "wizlock", POS_DEAD, do_wizlock, LVL_IMPL, 0},
+    {"write", "write", POS_STANDING, do_write, 1, 0},
+
+    {"zoneresets", "zoner", POS_DEAD, do_gen_tog, LVL_IMPL, SCMD_ZONERESETS},
+    {"zreset", "zreset", POS_DEAD, do_zreset, LVL_BUILDER, 0},
+    {"zedit", "zedit", POS_DEAD, do_oasis_zedit, LVL_BUILDER, 0},
+    {"zlist", "zlist", POS_DEAD, do_oasis_list, LVL_BUILDER, SCMD_OASIS_ZLIST},
+    {"zlock", "zlock", POS_DEAD, do_zlock, LVL_GOD, 0},
+    {"zunlock", "zunlock", POS_DEAD, do_zunlock, LVL_GOD, 0},
+    {"zcheck", "zcheck", POS_DEAD, do_zcheck, LVL_BUILDER, 0},
+    {"zpurge", "zpurge", POS_DEAD, do_zpurge, LVL_BUILDER, 0},
+
+    {"\n", "zzzzzzz", 0, 0, 0, 0}}; /* this must be last */
+
+/* Thanks to Melzaren for this change to allow DG Scripts to be attachable
+ *to player's while still disallowing them to manually use the DG-Commands. */
 static const struct mob_script_command_t mob_script_commands[] = {
 
-  /* DG trigger commands. minimum_level should be set to -1. */
-  { "masound"  , do_masound  , 0 },
-  { "mkill"    , do_mkill    , 0 },
-  { "mjunk"    , do_mjunk    , 0 },
-  { "mdamage"  , do_mdamage  , 0 },
-  { "mdoor"    , do_mdoor    , 0 },
-  { "mecho"    , do_mecho    , 0 },
-  { "mrecho"   , do_mrecho   , 0 },
-  { "mechoaround", do_mechoaround , 0 },
-  { "msend"    , do_msend    , 0 },
-  { "mload"    , do_mload    , 0 },
-  { "mpurge"   , do_mpurge   , 0 },
-  { "mgoto"    , do_mgoto    , 0 },
-  { "mat"      , do_mat      , 0 },
-  { "mteleport", do_mteleport, 0 },
-  { "mforce"   , do_mforce   , 0 },
-  { "mhunt"    , do_mhunt    , 0 },
-  { "mremember", do_mremember, 0 },
-  { "mforget"  , do_mforget  , 0 },
-  { "mtransform", do_mtransform , 0 },
-  { "mzoneecho", do_mzoneecho, 0 },
-  { "mfollow"  , do_mfollow  , 0 },
-  { "mlog"     , do_mlog     , 0 },
-  { "\n" , do_not_here , 0 } };
+    /* DG trigger commands. minimum_level should be set to -1. */
+    {"masound", do_masound, 0},
+    {"mkill", do_mkill, 0},
+    {"mjunk", do_mjunk, 0},
+    {"mdamage", do_mdamage, 0},
+    {"mdoor", do_mdoor, 0},
+    {"mecho", do_mecho, 0},
+    {"mrecho", do_mrecho, 0},
+    {"mechoaround", do_mechoaround, 0},
+    {"msend", do_msend, 0},
+    {"mload", do_mload, 0},
+    {"mpurge", do_mpurge, 0},
+    {"mgoto", do_mgoto, 0},
+    {"mat", do_mat, 0},
+    {"mteleport", do_mteleport, 0},
+    {"mforce", do_mforce, 0},
+    {"mhunt", do_mhunt, 0},
+    {"mremember", do_mremember, 0},
+    {"mforget", do_mforget, 0},
+    {"mtransform", do_mtransform, 0},
+    {"mzoneecho", do_mzoneecho, 0},
+    {"mfollow", do_mfollow, 0},
+    {"mlog", do_mlog, 0},
+    {"\n", do_not_here, 0}};
 
-int script_command_interpreter(struct char_data *ch, char *arg) {
+int script_command_interpreter(struct char_data *ch, char *arg)
+{
   /* DG trigger commands */
 
   int i;
@@ -439,47 +448,45 @@ int script_command_interpreter(struct char_data *ch, char *arg) {
 
   skip_spaces(&arg);
   if (!*arg)
-  return 0;
+    return 0;
 
   line = any_one_arg(arg, first_arg);
 
   for (i = 0; *mob_script_commands[i].command_name != '\n'; i++)
-  if (!str_cmp(first_arg, mob_script_commands[i].command_name))
-  break; // NB - only allow full matches.
+    if (!str_cmp(first_arg, mob_script_commands[i].command_name))
+      break; // NB - only allow full matches.
 
   if (*mob_script_commands[i].command_name == '\n')
-  return 0; // no matching commands.
+    return 0; // no matching commands.
 
   /* Poiner to the command? */
-  ((*mob_script_commands[i].command_pointer) (ch, line, 0,
-  mob_script_commands[i].subcmd));
+  ((*mob_script_commands[i].command_pointer)(ch, line, 0,
+                                             mob_script_commands[i].subcmd));
   return 1; // We took care of execution. Let caller know.
 }
 
 static const char *fill[] =
-{
-  "in",
-  "from",
-  "with",
-  "the",
-  "on",
-  "at",
-  "to",
-  "\n"
-};
+    {
+        "in",
+        "from",
+        "with",
+        "the",
+        "on",
+        "at",
+        "to",
+        "\n"};
 
 static const char *reserved[] =
-{
-  "a",
-  "an",
-  "self",
-  "me",
-  "all",
-  "room",
-  "someone",
-  "something",
-  "\n"
-};
+    {
+        "a",
+        "an",
+        "self",
+        "me",
+        "all",
+        "room",
+        "someone",
+        "something",
+        "\n"};
 
 static int sort_commands_helper(const void *a, const void *b)
 {
@@ -493,7 +500,7 @@ void sort_commands(void)
 
   while (complete_cmd_info[num_of_cmds].command[0] != '\n')
     num_of_cmds++;
-  num_of_cmds++;  /* \n */
+  num_of_cmds++; /* \n */
 
   CREATE(cmd_sort_info, int, num_of_cmds);
 
@@ -503,7 +510,6 @@ void sort_commands(void)
   /* Don't sort the RESERVED or \n entries. */
   qsort(cmd_sort_info + 1, num_of_cmds - 2, sizeof(int), sort_commands_helper);
 }
-
 
 /* This is the actual command interpreter called from game_loop() in comm.c
  * It makes sure you are the proper level and position to execute the command,
@@ -524,45 +530,52 @@ void command_interpreter(struct char_data *ch, char *argument)
   /* special case to handle one-character, non-alphanumeric commands; requested
    * by many people so "'hi" or ";godnet test" is possible. Patch sent by Eric
    * Green and Stefan Wasilewski. */
-  if (!isalpha(*argument)) {
+  if (!isalpha(*argument))
+  {
     arg[0] = argument[0];
     arg[1] = '\0';
     line = argument + 1;
-  } else
+  }
+  else
     line = any_one_arg(argument, arg);
 
   /* Since all command triggers check for valid_dg_target before acting, the levelcheck
    * here has been removed. Otherwise, find the command. */
   {
-    int cont;                                            /* continue the command checks */
-    cont = command_wtrigger(ch, arg, line);              /* any world triggers ? */
-    if (!cont) cont = command_mtrigger(ch, arg, line);   /* any mobile triggers ? */
-    if (!cont) cont = command_otrigger(ch, arg, line);   /* any object triggers ? */
-    if (cont) return;                                    /* yes, command trigger took over */
+    int cont;                               /* continue the command checks */
+    cont = command_wtrigger(ch, arg, line); /* any world triggers ? */
+    if (!cont)
+      cont = command_mtrigger(ch, arg, line); /* any mobile triggers ? */
+    if (!cont)
+      cont = command_otrigger(ch, arg, line); /* any object triggers ? */
+    if (cont)
+      return; /* yes, command trigger took over */
   }
 
   /* Allow IMPLs to switch into mobs to test the commands. */
-   if (IS_NPC(ch) && ch->desc && GET_LEVEL(ch->desc->original) >= LVL_IMPL) {
-     if (script_command_interpreter(ch, argument))
-       return;
-   }
+  if (IS_NPC(ch) && ch->desc && GET_LEVEL(ch->desc->original) >= LVL_IMPL)
+  {
+    if (script_command_interpreter(ch, argument))
+      return;
+  }
 
   for (length = strlen(arg), cmd = 0; *complete_cmd_info[cmd].command != '\n'; cmd++)
-    if(complete_cmd_info[cmd].command_pointer != do_action &&
-       !strncmp(complete_cmd_info[cmd].command, arg, length))
+    if (complete_cmd_info[cmd].command_pointer != do_action &&
+        !strncmp(complete_cmd_info[cmd].command, arg, length))
       if (GET_LEVEL(ch) >= complete_cmd_info[cmd].minimum_level)
         break;
 
   /* it's not a 'real' command, so it's a social */
 
-  if(*complete_cmd_info[cmd].command == '\n')
+  if (*complete_cmd_info[cmd].command == '\n')
     for (length = strlen(arg), cmd = 0; *complete_cmd_info[cmd].command != '\n'; cmd++)
       if (complete_cmd_info[cmd].command_pointer == do_action &&
           !strncmp(complete_cmd_info[cmd].command, arg, length))
         if (GET_LEVEL(ch) >= complete_cmd_info[cmd].minimum_level)
           break;
 
-  if (*complete_cmd_info[cmd].command == '\n') {
+  if (*complete_cmd_info[cmd].command == '\n')
+  {
     int found = 0;
     send_to_char(ch, "%s", CONFIG_HUH);
 
@@ -572,8 +585,8 @@ void command_interpreter(struct char_data *ch, char *argument)
         continue;
 
       /* Only apply levenshtein counts if the command is not a trigger command. */
-      if ( (levenshtein_distance(arg, cmd_info[cmd].command) <= 2) &&
-           (cmd_info[cmd].minimum_level >= 0) )
+      if ((levenshtein_distance(arg, cmd_info[cmd].command) <= 2) &&
+          (cmd_info[cmd].minimum_level >= 0))
       {
         if (!found)
         {
@@ -591,7 +604,8 @@ void command_interpreter(struct char_data *ch, char *argument)
   else if (IS_NPC(ch) && complete_cmd_info[cmd].minimum_level >= LVL_IMMORT)
     send_to_char(ch, "You can't use immortal commands while switched.\r\n");
   else if (GET_POS(ch) < complete_cmd_info[cmd].minimum_position)
-    switch (GET_POS(ch)) {
+    switch (GET_POS(ch))
+    {
     case POS_DEAD:
       send_to_char(ch, "Lie still; you are DEAD!!! :-(\r\n");
       break;
@@ -614,17 +628,19 @@ void command_interpreter(struct char_data *ch, char *argument)
     case POS_FIGHTING:
       send_to_char(ch, "No way!  You're fighting for your life!\r\n");
       break;
-  } else if (no_specials || !special(ch, cmd, line))
-    ((*complete_cmd_info[cmd].command_pointer) (ch, line, cmd, complete_cmd_info[cmd].subcmd));
+    }
+  else if (no_specials || !special(ch, cmd, line))
+    ((*complete_cmd_info[cmd].command_pointer)(ch, line, cmd, complete_cmd_info[cmd].subcmd));
 }
 
 /* Routines to handle aliasing. */
 static struct alias_data *find_alias(struct alias_data *alias_list, char *str)
 {
-  while (alias_list != NULL) {
-    if (*str == *alias_list->alias)	/* hey, every little bit counts :-) */
+  while (alias_list != NULL)
+  {
+    if (*str == *alias_list->alias) /* hey, every little bit counts :-) */
       if (!strcmp(str, alias_list->alias))
-	return (alias_list);
+        return (alias_list);
 
     alias_list = alias_list->next;
   }
@@ -653,41 +669,51 @@ ACMD(do_alias)
 
   repl = any_one_arg(argument, arg);
 
-  if (!*arg) {			/* no argument specified -- list currently defined aliases */
+  if (!*arg)
+  { /* no argument specified -- list currently defined aliases */
     send_to_char(ch, "Currently defined aliases:\r\n");
     if ((a = GET_ALIASES(ch)) == NULL)
       send_to_char(ch, " None.\r\n");
-    else {
-      while (a != NULL) {
-	send_to_char(ch, "%-15s %s\r\n", a->alias, a->replacement);
-	a = a->next;
+    else
+    {
+      while (a != NULL)
+      {
+        send_to_char(ch, "%-15s %s\r\n", a->alias, a->replacement);
+        a = a->next;
       }
     }
-  } else {			/* otherwise, add or remove aliases */
+  }
+  else
+  { /* otherwise, add or remove aliases */
     /* is this an alias we've already defined? */
-    if ((a = find_alias(GET_ALIASES(ch), arg)) != NULL) {
+    if ((a = find_alias(GET_ALIASES(ch), arg)) != NULL)
+    {
       REMOVE_FROM_LIST(a, GET_ALIASES(ch), next);
       free_alias(a);
     }
     /* if no replacement string is specified, assume we want to delete */
-    if (!*repl) {
+    if (!*repl)
+    {
       if (a == NULL)
-	send_to_char(ch, "No such alias.\r\n");
+        send_to_char(ch, "No such alias.\r\n");
       else
-	send_to_char(ch, "Alias deleted.\r\n");
-    } else {			/* otherwise, either add or redefine an alias */
-      if (!str_cmp(arg, "alias")) {
-	send_to_char(ch, "You can't alias 'alias'.\r\n");
-	return;
+        send_to_char(ch, "Alias deleted.\r\n");
+    }
+    else
+    { /* otherwise, either add or redefine an alias */
+      if (!str_cmp(arg, "alias"))
+      {
+        send_to_char(ch, "You can't alias 'alias'.\r\n");
+        return;
       }
       CREATE(a, struct alias_data, 1);
       a->alias = strdup(arg);
       delete_doubledollar(repl);
       a->replacement = strdup(repl);
       if (strchr(repl, ALIAS_SEP_CHAR) || strchr(repl, ALIAS_VAR_CHAR))
-	a->type = ALIAS_COMPLEX;
+        a->type = ALIAS_COMPLEX;
       else
-	a->type = ALIAS_SIMPLE;
+        a->type = ALIAS_SIMPLE;
       a->next = GET_ALIASES(ch);
       GET_ALIASES(ch) = a;
       save_char(ch);
@@ -700,19 +726,20 @@ ACMD(do_alias)
  * and it's not that much of a limitation anyway.)  Also valid is "$*", which
  * stands for the entire original line after the alias. ";" is used to delimit
  * commands. */
-#define NUM_TOKENS       9
+#define NUM_TOKENS 9
 
 static void perform_complex_alias(struct txt_q *input_q, char *orig, struct alias_data *a)
 {
   struct txt_q temp_queue;
   char *tokens[NUM_TOKENS], *temp, *write_point;
-  char buf2[MAX_RAW_INPUT_LENGTH], buf[MAX_RAW_INPUT_LENGTH];	/* raw? */
+  char buf2[MAX_RAW_INPUT_LENGTH], buf[MAX_RAW_INPUT_LENGTH]; /* raw? */
   int num_of_tokens = 0, num;
 
   /* First, parse the original string */
-  strcpy(buf2, orig);	/* strcpy: OK (orig:MAX_INPUT_LENGTH < buf2:MAX_RAW_INPUT_LENGTH) */
+  strcpy(buf2, orig); /* strcpy: OK (orig:MAX_INPUT_LENGTH < buf2:MAX_RAW_INPUT_LENGTH) */
   temp = strtok(buf2, " ");
-  while (temp != NULL && num_of_tokens < NUM_TOKENS) {
+  while (temp != NULL && num_of_tokens < NUM_TOKENS)
+  {
     tokens[num_of_tokens++] = temp;
     temp = strtok(NULL, " ");
   }
@@ -722,24 +749,33 @@ static void perform_complex_alias(struct txt_q *input_q, char *orig, struct alia
   temp_queue.head = temp_queue.tail = NULL;
 
   /* now parse the alias */
-  for (temp = a->replacement; *temp; temp++) {
-    if (*temp == ALIAS_SEP_CHAR) {
+  for (temp = a->replacement; *temp; temp++)
+  {
+    if (*temp == ALIAS_SEP_CHAR)
+    {
       *write_point = '\0';
       buf[MAX_INPUT_LENGTH - 1] = '\0';
       write_to_q(buf, &temp_queue, 1);
       write_point = buf;
-    } else if (*temp == ALIAS_VAR_CHAR) {
+    }
+    else if (*temp == ALIAS_VAR_CHAR)
+    {
       temp++;
-      if ((num = *temp - '1') < num_of_tokens && num >= 0) {
-	strcpy(write_point, tokens[num]);	/* strcpy: OK */
-	write_point += strlen(tokens[num]);
-      } else if (*temp == ALIAS_GLOB_CHAR) {
+      if ((num = *temp - '1') < num_of_tokens && num >= 0)
+      {
+        strcpy(write_point, tokens[num]); /* strcpy: OK */
+        write_point += strlen(tokens[num]);
+      }
+      else if (*temp == ALIAS_GLOB_CHAR)
+      {
         skip_spaces(&orig);
-        strcpy(write_point, orig);		/* strcpy: OK */
-	write_point += strlen(orig);
-      } else if ((*(write_point++) = *temp) == '$')	/* redouble $ for act safety */
-	*(write_point++) = '$';
-    } else
+        strcpy(write_point, orig); /* strcpy: OK */
+        write_point += strlen(orig);
+      }
+      else if ((*(write_point++) = *temp) == '$') /* redouble $ for act safety */
+        *(write_point++) = '$';
+    }
+    else
       *(write_point++) = *temp;
   }
 
@@ -750,7 +786,8 @@ static void perform_complex_alias(struct txt_q *input_q, char *orig, struct alia
   /* push our temp_queue on to the _front_ of the input queue */
   if (input_q->head == NULL)
     *input_q = temp_queue;
-  else {
+  else
+  {
     temp_queue.tail->next = input_q->head;
     input_q->head = temp_queue.head;
   }
@@ -785,10 +822,13 @@ int perform_alias(struct descriptor_data *d, char *orig, size_t maxlen)
   if ((a = find_alias(tmp, first_arg)) == NULL)
     return (0);
 
-  if (a->type == ALIAS_SIMPLE) {
+  if (a->type == ALIAS_SIMPLE)
+  {
     strlcpy(orig, a->replacement, maxlen);
     return (0);
-  } else {
+  }
+  else
+  {
     perform_complex_alias(&d->input, ptr, a);
     return (1);
   }
@@ -836,10 +876,10 @@ int search_block(char *arg, const char **list, int exact)
 }
 long is_long_int(const char *str)
 {
-  if(*str == '-')
-     str++;
-  if(!*str)
-     return (0);
+  if (*str == '-')
+    str++;
+  if (!*str)
+    return (0);
   while (*str)
     if (!isdigit(*(str++)))
       return (0);
@@ -847,13 +887,12 @@ long is_long_int(const char *str)
   return (1);
 }
 
-
 int is_number(const char *str)
 {
-  if(*str == '-')
-     str++;
-  if(!*str)
-     return (0);
+  if (*str == '-')
+    str++;
+  if (!*str)
+    return (0);
   while (*str)
     if (!isdigit(*(str++)))
       return (0);
@@ -864,7 +903,8 @@ int is_number(const char *str)
 /* Function to skip over the leading spaces of a string. */
 void skip_spaces(char **string)
 {
-  for (; **string && **string != '\t' && isspace(**string); (*string)++);
+  for (; **string && **string != '\t' && isspace(**string); (*string)++)
+    ;
 }
 
 /* Given a string, change all instances of double dollar signs ($$) to single
@@ -886,11 +926,10 @@ char *delete_doubledollar(char *string)
   /* Start from the location of the first dollar sign */
   ddread = ddwrite;
 
-
-  while (*ddread)   /* Until we reach the end of the string... */
+  while (*ddread)                            /* Until we reach the end of the string... */
     if ((*(ddwrite++) = *(ddread++)) == '$') /* copy one char */
       if (*ddread == '$')
-	ddread++; /* skip if we saw 2 $'s in a row */
+        ddread++; /* skip if we saw 2 $'s in a row */
 
   *ddwrite = '\0';
 
@@ -913,17 +952,20 @@ char *one_argument(char *argument, char *first_arg)
 {
   char *begin = first_arg;
 
-  if (!argument) {
+  if (!argument)
+  {
     log("SYSERR: one_argument received a NULL pointer!");
     *first_arg = '\0';
     return (NULL);
   }
 
-  do {
+  do
+  {
     skip_spaces(&argument);
 
     first_arg = begin;
-    while (*argument && !isspace(*argument)) {
+    while (*argument && !isspace(*argument))
+    {
       *(first_arg++) = LOWER(*argument);
       argument++;
     }
@@ -938,23 +980,28 @@ char *one_argument(char *argument, char *first_arg)
  * considered one word. No longer ignores fill words.  -dak */
 char *one_word(char *argument, char *first_arg)
 {
-    skip_spaces(&argument);
+  skip_spaces(&argument);
 
-    if (*argument == '\"') {
+  if (*argument == '\"')
+  {
+    argument++;
+    while (*argument && *argument != '\"')
+    {
+      *(first_arg++) = LOWER(*argument);
       argument++;
-      while (*argument && *argument != '\"') {
-        *(first_arg++) = LOWER(*argument);
-        argument++;
-      }
-      argument++;
-    } else {
-      while (*argument && !isspace(*argument)) {
-        *(first_arg++) = LOWER(*argument);
-        argument++;
-      }
     }
+    argument++;
+  }
+  else
+  {
+    while (*argument && !isspace(*argument))
+    {
+      *(first_arg++) = LOWER(*argument);
+      argument++;
+    }
+  }
 
-    *first_arg = '\0';
+  *first_arg = '\0';
   return (argument);
 }
 
@@ -963,7 +1010,8 @@ char *any_one_arg(char *argument, char *first_arg)
 {
   skip_spaces(&argument);
 
-  while (*argument && !isspace(*argument)) {
+  while (*argument && !isspace(*argument))
+  {
     *(first_arg++) = LOWER(*argument);
     argument++;
   }
@@ -1005,7 +1053,7 @@ void half_chop(char *string, char *arg1, char *arg2)
 
   temp = any_one_arg(string, arg1);
   skip_spaces(&temp);
-  strcpy(arg2, temp);	/* strcpy: OK (documentation) */
+  strcpy(arg2, temp); /* strcpy: OK (documentation) */
 }
 
 /* Used in specprocs, mostly.  (Exactly) matches "command" to cmd number */
@@ -1028,32 +1076,32 @@ int special(struct char_data *ch, int cmd, char *arg)
 
   /* special in room? */
   if (GET_ROOM_SPEC(IN_ROOM(ch)) != NULL)
-    if (GET_ROOM_SPEC(IN_ROOM(ch)) (ch, world + IN_ROOM(ch), cmd, arg))
+    if (GET_ROOM_SPEC(IN_ROOM(ch))(ch, world + IN_ROOM(ch), cmd, arg))
       return (1);
 
   /* special in equipment list? */
   for (j = 0; j < NUM_WEARS; j++)
     if (GET_EQ(ch, j) && GET_OBJ_SPEC(GET_EQ(ch, j)) != NULL)
-      if (GET_OBJ_SPEC(GET_EQ(ch, j)) (ch, GET_EQ(ch, j), cmd, arg))
-	return (1);
+      if (GET_OBJ_SPEC(GET_EQ(ch, j))(ch, GET_EQ(ch, j), cmd, arg))
+        return (1);
 
   /* special in inventory? */
   for (i = ch->carrying; i; i = i->next_content)
     if (GET_OBJ_SPEC(i) != NULL)
-      if (GET_OBJ_SPEC(i) (ch, i, cmd, arg))
-	return (1);
+      if (GET_OBJ_SPEC(i)(ch, i, cmd, arg))
+        return (1);
 
   /* special in mobile present? */
   for (k = world[IN_ROOM(ch)].people; k; k = k->next_in_room)
     if (!MOB_FLAGGED(k, MOB_NOTDEADYET))
-      if (GET_MOB_SPEC(k) && GET_MOB_SPEC(k) (ch, k, cmd, arg))
-	return (1);
+      if (GET_MOB_SPEC(k) && GET_MOB_SPEC(k)(ch, k, cmd, arg))
+        return (1);
 
   /* special in object present? */
   for (i = world[IN_ROOM(ch)].contents; i; i = i->next_content)
     if (GET_OBJ_SPEC(i) != NULL)
-      if (GET_OBJ_SPEC(i) (ch, i, cmd, arg))
-	return (1);
+      if (GET_OBJ_SPEC(i)(ch, i, cmd, arg))
+        return (1);
 
   return (0);
 }
@@ -1075,9 +1123,9 @@ static int _parse_name(char *arg, char *name)
   return (0);
 }
 
-#define RECON		1
-#define USURP		2
-#define UNSWITCH	3
+#define RECON 1
+#define USURP 2
+#define UNSWITCH 3
 
 /* This function seems a bit over-extended. */
 static int perform_dupe_check(struct descriptor_data *d)
@@ -1091,38 +1139,46 @@ static int perform_dupe_check(struct descriptor_data *d)
   /* Now that this descriptor has successfully logged in, disconnect all
    * other descriptors controlling a character with the same ID number. */
 
-  for (k = descriptor_list; k; k = next_k) {
+  for (k = descriptor_list; k; k = next_k)
+  {
     next_k = k->next;
 
     if (k == d)
       continue;
 
-    if (k->original && (GET_IDNUM(k->original) == id)) {
+    if (k->original && (GET_IDNUM(k->original) == id))
+    {
       /* Original descriptor was switched, booting it and restoring normal body control. */
 
       write_to_output(d, "\r\nMultiple login detected -- disconnecting.\r\n");
       STATE(k) = CON_CLOSE;
-      pref_temp=GET_PREF(k->character);
-      if (!target) {
-	target = k->original;
-	mode = UNSWITCH;
+      pref_temp = GET_PREF(k->character);
+      if (!target)
+      {
+        target = k->original;
+        mode = UNSWITCH;
       }
       if (k->character)
-	k->character->desc = NULL;
+        k->character->desc = NULL;
       k->character = NULL;
       k->original = NULL;
-    } else if (k->character && GET_IDNUM(k->character) == id && k->original) {
+    }
+    else if (k->character && GET_IDNUM(k->character) == id && k->original)
+    {
       /* Character taking over their own body, while an immortal was switched to it. */
 
       do_return(k->character, NULL, 0, 0);
-    } else if (k->character && GET_IDNUM(k->character) == id) {
+    }
+    else if (k->character && GET_IDNUM(k->character) == id)
+    {
       /* Character taking over their own body. */
-      pref_temp=GET_PREF(k->character);
+      pref_temp = GET_PREF(k->character);
 
-      if (!target && STATE(k) == CON_PLAYING) {
-	write_to_output(k, "\r\nThis body has been usurped!\r\n");
-	target = k->character;
-	mode = USURP;
+      if (!target && STATE(k) == CON_PLAYING)
+      {
+        write_to_output(k, "\r\nThis body has been usurped!\r\n");
+        target = k->character;
+        mode = USURP;
       }
       k->character->desc = NULL;
       k->character = NULL;
@@ -1132,13 +1188,14 @@ static int perform_dupe_check(struct descriptor_data *d)
     }
   }
 
- /* Now, go through the character list, deleting all characters that are not
-  * already marked for deletion from the above step (i.e., in the CON_HANGUP
-  * state), and have not already been selected as a target for switching into.
-  * In addition, if we haven't already found a target, choose one if one is
-  * available (while still deleting the other duplicates, though theoretically
-  * none should be able to exist). */
-  for (ch = character_list; ch; ch = next_ch) {
+  /* Now, go through the character list, deleting all characters that are not
+   * already marked for deletion from the above step (i.e., in the CON_HANGUP
+   * state), and have not already been selected as a target for switching into.
+   * In addition, if we haven't already found a target, choose one if one is
+   * available (while still deleting the other duplicates, though theoretically
+   * none should be able to exist). */
+  for (ch = character_list; ch; ch = next_ch)
+  {
     next_ch = ch->next;
 
     if (IS_NPC(ch))
@@ -1155,7 +1212,8 @@ static int perform_dupe_check(struct descriptor_data *d)
       continue;
 
     /* we don't already have a target and found a candidate for switching */
-    if (!target) {
+    if (!target)
+    {
       target = ch;
       mode = RECON;
       pref_temp = GET_PREF(ch);
@@ -1170,7 +1228,8 @@ static int perform_dupe_check(struct descriptor_data *d)
   }
 
   /* no target for switching into was found - allow login to continue */
-  if (!target) {
+  if (!target)
+  {
     GET_PREF(d->character) = rand_number(1, 128000);
     if (GET_HOST(d->character))
       free(GET_HOST(d->character));
@@ -1178,7 +1237,8 @@ static int perform_dupe_check(struct descriptor_data *d)
     return 0;
   }
 
-  if (GET_HOST(target)) free(GET_HOST(target));
+  if (GET_HOST(target))
+    free(GET_HOST(target));
   GET_HOST(target) = strdup(d->host);
 
   GET_PREF(target) = pref_temp;
@@ -1193,9 +1253,10 @@ static int perform_dupe_check(struct descriptor_data *d)
   REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_MAILING);
   REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
   STATE(d) = CON_PLAYING;
-  MXPSendTag( d, "<VERSION>" );
+  MXPSendTag(d, "<VERSION>");
 
-  switch (mode) {
+  switch (mode)
+  {
   case RECON:
     write_to_output(d, "Reconnecting.\r\n");
     act("$n has reconnected.", TRUE, d->character, 0, 0, TO_ROOM);
@@ -1206,10 +1267,10 @@ static int perform_dupe_check(struct descriptor_data *d)
   case USURP:
     write_to_output(d, "You take over your own body, already in use!\r\n");
     act("$n suddenly keels over in pain, surrounded by a white aura...\r\n"
-	"$n's body has been taken over by a new spirit!",
-	TRUE, d->character, 0, 0, TO_ROOM);
+        "$n's body has been taken over by a new spirit!",
+        TRUE, d->character, 0, 0, TO_ROOM);
     mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE,
-	"%s has re-logged in ... disconnecting old socket.", GET_NAME(d->character));
+           "%s has re-logged in ... disconnecting old socket.", GET_NAME(d->character));
     break;
   case UNSWITCH:
     write_to_output(d, "Reconnecting to unswitched char.");
@@ -1229,19 +1290,22 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
   /* Now that this descriptor has successfully logged in, disconnect all
    * other descriptors controlling a character with the same ID number. */
 
-  for (k = descriptor_list; k; k = next_k) {
+  for (k = descriptor_list; k; k = next_k)
+  {
     next_k = k->next;
 
     if (k == d)
       continue;
 
-   if (k->character == NULL)
+    if (k->character == NULL)
       continue;
 
     /* Do the player names match? */
-    if (!strcmp(GET_NAME(k->character), GET_NAME(d->character))) {
+    if (!strcmp(GET_NAME(k->character), GET_NAME(d->character)))
+    {
       /* Check the other character is still in creation? */
-      if ((STATE(k) > CON_PLAYING) && (STATE(k) < CON_QCLASS)) {
+      if ((STATE(k) > CON_PLAYING) && (STATE(k) < CON_QCLASS))
+      {
         /* Boot the older one */
         k->character->desc = NULL;
         k->character = NULL;
@@ -1252,7 +1316,9 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
         mudlog(NRM, LVL_GOD, TRUE, "Multiple logins detected in char creation for %s.", GET_NAME(d->character));
 
         found = TRUE;
-      } else {
+      }
+      else
+      {
         /* Something went VERY wrong, boot both chars */
         k->character->desc = NULL;
         k->character = NULL;
@@ -1277,7 +1343,7 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
 }
 
 /* load the player, put them in the right room - used by copyover_recover too */
-int enter_player_game (struct descriptor_data *d)
+int enter_player_game(struct descriptor_data *d)
 {
   int load_result;
   room_vnum load_room;
@@ -1286,12 +1352,12 @@ int enter_player_game (struct descriptor_data *d)
   if (PLR_FLAGGED(d->character, PLR_INVSTART))
     GET_INVIS_LEV(d->character) = GET_LEVEL(d->character);
 
-	/*
+  /*
    * Salty
    * 09 FEB 2020
    * Change loadroom to recall if character has been gone too long
    *
-*/
+   */
 
   /* We have to place the character in a room before equipping them
    * or equip_char() will gripe about the person in NOWHERE. */
@@ -1345,14 +1411,14 @@ EVENTFUNC(get_protocols)
 
   if (event_obj == NULL)
     return 0;
-  
-  pMudEvent = (struct mud_event_data *) event_obj;
-  d = (struct descriptor_data *) pMudEvent->pStruct;  
-  
+
+  pMudEvent = (struct mud_event_data *)event_obj;
+  d = (struct descriptor_data *)pMudEvent->pStruct;
+
   /* Clear extra white space from the "protocol scroll" */
   write_to_output(d, "[H[J");
 
-  len = snprintf(buf, MAX_STRING_LENGTH,   "\tO[\toClient\tO] \tw%s\tn | ", d->pProtocol->pVariables[eMSDP_CLIENT_ID]->pValueString);
+  len = snprintf(buf, MAX_STRING_LENGTH, "\tO[\toClient\tO] \tw%s\tn | ", d->pProtocol->pVariables[eMSDP_CLIENT_ID]->pValueString);
 
   if (d->pProtocol->pVariables[eMSDP_XTERM_256_COLORS]->ValueInt)
     len += snprintf(buf + len, MAX_STRING_LENGTH - len, "\tO[\toColors\tO] \tw256\tn | ");
@@ -1360,14 +1426,14 @@ EVENTFUNC(get_protocols)
     len += snprintf(buf + len, MAX_STRING_LENGTH - len, "\tO[\toColors\tO] \twAnsi\tn | ");
   else
     len += snprintf(buf + len, MAX_STRING_LENGTH - len, "[Colors] No Color | ");
- 
-  len += snprintf(buf + len, MAX_STRING_LENGTH - len,   "\tO[\toMXP\tO] \tw%s\tn | ", d->pProtocol->bMXP ? "Yes" : "No");
-  len += snprintf(buf + len, MAX_STRING_LENGTH - len,   "\tO[\toMSDP\tO] \tw%s\tn | ", d->pProtocol->bMSDP ? "Yes" : "No");
-  snprintf(buf + len, MAX_STRING_LENGTH - len,   "\tO[\toATCP\tO] \tw%s\tn\r\n\r\n", d->pProtocol->bATCP ? "Yes" : "No");
-   
+
+  len += snprintf(buf + len, MAX_STRING_LENGTH - len, "\tO[\toMXP\tO] \tw%s\tn | ", d->pProtocol->bMXP ? "Yes" : "No");
+  len += snprintf(buf + len, MAX_STRING_LENGTH - len, "\tO[\toMSDP\tO] \tw%s\tn | ", d->pProtocol->bMSDP ? "Yes" : "No");
+  snprintf(buf + len, MAX_STRING_LENGTH - len, "\tO[\toATCP\tO] \tw%s\tn\r\n\r\n", d->pProtocol->bATCP ? "Yes" : "No");
+
   write_to_output(d, buf, 0);
-    
-  write_to_output(d, GREETINGS, 0); 
+
+  write_to_output(d, GREETINGS, 0);
   STATE(d) = CON_GET_NAME;
   return 0;
 }
@@ -1375,70 +1441,78 @@ EVENTFUNC(get_protocols)
 /* deal with newcomers and other non-playing sockets */
 void nanny(struct descriptor_data *d, char *arg)
 {
-  int load_result;	/* Overloaded variable */
+  int load_result; /* Overloaded variable */
   int player_i;
 
   /* OasisOLC states */
-  struct {
+  struct
+  {
     int state;
     void (*func)(struct descriptor_data *, char *);
   } olc_functions[] = {
-    { CON_OEDIT, oedit_parse },
-    { CON_ZEDIT, zedit_parse },
-    { CON_SEDIT, sedit_parse },
-    { CON_MEDIT, medit_parse },
-    { CON_REDIT, redit_parse },
-    { CON_CEDIT, cedit_parse },
-    { CON_TRIGEDIT, trigedit_parse },
-    { CON_AEDIT, aedit_parse },
-    { CON_HEDIT, hedit_parse },
-    { CON_QEDIT, qedit_parse },
-    { CON_PREFEDIT, prefedit_parse },
-    { CON_IBTEDIT, ibtedit_parse },
-    { CON_MSGEDIT, msgedit_parse },
-    { -1, NULL }
-  };
+      {CON_OEDIT, oedit_parse},
+      {CON_ZEDIT, zedit_parse},
+      {CON_SEDIT, sedit_parse},
+      {CON_MEDIT, medit_parse},
+      {CON_REDIT, redit_parse},
+      {CON_CEDIT, cedit_parse},
+      {CON_TRIGEDIT, trigedit_parse},
+      {CON_AEDIT, aedit_parse},
+      {CON_HEDIT, hedit_parse},
+      {CON_QEDIT, qedit_parse},
+      {CON_PREFEDIT, prefedit_parse},
+      {CON_IBTEDIT, ibtedit_parse},
+      {CON_MSGEDIT, msgedit_parse},
+      {-1, NULL}};
 
   skip_spaces(&arg);
 
   /* Quick check for the OLC states. */
   for (player_i = 0; olc_functions[player_i].state >= 0; player_i++)
-    if (STATE(d) == olc_functions[player_i].state) {
+    if (STATE(d) == olc_functions[player_i].state)
+    {
       (*olc_functions[player_i].func)(d, arg);
       return;
     }
 
+
   /* Not in OLC. */
-  switch (STATE(d)) {
+  switch (STATE(d))
+  {
   case CON_GET_PROTOCOL:
-    write_to_output(d, "Collecting Protocol Information... Please Wait.\r\n"); 
+    write_to_output(d, "Collecting Protocol Information... Please Wait.\r\n");
     return;
-  case CON_GET_NAME:		/* wait for input of name */
-    if (d->character == NULL) {
+  case CON_GET_NAME: /* wait for input of name */
+    if (d->character == NULL)
+    {
       CREATE(d->character, struct char_data, 1);
       clear_char(d->character);
       CREATE(d->character->player_specials, struct player_special_data, 1);
-      
+
       new_mobile_data(d->character);
-      
+
       GET_HOST(d->character) = strdup(d->host);
       d->character->desc = d;
     }
     if (!*arg)
       STATE(d) = CON_CLOSE;
-    else {
+    else
+    {
       char buf[MAX_INPUT_LENGTH], tmp_name[MAX_INPUT_LENGTH];
 
       if ((_parse_name(arg, tmp_name)) || strlen(tmp_name) < 2 ||
-       strlen(tmp_name) > MAX_NAME_LENGTH || !valid_name(tmp_name) ||
-       fill_word(strcpy(buf, tmp_name)) || reserved_word(buf)) {	/* strcpy: OK (mutual MAX_INPUT_LENGTH) */
-          write_to_output(d, "Invalid name, please try another.\r\nName: ");
-          return;
+          strlen(tmp_name) > MAX_NAME_LENGTH || !valid_name(tmp_name) ||
+          fill_word(strcpy(buf, tmp_name)) || reserved_word(buf))
+      { /* strcpy: OK (mutual MAX_INPUT_LENGTH) */
+        write_to_output(d, "Invalid name, please try another.\r\nName: ");
+        return;
       }
-      if ((player_i = load_char(tmp_name, d->character)) > -1) {
+      if ((player_i = load_char(tmp_name, d->character)) > -1)
+      {
         GET_PFILEPOS(d->character) = player_i;
 
-        if (PLR_FLAGGED(d->character, PLR_DELETED)) {
+        if (PLR_FLAGGED(d->character, PLR_DELETED))
+        {
           /* Make sure old files are removed so the new player doesn't get the
            * deleted player's equipment. */
           if ((player_i = get_ptable_by_name(tmp_name)) >= 0)
@@ -1448,7 +1522,8 @@ void nanny(struct descriptor_data *d, char *arg)
           free_char(d->character);
 
           /* Check for multiple creations. */
-          if (!valid_name(tmp_name)) {
+          if (!valid_name(tmp_name))
+          {
             write_to_output(d, "Invalid name, please try another.\r\nName: ");
             return;
           }
@@ -1464,11 +1539,13 @@ void nanny(struct descriptor_data *d, char *arg)
 
           d->character->desc = d;
           CREATE(d->character->player.name, char, strlen(tmp_name) + 1);
-          strcpy(d->character->player.name, CAP(tmp_name));	/* strcpy: OK (size checked above) */
+          strcpy(d->character->player.name, CAP(tmp_name)); /* strcpy: OK (size checked above) */
           GET_PFILEPOS(d->character) = player_i;
           write_to_output(d, "Did I get that right, %s (\t(Y\t)/\t(N\t))? ", tmp_name);
           STATE(d) = CON_NAME_CNFRM;
-        } else {
+        }
+        else
+        {
           /* undo it just in case they are set */
           REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
           REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_MAILING);
@@ -1479,17 +1556,19 @@ void nanny(struct descriptor_data *d, char *arg)
           d->idle_tics = 0;
           STATE(d) = CON_PASSWORD;
         }
-      } else {
+      }
+      else
+      {
         /* player unknown -- make new character */
 
         /* Check for multiple creations of a character. */
-        if (!valid_name(tmp_name)) {
+        if (!valid_name(tmp_name))
+        {
           write_to_output(d, "Invalid name, please try another.\r\nName: ");
           return;
         }
         CREATE(d->character->player.name, char, strlen(tmp_name) + 1);
-        strcpy(d->character->player.name, CAP(tmp_name));	/* strcpy: OK (size checked above) */
-
+        strcpy(d->character->player.name, CAP(tmp_name)); /* strcpy: OK (size checked above) */
 
         write_to_output(d, "Did I get that right, %s (\t(Y\t)/\t(N\t))? ", tmp_name);
         STATE(d) = CON_NAME_CNFRM;
@@ -1497,37 +1576,40 @@ void nanny(struct descriptor_data *d, char *arg)
     }
     break;
 
-  case CON_NAME_CNFRM:		/* wait for conf. of new name    */
+  case CON_NAME_CNFRM: /* wait for conf. of new name    */
     if (UPPER(*arg) == 'Y')
-		{
+    {
       if (isbanned(d->host) >= BAN_NEW)
-			{
-				mudlog(NRM, LVL_GOD, TRUE, "Request for new char %s denied from [%s] (siteban)", GET_PC_NAME(d->character), d->host);
-				write_to_output(d, "Sorry, new characters are not allowed from your site!\r\n");
-				STATE(d) = CON_CLOSE;
-				return;
+      {
+        mudlog(NRM, LVL_GOD, TRUE, "Request for new char %s denied from [%s] (siteban)", GET_PC_NAME(d->character), d->host);
+        write_to_output(d, "Sorry, new characters are not allowed from your site!\r\n");
+        STATE(d) = CON_CLOSE;
+        return;
       }
       if (circle_restrict)
-			{
-				write_to_output(d, "Sorry, new players can't be created at the moment.\r\n");
-				mudlog(NRM, LVL_GOD, TRUE, "Request for new char %s denied from [%s] (wizlock)", GET_PC_NAME(d->character), d->host);
-				STATE(d) = CON_CLOSE;
-				return;
+      {
+        write_to_output(d, "Sorry, new players can't be created at the moment.\r\n");
+        mudlog(NRM, LVL_GOD, TRUE, "Request for new char %s denied from [%s] (wizlock)", GET_PC_NAME(d->character), d->host);
+        STATE(d) = CON_CLOSE;
+        return;
       }
       perform_new_char_dupe_check(d);
       write_to_output(d, "New character.\r\nGive me a password for %s: ", GET_PC_NAME(d->character));
       echo_off(d);
       STATE(d) = CON_NEWPASSWD;
-    } else if (*arg == 'n' || *arg == 'N') {
+    }
+    else if (*arg == 'n' || *arg == 'N')
+    {
       write_to_output(d, "Okay, what IS it, then? ");
       free(d->character->player.name);
       d->character->player.name = NULL;
       STATE(d) = CON_GET_NAME;
-    } else
+    }
+    else
       write_to_output(d, "Please type Yes or No: ");
     break;
 
-  case CON_PASSWORD:		/* get pwd for known player      */
+  case CON_PASSWORD: /* get pwd for known player      */
     /* To really prevent duping correctly, the player's record should be reloaded
      * from disk at this point (after the password has been typed).  However I'm
      * afraid that trying to load a character over an already loaded character is
@@ -1536,7 +1618,7 @@ void nanny(struct descriptor_data *d, char *arg)
      * entering a password, and (2) re-add the code to cut off duplicates when a
      * player quits.  JE 6 Feb 96 */
 
-    echo_on(d);    /* turn echo back on */
+    echo_on(d); /* turn echo back on */
 
     /* New echo_on() eats the return on telnet. Extra space better than none. */
     write_to_output(d, "\r\n");
@@ -1544,19 +1626,25 @@ void nanny(struct descriptor_data *d, char *arg)
     if (!*arg)
       STATE(d) = CON_CLOSE;
 
-   else {
-      if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH)) {
-	mudlog(BRF, LVL_GOD, TRUE, "Bad PW: %s [%s]", GET_NAME(d->character), d->host);
-	GET_BAD_PWS(d->character)++;
-	save_char(d->character);
-	if (++(d->bad_pws) >= CONFIG_MAX_BAD_PWS) {	// 3 strikes and you're out.
-	  write_to_output(d, "Wrong password... disconnecting.\r\n");
-	  STATE(d) = CON_CLOSE;
-	} else {
-	  write_to_output(d, "Wrong password.\r\nPassword: ");
-	  echo_off(d);
-	}
-	return;
+    else
+    {
+      if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH))
+      {
+        mudlog(BRF, LVL_GOD, TRUE, "Bad PW: %s [%s]", GET_NAME(d->character), d->host);
+        GET_BAD_PWS(d->character)
+        ++;
+        save_char(d->character);
+        if (++(d->bad_pws) >= CONFIG_MAX_BAD_PWS)
+        { // 3 strikes and you're out.
+          write_to_output(d, "Wrong password... disconnecting.\r\n");
+          STATE(d) = CON_CLOSE;
+        }
+        else
+        {
+          write_to_output(d, "Wrong password.\r\nPassword: ");
+          echo_off(d);
+        }
+        return;
       }
 
       /* Password was correct. */
@@ -1565,27 +1653,29 @@ void nanny(struct descriptor_data *d, char *arg)
       d->bad_pws = 0;
 
       if (isbanned(d->host) == BAN_SELECT &&
-	  !PLR_FLAGGED(d->character, PLR_SITEOK)) {
-	write_to_output(d, "Sorry, this char has not been cleared for login from your site!\r\n");
-	STATE(d) = CON_CLOSE;
-	mudlog(NRM, LVL_GOD, TRUE, "Connection attempt for %s denied from %s", GET_NAME(d->character), d->host);
-	return;
+          !PLR_FLAGGED(d->character, PLR_SITEOK))
+      {
+        write_to_output(d, "Sorry, this char has not been cleared for login from your site!\r\n");
+        STATE(d) = CON_CLOSE;
+        mudlog(NRM, LVL_GOD, TRUE, "Connection attempt for %s denied from %s", GET_NAME(d->character), d->host);
+        return;
       }
-      if (GET_LEVEL(d->character) < circle_restrict) {
-	write_to_output(d, "The game is temporarily restricted.. try again later.\r\n");
-	write_to_output(d, "Your current level is %d.\r\n",GET_LEVEL(d->character));
-	STATE(d) = CON_CLOSE;
-	mudlog(NRM, LVL_GOD, TRUE, "Request for login denied for %s [%s] (wizlock)", GET_NAME(d->character), d->host);
-	return;
+      if (GET_LEVEL(d->character) < circle_restrict)
+      {
+        write_to_output(d, "The game is temporarily restricted.. try again later.\r\n");
+        write_to_output(d, "Your current level is %d.\r\n", GET_LEVEL(d->character));
+        STATE(d) = CON_CLOSE;
+        mudlog(NRM, LVL_GOD, TRUE, "Request for login denied for %s [%s] (wizlock)", GET_NAME(d->character), d->host);
+        return;
       }
       /* check and make sure no other copies of this player are logged in */
       if (perform_dupe_check(d))
-	return;
+        return;
 
       if (GET_LEVEL(d->character) >= LVL_IMMORT)
-	write_to_output(d, "%s", imotd);
+        write_to_output(d, "%s", imotd);
       else
-	write_to_output(d, "%s", motd);
+        write_to_output(d, "%s", motd);
 
       if (GET_INVIS_LEV(d->character))
         mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "%s has connected. (invis %d)", GET_NAME(d->character), GET_INVIS_LEV(d->character));
@@ -1598,12 +1688,13 @@ void nanny(struct descriptor_data *d, char *arg)
         mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "Failure to AddRecentPlayer (returned FALSE).");
       }
 
-      if (load_result) {
+      if (load_result)
+      {
         write_to_output(d, "\r\n\r\n\007\007\007"
-		"%s%d LOGIN FAILURE%s SINCE LAST SUCCESSFUL LOGIN.%s\r\n",
-		CCRED(d->character, C_SPR), load_result,
-		(load_result > 1) ? "S" : "", CCNRM(d->character, C_SPR));
-	GET_BAD_PWS(d->character) = 0;
+                           "%s%d LOGIN FAILURE%s SINCE LAST SUCCESSFUL LOGIN.%s\r\n",
+                        CCRED(d->character, C_SPR), load_result,
+                        (load_result > 1) ? "S" : "", CCNRM(d->character, C_SPR));
+        GET_BAD_PWS(d->character) = 0;
       }
       write_to_output(d, "\r\n*** PRESS RETURN: ");
       STATE(d) = CON_RMOTD;
@@ -1613,11 +1704,12 @@ void nanny(struct descriptor_data *d, char *arg)
   case CON_NEWPASSWD:
   case CON_CHPWD_GETNEW:
     if (!*arg || strlen(arg) > MAX_PWD_LENGTH || strlen(arg) < 3 ||
-	!str_cmp(arg, GET_PC_NAME(d->character))) {
+        !str_cmp(arg, GET_PC_NAME(d->character)))
+    {
       write_to_output(d, "\r\nIllegal password.\r\nPassword: ");
       return;
     }
-    strncpy(GET_PASSWD(d->character), CRYPT(arg, GET_PC_NAME(d->character)), MAX_PWD_LENGTH);	/* strncpy: OK (G_P:MAX_PWD_LENGTH+1) */
+    strncpy(GET_PASSWD(d->character), CRYPT(arg, GET_PC_NAME(d->character)), MAX_PWD_LENGTH); /* strncpy: OK (G_P:MAX_PWD_LENGTH+1) */
     *(GET_PASSWD(d->character) + MAX_PWD_LENGTH) = '\0';
 
     write_to_output(d, "\r\nPlease retype password: ");
@@ -1630,28 +1722,33 @@ void nanny(struct descriptor_data *d, char *arg)
   case CON_CNFPASSWD:
   case CON_CHPWD_VRFY:
     if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character),
-		MAX_PWD_LENGTH)) {
+                MAX_PWD_LENGTH))
+    {
       write_to_output(d, "\r\nPasswords don't match... start over.\r\nPassword: ");
       if (STATE(d) == CON_CNFPASSWD)
-	STATE(d) = CON_NEWPASSWD;
+        STATE(d) = CON_NEWPASSWD;
       else
-	STATE(d) = CON_CHPWD_GETNEW;
+        STATE(d) = CON_CHPWD_GETNEW;
       return;
     }
     echo_on(d);
 
-    if (STATE(d) == CON_CNFPASSWD) {
+    if (STATE(d) == CON_CNFPASSWD)
+    {
       write_to_output(d, "\r\nWhat is your sex (\t(M\t)/\t(F\t))? ");
       STATE(d) = CON_QSEX;
-    } else {
+    }
+    else
+    {
       save_char(d->character);
       write_to_output(d, "\r\nDone.\r\n%s", CONFIG_MENU);
       STATE(d) = CON_MENU;
     }
     break;
 
-  case CON_QSEX:		/* query sex of new user         */
-    switch (*arg) {
+  case CON_QSEX: /* query sex of new user         */
+    switch (*arg)
+    {
     case 'm':
     case 'M':
       d->character->player.sex = SEX_MALE;
@@ -1662,15 +1759,15 @@ void nanny(struct descriptor_data *d, char *arg)
       break;
     default:
       write_to_output(d, "That is not a sex..\r\n"
-		"What IS your sex? ");
+                         "What IS your sex? ");
       return;
     }
-/*
-	Salty class update
-	19 JUN 2019
-	23 JAN 2020
-        15 JUL 2021
-*/
+    /*
+      Salty class update
+      19 JUN 2019
+      23 JAN 2020
+            15 JUL 2021
+    */
     write_to_output(d, "%s\r\nClass: ", class_menu);
 
     STATE(d) = CON_QCLASS;
@@ -1681,18 +1778,40 @@ void nanny(struct descriptor_data *d, char *arg)
     if (load_result == CLASS_UNDEFINED)
     {
       write_to_output(d, "\r\nThat's not a class.\r\n");
-			write_to_output(d, "%s\r\nClass: ", class_menu);
+      write_to_output(d, "%s\r\nClass: ", class_menu);
       return;
     }
     else
       GET_CLASS(d->character) = load_result;
 
-    roll_real_abils(d->character);
+    write_to_output(d, "%s\r\nRace: ", race_menu);
 
-    write_to_output(d,"\n\rYour abilities are:\n\r");
-    write_to_output(d,"STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
-			GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
-			GET_LUCK(d->character));
+    STATE(d) = CON_RACE;
+    break;
+
+  /*
+   *
+   * Salty race update
+   * 27 FEB 2025
+   *
+   */
+  case CON_RACE:
+    load_result = parse_race(*arg);
+    if (load_result == RACE_UNDEFINED)
+    {
+      write_to_output(d, "\r\nThat's not a race.\r\n");
+      write_to_output(d, "%s\r\nRace: ", race_menu);
+      return;
+    }
+    else
+      GET_RACE(d->character) = load_result;
+
+    roll_real_abils(d->character);
+    add_race_abils(d->character);
+    write_to_output(d, "\n\rYour abilities are:\n\r");
+    write_to_output(d, "STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
+                    GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
+                    GET_LUCK(d->character));
     write_to_output(d, "%s\n\rChoose to [k]eep or [r]eroll: ", reroll_menu);
 
     STATE(d) = CON_REROLL;
@@ -1701,29 +1820,30 @@ void nanny(struct descriptor_data *d, char *arg)
   case CON_REROLL:
 
     load_result = parse_reroll(*arg);
-		if (load_result < 0) /* Invalid input */
-		{
-			write_to_output(d,"\n\rThat is not a valid choice!\n\r");
-	    write_to_output(d,"Your abilities are:\n\r");
-  	  write_to_output(d,"STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
-    	  GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
-      	GET_LUCK(d->character));
-    	write_to_output(d, "%s\n\rChoose to [k]eep or [r]eroll: ", reroll_menu);
-			return;
-		}
+    if (load_result < 0) /* Invalid input */
+    {
+      write_to_output(d, "\n\rThat is not a valid choice!\n\r");
+      write_to_output(d, "Your abilities are:\n\r");
+      write_to_output(d, "STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
+                      GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
+                      GET_LUCK(d->character));
+      write_to_output(d, "%s\n\rChoose to [k]eep or [r]eroll: ", reroll_menu);
+      return;
+    }
     else if (load_result) /* Roll stats */
     {
-    	roll_real_abils(d->character);
-      write_to_output(d,"\n\rYour abilities are:\n\r");
-      write_to_output(d,"STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
-        GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
-        GET_LUCK(d->character));
+      roll_real_abils(d->character);
+      add_race_abils(d->character);
+      write_to_output(d, "\n\rYour abilities are:\n\r");
+      write_to_output(d, "STR: %d, INT: %d, WIS: %d, DEX: %d, CON: %d, LUCK: %d", GET_STR(d->character),
+                      GET_INT(d->character), GET_WIS(d->character), GET_DEX(d->character), GET_CON(d->character),
+                      GET_LUCK(d->character));
 
-  		write_to_output(d, "%s\n\rChoose to [k]eep or [r]eroll: ", reroll_menu);
+      write_to_output(d, "%s\n\rChoose to [k]eep or [r]eroll: ", reroll_menu);
       STATE(d) = CON_REROLL;
       break;
     }
-    else if (!load_result)/* Roll accepted*/
+    else if (!load_result) /* Roll accepted*/
     {
       if (d->olc)
       {
@@ -1731,7 +1851,7 @@ void nanny(struct descriptor_data *d, char *arg)
         d->olc = NULL;
       }
       if (GET_PFILEPOS(d->character) < 0)
-      GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
+        GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
       /* Now GET_NAME() will work properly. */
       init_char(d->character);
       save_char(d->character);
@@ -1739,8 +1859,8 @@ void nanny(struct descriptor_data *d, char *arg)
       write_to_output(d, "%s\r\n*** PRESS RETURN: ", motd);
       STATE(d) = CON_RMOTD;
       /* make sure the last log is updated correctly. */
-      GET_PREF(d->character)= rand_number(1, 128000);
-      GET_HOST(d->character)= strdup(d->host);
+      GET_PREF(d->character) = rand_number(1, 128000);
+      GET_HOST(d->character) = strdup(d->host);
 
       mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
 
@@ -1752,9 +1872,10 @@ void nanny(struct descriptor_data *d, char *arg)
       break;
     }
 
-  case CON_RMOTD:		/* read CR after printing motd   */
+  case CON_RMOTD: /* read CR after printing motd   */
     write_to_output(d, "%s", CONFIG_MENU);
-    if (IS_HAPPYHOUR > 0){
+    if (IS_HAPPYHOUR > 0)
+    {
       write_to_output(d, "\r\n");
       write_to_output(d, "\tyThere is currently a Happyhour!\tn\r\n");
       write_to_output(d, "\r\n");
@@ -1763,9 +1884,11 @@ void nanny(struct descriptor_data *d, char *arg)
     STATE(d) = CON_MENU;
     break;
 
-  case CON_MENU: {		/* get selection from main menu  */
+  case CON_MENU:
+  { /* get selection from main menu  */
 
-    switch (*arg) {
+    switch (*arg)
+    {
     case '0':
       write_to_output(d, "Goodbye.\r\n");
       add_llog_entry(d->character, LAST_QUIT);
@@ -1776,11 +1899,10 @@ void nanny(struct descriptor_data *d, char *arg)
       load_result = enter_player_game(d);
       send_to_char(d->character, "%s", CONFIG_WELC_MESSG);
 
-
       /* Clear their load room if it's not persistant. */
       if (!PLR_FLAGGED(d->character, PLR_LOADROOM))
         GET_LOADROOM(d->character) = NOWHERE;
-      
+
       save_char(d->character);
 
       greet_mtrigger(d->character, -1);
@@ -1789,30 +1911,31 @@ void nanny(struct descriptor_data *d, char *arg)
       act("$n has entered the game.", TRUE, d->character, 0, 0, TO_ROOM);
       STATE(d) = CON_PLAYING;
 
-			game_info("%s has entered the game!", GET_NAME(d->character));
+      game_info("%s has entered the game!", GET_NAME(d->character));
 
-      MXPSendTag( d, "<VERSION>" );
+      MXPSendTag(d, "<VERSION>");
       if (GET_LEVEL(d->character) == 0)
-			{
-				do_start(d->character);
-				send_to_char(d->character, "%s", CONFIG_START_MESSG);
+      {
+        do_start(d->character);
+        send_to_char(d->character, "%s", CONFIG_START_MESSG);
         save_char(d->character);
       }
       if (GET_RANK(d->character) < 10)
       {
         if (GET_COND(d->character, HUNGER) < 0)
-          GET_COND(d->character, HUNGER) = rand_number(1,24);
+          GET_COND(d->character, HUNGER) = rand_number(1, 24);
         if (GET_COND(d->character, THIRST) < 0)
-          GET_COND(d->character, THIRST) = rand_number(1,24);
+          GET_COND(d->character, THIRST) = rand_number(1, 24);
         if (GET_COND(d->character, DRUNK) < 0)
-          GET_COND(d->character, DRUNK)  = 0;        
+          GET_COND(d->character, DRUNK) = 0;
       }
       look_at_room(d->character, 0);
       if (has_mail(GET_IDNUM(d->character)))
-				send_to_char(d->character, "You have mail waiting.\r\n");
-      if (load_result == 2) {	/* rented items lost */
-				send_to_char(d->character, "\r\n\007You could not afford your rent!\r\n"
-					"Your possesions have been donated to the Salvation Army!\r\n");
+        send_to_char(d->character, "You have mail waiting.\r\n");
+      if (load_result == 2)
+      { /* rented items lost */
+        send_to_char(d->character, "\r\n\007You could not afford your rent!\r\n"
+                                   "Your possesions have been donated to the Salvation Army!\r\n");
       }
       d->has_prompt = 0;
       /* We've updated to 3.1 - some bits might be set wrongly: */
@@ -1820,11 +1943,12 @@ void nanny(struct descriptor_data *d, char *arg)
       break;
 
     case '2':
-      if (d->character->player.description) {
-	write_to_output(d, "Current description:\r\n%s", d->character->player.description);
-	/* Don't free this now... so that the old description gets loaded as the
-	 * current buffer in the editor.  Do setup the ABORT buffer here, however. */
-	d->backstr = strdup(d->character->player.description);
+      if (d->character->player.description)
+      {
+        write_to_output(d, "Current description:\r\n%s", d->character->player.description);
+        /* Don't free this now... so that the old description gets loaded as the
+         * current buffer in the editor.  Do setup the ABORT buffer here, however. */
+        d->backstr = strdup(d->character->player.description);
       }
       write_to_output(d, "Enter the new text you'd like others to see when they look at you.\r\n");
       send_editor_help(d);
@@ -1858,11 +1982,14 @@ void nanny(struct descriptor_data *d, char *arg)
   }
 
   case CON_CHPWD_GETOLD:
-    if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH)) {
+    if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH))
+    {
       echo_on(d);
       write_to_output(d, "\r\nIncorrect password.\r\n%s", CONFIG_MENU);
       STATE(d) = CON_MENU;
-    } else {
+    }
+    else
+    {
       write_to_output(d, "\r\nEnter a new password: ");
       STATE(d) = CON_CHPWD_GETNEW;
     }
@@ -1870,33 +1997,39 @@ void nanny(struct descriptor_data *d, char *arg)
 
   case CON_DELCNF1:
     echo_on(d);
-    if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH)) {
+    if (strncmp(CRYPT(arg, GET_PASSWD(d->character)), GET_PASSWD(d->character), MAX_PWD_LENGTH))
+    {
       write_to_output(d, "\r\nIncorrect password.\r\n%s", CONFIG_MENU);
       STATE(d) = CON_MENU;
-    } else {
+    }
+    else
+    {
       write_to_output(d, "\r\nYOU ARE ABOUT TO DELETE THIS CHARACTER PERMANENTLY.\r\n"
-		"ARE YOU ABSOLUTELY SURE?\r\n\r\n"
-		"Please type \"yes\" to confirm: ");
+                         "ARE YOU ABSOLUTELY SURE?\r\n\r\n"
+                         "Please type \"yes\" to confirm: ");
       STATE(d) = CON_DELCNF2;
     }
     break;
 
   case CON_DELCNF2:
-    if (!strcmp(arg, "yes") || !strcmp(arg, "YES")) {
-      if (PLR_FLAGGED(d->character, PLR_FROZEN)) {
-	write_to_output(d, "You try to kill yourself, but the ice stops you.\r\n"
-		"Character not deleted.\r\n\r\n");
-	STATE(d) = CON_CLOSE;
-	return;
+    if (!strcmp(arg, "yes") || !strcmp(arg, "YES"))
+    {
+      if (PLR_FLAGGED(d->character, PLR_FROZEN))
+      {
+        write_to_output(d, "You try to kill yourself, but the ice stops you.\r\n"
+                           "Character not deleted.\r\n\r\n");
+        STATE(d) = CON_CLOSE;
+        return;
       }
       if (GET_LEVEL(d->character) < LVL_GRGOD)
-	SET_BIT_AR(PLR_FLAGS(d->character), PLR_DELETED);
+        SET_BIT_AR(PLR_FLAGS(d->character), PLR_DELETED);
       save_char(d->character);
       Crash_delete_file(GET_NAME(d->character));
       /* If the selfdelete_fastwipe flag is set (in config.c), remove all the
        * player's immediately. */
       if (selfdelete_fastwipe)
-        if ((player_i = get_ptable_by_name(GET_NAME(d->character))) >= 0) {
+        if ((player_i = get_ptable_by_name(GET_NAME(d->character))) >= 0)
+        {
           SET_BIT(player_table[player_i].flags, PINDEX_SELFDELETE);
           remove_player(player_i);
         }
@@ -1904,10 +2037,12 @@ void nanny(struct descriptor_data *d, char *arg)
       delete_variables(GET_NAME(d->character));
       write_to_output(d, "Character '%s' deleted! Goodbye.\r\n", GET_NAME(d->character));
       mudlog(NRM, MAX(LVL_GOD, GET_INVIS_LEV(d->character)), TRUE, "%s (lev %d) has self-deleted.",
-       GET_NAME(d->character), GET_LEVEL(d->character));
+             GET_NAME(d->character), GET_LEVEL(d->character));
       STATE(d) = CON_CLOSE;
       return;
-    } else {
+    }
+    else
+    {
       write_to_output(d, "\r\nCharacter not deleted.\r\n%s", CONFIG_MENU);
       STATE(d) = CON_MENU;
     }
@@ -1920,8 +2055,8 @@ void nanny(struct descriptor_data *d, char *arg)
 
   default:
     log("SYSERR: Nanny: illegal state of con'ness (%d) for '%s'; closing connection.",
-	STATE(d), d->character ? GET_NAME(d->character) : "<unknown>");
-    STATE(d) = CON_DISCONNECT;	/* Safest to do. */
+        STATE(d), d->character ? GET_NAME(d->character) : "<unknown>");
+    STATE(d) = CON_DISCONNECT; /* Safest to do. */
     break;
   }
 }

@@ -28,6 +28,53 @@
 /* local file scope function prototypes */
 static void check_idling(struct char_data *ch);
 
+int spells_damage(struct char_data *ch)
+{
+  int gain = (int)(GET_LEVEL(ch) / 10);
+  if (IS_NPC(ch))
+    gain = GET_LEVEL(ch);
+  else
+  {
+    gain += GET_SPELLS_DAMAGE(ch);
+    if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
+      gain  += 50;
+    gain += GET_RANK(ch);
+    gain += (int)(GET_COMBAT_POWER(ch)/10);
+  }
+  return gain;
+}
+int spells_healing(struct char_data *ch)
+{
+  int gain = (int)(GET_LEVEL(ch) / 10);
+  if (IS_NPC(ch))
+    gain = GET_LEVEL(ch);
+  else
+  {
+    gain += GET_SPELLS_HEALING(ch);
+    if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
+      gain  += 50;
+    gain += GET_RANK(ch);
+    gain += (int)(GET_COMBAT_POWER(ch)/10);
+  }
+  return gain;
+}
+int spells_affects(struct char_data *ch)
+{
+  int gain = (int)(GET_LEVEL(ch) / 10);
+
+  if (IS_NPC(ch))
+    gain = GET_LEVEL(ch);
+  else
+  {
+    gain += GET_SPELLS_AFFECTS(ch);
+    if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
+      gain  += 50;
+    gain += GET_RANK(ch);
+    gain += (int)(GET_COMBAT_POWER(ch)/10);
+  }
+  return gain;
+}
+
 int mana_gain(struct char_data *ch)
 {
   int gain = 0;
@@ -42,18 +89,20 @@ int mana_gain(struct char_data *ch)
 /*     if (GET_MANA(ch) >= GET_MAX_MANA(ch))
       return (0); */
 
-    gain = GET_LEVEL(ch);
+    gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MANA_REGEN(ch);
+    if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
+      gain += 100;
 
     /* Class calculations */
     switch (GET_CLASS(ch))
     {
     case CLASS_WIZARD:
-      gain += int_app[GET_INT(ch)].mana_gain;
+      gain += (int_app[GET_INT(ch)].mana_gain );
       break;
 
     case CLASS_PRIEST:
-      gain += wis_app[GET_WIS(ch)].mana_gain;
+      gain += (wis_app[GET_WIS(ch)].mana_gain );
       break;
 
     case CLASS_ROGUE:
@@ -65,10 +114,10 @@ int mana_gain(struct char_data *ch)
       break;
 
     case CLASS_KNIGHT:
-      gain += int_app[GET_INT(ch)].mana_gain;
+      gain += dice(2, 6);
       break;
     case CLASS_BARD:
-      gain += wis_app[GET_WIS(ch)].mana_gain;
+      gain += (wis_app[GET_WIS(ch)].mana_gain);
       break;
     }
 
@@ -85,22 +134,25 @@ int mana_gain(struct char_data *ch)
     /* Position calculations    */
     switch (GET_POS(ch))
     {
-/*     case POS_FIGHTING:
-      gain = 0;
-      break; */
+    case POS_FIGHTING:
+      gain /= 2;
+      break;
     case POS_SLEEPING:
-      gain += (gain / 2); /* Divide by 2 */
+      gain *= 3;
       break;
     case POS_RESTING:
-      gain += (gain / 4); /* Divide by 2 */
+      gain *= 2; 
       break;
     case POS_SITTING:
-      gain += (gain / 8); /* Divide by 4 */
+      gain += (gain / 2);
+      break;
+    default:
+      gain = gain;
       break;
     }
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
-      gain /= 4;
+      gain /= 2;
   }
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;
@@ -120,34 +172,29 @@ int hit_gain(struct char_data *ch)
   }
   else
   {
-/*     if (GET_HIT(ch) >= GET_MAX_HIT(ch))
-      return (0); */
 
     /* Class/Level calculations */
-    gain = GET_LEVEL(ch);
-    gain += con_app[GET_CON(ch)].hitp;
+    gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_HITP_REGEN(ch);
+    if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
+      gain += 100;
 
     switch (GET_CLASS(ch))
     {
     case CLASS_WIZARD:
-      gain += dice(2, 6);
-      break;
-
     case CLASS_PRIEST:
-    case CLASS_ROGUE:
-      gain += dice(2, 8);
+    case CLASS_BARD:
+      gain += con_app[GET_CON(ch)].hitp;
       break;
 
     case CLASS_FIGHTER:
-      gain += con_app[GET_CON(ch)].hitp;
+      gain += (con_app[GET_CON(ch)].hitp);
       break;
-
     case CLASS_KNIGHT:
-      gain += con_app[GET_CON(ch)].hitp;
+      gain += (con_app[GET_CON(ch)].hitp);
       break;
-    case CLASS_BARD:
-      gain += con_app[GET_CON(ch)].hitp;
+    case CLASS_ROGUE:
+      gain += (con_app[GET_CON(ch)].hitp);
       break;
     }
 
@@ -164,17 +211,20 @@ int hit_gain(struct char_data *ch)
     /* Position calculations    */
     switch (GET_POS(ch))
     {
-/*     case POS_FIGHTING: 
-      gain = 0;
-      break; */
+    case POS_FIGHTING:
+      gain /= 2;
+      break;
     case POS_SLEEPING:
-      gain += (gain / 2); /* Divide by 2 */
+      gain *= 3;
       break;
     case POS_RESTING:
-      gain += (gain / 4); /* Divide by 4 */
+      gain *= 2; 
       break;
     case POS_SITTING:
-      gain += (gain / 8); /* Divide by 8 */
+      gain += (gain / 2);
+      break;
+    default:
+      gain = gain;
       break;
     }
 
@@ -202,9 +252,11 @@ int move_gain(struct char_data *ch)
 /*     if (GET_MOVE(ch) >= GET_MAX_MOVE(ch))
       return (0); */
 
-    gain = GET_LEVEL(ch) + dice(1, 6);
+    gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MOVE_REGEN(ch);
-
+    if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
+      gain += 100;
+      
     /* Class/Level calculations */
     /* Skill/Spell calculations */
 
@@ -215,17 +267,20 @@ int move_gain(struct char_data *ch)
     /* Position calculations    */
     switch (GET_POS(ch))
     {
-/*     case POS_FIGHTING: 
-      gain = 0;
-      break; */
+    case POS_FIGHTING:
+      gain /= 2;
+      break;
     case POS_SLEEPING:
-      gain += (gain / 2); /* Divide by 2 */
+      gain *= 3;
       break;
     case POS_RESTING:
-      gain += (gain / 4); /* Divide by 4 */
+      gain *= 2; 
       break;
     case POS_SITTING:
-      gain += (gain / 8); /* Divide by 8 */
+      gain += (gain / 2);
+      break;
+    default:
+      gain = gain;
       break;
     }
 
@@ -302,20 +357,17 @@ void gain_exp(struct char_data *ch, long gain)
   }
   if (gain > 0)
   {
-    //    if ((IS_HAPPYHOUR) && (IS_HAPPYEXP))
-    //      gain += (long)((float)gain * ((float)HAPPY_EXP / (float)(100)));
-
     gain = LMIN(CONFIG_MAX_EXP_GAIN, gain); /* put a cap on the max gain per kill */
     GET_EXP(ch) += gain;
     //    send_to_char(ch,"The actual gain is %ld!\n\r",gain);
 
 
-    while (GET_LEVEL(ch) < LVL_MAX_MORTAL && GET_EXP(ch) >= level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1))
+    while (GET_LEVEL(ch) < LVL_MAX_MORTAL && GET_EXP(ch) >= level_exp(GET_LEVEL(ch) + 1))
     {
       GET_LEVEL(ch) += 1;
       num_levels++;
       advance_level(ch);
-      GET_EXP(ch) -= level_exp(GET_CLASS(ch), GET_LEVEL(ch));
+      GET_EXP(ch) -= level_exp(GET_LEVEL(ch));
       is_altered = TRUE;
     }
     if (is_altered)
@@ -352,19 +404,19 @@ void gain_exp_regardless(struct char_data *ch, long gain)
   if ((IS_HAPPYHOUR) && (IS_HAPPYEXP))
     gain += (long)((float)gain * ((float)HAPPY_EXP / (float)(100)));
 
+
   GET_EXP(ch) += gain;
   if (GET_EXP(ch) < 0)
     GET_EXP(ch) = 0;
 
   if (!IS_NPC(ch))
   {
-
-    while (GET_LEVEL(ch) < LVL_MAX_MORTAL && GET_EXP(ch) >= level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1))
+    while (GET_LEVEL(ch) < LVL_MAX_MORTAL && GET_EXP(ch) >= level_exp(GET_LEVEL(ch) + 1))
     {
       GET_LEVEL(ch) += 1;
       num_levels++;
       advance_level(ch);
-      GET_EXP(ch) -= level_exp(GET_CLASS(ch), GET_LEVEL(ch));
+      GET_EXP(ch) -= level_exp(GET_LEVEL(ch));
       is_altered = TRUE;
     }
     if (is_altered)
@@ -475,17 +527,22 @@ void point_update(void)
   for (i = character_list; i; i = next_char)
   {
     next_char = i->next;
-
-      /*
+    if (GET_REAL_LEVEL(i) > LVL_MAX_MORTAL)
+    {
+      gain_condition(i, HUNGER, -1);
+      gain_condition(i, DRUNK, -1);
+      gain_condition(i, THIRST, -1);
+    }
+    /*  
        * Salty Prompt
        * 01 FEB 2020
-       */
+       * 
     if (!IS_NPC(i))
     {
 
       if (hit_gain(i) || mana_gain(i) || move_gain(i))
         send_to_char(i, "TICK!\n\r");
-    }
+    }*/
     if (GET_POS(i) >= POS_STUNNED)
     {
       if (!IS_NPC(i) && GET_SKILL(i, SKILL_HEALTH_RECOVERY) > 0)
@@ -619,41 +676,52 @@ void point_update(void)
 /* Note: amt may be negative */
 long increase_gold(struct char_data *ch, long amt)
 {
-  long curr_gold;
+  /*
+   * Removing gold from the game
+   *
+   * 
+  */
+  return (long)(0);
+/*   long curr_gold;
 
   curr_gold = GET_GOLD(ch);
 
   if (amt < 0)
   {
     GET_GOLD(ch) = LMAX(0, curr_gold + amt);
-    /* Validate to prevent overflow */
     if (GET_GOLD(ch) > curr_gold)
       GET_GOLD(ch) = 0;
   }
   else
   {
     GET_GOLD(ch) = LMAX(curr_gold, curr_gold + amt);
-    /* Validate to prevent overflow */
-    //    if (GET_GOLD(ch) < curr_gold)
-    //    GET_GOLD(ch) = MAX_GOLD;
   }
-  // if (GET_GOLD(ch) == MAX_GOLD)
-  // send_to_char(ch, "%sYou have reached the maximum gold!\r\n%sYou must spend it or bank it before you can gain any more.\r\n", QBRED, QNRM);
 
-  return (GET_GOLD(ch));
+
+  return (GET_GOLD(ch)); */
 }
 
 long decrease_gold(struct char_data *ch, long deduction)
 {
-  long amt;
+  return (long)(0);
+/*
+ * Removing gold from the game
+ *
+ * 
+   long amt;
   amt = (deduction * -1);
   increase_gold(ch, amt);
-  return (GET_GOLD(ch));
+  return (GET_GOLD(ch)); */
 }
 
 long increase_bank(struct char_data *ch, long amt)
 {
-  long curr_bank;
+  return (long)(0);
+/*
+ * Removing gold from the game
+ *
+ * 
+   long curr_bank;
 
   if (IS_NPC(ch))
     return 0;
@@ -663,25 +731,26 @@ long increase_bank(struct char_data *ch, long amt)
   if (amt < 0)
   {
     GET_BANK_GOLD(ch) = LMAX(0, curr_bank + amt);
-    /* Validate to prevent overflow */
     if (GET_BANK_GOLD(ch) > curr_bank)
       GET_BANK_GOLD(ch) = 0;
   }
   else
   {
     GET_BANK_GOLD(ch) = LMAX(curr_bank, curr_bank + amt);
-    /* Validate to prevent overflow */
-    // if (GET_BANK_GOLD(ch) < curr_bank) GET_BANK_GOLD(ch) = MAX_BANK;
+
   }
-  //  if (GET_BANK_GOLD(ch) == MAX_BANK)
-  //  send_to_char(ch, "%sYou have reached the maximum bank balance!\r\n%sYou cannot put more into your account unless you withdraw some first.\r\n", QBRED, QNRM);
-  return (GET_BANK_GOLD(ch));
+  return (GET_BANK_GOLD(ch)); */
 }
 
 long decrease_bank(struct char_data *ch, long deduction)
 {
+  return (long)(0);
+/*
+ * Removing gold from the game
+ *
+ *
   long amt;
   amt = (deduction * -1);
   increase_bank(ch, amt);
-  return (GET_BANK_GOLD(ch));
+  return (GET_BANK_GOLD(ch)); */
 }

@@ -636,7 +636,7 @@ void Crash_idlesave(struct char_data *ch)
 
   cost += cost_eq;
   cost *= 2;    /* forcerent cost is 2x normal rent */
-
+ 
   if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) {
     for (j = 0; j < NUM_WEARS; j++)  /* Unequip players with low gold. */
       if (GET_EQ(ch, j))
@@ -704,16 +704,18 @@ void Crash_rentsave(struct char_data *ch, int cost)
   	return;
 
   for (j = 0; j < NUM_WEARS; j++)
-    if (GET_EQ(ch, j)) {
-      if (!Crash_save(GET_EQ(ch,j), fp, j + 1)) {
+    if (GET_EQ(ch, j))
+    {
+      if (!Crash_save(GET_EQ(ch, j), fp, j + 1))
+      {
         fclose(fp);
         return;
       }
       Crash_restore_weight(GET_EQ(ch, j));
       Crash_extract_objs(GET_EQ(ch, j));
-
     }
-  if (!Crash_save(ch->carrying, fp, 0)) {
+  if (!Crash_save(ch->carrying, fp, 0))
+  {
     fclose(fp);
     return;
   }

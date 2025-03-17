@@ -72,4 +72,6 @@
 #define PFDEF_SPELLS_DAMAGE 0
 #define PFDEF_SPELLS_AFFECTS 0
 #define PFDEF_RESISTS 0
+#define PFDEF_SHEPHERD 0
+#define PFDEF_RACE 0
 #endif /* _PFDEFAULTS_H_ */

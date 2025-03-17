@@ -1,0 +1,79 @@
+Name: Kick
+Pass: KikSZWrhCPFls
+Titl: 
+Sex : 1
+Clas: 4
+Levl: 100
+Id  : 186
+Brth: 1707927190
+Plyd: 7434256
+Last: 1733787479
+Lmot: 1717044884
+Lnew: 1717044886
+Host: 192.168.1.1
+Hite: 182
+Wate: 131
+Alin: -779
+Act : h 0 0 0
+Aff : z 0 0 0
+Pref: aefghknoBCE abdefghi 0 0
+Thr1: 0
+Thr2: 0
+Thr3: 0
+Thr4: 0
+Thr5: 0
+RES0: 0
+RES1: 0
+RES2: 0
+RES3: 0
+RES4: 0
+Room: 65535
+Lern: 981
+Trns: 2233
+Trnd: 31
+Hung: -1
+Thir: -1
+Drnk: -1
+Hit : 598973/598973
+Mana: 132317/132317
+Move: 100283/100283
+Str : 25/100
+Int : 25
+Wis : 25
+Dex : 25
+Con : 25
+Luck: 25
+Ac  : 10
+Exp : 10492730350
+Hrol: -10
+Drol: -10
+Cpow: 590
+Dnum: 59
+Dsiz: 59
+Olc : 0
+Page: 10
+TEXP: 18804104699176
+Rank: 273
+R_Hp: 100
+R_Mv: 100
+Skil:
+402 100
+407 100
+412 100
+416 100
+423 80
+425 100
+428 100
+431 100
+432 100
+433 100
+434 100
+438 100
+477 100
+478 100
+483 100
+485 100
+490 100
+0 0
+Vars: 1
+teleporter_return_room 0 2109

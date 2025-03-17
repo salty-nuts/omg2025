@@ -1,1 +1,20 @@
+#1400
+mob unfinished~
+the unfinished mob~
+An unfinished mob stands here.
+~
+It looks unfinished.
+~
+8 0 0 0 0 0 0 0 0 E
+0 19 8 1d2+0 1d1+0 0d0+1
+0 0
+8 8 1
+MobMult: 1
+NumAttacks: 1
+SavingPara: 98
+SavingRod: 98
+SavingPetri: 98
+SavingBreath: 98
+SavingSpell: 98
+E
 $

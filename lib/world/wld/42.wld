@@ -1,48 +1,52 @@
 #4200
-Entrance to a Chasm~
-   The rubble from the landslide to the west has thinned out, leaving a clear
-path for you to walk down.  The granite walls of the chasm soar up above you,
-showing you only a small swath of the sky.  To the east, you can smell the odor
-of brimstone.  You fail to surpress a shudder when you remember the tales you
-have heard of this place.    
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
 ~
-42 4 0 0 0 0
-D1
+42 4 0 0 0 5
+D0
 ~
 ~
 0 0 4201
-E
-credits~
-   Guldane
+D1
 ~
+~
+0 0 -1
+D4
+~
+~
+0 0 1005
 S
 #4201
-Deeper into the Chasm~
-   The rubble from the landslide to the west has completely vanished, leaving a
-rough surface of granite for you to walk upon.  Here and there, though, are
-some deep furrows in the rock, always in groups of three.  You suddenly realize
-that these cuts are claw marks, probably territory marks of some sort...  To
-the east, the chasm gets yet deeper.    
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
 D1
 ~
 ~
 0 0 4202
-D3
+D2
 ~
 ~
 0 0 4200
 S
 #4202
-Deeper into the Chasm~
-   The chasm walls soar up so high that you can see almost nothing of the sky.
-The enterance to this hell-cursed chasm is to the west.  When you look to the
-est, you realize that the end of this ordeal is in sight-you can see the
-bottom.  The smell of sulfur is very strong here, and it seems to be wafting on
-the air currents from the east.    
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
 D1
 ~
 ~
@@ -53,14 +57,68 @@ D3
 0 0 4201
 S
 #4203
-The Bottom of the Chasm~
-   You are at the bottom of an extremely deep granite chasm.  The only way you
-can see even a small portion of the sky is by trying to look straight up.  
-There are multiple groups of three deep claw furrows all over the ground and
-covering a good portion of the walls.  There is a cave in the north wall,
-almost big enough for a large giant to walk into without ducking.    
+A Switchback up the Mountain~
+The trail zigzags sharply up the mountainside, carved into the rocky slope.
+Loose gravel crunches underfoot, making each step a careful challenge.
+Sheer cliffs rise on one side, while the other drops into a deep ravine.
+Wind howls through the crags, carrying the distant cries of unseen beasts.
+Higher up, the path vanishes into the mist, hinting at greater dangers.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
+D3
+~
+~
+0 0 4202
+D4
+~
+~
+0 0 4204
+S
+#4204
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
+~
+42 0 0 0 0 5
+D3
+~
+~
+0 0 4205
+D5
+~
+~
+0 0 4203
+S
+#4205
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4204
+D3
+~
+~
+0 0 4206
+S
+#4206
+A Rugged Hiking Trail~
+A narrow trail winds through the rocky badlands, uneven and treacherous.
+Jagged cliffs loom overhead, casting long shadows in the harsh sunlight.
+Loose stones shift underfoot, threatening to send you tumbling below.
+Sparse tufts of dry grass cling to the cracked earth, fighting to survive.
+A distant roar echoes through the canyon, a reminder of lurking dangers.
+~
+42 0 0 0 0 5
 D0
 ~
 ~
@@ -68,73 +126,17 @@ D0
 D1
 ~
 ~
-0 0 4204
-D3
-~
-~
-0 0 4202
-S
-#4204
-East side of the Chasm~
-   To the west of here is the bottom of the chasm.  To the east, the path
-continues rising, taking you away from the oppressive might of the towering
-granite walls.  As it is, you can only see a small piece of the sky.  There are
-numerous claw marks here, each several inches deep.  The smell of sulfur is
-omnipresent, but it seems worse to the west.    
-~
-42 0 0 0 0 0
-D1
-~
-~
-0 0 4205
-D3
-~
-~
-0 0 4203
-S
-#4205
-Entrance to a Cave~
-   The path up is supposed to continue to the north-east here, but the way is
-blocked by a large mass of rubble.  There's no way you can get out that way.  
-To the east, however, is a large cave.  Maybe you can go spelunking.    
-~
-42 0 0 0 0 0
-D1
-Nothing.
-~
-~
-0 0 4206
-D3
-~
-~
-0 0 4204
-S
-#4206
-A Cave~
-   You are in a cave, not so large as caves go, but still, its pretty big
-compared to you.  It doesn't go back too far, you can almost see all the way to
-the back of it.  There is a small glow towards the back of the cave.  To the
-west is the exit.    
-~
-42 5 0 0 0 0
-D1
-~
-~
-0 0 4297
-D3
-~
-~
 0 0 4205
 S
 #4207
-Entrance to a Cave~
-   You have entered a large cave.  There are multiple stone spears coming from
-the ceiling and the floor, giving you the unsettling impression that you are
-walking into a giant mouth.  The thing that bothers you the most, though, is
-that though the center of the chamber, there are stumps where other stalagmites
-should be.  Something REALLY strong must have done that.    
+A Trail Below a Cliff~
+The narrow trail hugs the base of a towering cliff, shadowed and cool.
+Loose rocks litter the path, broken from the sheer wall above.
+Dusty gusts swirl past, carrying the scent of dry earth and old stone.
+Far above, shapes move along the cliffs edgewatching, waiting.
+To one side, the land drops away into a jagged maze of badland ravines.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
 D0
 ~
 ~
@@ -142,17 +144,17 @@ D0
 D2
 ~
 ~
-0 0 4203
+0 0 4206
 S
 #4208
-Further Into the Cave~
-   You are going deeper and deeper into the cave.  The claw marks are back, and
-they have reinforcements.  You see some claw marks that go five to six inches
-into the stone!  The path through the stalagmites continues, and you feel too
-captivated by curiousity to stop now.  You conviently forget that curiousity
-killed the cat...    
+A Giant Cave Entrance~
+A massive cave gapes in the cliffside, its maw dark and foreboding.
+Jagged stalactites hang like fangs, framing the shadowed depths within.
+The air is thick with the scent of sulfur and something ancient.
+Faint tremors rumble from deep inside, hinting at slumbering titans.
+Scorched rocks and deep claw marks warn of the caves true masters.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
 D0
 ~
 ~
@@ -163,18 +165,15 @@ D2
 0 0 4207
 S
 #4209
-A Choice of Ways~
-   You have reached the back of the cave.  It branches off in three directions
-from here, with passages big enough to accomodate medium-sized giants.  To the
-north is a smaller hole in the otherwise completely smooth walls.  The walls
-are so smooth, in facts, that it is clear that they could not be natural...  
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
 D0
-~
-~
-0 0 4221
-D1
 ~
 ~
 0 0 4210
@@ -182,447 +181,585 @@ D2
 ~
 ~
 0 0 4208
-D3
-~
-~
-0 0 4216
-E
-claw~
-   It is a long, deep gash, at least six inches deep.  
-~
 S
 #4210
-Top of A Stairwell~
-   You have entered a massive stairwell, spiraling downwards as far as you can
-see.  Each step is about ten feet long and thirty feet wide.  You would hate to
-find out what would happen if you tripped and fell down them...    
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
 ~
-42 4 0 0 0 0
-D3
+42 4 0 0 0 5
+D0
+~
+~
+0 0 4218
+D2
 ~
 ~
 0 0 4209
-D5
+D3
 ~
 ~
 0 0 4211
 S
 #4211
-A Stairwell~
-   You are plodding down a seemingly endless line of stairs.  They are all
-featureless, made out of solid granite.  The only thing interesting about these
-stairs is that they are very large and wide, big enough for a giant.  They
-spiral downwards are far as you can see.  You look up.  They go just as far
-that way.    
+The Viridian Hollow~
+The air here is thick with the scent of moss, damp stone, and poison.
+Lush green bioluminescent fungi cling to the cavern walls, pulsing softly.
+Twisting roots creep through cracks in the stone, feeding on unseen water.
+A faint haze lingers, its acrid bite warning of the dragons toxic breath.
+Distant hissing and rustling hint at unseen creatures lurking in the gloom.
 ~
-42 0 0 0 0 0
-D4
+42 0 0 0 0 5
+D1
 ~
 ~
 0 0 4210
-D5
+D3
 ~
 ~
 0 0 4212
 S
 #4212
-Bottom of a Stairwell~
-   You are at the bottom of a very large stairwell.  The steps themselves are
-barely small enough for you to go up the stairs without climbing up each step.
-The stairwell is large enough to hold a giant, with some room to spare.  To the
-east, you detect a faint humidness.    
+The Viridian Hollow~
+The air here is thick with the scent of moss, damp stone, and poison.
+Lush green bioluminescent fungi cling to the cavern walls, pulsing softly.
+Twisting roots creep through cracks in the stone, feeding on unseen water.
+A faint haze lingers, its acrid bite warning of the dragons toxic breath.
+Distant hissing and rustling hint at unseen creatures lurking in the gloom.
 ~
-42 4 0 0 0 0
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4211
+D3
+~
+~
+0 0 4213
+S
+#4213
+The Viridian Hollow~
+The air here is thick with the scent of moss, damp stone, and poison.
+Lush green bioluminescent fungi cling to the cavern walls, pulsing softly.
+Twisting roots creep through cracks in the stone, feeding on unseen water.
+A faint haze lingers, its acrid bite warning of the dragons toxic breath.
+Distant hissing and rustling hint at unseen creatures lurking in the gloom.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4212
+D3
+~
+~
+0 0 4214
+S
+#4214
+The Viridian Hollow~
+The air here is thick with the scent of moss, damp stone, and poison.
+Lush green bioluminescent fungi cling to the cavern walls, pulsing softly.
+Twisting roots creep through cracks in the stone, feeding on unseen water.
+A faint haze lingers, its acrid bite warning of the dragons toxic breath.
+Distant hissing and rustling hint at unseen creatures lurking in the gloom.
+~
+42 0 0 0 0 5
 D1
 ~
 ~
 0 0 4213
-D4
+D3
 ~
 ~
-0 0 4211
+0 0 4215
 S
-#4213
-A Dank Corridor~
-   You are in a large corridor.  There is moisture coating the walls, and some
-other unidentifiable substances on the floor.  Like the rest of this place, the
-ceiling is high above, almost lost in shadow.  To the west, you see a
-stairwell.  To the east, you see more corridor.    
+#4215
+The Emerald Approach~
+The cavern narrows into a grand passage, its walls slick with moisture.
+Jagged emerald crystals jut from the stone, pulsing with eerie light.
+The air is thick with a venomous haze, each breath tingling on your tongue.
+Deep claw marks score the floor, a warning of the power that lies ahead.
+A heavy silence lingers, broken only by the slow, rhythmic breathing beyond.
 ~
 42 0 0 0 0 0
 D1
 ~
 ~
 0 0 4214
-D3
-~
-~
-0 0 4212
-S
-#4214
-A Dank Corridor~
-   The dark corridor abruptly terminates in a rough hewn stone wall on the
-south side.  There is a solid steel door set into the rock.  You think you can
-hear mumbling and heavy footfalls coming from beyond the doorway...    
-~
-42 0 0 0 0 0
-D1
-~
-~
-0 0 4222
-D2
-~
-door cell~
-1 4200 4215
-D3
-~
-~
-0 0 4213
-S
-#4215
-A Prison Cell~
-   You are in a solid stone cell, big enough for several man-sized creatures to
-fit in without complaint.  There are a few bones scattered around the room, and
-the bite marks on them are unsettling you...    
-~
-42 0 0 0 0 0
-D0
-~
-door cell~
-1 4200 4214
-S
-#4216
-A Stairwell~
-   You are standing at the bottom of a gigantic stairwell, with each step being
-several meters high, almost taller than you are.  To the east, you see a cave
-with multiple stalagmites, and another stairwell opposite the one you are
-currently in.    
-~
-42 12 0 0 0 0
-D1
-~
-~
-0 0 4209
 D4
 ~
 ~
-0 0 4295
+0 0 4216
 S
-#4217
-A Small Room~
-   You note with some relief that this room is too small to fit a dragon.  
-There are numerous brooms and mops around, as well as a few buckets and a well
-carved into one corner.  Evidently this is a storeroom for cleaning supplies.
+#4216
+Before the Emerald Throne~
+The cavern widens into a vast antechamber, shrouded in a greenish mist.
+Thick vines creep along the walls, their leaves glistening with toxic dew.
+The ground is slick with moisture, pooling in shallow, murky puddles.
+Massive emerald pillars rise like ancient sentinels, glowing with power.
+Beyond the mist, a deep, rumbling breath signals the presence of a king.
 ~
-42 4 0 0 0 0
-D1
-~
-~
-0 0 4220
-S
-#4218
-A Hallway~
-   You are walking down a featureless granite hallway.  The granite is rather
-pretty, with millions of shiny flecks strewn about the visible portion of the
-rock.  To the south, you see an intersection, and to the north, you see more
-hallway.  You notice that the smell of sulfur and brimstone has intensified...
-~
-42 0 0 0 0 0
-D0
-~
-~
-0 0 4223
-D2
-~
-~
-0 0 4220
-S
-#4219
-A Hallway~
-   You have entered a large hallway, which is at least twenty feet wide and
-extremely long.  To the east is the stairway back down, and there is an
-intersection to the west.  The amount of claw marks here worries you...    
-~
-42 0 0 0 0 0
-D1
-~
-~
-0 0 4296
-D3
-~
-~
-0 0 4220
-S
-#4220
-A Hallway~
-   You are at a junction of two hallways, one of which goes east from here and
-the other north.  There is also a doorway to the west, and you think about
-hiding, as the claw marks here indicate that this passageway is well traveled.
-~
-42 0 0 0 0 0
-D0
-~
-~
-0 0 4218
-D1
-~
-~
-0 0 4219
+42 4 0 0 0 5
 D3
 ~
 ~
 0 0 4217
+D5
+~
+~
+0 0 4215
 S
-#4221
-A Hatchery~
-   You are in a roughly circular room, with a large crater-shaped hole in the
-middle of the room.  There are a few eggs in the nest, and lost of scattered
-eggsells lying about.  There are no eggs, luckily for you- if there were eggs,
-there would be a watchful dragon nearby.  You think you hear a few high-pitched
-squeaks, though...    
+#4217
+The Emerald Throne~
+In the heart of the cavern sits a colossal throne of twisted jade and stone.
+Green flames flicker in sconces, casting eerie shadows across the chamber.
+A powerful green dragon, regal and menacing, rests atop the throne.
+The air crackles with an aura of command, thick with the scent of venom.
+The cavern trembles with the weight of ancient power and primal fury.
 ~
-42 4 0 0 0 0
-D2
+42 0 0 0 0 5
+D1
 ~
 ~
-0 0 4209
+0 0 4216
 S
-#4222
-The End of the Hallway~
-   You are in a moderately cozy room, with a small air shaft going up through 
-the ceiling to the sky above.  The ground is rough and pebbly, with a large
-mound a sand in the center of the room.  There is a keyrack here.    
+#4218
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
 ~
-42 0 0 0 0 0
-D3
-~
-~
-0 0 4214
-S
-#4223
-A Hallway~
-   You are walking down an ordinary hallway...  If you count the extremely
-discomforting amount of claw marks as normal...  If you count the stench of
-sulfur as run of the mill...  And if you count the roaring you hear echoing
-from somewhere as ordinary...    
-~
-42 0 0 0 0 0
+42 4 0 0 0 5
 D0
 ~
 ~
-0 0 4224
+0 0 4226
+D1
+~
+~
+0 0 4219
 D2
+~
+~
+0 0 4210
+S
+#4219
+A Copper Vein~
+The walls here are rich with veins of copper, glowing faintly in the dim light.
+Sharp, metallic tang fills the air, mingling with the earthy scent of stone.
+The ground is slick with mineral deposits, making each step treacherous.
+Shimmering flakes of copper catch the light, scattered like tiny treasures.
+Echoes of distant rumblings hint at something deep within the veins below.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4220
+D3
 ~
 ~
 0 0 4218
 S
-#4224
-A Hallway~
-   You are walking down an almost featureless granite corridor.  There is only
-a few things that mar its perfect smoothness, and those few things are multiple
-scratches and claw marks on the floor and walls.  Up ahead, you think you hear
-the sound of scales, but you can't be sure.    
+#4220
+A Copper Vein~
+The walls here are rich with veins of copper, glowing faintly in the dim light.
+Sharp, metallic tang fills the air, mingling with the earthy scent of stone.
+The ground is slick with mineral deposits, making each step treacherous.
+Shimmering flakes of copper catch the light, scattered like tiny treasures.
+Echoes of distant rumblings hint at something deep within the veins below.
 ~
-42 0 0 0 0 0
-D0
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4221
+D3
+~
+~
+0 0 4219
+S
+#4221
+A Copper Vein~
+The walls here are rich with veins of copper, glowing faintly in the dim light.
+Sharp, metallic tang fills the air, mingling with the earthy scent of stone.
+The ground is slick with mineral deposits, making each step treacherous.
+Shimmering flakes of copper catch the light, scattered like tiny treasures.
+Echoes of distant rumblings hint at something deep within the veins below.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4222
+D3
+~
+~
+0 0 4220
+S
+#4222
+A Copper Vein~
+The walls here are rich with veins of copper, glowing faintly in the dim light.
+Sharp, metallic tang fills the air, mingling with the earthy scent of stone.
+The ground is slick with mineral deposits, making each step treacherous.
+Shimmering flakes of copper catch the light, scattered like tiny treasures.
+Echoes of distant rumblings hint at something deep within the veins below.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4223
+D3
+~
+~
+0 0 4221
+S
+#4223
+The Copper Stairway~
+The steps here are smooth and gleaming, carved from solid copper veins.
+The air hums with a faint electric charge, making the hair on your skin stand.
+Each step reflects a warm, glowing light, casting flickering shadows around.
+Jagged copper formations rise from the walls, like ancient relics of power.
+The path leads upward, toward a distant echo that feels both ancient and alive.
+~
+42 0 0 0 0 5
+D3
+~
+~
+0 0 4222
+D4
+~
+~
+0 0 4224
+S
+#4224
+Before the Copper Throne~
+The chamber is vast, the floor slick with copper ore and glimmering dust.
+Jagged stalagmites rise like claws, casting long shadows in the flickering light.
+The air hums with an electric charge, crackling faintly in the stillness.
+The scent of molten metal and ozone fills your lungs with each breath.
+A low, resonant growl vibrates through the floor, warning of the thrones master.
+~
+42 4 0 0 0 5
+D1
 ~
 ~
 0 0 4225
-D2
+D5
 ~
 ~
 0 0 4223
 S
 #4225
-A Guard Chamber~
-   You are looking at what is quite obviously a guard room, and you can also
-tell that this area is very well traveled, and from some of the deep grooves in
-the rock you guess that many dragons have waited in this room for permission
-beyond.  You also notice that there is some smoke drifting down the ramp to the
-west.    
+The Copper Throne~
+At the heart of the cavern sits a throne crafted of twisted copper and rock.
+It glows with an eerie, molten light, casting reflections across the walls.
+The air is thick with the smell of molten metal and the crackle of static.
+Tunnels lead away from the throne, disappearing into shadowed depths.
+A low, guttural growl reverberates from the throne, its source unseen.
 ~
-42 4 0 0 0 0
-D1
-~
-~
-0 0 4226
-D2
+42 0 0 0 0 5
+D3
 ~
 ~
 0 0 4224
 S
 #4226
-A Ramp~
-   You are walking up a ramp that is, if anything, more impressive then the
-species that made it.  There are inlaid designs along every inch of the walls,
-made out of gold, silver, platinum, and countless diamonds and rubies.  The
-granite floor has somehow been made so that the rock has the illusion of being a
-carpet.  The smell of sulfur, which is intensifying, is the only aspect of the
-stairwell that you think could be better.    
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
 ~
-42 0 0 0 0 0
-D1
-~
-~
-0 0 4228
-D3
-~
-~
-0 0 4225
-S
-#4227
-The Royal Treasury~
-   You are in a large cave, filled almost to the brim with millions and
-millions of gold and silver pieces.  The entire floor is covered, except for a
-small cleared area where you are standing.  You take a step towards the
-treasure, but immediately realize that there is no way you could possibly take
-all of the treasure with you.    
-~
-42 12 0 0 0 0
-D4
-~
-pattern~
-1 4202 4228
-S
-#4228
-The Royal Antechamber~
-   You are standing in the middle of a perfectly round cavern, which could
-easily fit ten dragons comfortably.  In the middle of the room, you see a huge
-gold inlaid design, with many, many gems studded into it in an artistic
-fashion.  You think you can see a seam around the edges of the circle, and
-there is a small slot in the exact middle of the pattern.  To the west, you see
-a ramp desending downward, and you see three passages in the north, east, and
-south walls of the room.  The stench of sulfur is so thick that you can almost
-see it, and it is making your eyes water.    
-~
-42 8 0 0 0 0
+42 4 0 0 0 5
 D0
 ~
 ~
-0 0 4229
-D1
-~
-~
-0 0 4231
+0 0 4234
 D2
 ~
 ~
-0 0 4230
+0 0 4218
 D3
+~
+~
+0 0 4227
+S
+#4227
+The Scorching Passage~
+The air ripples with heat, distorting the jagged, blackened stone walls.
+Deep cracks glow with molten lava, pulsing like the veins of the mountain.
+Each step forward brings a wave of searing heat and the scent of sulfur.
+Ash drifts through the air, settling in soft, smoldering layers on the floor.
+Distant, thunderous roars echo ahead, a warning of the fire kings wrath.
+
+~
+42 0 0 0 0 5
+D1
 ~
 ~
 0 0 4226
-D5
-~
-pattern circle door design~
-2 4202 4227
-S
-#4229
-The Royal Nest~
-   You are in a medium-sized circular chamber, with only one major feature.  
-In the almost exact middle of the room there is a large circular depression,
-with several pieces of armor and bones scattered around it.  The walls are
-carved from rock, but in the wall near you there is a skeleton *melted* into
-the wall, still carrying his sword and shield.  You shiver.  What a horrible
-fate...    
-~
-42 0 0 0 0 0
-D2
-~
-~
-0 0 4228
-S
-#4230
-The Verdant Throne Room~
-   The Verdant Throne Room is a chilling reflection of Verdigris' nature.  
-Carved from the heart of a long-dead swamp, the throne room is a cavernous space
-shrouded in an unnatural twilight.  Massive, twisted trees, their branches
-choked with parasitic vines, form a skeletal canopy overhead.  The air is thick
-with the stench of decay and rotting vegetation, a suffocating miasma that hangs
-heavy in the air.  The only light filters through breaks in the canopy, casting
-an eerie, sickly green glow across the ch Pools of stagnant water, slick with an
-oily sheen, dot the uneven floor.  Fungi of every color imaginable bloom on the
-walls and furniture, their bioluminescent glow adding to the unsettling
-atmosphere.  At the far end of the chamber, upon a dais composed of twisted,
-gnarled roots, sits Verdigris' throne.
-~
-42 0 0 0 0 0
-D0
-~
-~
-0 0 4228
-S
-#4231
-The Molten Throne Room~
-   This cavernous throne room pulsates with an infernal glow.  Jagged obsidian
-pillars, remnants of volcanic veins, pierce the inky blackness high above.  The
-only illumination comes from pools of molten lava that bubble and gurgle at the
-base of the pillars, casting an eerie orange light across the chamber.  The air
-is thick with suffocating heat, forcing you to endure with discomfort.  The
-constant hiss and crackle of molten rock mingle with a pungent sulfurous stench,
-an oppressive reminder of the fiery power that birthed this place.  At the far
-end of the chamber, upon a colossal dais forged from black volcanic glass, sits
-Cinderheart's throne.
-~
-42 0 0 0 0 0
 D3
 ~
 ~
 0 0 4228
 S
-#4294
-NOTE~
-   -add material desc for chasm walls -more stuff to add feeling to the zone
+#4228
+The Scorching Passage~
+The air ripples with heat, distorting the jagged, blackened stone walls.
+Deep cracks glow with molten lava, pulsing like the veins of the mountain.
+Each step forward brings a wave of searing heat and the scent of sulfur.
+Ash drifts through the air, settling in soft, smoldering layers on the floor.
+Distant, thunderous roars echo ahead, a warning of the fire kings wrath.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4227
+D3
+~
+~
+0 0 4229
 S
-#4295
-A Stairwell~
-   You are plodding down a seemingly endless line of stairs.  They are all
-featureless, made out of solid granite.  The only thing interesting about these
-stairs is that they are very large and wide, big enough for a giant.  They
-spiral downwards are far as you can see.  You look up.  They go just as far
-that way.    
+#4229
+The Scorching Passage~
+The air ripples with heat, distorting the jagged, blackened stone walls.
+Deep cracks glow with molten lava, pulsing like the veins of the mountain.
+Each step forward brings a wave of searing heat and the scent of sulfur.
+Ash drifts through the air, settling in soft, smoldering layers on the floor.
+Distant, thunderous roars echo ahead, a warning of the fire kings wrath.
 ~
-42 0 0 0 0 0
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4228
+D3
+~
+~
+0 0 4230
+S
+#4230
+The Scorching Passage~
+The air ripples with heat, distorting the jagged, blackened stone walls.
+Deep cracks glow with molten lava, pulsing like the veins of the mountain.
+Each step forward brings a wave of searing heat and the scent of sulfur.
+Ash drifts through the air, settling in soft, smoldering layers on the floor.
+Distant, thunderous roars echo ahead, a warning of the fire kings wrath.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4229
+D3
+~
+~
+0 0 4231
+S
+#4231
+The Burning Ascent~
+Waves of heat rise from the scorched stone, warping the air with fires breath.
+Molten rivers slither through deep cracks, casting flickering crimson light.
+The walls glow with embers, their jagged surfaces blackened and cracked.
+Each breath is thick with ash and sulfur, stinging the lungs with every inhale.
+A distant, furious roar rumbles ahead, shaking the very ground beneath you.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4230
 D4
 ~
 ~
-0 0 4296
-D5
-~
-~
-0 0 4216
+0 0 4232
 S
-#4296
-Top of A Stairwell~
-   You have entered a massive stairwell, spiraling downwards as far as you can
-see.  Each step is about ten feet long and thirty feet wide.  You would hate to
-find out what would happen if you tripped and fell down them...    
+#4232
+Before the Burning Throne~
+The cavern blazes with an intense heat, the air thick with smoke and embers.
+Lava flows in glowing channels, casting shifting shadows on the blackened walls.
+The floor is cracked and scorched, each step sending up waves of shimmering heat.
+A deep, pulsing rumble fills the chamber, like a heartbeat of molten fury.
+Beyond the flames, the silhouette of a great throne looms in the infernos glow.
 ~
-42 4 0 0 0 0
+42 4 0 0 0 5
 D3
 ~
 ~
-0 0 4219
+0 0 4233
 D5
 ~
 ~
-0 0 4295
+0 0 4231
 S
-#4297
-The Back of the Cave~
-   You have reached the back of the cave.  It is nothing special, besides the
-fact that there is a globe of magical light floating in the middle of the room.
-This lets you see your surroundings, and the many claw marks decorating the
-walls.  There is a large circular depression by the wall, which have some bones
-and assorted pieces of armor lying about-all of them with large bite marks on
-them.  You start to get an uneasy feeling in the pit of your stomach...    
+#4233
+The Burning Throne~
+A massive throne of obsidian and molten rock rises from the searing ground.
+Flames dance along its jagged edges, casting wild shadows across the chamber.
+The heat is unbearable, waves of fire pulsing from the very walls and floor.
+Cinderheart, the Red Dragon King, looms above, his eyes glowing like embers.
+The air trembles with his breath, each exhale stoking the inferno around him.
 ~
-42 12 0 0 0 0
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4232
+S
+#4234
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
+~
+42 4 0 0 0 5
+D1
+~
+~
+0 0 4235
+D2
+~
+~
+0 0 4226
+S
+#4235
+The Necrotic Passage~
+A chilling wind howls through the corridor, carrying whispers of the dead.
+The walls are slick with decay, pulsing with eerie, sickly green light.
+Bones crunch underfoot, remnants of those who dared tread this path before.
+A heavy, unnatural fog clings to the air, reeking of death and corruption.
+Distant wails echo through the darkness, beckoning intruders to their doom.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4236
 D3
 ~
 ~
-0 0 4206
+0 0 4234
+S
+#4236
+The Necrotic Passage~
+A chilling wind howls through the corridor, carrying whispers of the dead.
+The walls are slick with decay, pulsing with eerie, sickly green light.
+Bones crunch underfoot, remnants of those who dared tread this path before.
+A heavy, unnatural fog clings to the air, reeking of death and corruption.
+Distant wails echo through the darkness, beckoning intruders to their doom.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4237
+D3
+~
+~
+0 0 4235
+S
+#4237
+The Necrotic Passage~
+A chilling wind howls through the corridor, carrying whispers of the dead.
+The walls are slick with decay, pulsing with eerie, sickly green light.
+Bones crunch underfoot, remnants of those who dared tread this path before.
+A heavy, unnatural fog clings to the air, reeking of death and corruption.
+Distant wails echo through the darkness, beckoning intruders to their doom.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4238
+D3
+~
+~
+0 0 4236
+S
+#4238
+The Necrotic Passage~
+A chilling wind howls through the corridor, carrying whispers of the dead.
+The walls are slick with decay, pulsing with eerie, sickly green light.
+Bones crunch underfoot, remnants of those who dared tread this path before.
+A heavy, unnatural fog clings to the air, reeking of death and corruption.
+Distant wails echo through the darkness, beckoning intruders to their doom.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4239
+D3
+~
+~
+0 0 4237
+S
+#4239
+The Necrotic Steps~
+The steps are worn and crumbling, slick with a dark, unholy ichor.
+Faint green light seeps from cracks, casting eerie shadows on the walls.
+Each step forward feels heavier, as if unseen hands grasp at your soul.
+The air is thick with decay, the scent of rot clinging to every breath.
+Distant, hollow whispers rise and fade, echoing from the abyss below.
+
+~
+42 4 0 0 0 5
+D3
+~
+~
+0 0 4238
+D4
+~
+~
+0 0 4240
+S
+#4240
+Before the Necrotic Throne~
+The chamber is cloaked in shadow, the air thick with the stench of decay.
+Faint green flames flicker in sconces, casting sickly, wavering light.
+The ground is littered with brittle bones, their owners long forgotten.
+A heavy dread clings to the air, pressing against your very soul.
+Beyond the gloom, a throne looms, pulsing with the power of undeath.
+~
+42 4 0 0 0 5
+D1
+~
+~
+0 0 4241
+D5
+~
+~
+0 0 4239
+S
+#4241
+The Necrotic Throne~
+A throne of blackened bone and jagged obsidian sits at the heart of the room.
+The air crackles with dark magic, thick with the weight of ancient curses.
+Green flames burn eerily, casting shadows that seem to move on their own.
+The ground is littered with remnants of the fallen, their life force drained.
+Atop the throne, a figure of death, draped in shadow, watches with cold, empty eyes.
+~
+42 16777216 0 0 0 5
+D3
+~
+~
+0 0 4240
+S
+#4299
+Immortal Room~
+You are in an unfinished room.
+~
+42 0 0 0 0 0
 S
 $~

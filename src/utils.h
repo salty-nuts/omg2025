@@ -41,7 +41,9 @@ void basic_mud_vlog(const char *format, va_list args);
 int touch(const char *path);
 void mudlog(int type, int level, int file, const char *str, ...) __attribute__ ((format (printf, 4, 5)));
 int	rand_number(int from, int to);
+int rand_long(long from, long to);
 int	dice(int number, int size);
+int ldice(long number, long size);
 size_t	sprintbit(bitvector_t vektor, const char *names[], char *result, size_t reslen);
 size_t	sprinttype(int type, const char *names[], char *result, size_t reslen);
 void sprintbitarray(int bitvector[], const char *names[], int maxar, char *result);
@@ -136,6 +138,9 @@ int	perform_move(struct char_data *ch, int dir, int following);
 int	mana_gain(struct char_data *ch);
 int	hit_gain(struct char_data *ch);
 int	move_gain(struct char_data *ch);
+int spells_damage(struct char_data *ch);
+int spells_healing(struct char_data *ch);
+int spells_affects(struct char_data *ch);
 void	set_title(struct char_data *ch, char *title);
 void	gain_exp(struct char_data *ch, long gain);
 void	gain_exp_regardless(struct char_data *ch, long gain);
@@ -502,6 +507,8 @@ do                                                              \
 
 /** Class of ch. */
 #define GET_CLASS(ch)   ((ch)->player.chclass)
+/** Race of ch */
+#define GET_RACE(ch)    ((ch)->player.chrace)
 /** Height of ch. */
 #define GET_HEIGHT(ch)	((ch)->player.height)
 /** Weight of ch. */
@@ -530,7 +537,6 @@ do                                                              \
   06 JAN 2019
 */
 #define GET_REAL_STR(ch)     ((ch)->real_abils.str)
-#define GET_REAL_ADD(ch)     ((ch)->real_abils.str_add)
 #define GET_REAL_DEX(ch)     ((ch)->real_abils.dex)
 #define GET_REAL_INT(ch)     ((ch)->real_abils.intel)
 #define GET_REAL_WIS(ch)     ((ch)->real_abils.wis)
@@ -575,6 +581,19 @@ do                                                              \
 #define GET_DAMROLL(ch)   ((ch)->points.damroll)
 /* Current combat power modifier for ch. */
 #define GET_COMBAT_POWER(ch) ((ch)->points.combat_power)
+#define GET_KILLS(ch) ((ch)->points.kills)
+#define GET_DEATHS(ch) ((ch)->points.deaths)
+#define GET_SHEPHERD(ch) ((ch)->points.shepherd)
+
+/* Dice based mobile exp */
+#define MOB_EXP_DICE_NUM(ch) ((ch)->points.exp_dice_num)
+#define MOB_EXP_DICE_SIZE(ch) ((ch)->points.exp_dice_size)
+#define MOB_EXP_DICE_ADD(ch)  ((ch)->points.exp_dice_add)
+
+#define MAX_EXP_DICE_NUM 25000
+#define MAX_EXP_DICE_SIZE 25000
+#define MAX_EXP_DICE_ADD 10000000
+
 
 /** Current position (standing, sitting) of ch. */
 #define GET_POS(ch)	  ((ch)->char_specials.position)
@@ -703,19 +722,21 @@ do                                                              \
 #define MEMORY(ch)		((ch)->mob_specials.memory)
 
 /** Return the equivalent strength of ch if ch has level 25 strength. */
-#define STRENGTH_APPLY_INDEX(ch) \
+/* #define STRENGTH_APPLY_INDEX(ch) \
         ( ((GET_ADD(ch) ==0) || (GET_STR(ch) != 25)) ? GET_STR(ch) :\
           (GET_ADD(ch) <= 50) ? 26 :( \
           (GET_ADD(ch) <= 75) ? 27 :( \
           (GET_ADD(ch) <= 90) ? 28 :( \
           (GET_ADD(ch) <= 99) ? 29 :  30 ) ) )                   \
-        )
+        ) */
+
+#define STRENGTH_APPLY_INDEX(ch) (GET_STR(ch))
 
 /** Return how much weight ch can carry. */
 #define CAN_CARRY_W(ch) (str_app[STRENGTH_APPLY_INDEX(ch)].carry_w)
 /** Return how many items ch can carry. */
 //#define CAN_CARRY_N(ch) (5 + (GET_DEX(ch) >> 1) + (GET_LEVEL(ch) >> 1))
-#define CAN_CARRY_N(ch) (100)
+#define CAN_CARRY_N(ch) (10000)
 /** Return whether or not ch is awake. */
 #define AWAKE(ch) (GET_POS(ch) > POS_SLEEPING)
 /** Defines if ch can see in general in the dark. */
@@ -847,7 +868,7 @@ do                                                              \
 /** Defines if sub character can see obj character, assuming immortal
  * and mortal settings. */
 #define IMM_CAN_SEE(sub, obj) \
-   (MORT_CAN_SEE(sub, obj) || (!IS_NPC(sub) && PRF_FLAGGED(sub, PRF_HOLYLIGHT)))
+   (MORT_CAN_SEE(sub, obj) || (!IS_NPC(sub) && PRF_FLAGGED(sub, PRF_HOLYLIGHT)) || (!IS_NPC(sub) && PLR_FLAGGED(sub, PLR_RANK_TRUESIGHT)))
 
 /** Is obj character the same as sub character? */
 #define SELF(sub, obj)  ((sub) == (obj))
@@ -873,7 +894,7 @@ do                                                              \
 
 /** Can sub character see the obj, using mortal and immortal checks? */
 #define CAN_SEE_OBJ(sub, obj) \
-   (MORT_CAN_SEE_OBJ(sub, obj) || (!IS_NPC(sub) && PRF_FLAGGED((sub), PRF_HOLYLIGHT)))
+   (MORT_CAN_SEE_OBJ(sub, obj) || ((!IS_NPC(sub) && PRF_FLAGGED((sub), PRF_HOLYLIGHT)) || (!IS_NPC(sub) && PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))))
 
 /** Can ch carry obj? */
 #define CAN_CARRY_OBJ(ch,obj)  \

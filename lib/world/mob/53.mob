@@ -7,14 +7,32 @@ A small, poisonous asp slithers over your feet.
 poison bite of this snake has felled many a mighty pharoah.  
 ~
 72 0 0 0 0 0 0 0 0 E
-5 16 13 5d5+150 6d3+4
-93333 140000
+30 7 9 31d310+961 3d3+15 192d961+9610
+0 140000
 8 8 0
-SavingPara: 1
-SavingRod: 1
-SavingPetri: 1
-SavingBreath: 1
-SavingSpell: 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 4
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 5301
 #5301
@@ -27,14 +45,32 @@ brilliant colors designed to serve notice to its prey that it is about to
 strike.  
 ~
 72 0 0 0 0 0 0 0 0 E
-7 16 12 7d7+294 6d3+5
-120000 180000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 180000
 8 8 0
-SavingPara: 1
-SavingRod: 1
-SavingPetri: 1
-SavingBreath: 1
-SavingSpell: 1
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 4
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 5301
 #5302
@@ -46,14 +82,32 @@ A small mongoose slinks along the ground, hunting snakes.
 She sniffs you and appears to be looking for food in your hand.  
 ~
 104 0 0 0 0 0 0 0 10 E
-11 12 10 11d11+847 8d4+6
-200000 300000
+45 11 9 46d460+2116 5d5+23 423d2116+21160
+0 300000
 8 8 2
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 54
+SavingRod: 54
+SavingPetri: 54
+SavingBreath: 54
+SavingSpell: 54
+Att_0: 4
+Num_0: 1
+Att_1: 8
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5303
 pyramid watcher~
@@ -65,14 +119,32 @@ tombs of the pharoahs.  He is clad from head to foot in utilitarian sand-colored
 clothing.  
 ~
 4122 0 0 0 65536 0 0 0 250 E
-8 14 12 8d8+384 6d3+5
-133333 200000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 200000
 8 8 1
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 5
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5304
 thief tomb~
@@ -82,16 +154,33 @@ A sneaky tomb thief moves about in search of treasure.
    The thief brushes against you briefly, then slinks back into the shadows.  
 ~
 200 0 0 0 1638400 0 0 0 -250 E
-10 12 11 10d10+700 8d4+9
-186666 280000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 280000
 8 8 1
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 14
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5303
 #5305
 ali baba thief~
 Ali Baba~
@@ -103,22 +192,33 @@ stolen recently from under the nose of the hapless guardians of this pyramid.
 Someday he might get caught, but not today...  
 ~
 2140 0 0 0 589824 0 0 0 -300 E
-18 8 7 18d18+2268 8d4+11
-293333 440000
+50 13 7 53d530+2809 6d6+26 561d2809+28090
+0 440000
 8 8 1
-Str: 12
-Dex: 12
-Int: 12
-Wis: 12
-Con: 12
-Luck: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 47
+SavingRod: 47
+SavingPetri: 47
+SavingBreath: 47
+SavingSpell: 47
+Att_0: 14
+Num_0: 3
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5303
 #5306
 magic carpet~
 the magic carpet~
@@ -129,14 +229,32 @@ It seems to rise up at the touch of your feet.  Wait, it is rising, a few feet
 above the ground!  In fact, it seems to be ALIVE!  
 ~
 256026 0 0 0 65552 0 0 0 500 E
-9 14 12 9d9+486 6d3+7
-146666 220000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 220000
 8 8 0
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 1
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5307
 mummy~
@@ -147,14 +265,32 @@ A mummy reaches for you, disturbed by your presence.
 animated by the distempered spirit of a long-deceased person.  
 ~
 188520 0 0 0 65616 0 0 0 -600 E
-12 10 10 12d12+1008 8d4+9
-213333 320000
+45 11 9 46d460+2116 5d5+23 423d2116+21160
+0 320000
 8 8 0
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 54
+SavingRod: 54
+SavingPetri: 54
+SavingBreath: 54
+SavingSpell: 54
+Att_0: 8
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5308
 sand man sandman~
@@ -166,14 +302,32 @@ sands of the desert floor.  It seems quite large and strong and at home in the
 heat and sandy winds.  
 ~
 190584 0 0 0 65552 0 0 0 0 E
-14 12 9 14d14+1372 8d4+11
-240000 360000
+50 13 8 52d520+2704 6d6+26 540d2704+27040
+0 360000
 8 8 1
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 2
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 48
+SavingRod: 48
+SavingPetri: 48
+SavingBreath: 48
+SavingSpell: 48
+Att_0: 10
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5309
 efreeti efreet~
@@ -184,20 +338,32 @@ The efreeti stands here, sheathed in a column of fire.
 with disdain and scorn, arms folded across his mighty chest.  
 ~
 256026 0 0 0 65552 0 0 0 -600 E
-20 9 5 20d20+3200 10d5+14
-346666 520000
+50 13 8 52d520+2704 6d6+26 540d2704+27040
+0 520000
 8 8 1
-Str: 13
-Dex: 13
-Int: 13
-Wis: 13
-Con: 13
-Luck: 13
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 2
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 48
+SavingRod: 48
+SavingPetri: 48
+SavingBreath: 48
+SavingSpell: 48
+Att_0: 12
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 5304
 #5310
@@ -210,20 +376,32 @@ outward into the room.  The sandstone of the caryatid is smooth with age, but
 you can still make out a deadly stone sword in the hands of each figure.  
 ~
 260122 0 0 0 65536 0 0 0 0 E
-24 4 3 24d24+4608 10d5+13
-400000 600000
+55 14 7 58d580+3364 7d7+29 672d3364+33640
+0 600000
 8 8 2
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 42
+SavingRod: 42
+SavingPetri: 42
+SavingBreath: 42
+SavingSpell: 42
+Att_0: 3
+Num_0: 3
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5311
 djinn genie~
@@ -236,22 +414,33 @@ smiles down at you congenially, arms folded across his blue-tinged skin, and
 strokes his goatee.  
 ~
 256026 0 0 0 65552 0 0 0 600 E
-28 4 1 28d28+6272 10d5+17
-453333 680000
+60 15 7 63d630+3969 7d7+31 793d3969+39690
+0 680000
 8 8 1
-Str: 18
-Dex: 18
-Int: 18
-Wis: 18
-Con: 18
-Luck: 18
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 37
+SavingRod: 37
+SavingPetri: 37
+SavingBreath: 37
+SavingSpell: 37
+Att_0: 12
+Num_0: 1
+Att_1: 10
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5302
 #5312
 hieracosphinx sphinx~
 the hieracosphinx~
@@ -263,14 +452,32 @@ pieces.  They tend to be quite jealous of the sharper wits of their older
 cousins.  
 ~
 92280 0 0 0 65536 0 0 0 -200 E
-15 9 9 15d15+1575 8d4+10
-253333 380000
+50 13 7 53d530+2809 6d6+26 561d2809+28090
+0 380000
 8 8 0
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 47
+SavingRod: 47
+SavingPetri: 47
+SavingBreath: 47
+SavingSpell: 47
+Att_0: 4
+Num_0: 1
+Att_1: 8
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #5313
 gynosphinx sphinx~
@@ -283,22 +490,33 @@ hind legs of a mighty cat.  Right now she is confused, having just heard a
 puzzling riddle from a cousin criosphinx.  
 ~
 92186 0 0 0 65552 0 0 0 100 E
-19 8 7 19d19+2527 8d4+11
-306666 460000
+55 14 7 58d580+3364 7d7+29 672d3364+33640
+0 460000
 8 8 2
-Str: 12
-Dex: 12
-Int: 12
-Wis: 12
-Con: 12
-Luck: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 42
+SavingRod: 42
+SavingPetri: 42
+SavingBreath: 42
+SavingSpell: 42
+Att_0: 8
+Num_0: 2
+Att_1: 10
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5305
 #5314
 criosphinx sphinx~
 the criosphinx~
@@ -309,22 +527,33 @@ the body of a well-furred feline with eagle-like wings.  He delights in riddles,
 and in poking occasional fun at his easily confused lesser cousins.  
 ~
 92186 0 0 0 65552 0 0 0 300 E
-23 5 3 23d23+4232 10d5+13
-386666 580000
+50 13 7 53d530+2809 6d6+26 561d2809+28090
+0 580000
 8 8 1
-Str: 15
-Dex: 15
-Int: 15
-Wis: 15
-Con: 15
-Luck: 15
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 47
+SavingRod: 47
+SavingPetri: 47
+SavingBreath: 47
+SavingSpell: 47
+Att_0: 5
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5305
 #5315
 androsphinx sphinx~
 the androsphinx~
@@ -336,22 +565,33 @@ Tales are told of pharoahs that were rendered permanently deaf by the mighty
 roar of this sphinx.  
 ~
 92186 0 0 0 65552 0 0 0 400 E
-27 2 1 27d27+5832 10d5+17
-440000 660000
+60 15 7 63d630+3969 7d7+31 793d3969+39690
+0 660000
 8 8 0
-Str: 18
-Dex: 18
-Int: 18
-Wis: 18
-Con: 18
-Luck: 18
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 37
+SavingRod: 37
+SavingPetri: 37
+SavingBreath: 37
+SavingSpell: 37
+Att_0: 8
+Num_0: 2
+Att_1: 4
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5305
 #5316
 great sphinx~
 the great sphinx~
@@ -363,22 +603,33 @@ it, although you can still make out the features of the handsome face that once
 advised many rulers.  
 ~
 256026 0 0 0 65552 0 0 0 500 E
-30 4 -3 30d30+8100 12d6+20
-506666 760000
+65 17 7 68d680+4624 8d8+34 924d4624+46240
+0 760000
 8 8 0
-Str: 20
-Dex: 20
-Int: 20
-Wis: 20
-Con: 20
-Luck: 20
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 3
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 32
+SavingRod: 32
+SavingPetri: 32
+SavingBreath: 32
+SavingSpell: 32
+Att_0: 12
+Num_0: 2
+Att_1: 6
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5305
 #5317
 ramses mummy~
 Ramses the Damned~
@@ -391,20 +642,31 @@ soft black, his skin a deep chocolate, and his tall frame is totally still, his
 chest not even moving to breathe.  
 ~
 190554 0 0 0 65552 0 0 0 150 E
-30 0 -3 30d30+8100 12d6+16
-506666 760000
+70 18 5 75d750+5625 9d9+37 1125d5625+56250
+0 760000
 8 8 1
-Str: 20
-Dex: 20
-Int: 20
-Wis: 20
-Con: 20
-Luck: 20
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 5
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 25
+SavingRod: 25
+SavingPetri: 25
+SavingBreath: 25
+SavingSpell: 25
+Att_0: 8
+Num_0: 2
+Att_1: 10
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
-T 5302
 $

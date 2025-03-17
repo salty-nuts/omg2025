@@ -3,7 +3,7 @@ Ymir Gives Equipment~
 0 g 100
 ~
 * By Salty
-if %actor.is_pc% && %actor.level% <= 100
+if %actor.is_pc% && %actor.level% < 101
   wait 2 sec
   if !%actor.eq(*)%
     say get some clothes on! Here, I will help.
@@ -41,7 +41,7 @@ Ymir Greeting~
 wait 1 sec
 say Welcome back to The Beginning, %actor.name%.
 wait 1 sec
-if %actor.is_pc% && %actor.level% <= 100
+if %actor.is_pc% && %actor.level% < 101
   wait 1 sec
   if !%actor.eq(*)%
     say %actor.name%, I have bestowed equipment upon you to aid in your journey.
@@ -69,6 +69,33 @@ if %actor.is_pc% && %actor.level% <= 100
     %load% obj 1015 %actor% inv
     %load% obj 1015 %actor% inv
   end
+end
+~
+#1002
+Cast Debuff~
+0 k 100
+~
+eval rand %random.20%
+if %self.fighting%
+  set inroom %self.room%  
+  set person %inroom.people%
+  while (%person%)
+    if %person.is_pc%
+      if (%rand% > 1)
+        dg_cast 'betrayal' %person.name%
+      elseif (%rand% > 12)
+        dg_cast 'wither' %person.name%
+      elseif (%rand% > 9)
+        dg_cast 'slow' %person.name%
+      elseif (%rand% > 6)
+        dg_cast 'paralyze' %person.name%
+      elseif (%rand% > 3)
+        dg_cast 'curse' %person.name%
+      else
+        dg_cast 'blind' %person.name%
+      end
+    set person %person.next_in_room%  
+  done
 end
 ~
 #1005
@@ -100,7 +127,7 @@ test new char eq~
 2 s 100
 ~
 wait 1 sec
-if %actor.is_pc% && %actor.level% <= 100
+if %actor.is_pc% && %actor.level% < 25
   if !%actor.eq(*)%
     %echo% %actor.name%, it does not appear you have any equipment.
     %load% obj 1000 %actor% light
@@ -136,6 +163,124 @@ if %actor.is_pc% && %actor.level% <= 100
   end
 end
 ~
+#1009
+ymir heals and removed debuffs~
+0 c 100
+healme~
+if %cmd% == healme
+  eval amount %actor.maxhitp%
+  %damage% %actor% -%amount%
+  dg_cast 'cure blind' %actor.name%
+  dg_cast 'remove curse' %actor.name%
+  dg_cast 'remove poison' %actor.name%
+  dg_cast 'cure wither' %actor.name%
+  dg_cast 'cure slow' %actor.name%
+  dg_cast 'cure para' %actor.name%
+  %send% %actor% Your soul feels cleansed and refreshed.
+else
+  return 0
+end
+~
+#1010
+Newbie Teleporter~
+2 c 3
+teleport~
+wait 1 sec
+set jade 401
+set farm 500
+set chess 3600
+set elcardo 10609
+if !%arg%
+  *they didnt type a location
+  set fail 1
+else
+  %send% %actor% You attempt to open a portal.
+  %echoaround% %actor% %actor.name% attempts to open a portal.
+  *take the first word they type after the teleport command
+  *compare it to a variable above
+  eval loc %%%arg.car%%%
+  if !%loc%
+    *they typed an invalid location
+    set fail 1
+  end
+end
+if %fail%
+  %send% %actor% Your attempt to portal fails.
+  %echoaround% %actor% %actor.name%'s attempt to portal fails.
+  halt
+end
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+%teleport% %actor% %loc%
+%force% %actor% look
+%echoaround% %actor% %actor.name% steps out of space and time.
+~
+#1011
+Mid Level Teleporter~
+2 c 3
+teleport~
+wait 1 sec
+set pyramid 5300
+set arena 2000
+set caves 16999
+set ant 4600
+if !%arg%
+  *they didnt type a location
+  set fail 1
+else
+  %send% %actor% You attempt to open a portal.
+  %echoaround% %actor% %actor.name% attempts to open a portal.
+  *take the first word they type after the teleport command
+  *compare it to a variable above
+  eval loc %%%arg.car%%%
+  if !%loc%
+    *they typed an invalid location
+    set fail 1
+  end
+end
+if %fail%
+  %send% %actor% Your attempt to portal fails.
+  %echoaround% %actor% %actor.name%'s attempt to portal fails.
+  halt
+end
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+%teleport% %actor% %loc%
+%force% %actor% look
+%echoaround% %actor% %actor.name% steps out of space and time.
+~
+#1012
+High Level Teleporter~
+2 c 3
+teleport~
+wait 1 sec
+set nuclear 1800
+set aztec 2100
+set dragon 4200
+set dwarven 6500
+set wyvern 14000
+if !%arg%
+  *they didnt type a location
+  set fail 1
+else
+  %send% %actor% You attempt to open a portal.
+  %echoaround% %actor% %actor.name% attempts to open a portal.
+  *take the first word they type after the teleport command
+  *compare it to a variable above
+  eval loc %%%arg.car%%%
+  if !%loc%
+    *they typed an invalid location
+    set fail 1
+  end
+end
+if %fail%
+  %send% %actor% Your attempt to portal fails.
+  %echoaround% %actor% %actor.name%'s attempt to portal fails.
+  halt
+end
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+%teleport% %actor% %loc%
+%force% %actor% look
+%echoaround% %actor% %actor.name% steps out of space and time.
+~
 #1099
 Ymir Shop~
 0 c 100
@@ -148,7 +293,6 @@ if %cmd.mudcommand% == list
   %send% %actor%   2)  Unlimited   Scroll of Recall                                   Free
   %send% %actor%   3)  Unlimited   Biscuit of Hard Tack                               Free
   %send% %actor%   4)  Unlimited   Waterskin                                          Free
-
   *
 elseif %cmd.mudcommand% == buy
   if identify /= %arg% || %arg% == 1

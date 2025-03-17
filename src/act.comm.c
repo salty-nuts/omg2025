@@ -37,7 +37,7 @@ static bool legal_communication(char * arg)
   return TRUE;
 }
 
-ACMD(do_say)
+ACMD(do_say) 
 {
   skip_spaces(&argument);
 
@@ -333,7 +333,8 @@ ACMD(do_write)
       send_to_char(ch, "You can't write with %s %s alone.\r\n", AN(papername), papername);
       return;
     }
-    if (!CAN_SEE_OBJ(ch, GET_EQ(ch, WEAR_HOLD))) {
+    if (!CAN_SEE_OBJ(ch, GET_EQ(ch, WEAR_HOLD))) 
+    {
       send_to_char(ch, "The stuff in your hand is invisible!  Yeech!!\r\n");
       return;
     }

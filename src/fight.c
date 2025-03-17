@@ -50,7 +50,17 @@ struct attack_hit_type attack_hit_text[] =
         {"blast", "blasts"},
         {"punch", "punches"},
         {"stab", "stabs"},
-        {"shield slam", "shield slams"}};
+        {"shield shove", "shield shoves"},
+        {"slice", "slices"}, // TYPE_SLICE
+        {"chop", "chops"}, // TYPE_CHOP
+        {"smash", "smashes"}, // TYPE_SMASH
+        {"club", "clubs"}, // TYPE_CLUB
+        {"gore", "gores"}, // TYPE_GORE
+        {"ram", "rams"}, // TYPE_RAM
+        {"thrust", "thrusts"}, // TYPE_THRUST
+        {"spike", "spikes"}, // TYPE_SPIKE
+        {"hammer", "hammers"} // TYPE_HAMMER
+    };
 
 /* local (file scope only) variables */
 static struct char_data *next_combat_list = NULL;
@@ -59,22 +69,15 @@ static struct char_data *next_combat_list = NULL;
 static void perform_group_gain(struct char_data *ch, long base, struct char_data *victim);
 static void dam_message(int dam, struct char_data *ch, struct char_data *victim, int w_type);
 static void make_corpse(struct char_data *ch);
+static void make_player_dead(struct char_data *ch);
 static void change_alignment(struct char_data *ch, struct char_data *victim);
 static void group_gain(struct char_data *ch, struct char_data *victim);
 static void solo_gain(struct char_data *ch, struct char_data *victim);
 /** @todo refactor this function name */
 static char *replace_string(const char *str, const char *weapon_singular, const char *weapon_plural);
-static int compute_thaco(struct char_data *ch, struct char_data *vict);
 void fight_sanity(struct char_data *ch, struct char_data *victim);
 
 #define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_SUFFERING))
-void fight_sanity(struct char_data *ch, struct char_data *victim)
-{
-  if (!FIGHTING(victim))
-    set_fighting(victim, ch);
-  if (!FIGHTING(ch))
-    set_fighting(ch, victim);
-}
 
 /* The Fight related routines */
 void appear(struct char_data *ch)
@@ -92,10 +95,14 @@ void appear(struct char_data *ch)
         FALSE, ch, 0, 0, TO_ROOM);
 }
 
+int effective_armor_class(struct char_data *ch)
+{
+  int ac = compute_armor_class(ch) / 10;
+  return ac;
+}
 int compute_armor_class(struct char_data *ch)
 {
-  int armorclass = GET_AC(ch);
-  ;
+  int armorclass = GET_AC(ch) - (GET_COMBAT_POWER(ch)/10);
 
   if (AWAKE(ch))
     armorclass += dex_app[GET_DEX(ch)].defensive * 10;
@@ -103,10 +110,26 @@ int compute_armor_class(struct char_data *ch)
   if (!IS_NPC(ch))
   {
     if (IS_AFFECTED(ch, AFF_DEFENSE))
-      armorclass -= (GET_SKILL(ch, SKILL_DEFENSIVE_STANCE) + GET_LEVEL(ch));
+      armorclass -= (GET_SKILL(ch, SKILL_DEFENSIVE_STANCE));
+    if (IS_AFFECTED(ch, AFF_OFFENSE))
+      armorclass += (200 - GET_SKILL(ch, SKILL_OFFENSIVE_STANCE)) / 4;
+    if (IS_AFFECTED(ch, AFF_RAGE))
+      armorclass += (200 - GET_SKILL(ch, SKILL_RAGE)) / 4;
   }
+  if (IS_NPC(ch))
+  {
+    /*     armorclass -= ch->mob_specials.mob_mult; */
+    if (IS_AFFECTED(ch, AFF_DEFENSE))
+      armorclass -= 50;
+    if (IS_AFFECTED(ch, AFF_OFFENSE))
+      armorclass += 50;
+    if (IS_AFFECTED(ch, AFF_RAGE))
+      armorclass += 50;
+  }
+  if (IS_AFFECTED(ch, AFF_FURY))
+    armorclass += 50;
 
-  return (MAX(-500, armorclass));
+  return armorclass;
 }
 
 void update_pos(struct char_data *victim)
@@ -147,7 +170,7 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 
   if (FIGHTING(ch))
   {
-    core_dump();
+    //    core_dump();  Salty, 30 JAN 2025
     return;
   }
 
@@ -167,8 +190,10 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 /* remove a char from the list of fighting chars */
 void stop_fighting(struct char_data *ch)
 {
-
   struct char_data *temp;
+
+  if (IS_AFFECTED(ch, AFF_RALLY))
+    stop_rally_cry(ch);
 
   if (ch == next_combat_list)
     next_combat_list = ch->next_fighting;
@@ -186,7 +211,7 @@ static void make_corpse(struct char_data *ch)
   char corp[MAX_NAME_LENGTH + 64];
   char buf2[MAX_NAME_LENGTH + 64];
   struct obj_data *corpse, *o;
-  struct obj_data *money;
+  //  struct obj_data *money;
   int i, x, y;
 
   corpse = create_obj();
@@ -228,7 +253,6 @@ static void make_corpse(struct char_data *ch)
 
   GET_OBJ_LEVEL(corpse) = (GET_LEVEL(ch)) + dice(1, 10);
 
-
   /* transfer character's inventory to the corpse */
   corpse->contains = ch->carrying;
   for (o = corpse->contains; o != NULL; o = o->next_content)
@@ -243,22 +267,6 @@ static void make_corpse(struct char_data *ch)
       obj_to_obj(unequip_char(ch, i), corpse);
     }
 
-  /* transfer gold */
-  if (GET_GOLD(ch) > 0)
-  {
-    /* following 'if' clause added to fix gold duplication loophole. The above
-      * line apparently refers to the old "partially log in, kill the game
-      * character, then finish login sequence" duping bug. The duplication has
-      * been fixed (knock on wood) but the test below shall live on, for a
-      * while. -gg 3/3/2002 */
-    //    if (IS_NPC(ch) || ch->desc)
-    if (IS_NPC(ch) || !IS_NPC(ch))
-    {
-      money = create_money(GET_GOLD(ch));
-      obj_to_obj(money, corpse);
-    }
-    GET_GOLD(ch) = 0;
-  }
   ch->carrying = NULL;
   IS_CARRYING_N(ch) = 0;
   IS_CARRYING_W(ch) = 0;
@@ -267,6 +275,20 @@ static void make_corpse(struct char_data *ch)
     obj_to_room(corpse, IN_ROOM(ch));
   else
     obj_to_room(corpse, real_room(MORGUE));
+}
+
+static void make_player_dead(struct char_data *ch)
+{
+  int xploss = 0;
+  if (IS_NPC(ch))
+    return;
+  if (!IS_NPC(ch))
+    if (GET_EXP(ch) >= 2)
+      xploss = GET_EXP(ch) / 2;
+
+  GET_EXP(ch) -= xploss;
+  GET_DEATHS(ch)
+  ++;
 }
 
 /* When ch kills victim */
@@ -338,7 +360,11 @@ void raw_kill(struct char_data *ch, struct char_data *killer)
     send_to_group(ch, GROUP(ch), "%s has died.\r\n", GET_NAME(ch));
   }
   update_pos(ch);
-  make_corpse(ch);
+  if (IS_NPC(ch))
+    make_corpse(ch);
+  if (!IS_NPC(ch))
+    make_player_dead(ch);
+
   Crash_rentsave(ch, 0);
   extract_char(ch);
 
@@ -352,9 +378,9 @@ void raw_kill(struct char_data *ch, struct char_data *killer)
 void die(struct char_data *ch, struct char_data *killer)
 {
   update_pos(ch);
-  gain_exp(ch, -(GET_EXP(ch) / 2));
   if (!IS_NPC(ch))
   {
+    gain_exp(ch, -(GET_EXP(ch) / 2));
     REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_KILLER);
     REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_THIEF);
   }
@@ -364,6 +390,9 @@ void die(struct char_data *ch, struct char_data *killer)
 static void perform_group_gain(struct char_data *ch, long base, struct char_data *victim)
 {
   long share, hap_share;
+
+  if (IS_AFFECTED(ch, AFF_EXPGAIN) && !IS_NPC(ch))
+    base *= 2;
 
   share = LMIN(CONFIG_MAX_EXP_GAIN, LMAX(1, base));
 
@@ -381,6 +410,8 @@ static void perform_group_gain(struct char_data *ch, long base, struct char_data
 
   gain_exp(ch, share);
   change_alignment(ch, victim);
+  GET_KILLS(ch)
+  ++;
 }
 
 static void group_gain(struct char_data *ch, struct char_data *victim)
@@ -388,11 +419,14 @@ static void group_gain(struct char_data *ch, struct char_data *victim)
   int tot_members = 0;
   long tot_gain = 0, base = 0;
   struct char_data *k, *i;
-  int mult;
-
+  double float_mult = 1.0;
+  double float_exp = 0.0;
+  double float_members = 0.0;
   while ((k = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
     if (IN_ROOM(ch) == IN_ROOM(k))
       tot_members++;
+
+  float_members = (double)(tot_members);
   /*
    * Salty 15 JAN 2019
    */
@@ -402,19 +436,37 @@ static void group_gain(struct char_data *ch, struct char_data *victim)
   if (!IS_NPC(victim))
     tot_gain = LMIN(CONFIG_MAX_EXP_LOSS * 2 / 3, tot_gain);
 
-  mult = tot_members;
-
   if (IS_AFFECTED(victim, AFF_SANCTUARY))
-    mult += 1.5;
+    float_mult += 0.25;
   if (IS_AFFECTED(victim, AFF_DEFENSE))
-    mult += 1.5;
+    float_mult += 0.25;
   if (IS_AFFECTED(victim, AFF_FURY))
-    mult += 1.5;
+    float_mult += 0.25;
+  if (IS_AFFECTED(victim, AFF_RAGE))
+    float_mult += 0.25;
   if (IS_AFFECTED(victim, AFF_OFFENSE))
-    mult += 1.5;
+    float_mult += 0.25;
+  if (IS_AFFECTED(victim, AFF_SPELL_SHIELD))
+    float_mult += 0.25;
+  if (IS_AFFECTED(victim, AFF_HASTE))
+    float_mult += 0.1;
+  if (IS_AFFECTED(victim, AFF_RESIST_EVIL))
+    float_mult += 0.1;
+  if (IS_AFFECTED(victim, AFF_RESIST_EVIL))
+    float_mult += 0.1;
+
+  float_mult += (float_members / 4); // Each group member is 0.25 mult
+  float_exp = (double)tot_gain;
 
   if (tot_members >= 1)
-    base = LMAX(1, tot_gain * (long)mult);
+  {
+    base = (long)(float_exp * float_mult);
+  }
+
+
+
+/*   send_to_room(IN_ROOM(ch), "tmembers %d, tgain %ld, fmembers %f, fexp %f, fmult %f, base %ld\r\n",
+               tot_members, tot_gain, float_members, float_exp, float_mult, base);*/               
 
   while ((k = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
     if (IN_ROOM(k) == IN_ROOM(ch))
@@ -451,8 +503,13 @@ static void solo_gain(struct char_data *ch, struct char_data *victim)
   if (IS_AFFECTED(victim, AFF_OFFENSE))
     mult += 1;
 
+
   exp *= mult;
+
   exp = LMAX(1, exp);
+
+  if (IS_AFFECTED(ch, AFF_EXPGAIN) && !IS_NPC(ch))
+    exp *= 2;
 
   if (IS_HAPPYHOUR && IS_HAPPYEXP)
   {
@@ -467,7 +524,8 @@ static void solo_gain(struct char_data *ch, struct char_data *victim)
 
   gain_exp(ch, exp);
   change_alignment(ch, victim);
-
+  GET_KILLS(ch)
+  ++;
   if (PRF_FLAGGED(ch, PRF_AUTOLOOT))
     do_get(ch, "all corpse", 0, 0);
 }
@@ -596,19 +654,19 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
        "$n disfigures you with $s #W."},
 
       /* #15, 300..400 */
-      {"$n maims $N with $s #W!",
-       "You maim $N with your #W!",
-       "$n maims you with $s #W!"},
+      {"$n maims $N with $s #W.",
+       "You maim $N with your #W.",
+       "$n maims you with $s #W."},
 
       /* 400..500 */
-      {"$n wrecks $N with $s #W!",
-       "You wreck $N with your #W!",
-       "$n wrecks you with $s #W!"},
+      {"$n wrecks $N with $s #W.",
+       "You wreck $N with your #W.",
+       "$n wrecks you with $s #W."},
 
       /* 501..600 */
-      {"$n mangles $N with $s #W!",
-       "You mangle $N with your #W!",
-       "$n mangles you with $s #W!"},
+      {"$n mangles $N with $s #W.",
+       "You mangle $N with your #W.",
+       "$n mangles you with $s #W."},
 
       /* 601..700 */
       {"$n thrashes $N with $s #W.",
@@ -631,9 +689,9 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
        "$n butchers you with $s #W."},
 
       /* 1001..1250 */
-      {"$n decimates $N with $s #W!",
-       "You decimate $N with your #W!",
-       "$n decimates you with $s #W!"},
+      {"$n decimates $N with $s #W.",
+       "You decimate $N with your #W.",
+       "$n decimates you with $s #W."},
 
       /* 1251..1500 */
       {"$n massacres $N with $s #W.",
@@ -832,7 +890,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
             strcpy(buf, msg->die_msg.attacker_msg);
             sprintf(ddam, " [%d]", dam);
             strcat(buf, ddam);
-            send_to_char(ch, CCCYN(ch, C_CMP));
+            send_to_char(ch, QGRN /* CBMAG(ch, C_CMP) */);
             act(buf, FALSE, ch, weap, vict, TO_CHAR);
             send_to_char(ch, CCNRM(ch, C_CMP));
           }
@@ -840,21 +898,21 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           strcpy(buf, msg->die_msg.victim_msg);
           sprintf(ddam, " [%d]", dam);
           strcat(buf, ddam);
-          send_to_char(vict, QWHT);
+          send_to_char(vict, CCYEL(vict, C_NRM));
           act(buf, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
           send_to_char(vict, CCNRM(vict, C_CMP));
 
           strcpy(buf, msg->die_msg.room_msg);
           act(buf, FALSE, ch, weap, vict, TO_NOTVICT);
         }
-        else
+        else /* POS not dead */
         {
           if (msg->hit_msg.attacker_msg)
           {
             strcpy(buf, msg->hit_msg.attacker_msg);
             sprintf(ddam, " [%d]", dam);
             strcat(buf, ddam);
-            send_to_char(ch, CCCYN(ch, C_CMP));
+            send_to_char(ch, QGRN /* CBMAG(ch, C_CMP) */);
             act(buf, FALSE, ch, weap, vict, TO_CHAR);
             send_to_char(ch, CCNRM(ch, C_CMP));
           }
@@ -862,7 +920,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           strcpy(buf, msg->hit_msg.victim_msg);
           sprintf(ddam, " [%d]", dam);
           strcat(buf, ddam);
-          send_to_char(vict, QWHT);
+          send_to_char(vict, CCYEL(vict, C_NRM));
           act(buf, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
           send_to_char(vict, CCNRM(vict, C_CMP));
 
@@ -885,7 +943,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
         strcpy(buf, msg->miss_msg.victim_msg);
         sprintf(ddam, " [%d]", dam);
         strcat(buf, ddam);
-        send_to_char(vict, QWHT);
+        send_to_char(vict, CCYEL(vict, C_NRM));
         act(buf, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
         send_to_char(vict, CCNRM(vict, C_CMP));
 
@@ -904,12 +962,10 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
  *	> 0	How much damage done. */
 int damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype)
 {
-  long local_gold = 0, happy_gold = 0;
-  char local_buf[256];
-  /*   struct char_data *tmp_char;
-  struct obj_data *corpse_obj; */
   int resist = -1;
-  int dam_mod = 1;
+  int tdam = 0;
+  bool dampen = FALSE;
+
   if (GET_POS(victim) <= POS_DEAD)
   {
     /* This is "normal"-ish now with delayed extraction. -gg 3/15/2001 */
@@ -977,12 +1033,17 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
     case TYPE_CRUSH:
     case TYPE_SHIELD_SLAM:
     case TYPE_BLAST:
+    case TYPE_RAM:
+    case TYPE_GORE:
       resist = RESIST_EXOTIC;
       break;
 
     case TYPE_BLUDGEON:
     case TYPE_POUND:
     case TYPE_MAUL:
+    case TYPE_SMASH:
+    case TYPE_CLUB:
+    case TYPE_HAMMER:
       resist = RESIST_BLUNT;
       break;
 
@@ -990,12 +1051,16 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
     case TYPE_BITE:
     case TYPE_PIERCE:
     case TYPE_STAB:
+    case TYPE_THRUST:
+    case TYPE_SPIKE:
       resist = RESIST_PIERCE;
       break;
 
     case TYPE_WHIP:
     case TYPE_SLASH:
     case TYPE_CLAW:
+    case TYPE_SLICE:
+    case TYPE_CHOP:
       resist = RESIST_SLASH;
       break;
 
@@ -1003,6 +1068,15 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
       resist = -1;
       break;
     }
+  }
+  if (attacktype >= 0 && attacktype < MAX_SPELLS)
+  {
+    if (spell_info[attacktype].violent)
+      resist = RESIST_MAGIC;
+    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGIC_DAMPEN))
+      dampen = TRUE;
+    else if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_MAGIC_DAMPEN))
+      dampen = TRUE;
   }
 
   if (resist > -1 && dam >= 2)
@@ -1015,78 +1089,16 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
           dam -= dam * MIN(GET_RESISTS(victim, r), 100) / 100;
 
         if (GET_RESISTS(victim, r) < 0)
-          dam += dam * MIN(abs(GET_RESISTS(victim, r)), 100) / 500;
+          dam += dam * MIN(abs(GET_RESISTS(victim, r)), 100) / 100;
       }
     }
   }
-  /*
-  here we use dam_mod to sum a total damage reductrion constant based upon
-  all skills / spells / affects that may boost damage reduction
-  */
-  if (IS_NPC(victim) && AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
-    dam_mod += 1;
 
-  if (IS_NPC(victim) && AFF_FLAGGED(victim, AFF_DEFENSE) && !IS_AFFECTED(victim, AFF_WITHER) && dam >= 2)
-    dam_mod += 1;
+  if (dampen)
+    dam /= 2;
 
-  if (!IS_NPC(victim) && GET_LEVEL(ch) < LVL_IMPL)
-  {
-    if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
-      dam_mod += 1;
-
-    /* Prot from Evil spell*/
-    if (AFF_FLAGGED(victim, AFF_RESIST_EVIL) && dam >= 2)
-    {
-      if (GET_ALIGNMENT(ch) < -250)
-        dam_mod += 1;
-    }
-    /* Prot from Evil spell*/
-    if (AFF_FLAGGED(victim, AFF_RESIST_GOOD) && dam >= 2)
-    {
-      if (GET_ALIGNMENT(ch) > 250)
-        dam_mod += 1;
-    }
-    /* stance defense*/
-    if (AFF_FLAGGED(victim, AFF_DEFENSE) && !IS_AFFECTED(victim, AFF_WITHER))
-    {
-      if (GET_SKILL(victim, SKILL_DEFENSIVE_STANCE) >= rand_number(1, 101) && dam >= 2)
-      {
-        dam_mod += 1;
-        check_improve(victim, SKILL_DEFENSIVE_STANCE, TRUE);
-      }
-      else
-        check_improve(victim, SKILL_DEFENSIVE_STANCE, FALSE);
-    }
-    /* damage reduction skill
-       really powerful, consider balance here?
-     */
-    if (GET_SKILL(victim, SKILL_DAMAGE_REDUCTION) >= rand_number(1, 101) && dam >= 2)
-    {
-      switch (GET_CON(ch))
-      {
-      case 19:
-      case 20:
-      case 21:
-      case 22:
-      case 23:
-      case 24:
-        dam_mod += 1;
-        break;
-      case 25:
-        dam_mod += 2;
-        break;
-      default:
-        dam_mod += 0;
-        break;
-      }
-      check_improve(victim, SKILL_DAMAGE_REDUCTION, TRUE);
-    }
-    else
-      check_improve(victim, SKILL_DAMAGE_REDUCTION, FALSE);
-  }
-  if (dam_mod == 0)
-    dam_mod = 1;
-  dam /= dam_mod;
+  tdam = dam * MIN(check_damage_reduction(ch, victim), 100) / 100;
+  dam -= tdam;
 
   /* Check for PK if this is not a PK MUD */
   if (!CONFIG_PK_ALLOWED && !IS_NPC(victim))
@@ -1097,24 +1109,28 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
   }
   if (attacktype == SKILL_DISEMBOWEL)
     dam = GET_HIT(victim);
-    
+
   if (IS_AFFECTED(ch, AFF_RITUAL) && (ch != victim))
   {
+    long amt = 0;
     long hexp = 0;
-    long amt = (long)dam * (long)(10);
+    if (!IS_BARD(ch))
+      amt = GET_EXP(victim) / 500;
+    else
+      amt = GET_EXP(victim) / 1000;
+
     if (IS_HAPPYHOUR && IS_HAPPYEXP)
     {
       hexp = amt + (long)((float)amt * ((float)HAPPY_EXP / (float)(100)));
       amt = LMAX(hexp, 1);
+/*       if (!IS_NPC(ch))
+        dam *= 2; */
     }
     gain_exp(ch, amt);
-    increase_gold(ch, amt);
     if (!PRF_FLAGGED(ch, PRF_BRIEF))
       send_to_char(ch, "You learn a lot from the battle ritual!\n\r");
   }
   /* Set the maximum damage per round and subtract the hit points */
-
-
 
   dam = MAX(MIN(dam, 100000000), 0);
 
@@ -1213,7 +1229,7 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
   if (GET_POS(victim) == POS_DEAD)
   {
     //    stop_fighting_group(ch);
-    if (attacktype == SKILL_BACKSTAB || attacktype == SKILL_ASSAULT || attacktype == SKILL_CIRCLE)
+    if (attacktype == SKILL_BACKSTAB || attacktype == SKILL_ASSAULT || attacktype == SKILL_CIRCLE || attacktype == SKILL_HEADBUTT)
       GET_WAIT_STATE(ch) -= 1;
 
     if (!IS_NPC(victim))
@@ -1231,12 +1247,6 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
 
       stop_fighting(ch);
       stop_fighting(victim);
-      if ((IS_HAPPYHOUR) && (IS_HAPPYGOLD))
-      {
-        happy_gold = (long)((long)GET_GOLD(victim) * (((float)(HAPPY_GOLD)) / (float)100));
-        happy_gold = MAX(0, happy_gold);
-        increase_gold(victim, happy_gold);
-      }
       die(victim, ch);
       if (ch != victim && IS_NPC(victim))
       {
@@ -1245,50 +1255,13 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
         else
           solo_gain(ch, victim);
       }
-      local_gold = GET_GOLD(victim);
-      sprintf(local_buf, "%ld", local_gold);
     }
 
-    /*     if (!IS_NPC(ch) && (ch != victim) && PRF_FLAGGED(ch, PRF_AUTOGOLD))
-        {
-          do_get(ch, "all.coin corpse", 0, 0);
-        }
-        if (!IS_NPC(ch) && (ch != victim) && PRF_FLAGGED(ch, PRF_AUTOLOOT))
-        {
-          do_get(ch, "all corpse", 0, 0);
-        }
-        if (IS_NPC(victim) && !IS_NPC(ch) && PRF_FLAGGED(ch, PRF_AUTOSAC))
-        {
-          do_sac(ch, "corpse", 0, 0);
-        } */
     return (-1);
   }
   return (dam);
 }
 
-/* Calculate the THAC0 of the attacker. 'victim' currently isn't used but you
- * could use it for special cases like weapons that hit evil creatures easier
- * or a weapon that always misses attacking an animal. */
-static int compute_thaco(struct char_data *ch, struct char_data *victim)
-{
-  int calc_thaco;
-
-  /*
-    if (!IS_NPC(ch))
-      calc_thaco = thaco(GET_CLASS(ch), GET_LEVEL(ch));
-    else
-      calc_thaco = 20;
-  */
-  calc_thaco = 20;
-  calc_thaco -= str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
-  calc_thaco -= (GET_HITROLL(ch) + GET_COMBAT_POWER(ch) + GET_RANK(ch));
-  if (GET_CLASS(ch) == CLASS_WIZARD)
-    calc_thaco -= GET_INT(ch); /* Intelligence helps! */
-  if (GET_CLASS(ch) == CLASS_PRIEST)
-    calc_thaco -= GET_WIS(ch); /* So does wisdom */
-
-  return calc_thaco;
-}
 
 void hit(struct char_data *ch, struct char_data *victim, int type)
 {
@@ -1297,7 +1270,7 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
 
   int w_type, victim_ac, calc_thaco, dam, diceroll;
   int tof = 0;
-  float mult;
+  double mult;
   /*   char buf[MSL];
     int tof_check = FALSE;
    */
@@ -1339,36 +1312,33 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   else if (IS_NPC(ch))
   {
     wielded = GET_EQ(ch, WEAR_WIELD);
-    if (ch->mob_specials.attack_type != 0)
-      w_type = ch->mob_specials.attack_type + TYPE_HIT;
-    else
-      w_type = TYPE_HIT;
+    w_type = type;
   }
   /* Calculate chance of hit. Lower THAC0 is better for attacker. */
   calc_thaco = compute_thaco(ch, victim);
 
   /* Calculate the raw armor including magic armor.  Lower AC is better for defender. */
-  victim_ac = compute_armor_class(victim) / 10;
+  victim_ac = effective_armor_class(victim);
 
   /* roll the die and take your chances... */
-  diceroll = rand_number(1, 20);
+  diceroll = dice(1, GET_LUCK(ch));
+
+  if (!AWAKE(victim))
+    dam = TRUE;
+
+  if (calc_thaco - diceroll <= victim_ac)
+    dam = TRUE;
+  else
+    dam = FALSE;
 
   /* report for debugging if necessary */
   if (CONFIG_DEBUG_MODE >= NRM)
-    send_to_char(ch, "\t1Debug:\r\n   \t2Thaco: \t3%d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn\r\n",
-                 calc_thaco, victim_ac, diceroll);
-
-  /* Decide whether this is a hit or a miss.
-   *  Victim asleep = hit, otherwise:
-   *     1   = Automatic miss.
-   *   2..19 = Checked vs. AC.
-   *    20   = Automatic hit. */
-  if (diceroll == 20 || !AWAKE(victim))
-    dam = TRUE;
-  else if (diceroll == 1)
-    dam = FALSE;
-  else
-    dam = (calc_thaco - diceroll <= victim_ac);
+  {
+    send_to_char(ch, "\t1Debug:\r\n   \t2Thaco: \t3%d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn   \t2Dam: \t3%d\tn\r\n",
+                 calc_thaco, victim_ac, diceroll, dam);
+    send_to_char(victim, "\t1Debug:\r\n   \t2Thaco: \t3%d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn   \t2Dam: \t3%d\tn\r\n",
+                 calc_thaco, victim_ac, diceroll, dam);
+  }
 
   /* Parry, Dodge, Shield Block and Evade
 Salty 04 JAN 2019
@@ -1387,7 +1357,7 @@ Salty 04 JAN 2019
         {
           if (aff->spell == spell_type(victim, SPELL_MIRROR_IMAGE))
           {
-            skill = GET_SKILL(victim, SPELL_MIRROR_IMAGE) + GET_SPELLS_AFFECTS(victim) + GET_INT(victim) + GET_LUCK(victim) + aff->modifier;
+            skill = GET_SKILL(victim, SPELL_MIRROR_IMAGE) + spells_affects(victim) + GET_INT(victim) + GET_LUCK(victim) + aff->modifier;
             threshold = rand_number(50, 1000);
             if (skill >= threshold)
             {
@@ -1448,14 +1418,13 @@ Salty 04 JAN 2019
           if (IS_AFFECTED(victim, AFF_RITUAL) && AFF_FLAGGED(victim, AFF_DEFENSE))
           {
             long hexp = 0;
-            ritual = skill * 275;
+            ritual = GET_EXP(ch) / 1000;
             if (IS_HAPPYHOUR && IS_HAPPYEXP)
             {
               hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
               ritual = LMAX(hexp, 1);
             }
             gain_exp(victim, ritual);
-            increase_gold(victim, ritual);
           }
           return;
         }
@@ -1480,14 +1449,13 @@ Salty 04 JAN 2019
           if (IS_AFFECTED(victim, AFF_RITUAL) && AFF_FLAGGED(victim, AFF_DEFENSE))
           {
             long hexp = 0;
-            ritual = skill * 275;
+            ritual = GET_EXP(ch) / 1000;
             if (IS_HAPPYHOUR && IS_HAPPYEXP)
             {
               hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
               ritual = LMAX(hexp, 1);
             }
             gain_exp(victim, ritual);
-            increase_gold(victim, ritual);
           }
           return;
         }
@@ -1516,6 +1484,20 @@ Salty 04 JAN 2019
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_DODGE, TRUE);
+          if (IS_AFFECTED(victim, AFF_RITUAL))
+          {
+            long hexp = 0;
+            if (IS_BARD(ch))
+              ritual = GET_EXP(ch) / 500;
+            else
+              ritual = GET_EXP(ch) / 1000;
+            if (IS_HAPPYHOUR && IS_HAPPYEXP)
+            {
+              hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
+              ritual = LMAX(hexp, 1);
+            }
+            gain_exp(victim, ritual);
+          }
           return;
         }
         else
@@ -1538,17 +1520,22 @@ Salty 04 JAN 2019
           type != SKILL_L_HOOK &&
           type != SKILL_ELBOW &&
           type != SKILL_KNEE &&
-          type != SKILL_TRIP &&
           type != SKILL_KICK &&
           type != SKILL_SUCKER_PUNCH &&
           type != SKILL_UPPERCUT &&
           type != SKILL_HAYMAKER &&
           type != SKILL_CLOTHESLINE &&
           type != SKILL_TRIP &&
-          type != SKILL_PILEDRVIER &&
+          type != SKILL_PILEDRIVER &&
           type != SKILL_PALM_STRIKE &&
           type != SKILL_ROUNDHOUSE &&
-          type != SKILL_SPIN_KICK)
+          type != SKILL_SHIELD_SLAM &&
+          type != SKILL_WEAPON_PUNCH &&
+          type != SKILL_SPIN_KICK &&
+          type != SKILL_IMPALE &&
+          type != SKILL_REND &&
+          type != SKILL_MINCE &&
+          type != SKILL_THRUST)
       {
         if (MOB_FLAGGED(victim, MOB_DODGE))
         {
@@ -1594,6 +1581,8 @@ Salty 04 JAN 2019
       }
     }
   }
+  if (CONFIG_DEBUG_MODE >= NRM)
+    send_to_char(ch, "\t2Dam: \t3%d\tn\r\n", dam);
 
   if (!dam)
   {
@@ -1608,6 +1597,52 @@ Salty 04 JAN 2019
       damage(ch, victim, 0, SKILL_HEADBUTT);
     else if (type == SKILL_HEADBUTT2)
       damage(ch, victim, 0, SKILL_HEADBUTT2);
+    else if (type == SKILL_TUMBLE)
+      damage(ch, victim, 0, SKILL_TUMBLE);
+    else if (type == SKILL_SHIELD_SLAM)
+      damage(ch, victim, 0, SKILL_SHIELD_SLAM);
+    else if (type == SKILL_WEAPON_PUNCH)
+      damage(ch, victim, 0, SKILL_WEAPON_PUNCH);
+    else if (type == SKILL_IMPALE)
+      damage(ch, victim, 0, SKILL_IMPALE);
+    else if (type == SKILL_REND)
+      damage(ch, victim, 0, SKILL_REND);
+    else if (type == SKILL_MINCE)
+      damage(ch, victim, 0, SKILL_MINCE);
+    else if (type == SKILL_THRUST)
+      damage(ch, victim, 0, SKILL_THRUST);
+    else if (type == SKILL_TUMBLE)
+      damage(ch, victim, 0, SKILL_TUMBLE);
+    else if (type == SKILL_THRUST)
+      damage(ch, victim, 0, SKILL_THRUST);
+    else if (type == SKILL_KNEE)
+      damage(ch, victim, 0, SKILL_KNEE);
+    else if (type == SKILL_TRIP)
+      damage(ch, victim, 0, SKILL_TRIP);
+    else if (type == SKILL_ELBOW)
+      damage(ch, victim, 0, SKILL_ELBOW);
+    else if (type == SKILL_KICK)
+      damage(ch, victim, 0, SKILL_KICK);
+    else if (type == SKILL_R_HOOK)
+      damage(ch, victim, 0, SKILL_R_HOOK);
+    else if (type == SKILL_L_HOOK)
+      damage(ch, victim, 0, SKILL_L_HOOK);
+    else if (type == SKILL_SUCKER_PUNCH)
+      damage(ch, victim, 0, SKILL_SUCKER_PUNCH);
+    else if (type == SKILL_UPPERCUT)
+      damage(ch, victim, 0, SKILL_UPPERCUT);
+    else if (type == SKILL_HAYMAKER)
+      damage(ch, victim, 0, SKILL_HAYMAKER);
+    else if (type == SKILL_CLOTHESLINE)
+      damage(ch, victim, 0, SKILL_CLOTHESLINE);
+    else if (type == SKILL_PILEDRIVER)
+      damage(ch, victim, 0, SKILL_PILEDRIVER);
+    else if (type == SKILL_PALM_STRIKE)
+      damage(ch, victim, 0, SKILL_PALM_STRIKE);
+    else if (type == SKILL_CHOP)
+      damage(ch, victim, 0, SKILL_CHOP);
+    else if (type == SKILL_ROUNDHOUSE)
+      damage(ch, victim, 0, SKILL_ROUNDHOUSE);
     else
       damage(ch, victim, 0, w_type);
   }
@@ -1616,14 +1651,16 @@ Salty 04 JAN 2019
     /* okay, we know the guy has been hit.  now calculate damage.
      * Start with the damage bonuses: the damroll and strength apply */
     dam = str_app[STRENGTH_APPLY_INDEX(ch)].todam;
-    dam += GET_DAMROLL(ch) + GET_COMBAT_POWER(ch) + GET_RANK(ch);
-    /*     int wdam = 0;
-     */
+    dam += GET_DAMROLL(ch) + (GET_COMBAT_POWER(ch)/10);
+
     /* Maybe holding arrow? */
     if (wielded && (GET_OBJ_TYPE(wielded) == ITEM_WEAPON))
     {
       /* Add weapon-based damage if a weapon is being wielded */
-      dam += dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2));
+      if (OBJ_FLAGGED(wielded, ITEM_FIST_WEAPON))
+        dam += dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2));
+      else
+        dam += dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2));
     }
     else
     {
@@ -1633,16 +1670,11 @@ Salty 04 JAN 2019
       else
       {
         if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 101))
-          dam += dice(GET_STR(ch), GET_STR(ch) / 5) + GET_ADD(ch);
+          dam += dice(GET_STR(ch), GET_STR(ch) / 5);
         else
           dam += dice(1, 2); /* Max 2 bare hand damage for players */
       }
     }
-    /*
-      send_to_char(ch, "wdam = %d, todam = %d, GET_DAMROLL(ch) = %d, GET_COMBAT_POWER(ch) = %d, GET_RANK(ch) = %d\r\n",
-      wdam, str_app[STRENGTH_APPLY_INDEX(ch)].todam, GET_DAMROLL(ch),GET_COMBAT_POWER(ch), GET_RANK(ch));
-      send_to_char(ch, "dam = %d\r\n", dam);
-    */
 
     /* Include a damage multiplier if victim isn't ready to fight:
      * Position sitting  1.33 x normal
@@ -1660,28 +1692,32 @@ Salty 04 JAN 2019
     if (GET_POS(victim) < POS_FIGHTING)
     {
       if (GET_POS(victim) == POS_SITTING)
-        mult = 2.0;
+        mult = 1.0;
       else if (GET_POS(victim) == POS_RESTING)
-        mult = 3.0;
+        mult = 1.5;
       else if (GET_POS(victim) == POS_SLEEPING)
-        mult = 4.0;
+        mult = 2.0;
       else if (GET_POS(victim) == POS_STUNNED)
-        mult = 5.0;
+        mult = 2.5;
       else if (GET_POS(victim) == POS_INCAP)
-        mult = 7.0;
+        mult = 3.0;
       else if (GET_POS(victim) == POS_MORTALLYW)
-        mult = 10.0;
+        mult = 3.5;
     }
     else
       mult = 1.0;
-
+    if (IS_AFFECTED(victim, AFF_DAZED))
+    {
+      mult += 2.0;
+      send_to_char(ch, "%sYou do extra damage because %s is DAZED!%s\r\n", CCYEL(ch, C_NRM), GET_SHORT(victim), CCNRM(ch, C_NRM));
+      REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
+    }
     if (AFF_FLAGGED(ch, AFF_FURY) && GET_CLASS(ch) == CLASS_PRIEST)
-      mult += 1.5;
+      mult += 1.0;
     else if (AFF_FLAGGED(ch, AFF_FURY) && GET_CLASS(ch) != CLASS_PRIEST)
-      mult += 1;
-
+      mult += 0.5;
     if (IS_NPC(ch) && AFF_FLAGGED(ch, AFF_OFFENSE) && !IS_AFFECTED(ch, AFF_WITHER))
-      mult += 1;
+      mult += 0.25;
 
     if (!IS_NPC(ch))
     {
@@ -1689,7 +1725,7 @@ Salty 04 JAN 2019
       {
         if (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) >= rand_number(1, 101))
         {
-          mult += 0.5;
+          mult += 0.25;
           check_improve(ch, SKILL_OFFENSIVE_STANCE, TRUE);
         }
         else
@@ -1699,7 +1735,7 @@ Salty 04 JAN 2019
       {
         if (GET_SKILL(ch, SKILL_RAGE) >= rand_number(1, 101))
         {
-          mult += 1;
+          mult += 0.25;
           check_improve(ch, SKILL_RAGE, TRUE);
         }
         else
@@ -1707,7 +1743,7 @@ Salty 04 JAN 2019
       }
       if (GET_SKILL(ch, SKILL_BATTLE_RYTHM) >= rand_number(1, 101))
       {
-        mult += 1;
+        mult += 0.5;
         check_improve(ch, SKILL_BATTLE_RYTHM, TRUE);
       }
       else
@@ -1715,33 +1751,20 @@ Salty 04 JAN 2019
 
       if (GET_SKILL(ch, SKILL_ENHANCED_DAMAGE) >= rand_number(1, 101))
       {
-        mult += 0.5;
+        mult += 0.25;
         check_improve(ch, SKILL_ENHANCED_DAMAGE, TRUE);
       }
       else
         check_improve(ch, SKILL_ENHANCED_DAMAGE, FALSE);
 
-      if (GET_SKILL(ch, SKILL_CRITICAL_HIT) &&
-          type != SKILL_REND &&
-          type != SKILL_MINCE &&
-          type != SKILL_THRUST &&
-          type != SKILL_IMPALE)
-      {
-        mult += (float)check_rogue_critical(ch);
-      }
+      if (GET_SKILL(ch, SKILL_CRITICAL_HIT))
+        mult += check_rogue_critical(ch);
     }
-    //    send_to_char(ch,"dam is %d\n\r",dam);
     dam = (int)(dam * mult);
 
     /* at least 1 hp damage min per hit */
     dam = MAX(1, dam);
 
-    //    send_to_char(ch,"mult is %lf\n\r",mult);
-    //    send_to_char(ch,"dam is %d\n\r",dam);
-
-    /*  Damage message changes
-Salty 05 NOV 2019
-*/
     switch (type)
     {
     /*
@@ -1763,24 +1786,32 @@ Salty 05 NOV 2019
       break;
 
     case SKILL_BASH:
-      damage(ch, victim, skill_mult(ch, SKILL_BASH, dam, GET_LEVEL(ch)), SKILL_BASH);
+      damage(ch, victim, skill_mult(ch, SKILL_BASH, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_BASH)), SKILL_BASH);
       break;
     case SKILL_ASSAULT:
       damage(ch, victim, skill_mult(ch, SKILL_ASSAULT, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_ASSAULT)), SKILL_ASSAULT);
       break;
     case SKILL_IMPALE:
-      damage(ch, victim, skill_mult(ch, SKILL_IMPALE, dam, GET_LEVEL(ch)), TYPE_PIERCE);
+      damage(ch, victim, skill_mult(ch, SKILL_IMPALE, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_IMPALE)), SKILL_IMPALE);
       break;
     case SKILL_REND:
-      damage(ch, victim, skill_mult(ch, SKILL_REND, dam, GET_LEVEL(ch)), TYPE_SLASH);
+      damage(ch, victim, skill_mult(ch, SKILL_REND, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_REND)), SKILL_REND);
       break;
     case SKILL_MINCE:
-      damage(ch, victim, skill_mult(ch, SKILL_MINCE, dam, GET_LEVEL(ch)), TYPE_SLASH);
+      damage(ch, victim, skill_mult(ch, SKILL_MINCE, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_MINCE)), SKILL_MINCE);
       break;
     case SKILL_THRUST:
-      damage(ch, victim, skill_mult(ch, SKILL_THRUST, dam, GET_LEVEL(ch)), TYPE_PIERCE);
+      damage(ch, victim, skill_mult(ch, SKILL_THRUST, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_THRUST)), SKILL_THRUST);
       break;
-
+    case SKILL_TUMBLE:
+      damage(ch, victim, skill_mult(ch, SKILL_TUMBLE, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_TUMBLE)), SKILL_TUMBLE);
+      break;
+    case SKILL_SHIELD_SLAM:
+      damage(ch, victim, skill_mult(ch, SKILL_SHIELD_SLAM, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_SHIELD_SLAM)), SKILL_SHIELD_SLAM);
+      break;
+    case SKILL_WEAPON_PUNCH:
+      damage(ch, victim, skill_mult(ch, SKILL_WEAPON_PUNCH, dam, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_WEAPON_PUNCH)), SKILL_WEAPON_PUNCH);
+      break;
     /*
      *  Here we used unarmed_combat_dam() for fighters
      */
@@ -1793,21 +1824,47 @@ Salty 05 NOV 2019
     case SKILL_SPIN_KICK:
       damage(ch, victim, unarmed_combat_dam(ch, dam, SKILL_SPIN_KICK), SKILL_SPIN_KICK);
       break;
-    case SKILL_ROUNDHOUSE:
-    case SKILL_ELBOW:
-    case SKILL_KNEE:
-    case SKILL_CHOP:
     case SKILL_TRIP:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_TRIP);
+      break;
     case SKILL_KICK:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_KICK);
+      break;
+    case SKILL_KNEE:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_KNEE);
+      break;
+    case SKILL_ELBOW:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_ELBOW);
+      break;
     case SKILL_R_HOOK:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_R_HOOK);
+      break;
     case SKILL_L_HOOK:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_L_HOOK);
+      break;
     case SKILL_SUCKER_PUNCH:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_SUCKER_PUNCH);
+      break;
     case SKILL_UPPERCUT:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_UPPERCUT);
+      break;
     case SKILL_HAYMAKER:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_HAYMAKER);
+      break;
     case SKILL_CLOTHESLINE:
-    case SKILL_PILEDRVIER:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_CLOTHESLINE);
+      break;
+    case SKILL_PILEDRIVER:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_PILEDRIVER);
+      break;
     case SKILL_PALM_STRIKE:
-      damage(ch, victim, unarmed_combat_dam(ch, dam, type), w_type);
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_PALM_STRIKE);
+      break;
+    case SKILL_CHOP:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_CHOP);
+      break;
+    case SKILL_ROUNDHOUSE:
+      damage(ch, victim, unarmed_combat_dam(ch, dam, type), SKILL_ROUNDHOUSE);
       break;
     default:
       damage(ch, victim, dam, w_type);
@@ -1822,14 +1879,20 @@ Salty 05 NOV 2019
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
-  struct char_data *ch, *tch, *next_tch, *vict, *tank;
-  struct char_data *groupie;
+  struct char_data *ch, *tch, *vict;
 
   int dw_num_att = 0, num_attack = 0, sh_num_att = 0, unarmed_num_att = 0;
+  int rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att;
   int off_stance_bonus = 0;
-  char buf[MSL];
+
+  int attack_num_0,attack_num_1,attack_num_2,attack_num_3,attack_num_4;
+  int type_attack_0;
   for (ch = combat_list; ch; ch = next_combat_list)
   {
+
+    if (IS_PRIEST(ch))
+      check_priest_shepherd(ch);
+
     next_combat_list = ch->next_fighting;
 
     if (FIGHTING(ch) == NULL || IN_ROOM(ch) != IN_ROOM(FIGHTING(ch)))
@@ -1841,20 +1904,12 @@ void perform_violence(void)
     {
       vict = FIGHTING(ch);
     }
-
-/*     if (IS_NPC(ch))
+    if (IS_NPC(ch) && IS_NPC(vict))
     {
-
-      if (GET_MOB_WAIT(ch) > 0)
-      {
-        GET_MOB_WAIT(ch) -= PULSE_VIOLENCE;
-        continue;
-      }
-      GET_MOB_WAIT(ch) = 0;
-
-      if (GET_POS(ch) == POS_FIGHTING)
-        fight_mtrigger(ch);
-    } */
+      stop_fighting(ch);
+      stop_fighting(vict);
+      return;
+    }
     if (GET_POS(ch) < POS_FIGHTING)
     {
       send_to_char(ch, "You can't fight while sitting!!\r\n");
@@ -1862,6 +1917,7 @@ void perform_violence(void)
     }
     if (IS_NPC(ch))
     {
+
       if (GET_MOB_WAIT(ch) > 0)
       {
         GET_MOB_WAIT(ch) -= PULSE_VIOLENCE;
@@ -1882,208 +1938,129 @@ void perform_violence(void)
       {
         char actbuf[MAX_INPUT_LENGTH] = "";
         (GET_MOB_SPEC(ch))(ch, ch, 0, actbuf);
-      }      
-      int mobatt = 1;
-      /* Default mob attack counter moblev/10 + 1*/
-      if (!(ch->mob_specials.attack_num))
-      {
-        num_attack = (1 + GET_LEVEL(ch) / 25);
-        if (IS_AFFECTED(ch, AFF_HASTE))
-          num_attack++;
       }
-      else /* ESPEC mob attack number */
-        num_attack = ch->mob_specials.attack_num;
-
-      if (IS_AFFECTED(ch, AFF_HASTE))
-        num_attack++;
-      if (IS_AFFECTED(ch, AFF_WITHER))
-        num_attack--;
-      if (IS_AFFECTED(ch, AFF_SLOW))
-        num_attack--;
-
-      mobatt = 1;
-
-      int i, skill, chance, ritual;
-
-      for (i = 0; i < num_attack; i++)
-        hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
-
       if (FIGHTING(ch))
         vict = FIGHTING(ch);
 
-      if (MOB_FLAGGED(ch, MOB_HIT_GROUP))
+      /* If mob has default number of attacks we give it 1 hit */
+
+      attack_num_0 = wtype0_count(ch);
+      attack_num_1 = wtype1_count(ch);
+      attack_num_2 = wtype2_count(ch);
+      attack_num_3 = wtype3_count(ch);
+      attack_num_4 = wtype4_count(ch);
+
+      if (!attack_num_4)
       {
-        chance = rand_number(0, 601);
-        if (FIGHTING(ch))
+        if (!attack_num_3)
         {
-          mobatt = 1 + (num_attack / 5);
-          tank = FIGHTING(ch);
-          if (GROUP(tank))
+          if (!attack_num_3)
           {
-            while ((groupie = (struct char_data *)simple_list(GROUP(tank)->members)) != NULL)
+            if (!attack_num_1)
             {
-              for (i = 0; i < mobatt; i++)
+              if (!attack_num_0)
               {
-                if (tank != groupie)
-                {                
-                  if (AFF_FLAGGED(tank, AFF_DEFENSE))
-                  {
-                    skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_STR(tank) + GET_DEX(tank) + GET_LUCK(tank);
-                    skill += GET_SKILL(tank, SKILL_DEFENSIVE_STANCE);
-                    if (skill >= chance)
-                    {
-                      sprintf(buf, "%s lunges across the room to parry %s's attack directed at %s!", GET_NAME(tank), GET_NAME(ch), GET_NAME(groupie));
-                      act(buf, false, tank, 0, ch, TO_NOTVICT);
-                      sprintf(buf, "You lunge across the room and parry %s's attack directed at %s!", GET_NAME(ch), GET_NAME(groupie));
-                      act(buf, false, tank, 0, ch, TO_CHAR);
-                      check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-                      if (IS_AFFECTED(tank, AFF_RITUAL))
-                      {
-                        long hexp = 0;
-                        ritual = skill * 275;
-                        if (IS_HAPPYHOUR && IS_HAPPYEXP)
-                        {
-                          hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-                          ritual = LMAX(hexp, 1);
-                        }
-                        gain_exp(tank, ritual);
-                        increase_gold(tank, ritual);
-                      }
-                    }
-                    else
-                    {
-                      hit(ch, groupie, TYPE_UNDEFINED);
-                      check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
-                    }
-                    fight_sanity(ch, tank);
-                  }
-                  else
-                  {
-                    if (!IS_NPC(groupie))
-                      hit(ch, groupie, TYPE_UNDEFINED);
-                  }
-                }
-                else
-                {
-                  if (!IS_NPC(groupie))
-                    hit(ch, groupie, TYPE_UNDEFINED);
-                }
+                type_attack_0 = TYPE_HIT;
+                attack_num_0 = 1;
               }
             }
           }
         }
       }
 
-      for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch)
+      if (attack_num_0 > 0)
       {
-        next_tch = tch->next_in_room;
-        if (IS_NPC(tch))
-          continue;
-        if (GET_LEVEL(tch) > LVL_IMMORT)
-          continue;
-        if (tch == ch)
-          continue;
-        if (MOB_FLAGGED(ch, MOB_HIT_ATTACKERS))
-        {
-
-          chance = rand_number(0, 601);
-          if (FIGHTING(tch) == ch)
-          {
-            mobatt = 1 + (num_attack / 5);
-            tank = FIGHTING(ch);
-            for (i = 0; i < mobatt; i++)
-            {
-              if (tank != tch)
-              {
-                if (AFF_FLAGGED(tank, AFF_DEFENSE))
-                {
-                  skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_STR(tank) + GET_DEX(tank) + GET_LUCK(tank);
-                  skill += GET_SKILL(tank, SKILL_DEFENSIVE_STANCE);
-                  //						send_to_char(vict, "Attackers: Skill is %d, chance is %d\n\r",skill, chance);
-                  if (skill >= chance)
-                  {
-                    sprintf(buf, "%s lunges across the room to parry %s's attack directed at %s!", GET_NAME(tank), GET_NAME(ch), GET_NAME(tch));
-                    act(buf, false, tank, 0, ch, TO_NOTVICT);
-                    act("$n group parries your attack!", false, tank, 0, ch, TO_VICT);
-                    sprintf(buf, "You lunge across the room and parry %s's attack directed at %s!", GET_NAME(ch), GET_NAME(tch));
-                    act(buf, false, tank, 0, ch, TO_CHAR);
-                    check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-                    if (IS_AFFECTED(tank, AFF_RITUAL))
-                    {
-                      long hexp = 0;
-                      ritual = skill * 275;
-                      if (IS_HAPPYHOUR && IS_HAPPYEXP)
-                      {
-                        hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-                        ritual = LMAX(hexp, 1);
-                      }
-                      gain_exp(tank, ritual);
-                      increase_gold(tank, ritual);
-                    }
-                  }
-                  else
-                  {
-                    hit(ch, tch, TYPE_UNDEFINED);
-                    check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
-                  }
-                  fight_sanity(ch, tank);
-                }
-              }
-            }
-          }
-        }
-        if (MOB_FLAGGED(ch, MOB_HIT_ROOM))
-        {
-          chance = rand_number(0, 601);
-          mobatt = 1 + (num_attack / 5);
-          tank = FIGHTING(ch);
-          for (i = 0; i < mobatt; i++)
-          {
-            if (tank != tch)
-            {
-              if (AFF_FLAGGED(tank, AFF_DEFENSE))
-              {
-                skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_STR(tank) + GET_DEX(tank) + GET_LUCK(tank);
-                skill += GET_SKILL(tank, SKILL_DEFENSIVE_STANCE);
-                // send_to_char(vict, "Attackers: Skill is %d, chance is %d\n\r",skill, chance);
-                if (skill >= chance)
-                {
-                  sprintf(buf, "%s lunges across the room to parry %s's attack directed at %s!", GET_NAME(tank), GET_NAME(ch), GET_NAME(tch));
-                  act(buf, false, tank, 0, ch, TO_NOTVICT);
-                  act("$n group parries your attack!", false, tank, 0, ch, TO_VICT);
-                  sprintf(buf, "You lunge across the room and parry %s's attack directed at %s!", GET_NAME(ch), GET_NAME(tch));
-                  act(buf, false, tank, 0, ch, TO_CHAR);
-                  check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-                  if (IS_AFFECTED(tank, AFF_RITUAL))
-                  {
-                    long hexp = 0;
-                    ritual = skill * 275;
-                    if (IS_HAPPYHOUR && IS_HAPPYEXP)
-                    {
-                      hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-                      ritual = LMAX(hexp, 1);
-                    }
-                    gain_exp(tank, ritual);
-                    increase_gold(tank, ritual);
-                  }
-                }
-                else
-                {
-                  if (!IS_NPC(tch))
-                    hit(ch, tch, TYPE_UNDEFINED);
-                  check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
-                }
-                fight_sanity(ch, tank);
-              }
-              else
-              {
-                if (!IS_NPC(tch))
-                  hit(ch, tch, TYPE_UNDEFINED);
-              }
-            }
-          }
-        }
+        if (NPC_ATTACK_TG(ch, 0) == 0)/* Tank */
+          mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
+                                 NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+        else if (NPC_ATTACK_TG(ch, 0) == 1)/* Attackers */
+          mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
+                                      NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+        else if (NPC_ATTACK_TG(ch, 0) == 2)/* Group */
+          mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
+                            NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+        else if (NPC_ATTACK_TG(ch, 0) == 3)/* Room */
+          mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
+                                 NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));                
       }
+      if (attack_num_1 > 0)
+      {
+        if (NPC_ATTACK_TG(ch, 1) == 0)/* Tank */
+          mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
+                                 NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
+        else if (NPC_ATTACK_TG(ch, 1) == 1)/* Attackers */
+          mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
+                                      NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
+        else if (NPC_ATTACK_TG(ch, 1) == 2)/* Group */
+          mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
+                            NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
+        else if (NPC_ATTACK_TG(ch, 1) == 3)/* Room */
+          mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
+                                 NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));                
+      }
+      if (attack_num_2 > 0)
+      {
+        if (NPC_ATTACK_TG(ch, 2) == 0)/* Tank */
+          mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
+                                 NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
+        else if (NPC_ATTACK_TG(ch, 2) == 1)/* Attackers */
+          mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
+                                      NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
+        else if (NPC_ATTACK_TG(ch, 2) == 2)/* Group */
+          mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
+                            NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
+        else if (NPC_ATTACK_TG(ch, 2) == 3)/* Room */
+          mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
+                                 NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));                
+      }
+      if (attack_num_3 > 0)
+      {
+        if (NPC_ATTACK_TG(ch, 3) == 0)/* Tank */
+          mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
+                                 NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
+        else if (NPC_ATTACK_TG(ch, 3) == 1)/* Attackers */
+          mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
+                                      NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
+        else if (NPC_ATTACK_TG(ch, 3) == 2)/* Group */
+          mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
+                            NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
+        else if (NPC_ATTACK_TG(ch, 3) == 3)/* Room */
+          mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
+                                 NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));                
+      }
+      if (attack_num_4 > 0)
+      {
+        if (NPC_ATTACK_TG(ch, 4) == 0)/* Tank */
+          mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
+                                 NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
+        else if (NPC_ATTACK_TG(ch, 4) == 1)/* Attackers */
+          mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
+                                      NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
+        else if (NPC_ATTACK_TG(ch, 4) == 2)/* Group */
+          mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
+                            NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
+        else if (NPC_ATTACK_TG(ch, 4) == 3)/* Room */
+          mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
+                                 NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));                
+      }
+
+      /* Here we attack the tank */
+/*       if (attack_num_0 > 0)
+        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
+                     NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+      if (attack_num_1 > 0)
+        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
+                     NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
+      if (attack_num_2 > 0)
+        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
+                     NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
+      if (attack_num_3 > 0)
+        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
+                     NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
+      if (attack_num_4 > 0)
+        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
+                     NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4)); */
+
       if (GET_POS(ch) < POS_FIGHTING)
       {
         GET_POS(ch) = POS_FIGHTING;
@@ -2215,35 +2192,37 @@ void perform_violence(void)
       }
 
       /* Unarmed Combat */
-      if (
-          (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND)) ||
-          OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_FIST_WEAPON))
+      if (IS_FIGHTER(ch))
       {
-        unarmed_num_att = 1;
+        if ((!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND)) ||
+            OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_FIST_WEAPON))
+        {
+          unarmed_num_att = 1;
 
-        if (IS_AFFECTED(ch, AFF_OFFENSE) & !IS_AFFECTED(ch, AFF_WITHER) &&
-            (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_LUCK(ch) + GET_STR(ch) >= rand_number(1, 300)))
-          off_stance_bonus = GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
- 
-        if (GET_SKILL(ch, SKILL_SECOND_ATTACK) && (GET_SKILL(ch, SKILL_SECOND_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
-        if (GET_SKILL(ch, SKILL_THIRD_ATTACK) && (GET_SKILL(ch, SKILL_THIRD_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
-        if (GET_SKILL(ch, SKILL_FOURTH_ATTACK) && (GET_SKILL(ch, SKILL_FOURTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
-        if (GET_SKILL(ch, SKILL_FIFTH_ATTACK) && (GET_SKILL(ch, SKILL_FIFTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
-        if (GET_SKILL(ch, SKILL_SIXTH_ATTACK) && (GET_SKILL(ch, SKILL_SIXTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
-        if (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) && (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-          unarmed_num_att++;
+          if (IS_AFFECTED(ch, AFF_OFFENSE) & !IS_AFFECTED(ch, AFF_WITHER) &&
+              (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_LUCK(ch) + GET_STR(ch) >= rand_number(1, 300)))
+            off_stance_bonus = GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
+
+          if (GET_SKILL(ch, SKILL_SECOND_ATTACK) && (GET_SKILL(ch, SKILL_SECOND_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+          if (GET_SKILL(ch, SKILL_THIRD_ATTACK) && (GET_SKILL(ch, SKILL_THIRD_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+          if (GET_SKILL(ch, SKILL_FOURTH_ATTACK) && (GET_SKILL(ch, SKILL_FOURTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+          if (GET_SKILL(ch, SKILL_FIFTH_ATTACK) && (GET_SKILL(ch, SKILL_FIFTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+          if (GET_SKILL(ch, SKILL_SIXTH_ATTACK) && (GET_SKILL(ch, SKILL_SIXTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+          if (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) && (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
+            unarmed_num_att++;
+        }
       }
-
-      // send_to_char(ch, "num_attack: %d, dw_num_att: %d, sh_num_att: %d, unarmed_num_att: %d\n\r",num_attack,dw_num_att,sh_num_att, unarmed_num_att);
-
       /* Hit with wield, shield or offhand weapon */
-      if (GET_SKILL(ch, SKILL_ACROBATICS) >= rand_number(1, 101))
-        check_acrobatics(ch, vict);
+
+      rc_num_attack = num_attack;
+      rc_dw_num_att = dw_num_att;
+      rc_sh_num_att = sh_num_att;
+      rc_unarmed_num_att = unarmed_num_att;
 
       do
       {
@@ -2264,33 +2243,46 @@ void perform_violence(void)
         }
         if (unarmed_num_att > 0)
         {
-          hit(ch, FIGHTING(ch), TYPE_HIT);
+          hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
           unarmed_num_att--;
         }
       } while (num_attack > 0 || dw_num_att > 0 || sh_num_att > 0 || unarmed_num_att > 0);
 
-      if (GET_SKILL(ch, SKILL_SHIELD_SLAM) || GET_SKILL(ch, SKILL_WEAPON_PUNCH))
-        knight_combat_update(ch, vict);
+      if (GET_SKILL(ch, SKILL_SWORD_AND_BOARD))
+        check_sword_and_board(ch, vict);
+
+      if (GET_SKILL(ch, SKILL_WAR_DANCE))
+        wardance_combat(ch, vict);
 
       if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
       {
         if (GET_SKILL(ch, SKILL_DIRTY_TRICKS) >= rand_number(1, 102))
           check_dirty_tricks(ch, vict);
       }
+      if (GET_SKILL(ch, SKILL_ACROBATICS) >= rand_number(1, 101))
+        check_acrobatics(ch, vict);
 
       if (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
       {
-        if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 102))
+        if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 100))
           check_unarmed_combat(ch, vict);
       }
       else if (GET_EQ(ch, WEAR_WIELD) && OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_FIST_WEAPON))
       {
-        if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 102))
+        if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 100))
           check_unarmed_combat(ch, vict);
       }
 
+      if (IS_AFFECTED(ch, AFF_RALLY) && !IS_NPC(ch))
+        check_rallying_cry(ch, vict, rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att);
+
       if (GROUP(ch))
       {
+        /*
+         *
+         *  tch is the player doing the action, ch is the target of the action
+         *
+         */
         while ((tch = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
         {
           if (tch == ch)
@@ -2302,7 +2294,7 @@ void perform_violence(void)
             {
               if (!IS_NPC(ch) && ch != tch)
               {
-                mag_affects(GET_LEVEL(tch) + GET_SPELLS_DAMAGE(tch), tch, ch, SPELL_BARD_WAR_DANCE, CAST_SPELL);
+                mag_affects(GET_LEVEL(tch) + spells_damage(tch), tch, ch, SPELL_BARD_WAR_DANCE, CAST_SPELL);
                 check_improve(tch, SKILL_WAR_DANCE, TRUE);
               }
             }
@@ -2316,8 +2308,7 @@ void perform_violence(void)
             {
               if (!IS_NPC(ch))
               {
-                mag_affects(GET_LEVEL(tch) + GET_SPELLS_DAMAGE(tch), tch, ch, SPELL_BARD_SLOW_DANCE, CAST_SPELL);
-                //                call_magic(tch, ch, NULL, SPELL_BARD_SLOW_DANCE, GET_LEVEL(tch) + GET_SPELLS_HEALING(tch), CAST_SPELL);
+                mag_affects(spells_damage(tch), tch, ch, SPELL_BARD_SLOW_DANCE, CAST_SPELL);
                 check_improve(tch, SKILL_SLOW_DANCE, TRUE);
               }
             }
@@ -2331,10 +2322,16 @@ void perform_violence(void)
             continue;
           if (!CAN_SEE(tch, ch))
             continue;
-          if (!IS_NPC(tch) && AFF_FLAGGED(tch, AFF_DEFENSE))
+          if (!IS_NPC(tch) && IS_AFFECTED(tch, AFF_GUARD) && is_tanking(ch))
           {
-            do_silent_rescue(tch, GET_NAME(ch), 0, 0);
-            continue;
+            if (GET_SKILL(tch, SKILL_GUARD) + GET_LUCK(tch) + GET_DEX(tch) > rand_number(1, 300))
+            {
+              check_improve(tch, SKILL_GUARD, TRUE);
+              do_silent_rescue(tch, GET_NAME(ch), 0, 0);
+              continue;
+            }
+            else
+              check_improve(tch, SKILL_GUARD, FALSE);
           }
           if (GET_POS(tch) != POS_STANDING)
             continue;
@@ -2351,7 +2348,5 @@ void perform_violence(void)
         check_disembowel(ch, vict);
     }
     // End of !IS_NPC(ch)
-
-
   }
 }

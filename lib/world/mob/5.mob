@@ -7,21 +7,32 @@ A cute little bunny is here.
   
 ~
 33554440 0 0 0 0 0 0 0 200 E
-1 19 9 3d2+123 1d2+1
-2345 9876
-8 8 2
+5 15 9 5d50+500 3d3+3 25d50+2500
+0 9876
+8 8 0
 MobMult: 1
 NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 94
+SavingRod: 94
+SavingPetri: 94
+SavingBreath: 94
+SavingSpell: 94
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #501
 apple boy thief~
@@ -32,21 +43,32 @@ A dirty boy is waiting for the next apple to fall.
 he waits for the ripe apples to fall from the breeze.    
 ~
 33554440 0 0 0 80 0 0 0 0 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+10 10 9 10d100+1000 5d5+5 50d100+10000
+0 29628
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 96
-SavingRod: 96
-SavingPetri: 96
-SavingBreath: 96
-SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 503
 #502
@@ -58,21 +80,32 @@ A small mouse is here.
 hurt terribly if he bit you.  
 ~
 33554440 0 0 0 0 0 0 0 250 E
-1 19 9 3d2+123 1d2+1
-2345 9876
+1 19 9 1d10+100 1d1+1 5d10+100
+0 9876
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 98
 SavingRod: 98
 SavingPetri: 98
 SavingBreath: 98
 SavingSpell: 98
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #503
 old farmer~
@@ -83,21 +116,32 @@ An old farmer sits underneath the shade of the apple tree.
 hay.    
 ~
 33554440 0 0 0 0 0 0 0 0 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+15 5 9 15d150+1500 8d8+8 75d150+22500
+0 29628
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 96
-SavingRod: 96
-SavingPetri: 96
-SavingBreath: 96
-SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #504
 rooster~
@@ -108,21 +152,32 @@ An ugly little rooster is here.
 half of his feathers and has a large scar over his left eye.  
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+5 15 9 5d50+500 3d3+3 25d50+2500
+0 19752
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 97
-SavingRod: 97
-SavingPetri: 97
-SavingBreath: 97
-SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 94
+SavingRod: 94
+SavingPetri: 94
+SavingBreath: 94
+SavingSpell: 94
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #507
 rat~
@@ -133,21 +188,32 @@ A large rat is here.
 The hair on the rat is matted down, probably from some sewer water.    
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+5 15 9 5d50+500 3d3+3 25d50+2500
+0 19752
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 97
-SavingRod: 97
-SavingPetri: 97
-SavingBreath: 97
-SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 94
+SavingRod: 94
+SavingPetri: 94
+SavingBreath: 94
+SavingSpell: 94
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #508
 weasel~
@@ -157,21 +223,32 @@ A sly looking weasel is here.
    She looks very sneaky and could easily sneak up on her prey.    
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 18 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #510
 goose~
@@ -181,21 +258,32 @@ A goose is here, walking along the trail.
    Her feathers are as white as snow, she looks friendly enough to touch.    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-1 19 9 3d2+123 1d2+1
-2345 9876
+10 10 9 10d100+1000 5d5+5 50d100+10000
+0 9876
 8 8 2
 MobMult: 1
 NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #511
 chick~
@@ -205,21 +293,32 @@ A furry little chick is here.
    She is a small little thing and looks quite weak.    
 ~
 33554440 0 0 0 0 0 0 0 250 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+3 17 9 3d30+300 2d2+2 15d30+900
+0 29628
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 96
 SavingRod: 96
 SavingPetri: 96
 SavingBreath: 96
 SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #514
 hen~
@@ -230,21 +329,32 @@ A hen is here.
 of death.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-4 16 7 12d8+492 1d2+4
-9380 39504
+4 16 8 4d40+400 2d2+2 20d40+1600
+0 39504
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 95
 SavingRod: 95
 SavingPetri: 95
 SavingBreath: 95
 SavingSpell: 95
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #518
 dog~
@@ -255,21 +365,32 @@ A large dog is here.
 him alone.    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+10 10 8 10d100+1000 5d5+5 50d100+10000
+0 49380
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 94
-SavingRod: 94
-SavingPetri: 94
-SavingBreath: 94
-SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #520
 farmer pete~
@@ -280,21 +401,32 @@ Farmer Pete is here, busily working.
 reflects in the sunlight.    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+10 10 6 10d100+1000 5d5+5 50d100+10000
+0 98760
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 89
 SavingRod: 89
 SavingPetri: 89
 SavingBreath: 89
 SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 520
 #522
@@ -305,21 +437,32 @@ A cow is here.
    She is very clean and well groomed.    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-4 16 7 12d8+492 1d2+4
-9380 39504
+4 16 8 4d40+400 2d2+2 20d40+1600
+0 39504
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 95
 SavingRod: 95
 SavingPetri: 95
 SavingBreath: 95
 SavingSpell: 95
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #523
 barn cat~
@@ -330,21 +473,32 @@ A lazy barn cat is roaming around here.
 with stripes of brown.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+10 10 8 10d100+1000 5d5+5 50d100+10000
+0 49380
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 94
-SavingRod: 94
-SavingPetri: 94
-SavingBreath: 94
-SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
+SavingPara: 89
+SavingRod: 89
+SavingPetri: 89
+SavingBreath: 89
+SavingSpell: 89
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #524
 crow~
@@ -355,21 +509,32 @@ An ugly crow is here.
 blood on his beak.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-1 19 9 3d2+123 1d2+1
-2345 9876
+15 5 9 15d150+1500 8d8+8 75d150+22500
+0 9876
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #526
 farmers wife Helen~
@@ -380,21 +545,32 @@ Helen, the farmers wife is standing here.
 must be younger than the farmer.    
 ~
 33554440 0 0 0 0 0 0 0 350 E
-8 12 5 24d16+984 1d2+8
-18760 79008
+20 0 7 20d200+2000 10d10+10 100d200+40000
+0 79008
 8 8 2
 MobMult: 1
 NumAttacks: 1
-SavingPara: 91
-SavingRod: 91
-SavingPetri: 91
-SavingBreath: 91
-SavingSpell: 91
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 13
+Dex: 13
+Int: 13
+Wis: 13
+Con: 13
+Luck: 13
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 526
 #527
@@ -405,21 +581,32 @@ A sheep is here.
    She looks very tired.  Maybe you should let her rest.    
 ~
 33554440 0 0 0 0 0 0 0 400 E
-4 16 7 12d8+492 1d2+4
-9380 39504
+4 16 8 4d40+400 2d2+2 20d40+1600
+0 39504
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 95
 SavingRod: 95
 SavingPetri: 95
 SavingBreath: 95
 SavingSpell: 95
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #529
 calf~
@@ -430,21 +617,32 @@ A small calf is here.
 her?    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 18 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #536
 farm boy Jonathan~
@@ -455,21 +653,26 @@ A young farm boy named Jonathan is here.
 His face is boney and looks like it's been caved in.  How gross!    
 ~
 33554440 0 0 0 0 0 0 0 300 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+17 3 7 17d170+1700 9d9+9 85d170+28900
+0 69132
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 92
-SavingRod: 92
-SavingPetri: 92
-SavingBreath: 92
-SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+SavingPara: 82
+SavingRod: 82
+SavingPetri: 82
+SavingBreath: 82
+SavingSpell: 82
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #542
 owl~
@@ -480,21 +683,32 @@ An owl is here
 freshly fallen snow.    
 ~
 33554440 0 0 0 8 0 0 0 200 E
-1 19 9 3d2+123 1d2+1
-2345 9876
+1 19 9 1d10+100 1d1+1 5d10+100
+0 9876
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 98
 SavingRod: 98
 SavingPetri: 98
 SavingBreath: 98
 SavingSpell: 98
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #543
 sheepdog~
@@ -504,21 +718,32 @@ A furry sheepdog is here.
    He is quite friendly looking.  He must belong to the farmer.    
 ~
 33554440 0 0 0 0 0 0 0 400 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+22 -2 9 22d220+2200 11d11+11 110d220+48400
+0 29628
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 96
-SavingRod: 96
-SavingPetri: 96
-SavingBreath: 96
-SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Str: 14
+Dex: 14
+Int: 14
+Wis: 14
+Con: 14
+Luck: 14
+SavingPara: 77
+SavingRod: 77
+SavingPetri: 77
+SavingBreath: 77
+SavingSpell: 77
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #544
 blackbird~
@@ -528,21 +753,32 @@ A blackbird is flying around above you.
    She is old and mean looking.  She carries a lot of battle scars.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 18 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #545
 raven~
@@ -553,21 +789,32 @@ A raven is here.
 you.    
 ~
 33554440 0 0 0 0 0 0 0 -600 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+15 5 7 15d150+1500 8d8+8 75d150+22500
+0 88884
 8 8 2
 MobMult: 1
 NumAttacks: 1
-SavingPara: 90
-SavingRod: 90
-SavingPetri: 90
-SavingBreath: 90
-SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 84
+SavingRod: 84
+SavingPetri: 84
+SavingBreath: 84
+SavingSpell: 84
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #546
 wolf~
@@ -578,21 +825,32 @@ A snarling wolf is here.
 Maybe you should just leave him alone.    
 ~
 33554440 0 0 0 0 0 0 0 -500 E
-6 14 6 18d12+738 1d2+6
-14070 59256
+25 -5 8 25d250+2500 13d13+13 125d250+62500
+0 59256
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 93
-SavingRod: 93
-SavingPetri: 93
-SavingBreath: 93
-SavingSpell: 93
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 16
+Dex: 16
+Int: 16
+Wis: 16
+Con: 16
+Luck: 16
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #547
 squirrel~
@@ -603,21 +861,32 @@ A cute little squirrel is here.
 provoked him.    
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+3 17 9 3d30+300 2d2+2 15d30+900
+0 29628
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 96
 SavingRod: 96
 SavingPetri: 96
 SavingBreath: 96
 SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #548
 gopher~
@@ -627,21 +896,32 @@ A small gopher is here
    She must be a baby.  She is half the size of a normal gopher.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+5 15 8 5d50+500 3d3+3 25d50+2500
+0 49380
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 94
 SavingRod: 94
 SavingPetri: 94
 SavingBreath: 94
 SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #555
 bat~
@@ -652,21 +932,32 @@ A small bat is hanging from the wall.
 black holes.  They remind you of death.  
 ~
 33554440 0 0 0 0 0 0 0 -400 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 11 7 9d90+900 5d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #563
 colt~
@@ -676,21 +967,32 @@ A firey colt is here.
    He looks quite mean.  He must be the bully of the farm.    
 ~
 33554440 0 0 0 0 0 0 0 -400 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+7 13 7 7d70+700 4d4+4 35d70+4900
+0 69132
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 92
 SavingRod: 92
 SavingPetri: 92
 SavingBreath: 92
 SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #565
 mare~
@@ -700,21 +1002,32 @@ A mare is here.
    She is a cute little thing, almost too weak to stand on her own.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-5 15 7 15d10+615 1d2+5
-11725 49380
+5 15 8 5d50+500 3d3+3 25d50+2500
+0 49380
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 94
 SavingRod: 94
 SavingPetri: 94
 SavingBreath: 94
 SavingSpell: 94
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #566
 horse~
@@ -725,21 +1038,32 @@ A beautiful horse stands here.
 legs.    
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-4 16 7 12d8+492 1d2+4
-9380 39504
+4 16 8 4d40+400 2d2+2 20d40+1600
+0 39504
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 95
 SavingRod: 95
 SavingPetri: 95
 SavingBreath: 95
 SavingSpell: 95
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #568
 stallion~
@@ -750,21 +1074,32 @@ A fierce looking stallion is here.
 leave.    
 ~
 33554440 0 0 0 0 0 0 0 -500 E
-8 12 5 24d16+984 1d2+8
-18760 79008
+25 -5 7 25d250+2500 13d13+13 125d250+62500
+0 79008
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 91
-SavingRod: 91
-SavingPetri: 91
-SavingBreath: 91
-SavingSpell: 91
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Str: 16
+Dex: 16
+Int: 16
+Wis: 16
+Con: 16
+Luck: 16
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #580
 turkey~
@@ -775,21 +1110,32 @@ An annoying turkey is here.
 in them.  Maybe he can't see as well as he used to.    
 ~
 33554440 0 0 0 0 0 0 0 -400 E
-3 17 8 9d6+369 1d2+3
-7035 29628
+3 17 9 3d30+300 2d2+2 15d30+900
+0 29628
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 96
 SavingRod: 96
 SavingPetri: 96
 SavingBreath: 96
 SavingSpell: 96
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #582
 butterfly~
@@ -800,21 +1146,32 @@ A beautiful butterfly is here.
 creature you have ever seen.    
 ~
 33554440 0 0 0 0 0 0 0 600 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+10 10 6 10d100+1000 5d5+5 50d100+10000
+0 98760
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 89
 SavingRod: 89
 SavingPetri: 89
 SavingBreath: 89
 SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #584
 arthur man~
@@ -825,21 +1182,32 @@ Arthur is sitting here in his rocking chair, warming himself by the fire.
 and hunt in his spare time.    
 ~
 33554442 0 0 0 0 0 0 0 1000 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+25 -5 6 25d250+2500 13d13+13 125d250+62500
+0 98760
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 89
-SavingRod: 89
-SavingPetri: 89
-SavingBreath: 89
-SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Str: 16
+Dex: 16
+Int: 16
+Wis: 16
+Con: 16
+Luck: 16
+SavingPara: 74
+SavingRod: 74
+SavingPetri: 74
+SavingBreath: 74
+SavingSpell: 74
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #586
 coyote~
@@ -850,21 +1218,32 @@ A coyote is here.
 tear you open.    
 ~
 33554440 0 0 0 0 0 0 0 -800 E
-10 10 4 30d20+1230 1d2+10
-23450 98760
+20 0 6 20d200+2000 10d10+10 100d200+40000
+0 98760
 8 8 1
 MobMult: 1
 NumAttacks: 1
-SavingPara: 89
-SavingRod: 89
-SavingPetri: 89
-SavingBreath: 89
-SavingSpell: 89
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Str: 13
+Dex: 13
+Int: 13
+Wis: 13
+Con: 13
+Luck: 13
+SavingPara: 79
+SavingRod: 79
+SavingPetri: 79
+SavingBreath: 79
+SavingSpell: 79
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #587
 hawk~
@@ -875,21 +1254,32 @@ A hawk is here.
 enabling her to fly faster.    
 ~
 10 0 0 0 0 0 0 0 -300 E
-7 12 5 21d14+8638 2d3+8
-16415 38024
+7 16 9 12d12+56 1d1+4 40d80+512
+0 38024
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 92
 SavingRod: 92
 SavingPetri: 92
 SavingBreath: 92
 SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #591
 roach~
@@ -900,21 +1290,32 @@ A large roach is here.
 some what deformed.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 11 7 9d90+900 5d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #599
 sparrow~
@@ -924,20 +1325,31 @@ A small sparrow is here.
    She is delicate looking, but looks can be deceiving.    
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+7 13 7 7d70+700 4d4+4 35d70+4900
+0 69132
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 92
 SavingRod: 92
 SavingPetri: 92
 SavingBreath: 92
 SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

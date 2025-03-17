@@ -6,27 +6,32 @@ A deer looks at you with fear in its eyes.
    That is one nice looking deer!  
 ~
 200 0 0 0 0 0 0 0 0 E
-70 -60 -32 1050d700+1512350 12d12+80
-1641500 3802400
-8 8 0
-MobMult: 5
+70 17 9 71d710+5041 8d8+35 1008d5041+50410
+0 38024
+8 8 1
+MobMult: 1
 NumAttacks: 1
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 25
-SavingRod: 25
-SavingPetri: 25
-SavingBreath: 25
-SavingSpell: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 29
+SavingRod: 29
+SavingPetri: 29
+SavingBreath: 29
+SavingSpell: 29
+Att_0: 0
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6201
 rabbit~
@@ -36,27 +41,32 @@ A small rabbit nibbles at a leaf here.
    It is a small, furry rodent with big ears.  
 ~
 200 0 0 0 0 0 0 0 0 E
-65 -55 -29 975d650+1404325 11d11+75
-1524250 3530800
+65 17 5 70d700+4900 8d8+35 980d4900+49000
+0 3530800
 8 8 0
 MobMult: 5
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 30
 SavingRod: 30
 SavingPetri: 30
 SavingBreath: 30
 SavingSpell: 30
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6202
 squirrel~
@@ -66,27 +76,32 @@ A squirrel spots you and runs around a tree!
    It is a small, brown squirrel.  Kind of like a fuzzy high-tension spring.  
 ~
 200 0 0 0 0 0 0 0 0 E
-65 -55 -29 975d650+1404325 11d11+75
-1524250 3530800
+65 16 9 66d660+4356 8d8+33 871d4356+43560
+0 35308
 8 8 0
-MobMult: 5
+MobMult: 1
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 30
-SavingRod: 30
-SavingPetri: 30
-SavingBreath: 30
-SavingSpell: 30
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 34
+SavingRod: 34
+SavingPetri: 34
+SavingBreath: 34
+SavingSpell: 34
+Att_0: 0
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6203
 orc hunter~
@@ -97,22 +112,33 @@ An orc hunter looks at you with hateful eyes.
 definitely mottled, and he seems to limp a little bit...  
 ~
 4200 0 0 0 67133696 0 0 0 -350 E
-100 -90 -50 1500d1000+2160500 15d15+110
-2345000 5432000
+100 26 2 105d1050+11025 13d13+52 2205d11025+110250
+0 543200
 8 8 1
 MobMult: 5
+BareHandAttack: 11
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -5
+SavingRod: -5
+SavingPetri: -5
+SavingBreath: -5
+SavingSpell: -5
+Att_0: 11
+Num_0: 2
+Att_1: 14
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6204
 orc chief~
@@ -123,22 +149,32 @@ An orc chief growls at you!
 show he is a warrior.  You wonder how good he is at both.  
 ~
 26220586 0 0 0 -2122292992 0 0 0 -600 E
-105 -135 -55 7875d5250+11342625 35d35+155
-12311250 28518000
+105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+0 2851800
 8 8 1
 MobMult: 25
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 7
+Num_0: 2
+Att_1: 5
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6205
 orc woman~
@@ -149,27 +185,32 @@ An orc woman stands here, frightened of you.
 me'.  
 ~
 200 0 0 0 0 0 0 0 -50 E
-90 -80 -44 1350d900+1944450 14d14+100
-2110500 4888800
+90 23 3 95d950+9025 11d11+47 1805d9025+90250
+0 488880
 8 8 2
 MobMult: 5
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 5
 SavingRod: 5
 SavingPetri: 5
 SavingBreath: 5
 SavingSpell: 5
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 8
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6206
 orc child~
@@ -179,27 +220,32 @@ An orc child frantically searches for her mother.
    She is raggedy, and seems to be covered with sores.  
 ~
 200 0 0 0 0 0 0 0 50 E
-80 -70 -38 1200d800+1728400 13d13+90
-1876000 4345600
+80 20 8 81d810+6561 10d10+40 1312d6561+65610
+0 43456
 8 8 2
-MobMult: 5
+MobMult: 1
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 15
-SavingRod: 15
-SavingPetri: 15
-SavingBreath: 15
-SavingSpell: 15
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 19
+SavingRod: 19
+SavingPetri: 19
+SavingBreath: 19
+SavingSpell: 19
+Att_0: 8
+Num_0: 1
+Att_1: 4
+Num_1: 1
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6207
 orc woman~
@@ -209,27 +255,32 @@ A pregnant orc woman tries to stand to flee from you.
    She is too far gone to move very quickly.  You could kill her easily.  
 ~
 138 0 0 0 0 0 0 0 -50 E
-90 -80 -44 1350d900+1944450 14d14+100
-2110500 4888800
+90 23 6 93d930+8649 11d11+46 1729d8649+86490
+0 293328
 6 6 2
-MobMult: 5
+MobMult: 3
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 7
+SavingRod: 7
+SavingPetri: 7
+SavingBreath: 7
+SavingSpell: 7
+Att_0: 8
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6208
 orc mutant mutated~
@@ -240,22 +291,32 @@ A mutant orc lies here, barely alive.
 stop that.  
 ~
 72 0 0 0 0 0 0 0 0 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 27 2 110d1100+12100 13d13+55 2420d12100+121000
+0 570360
 5 5 0
-MobMult: 15
-NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+MobMult: 5
+NumAttacks: 2
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -10
+SavingRod: -10
+SavingPetri: -10
+SavingBreath: -10
+SavingSpell: -10
+Att_0: 8
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6209
 orc mutant mutated~
@@ -266,22 +327,33 @@ A horribly mutated orc stands here, gibbering.
 to itself.  Its body is a twisted wreck of orc, man, beast, and what-not.  
 ~
 17825896 0 0 0 -2130706432 0 0 0 0 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 28 -5 115d1150+13225 14d14+57 2645d13225+132250
+0 1140720
 8 8 0
-MobMult: 15
+MobMult: 10
+BareHandAttack: 9
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -15
+SavingRod: -15
+SavingPetri: -15
+SavingBreath: -15
+SavingSpell: -15
+Att_0: 9
+Num_0: 2
+Att_1: 4
+Num_1: 2
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6210
 wizard elf elven Elstar~
@@ -292,22 +364,33 @@ An elven wizard is here.  He looks angry.
 matter...  It shouldn't be too hard for him to destroy you, no?  
 ~
 142608426 0 0 0 369099128 512 0 0 -1000 E
-105 -135 -55 10000d10000+11342625 35d35+155
-123112500 285180000
+105 65 -3 1408d1408+341250 16d16+65 3380d16900+169000
+0 28518000
 8 8 1
 MobMult: 25
+BareHandAttack: 12
 NumAttacks: 3
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 24
-RES_1: 24
-RES_2: 24
-RES_3: 24
-RES_4: 24
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -30
+SavingRod: -30
+SavingPetri: -30
+SavingBreath: -30
+SavingSpell: -30
+Att_0: 12
+Num_0: 3
+Att_1: 14
+Num_1: 1
+Att_2: 11
+Num_2: 1
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6201
 #6211
@@ -318,27 +401,32 @@ An elven child casts his fishing pole into the river.
    He looks young and innocent.  You wonder what he is doing here.  
 ~
 10 0 0 0 0 0 0 0 600 E
-80 -70 -38 1200d800+1728400 13d13+90
-1876000 4345600
+80 20 6 83d830+6889 10d10+41 1377d6889+68890
+0 260736
 8 8 1
-MobMult: 5
+MobMult: 3
 NumAttacks: 2
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 15
-SavingRod: 15
-SavingPetri: 15
-SavingBreath: 15
-SavingSpell: 15
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 17
+SavingRod: 17
+SavingPetri: 17
+SavingBreath: 17
+SavingSpell: 17
+Att_0: 2
+Num_0: 2
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6212
 mutant thing~
@@ -349,22 +437,33 @@ A mutant... thing rushes at you!
 out of its way to get at you.  
 ~
 17827944 0 0 0 -2122317824 0 0 0 -800 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 0
 MobMult: 15
+BareHandAttack: 10
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 10
+Num_0: 2
+Att_1: 4
+Num_1: 2
+Att_2: 8
+Num_2: 2
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6213
 mutant thing~
@@ -375,22 +474,33 @@ A mutant... thing rushes at you!
 out of its way to get at you.  
 ~
 17832040 0 0 0 -2122317824 0 0 0 -800 E
-105 -115 -54 4725d3150+6805575 25d25+135
-7386750 17110800
+105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+0 1711080
 8 8 0
 MobMult: 15
+BareHandAttack: 6
 NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-RES_0: 14
-RES_1: 14
-RES_2: 14
-RES_3: 14
-RES_4: 14
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 10
+Num_0: 2
+Att_1: 4
+Num_1: 2
+Att_2: 8
+Num_2: 2
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #6214
 mutant thing~
@@ -401,22 +511,33 @@ A mutant... thing rushes at you!
 out of its way to get at you.  
 ~
 27265098 0 0 0 -2122317824 0 0 0 -800 E
-105 -87 -53 315d210+129570 11d11+107
-246225 570360
+105 27 5 108d1080+11664 13d13+54 2332d11664+116640
+0 342216
 8 8 0
-MobMult: 1
-NumAttacks: 4
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: -6
-SavingRod: -6
-SavingPetri: -6
-SavingBreath: -6
-SavingSpell: -6
+MobMult: 3
+BareHandAttack: 10
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -8
+SavingRod: -8
+SavingPetri: -8
+SavingBreath: -8
+SavingSpell: -8
+Att_0: 10
+Num_0: 1
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 T 6203
 $

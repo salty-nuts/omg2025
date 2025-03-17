@@ -1,38 +1,54 @@
 #4200
-key~
-a Prison Key~
-A prison key is hanging on a peg here.~
+polished copper bastion band~
+a Polished Copper Bastion~
+A polished copper band lies here.~
 ~
-18 c 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-3 150 15 0 0 100
+9 agi 0 0 0 ab 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 10
+A
+18 5
+A
+19 1
 #4201
-egg dragons dragon ~
-a Dragon Egg~
-A Dragon Egg is sitting here~
+cuperic greaves stalwart defense~
+the Cuperic Greaves of Stalwart Defense~
+The Cuperic Greaves shimmer with a warm, molten glow, forged in Cyprus' flame.~
 ~
-1 ag 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-5 250 30 0 0 100
+9 gi 0 0 0 af 0 0 0 0 0 0 0
+25 0 0 0
+0 0 0 0 0 10
 A
-1 1
+18 5
 A
-5 1
+25 100
+A
+33 5
+A
+37 5
 #4202
-key golden~
-a Golden Key~
-A glimmering golden key is lying here.~
+cuperic bracers unyielding resolve~
+the Cuperic Bracers of Unyielding Resolve~
+A pair of copper bracers lie here, gleaming with a fierce, molten glow.~
 ~
-18 ac 0 0 0 a 0 0 0 0 0 0 0
-0 0 0 0
-1 400 40 0 0 100
+9 gi 0 0 0 ai 0 0 0 0 0 0 0
+25 0 0 0
+0 0 0 0 0 10
+A
+18 2
+A
+19 1
+A
+37 5
+A
+33 5
 #4203
-claw red dragon cinderheart~
-the Claw of the Red Dragon King~
-A fearsome gauntlet forged from the severed claw of the legendary red dragon king.~
+crackling claw conflagration~
+a Crackling Claw of Conflagration~
+A gigantic red claw lies here, burning with crackling fire.~
 ~
-5 gijlv 0 0 0 ano 0 0 0 0 0 0 0
-10 90 4 8
+5 bgijlv 0 0 0 ano 0 0 0 0 0 0 0
+10 25 5 8
 50 1000000 250 0 0 10
 E
 claw red dragon cinderheart~
@@ -48,45 +64,120 @@ A
 A
 19 10
 #4204
-mop~
-a mop~
-A mop is lying on the floor here.~
+pendant everlasting death~
+the Pendant of Everlasting Death~
+A pitch black pendant lies here beckoning you to embrace it.~
 ~
-5 g 0 0 0 an 0 0 0 0 0 0 0
-4 3 6 7
-3 15 1 0 0 100
+9 gimnopr 0 0 0 ac 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 10
 A
-6 -1
+18 3
+A
+19 2
+A
+37 5
+A
+32 5
 #4205
-dragon scale dragonscale~
-a dragonscale~
-A dragonscale lies on the ground here, shimmering slightly.~
+sabatons graveyard path~
+the Sabatons of the Graveyard Path~
+Heavy sabatons are crafted from darkened iron, weathered by time, lie here.~
+Nothing.
 ~
-12 ag 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-5 50 5 0 0 100
+9 gi 0 0 0 ag 0 0 0 0 0 0 0
+20 0 0 0
+0 0 0 0 0 10
 A
-3 1
+37 5
 A
-4 1
+34 5
+A
+24 -5
+A
+25 100
+A
+18 3
 #4206
-dragonscale king scale~
-the scale of the Dragon King~
-A bright red dragonscale lies here, glowing with some internal fire.~
+cinderscale bulwark smouldering wrath~
+the Cinderscale Bulwark of Smouldering Wrath~
+A shield of charred dragon scales, pulsing with lingering embers of fury lies here.~
 ~
-9 g 0 0 0 aj 0 0 0 0 0 0 0
-5 0 0 0
-10 100 10 0 0 100
+9 bg 0 0 0 aj 0 0 0 0 0 0 0
+25 0 0 0
+10 100 10 0 0 10
 A
-3 2
+18 5
 A
-4 2
+19 5
+A
+36 5
+A
+35 5
 #4207
-pile coins~
-a huge pile of coins~
-A huge pile of coins is lying in a heap here.~
+diadem emerald dragon king~
+the Diadem of the Emerald Dragon King~
+An emerald encrusted crown radiating the majesty of Verdigris lies here.~
 ~
-20 0 0 0 0 a 0 0 0 0 0 0 0
-1000 0 0 0
-5 1 0 0 0 100
+9 gmnor 0 0 0 ae 0 0 0 0 0 0 0
+20 0 0 0
+0 0 0 0 0 10
+A
+18 5
+A
+19 5
+A
+33 5
+#4208
+viridescent vierdigris tooth~
+the Viridescent Tooth of Verdigris~
+A giant tooth lies here.~
+~
+5 g 0 0 0 ao 0 0 0 0 0 0 0
+10 9 6 4
+0 0 0 0 0 10
+A
+17 -10
+A
+18 5
+A
+19 5
+A
+24 -5
+A
+37 5
+#4209
+blazing spike burning king~
+a Blazing Spike of the Burning King~
+A burning spike is stuck in the ground, spreading fire.~
+~
+5 gijmnpqr 0 0 0 ano 0 0 0 0 0 0 0
+10 20 4 11
+0 0 0 0 0 10
+A
+18 5
+A
+19 5
+#4210
+veridian aegis king~
+the Aegis of the Veridian King~
+A shining green shield lies here.~
+~
+9 agiopq 0 0 0 aj 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 10
+A
+18 5
+A
+19 5
+A
+28 10
+A
+29 10
+A
+30 10
+A
+26 100
+A
+24 -5
 $~

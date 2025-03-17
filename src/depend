@@ -35,8 +35,6 @@ ban.o: ban.c conf.h sysdep.h structs.h protocol.h lists.h utils.h comm.h \
 boards.o: boards.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h db.h boards.h interpreter.h handler.h improved-edit.h modify.h
 bsd-snprintf.o: bsd-snprintf.c conf.h sysdep.h
-castle.o: castle.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
- comm.h interpreter.h handler.h db.h spells.h act.h spec_procs.h fight.h
 cedit.o: cedit.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h interpreter.h db.h constants.h genolc.h oasis.h improved-edit.h \
  modify.h
@@ -142,7 +140,7 @@ lists.o: lists.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  db.h dg_event.h
 magic.o: magic.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h spells.h handler.h db.h interpreter.h constants.h dg_scripts.h \
- class.h fight.h mud_event.h dg_event.h salty.h
+ class.h fight.h mud_event.h dg_event.h salty.h screen.h
 mail.o: mail.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h db.h interpreter.h handler.h mail.h modify.h
 medit.o: medit.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
@@ -173,7 +171,7 @@ oasis_delete.o: oasis_delete.c conf.h sysdep.h structs.h protocol.h \
 oasis_list.o: oasis_list.c conf.h sysdep.h structs.h protocol.h lists.h \
  utils.h comm.h interpreter.h handler.h db.h genolc.h oasis.h \
  improved-edit.h shop.h screen.h constants.h dg_scripts.h quest.h \
- modify.h spells.h
+ modify.h spells.h genmob.h
 objsave.o: objsave.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h handler.h db.h interpreter.h spells.h act.h class.h config.h \
  modify.h genolc.h
@@ -201,7 +199,7 @@ redit.o: redit.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
 salty.o: salty.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h interpreter.h handler.h db.h spells.h constants.h act.h screen.h \
  spec_procs.h class.h fight.h modify.h mud_event.h dg_event.h salty.h \
- shop.h
+ shop.h dg_scripts.h
 sedit.o: sedit.c conf.h sysdep.h structs.h protocol.h lists.h utils.h \
  comm.h interpreter.h db.h shop.h genolc.h genshp.h genzon.h oasis.h \
  constants.h

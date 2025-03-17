@@ -128,7 +128,8 @@ struct happyhour happy_data = {0, 0, 0, 0};
 static int converting = FALSE;
 
 /* Local (file scope) utility functions */
-static int check_bitvector_names(bitvector_t bits, size_t namecount, const char *whatami, const char *whatbits);
+/* static int check_bitvector_names(bitvector_t bits, size_t namecount, const char *whatami, const char *whatbits); */
+static int check_bitvector_names(int arraryelement, unsigned int bits, int namecount, const char *whatami, const char *whatbits);
 static int check_object_spell_number(struct obj_data *obj, int val);
 static int check_object_level(struct obj_data *obj, int val);
 static int check_object(struct obj_data *);
@@ -1034,8 +1035,9 @@ void index_boot(int mode)
   const char *index_filename, *prefix = NULL; /* NULL or egcs 1.1 complains */
   FILE *db_index, *db_file;
   int rec_count = 0, size[2];
-  char buf2[PATH_MAX], buf1[MAX_STRING_LENGTH];
-
+//  char buf2[PATH_MAX], buf1[MAX_STRING_LENGTH];
+  char buf2[MAX_STRING_LENGTH], buf1[MAX_STRING_LENGTH];
+  
   switch (mode)
   {
   case DB_BOOT_WLD:
@@ -1417,7 +1419,7 @@ void parse_room(FILE *fl, int virtual_nr)
     sprintf(flags, "room #%d", virtual_nr); /* sprintf: OK (until 399-bit integers) */
 
     /* No need to scan the other three sections; they're 0 anyway. */
-    check_bitvector_names(world[room_nr].room_flags[0], room_bits_count, flags, "room");
+    check_bitvector_names(0, world[room_nr].room_flags[0], room_bits_count, flags, "room");
 
     if (bitsavetodisk)
     { /* Maybe the implementor just wants to look at the 128bit files */
@@ -1438,7 +1440,7 @@ void parse_room(FILE *fl, int virtual_nr)
 
     sprintf(flags, "object #%d", virtual_nr); /* sprintf: OK (until 399-bit integers) */
     for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
-      check_bitvector_names(world[room_nr].room_flags[taeller], room_bits_count, flags, "room");
+      check_bitvector_names(0, world[room_nr].room_flags[0], room_bits_count, flags, "room");
 
     /* Added Sanity check */
     if (t[2] > NUM_ROOM_SECTORS)
@@ -1671,7 +1673,7 @@ static void renum_zone_table(void)
 
 static void parse_simple_mob(FILE *mob_f, int i, int nr)
 {
-  int j, t[10];
+  int j, t[13];
   char line[READ_SIZE];
 
   mob_proto[i].real_abils.str = 11;
@@ -1687,11 +1689,11 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
     exit(1);
   }
 
-  if (sscanf(line, " %d %d %d %dd%d+%d %dd%d+%d ",
-             t, t + 1, t + 2, t + 3, t + 4, t + 5, t + 6, t + 7, t + 8) != 9)
+  if (sscanf(line, " %d %d %d %dd%d+%d %dd%d+%d %dd%d+%d",
+             t, t + 1, t + 2, t + 3, t + 4, t + 5, t + 6, t + 7, t + 8, t + 9, t + 10, t + 11) != 12)
   {
     log("SYSERR: Format error in mob #%d, first line after S flag\n"
-        "...expecting line of form '# # # #d#+# #d#+#'",
+        "...expecting line of form '# # # #d#+# #d#+# #d#+#'",
         nr);
     exit(1);
   }
@@ -1699,7 +1701,7 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   /* Arbitrarily set mobs level class to warrior */
   GET_LEVEL(mob_proto + i) = t[0];
 
-  GET_HITROLL(mob_proto + i) = 20 - t[1];
+  GET_HITROLL(mob_proto + i) = t[1];
   GET_AC(mob_proto + i) = 10 * t[2];
   /* max hit = 0 is a flag that H, M, V is xdy+z */
   GET_MAX_HIT(mob_proto + i) = 0;
@@ -1713,6 +1715,26 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   mob_proto[i].mob_specials.damnodice = t[6];
   mob_proto[i].mob_specials.damsizedice = t[7];
   GET_DAMROLL(mob_proto + i) = t[8];
+
+  MOB_EXP_DICE_NUM(mob_proto + i) = t[9];
+  MOB_EXP_DICE_SIZE(mob_proto + i) = t[10];
+  MOB_EXP_DICE_ADD(mob_proto + i) = t[11];
+
+  if (MOB_EXP_DICE_NUM(mob_proto + i) < 1)
+    MOB_EXP_DICE_NUM(mob_proto + i) = 1;
+  if (MOB_EXP_DICE_SIZE(mob_proto + i) < 1)
+    MOB_EXP_DICE_SIZE(mob_proto + i) = 1;
+  if (MOB_EXP_DICE_ADD(mob_proto + i) < 1)
+    MOB_EXP_DICE_ADD(mob_proto + i) = 1;
+
+  if (MOB_EXP_DICE_NUM(mob_proto + i) > MAX_EXP_DICE_NUM)
+    MOB_EXP_DICE_NUM(mob_proto + i) = MAX_EXP_DICE_NUM;  
+  if (MOB_EXP_DICE_SIZE(mob_proto + i) > MAX_EXP_DICE_SIZE)
+    MOB_EXP_DICE_SIZE(mob_proto + i) = MAX_EXP_DICE_SIZE;
+  if (MOB_EXP_DICE_ADD(mob_proto + i) > MAX_EXP_DICE_ADD)
+    MOB_EXP_DICE_ADD(mob_proto + i) = MAX_EXP_DICE_ADD;
+
+
 
   if (!get_line(mob_f, line))
   {
@@ -1730,8 +1752,18 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
     exit(1);
   }
 
-  GET_GOLD(mob_proto + i) = t[0];
-  GET_EXP(mob_proto + i) = t[1];
+/*
+ *
+ * Removing gold from the game
+ * 01 JUN 2024
+ * 
+ * GET_GOLD(mob_proto + i) = t[0];
+ */
+  GET_GOLD(mob_proto + i) = 0;
+
+
+  GET_EXP(mob_proto + i) = (long)t[1];
+
 
   if (!get_line(mob_f, line))
   {
@@ -1785,9 +1817,165 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
   if (value)
     num_arg = atoi(value);
 
+  CASE("Att_0")
+  {
+    RANGE(0,NUM_ATTACK_TYPES);
+    mob_proto[i].mob_specials.type_attacks[0] = num_arg;
+  }
+  CASE("Num_0")
+  {
+    RANGE(0, 25);
+    mob_proto[i].mob_specials.num_attacks[0] = num_arg;
+  }
+  CASE("Att_0_X")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.x_attacks[0] = num_arg;
+  }
+  CASE("Att_0_Y")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.y_attacks[0] = num_arg;
+  }
+  CASE("Att_0_Z")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.z_attacks[0] = num_arg;
+  }
+  CASE("Att_0_TG")
+  {
+    RANGE(0,3);
+    mob_proto[i].mob_specials.attack_tg[0] = num_arg;
+  }
+
+  CASE("Att_1")
+  {
+    RANGE(0,NUM_ATTACK_TYPES);
+    mob_proto[i].mob_specials.type_attacks[1] = num_arg;
+  }
+  CASE("Num_1")
+  {
+    RANGE(0, 25);
+    mob_proto[i].mob_specials.num_attacks[1] = num_arg;
+  }
+  CASE("Att_1_X")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.x_attacks[1] = num_arg;
+  }
+  CASE("Att_1_Y")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.y_attacks[1] = num_arg;
+  }
+  CASE("Att_1_Z")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.z_attacks[1] = num_arg;
+  }
+  CASE("Att_1_TG")
+  {
+    RANGE(0,3);
+    mob_proto[i].mob_specials.attack_tg[1] = num_arg;
+  }
+
+
+  CASE("Att_2")
+  {
+    RANGE(0,NUM_ATTACK_TYPES);
+    mob_proto[i].mob_specials.type_attacks[2] = num_arg;
+  }
+  CASE("Num_2")
+  {
+    RANGE(0, 25);
+    mob_proto[i].mob_specials.num_attacks[2] = num_arg;
+  }
+  CASE("Att_2_X")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.x_attacks[2] = num_arg;
+  }
+  CASE("Att_2_Y")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.y_attacks[2] = num_arg;
+  }
+  CASE("Att_2_Z")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.z_attacks[2] = num_arg;
+  }
+  CASE("Att_2_TG")
+  {
+    RANGE(0,3);
+    mob_proto[i].mob_specials.attack_tg[2] = num_arg;
+  }
+
+  CASE("Att_3")
+  {
+    RANGE(0,NUM_ATTACK_TYPES);
+    mob_proto[i].mob_specials.type_attacks[3] = num_arg;
+  }
+  CASE("Num_3")
+  {
+    RANGE(0, 25);
+    mob_proto[i].mob_specials.num_attacks[3] = num_arg;
+  }
+  CASE("Att_3_X")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.x_attacks[3] = num_arg;
+  }
+  CASE("Att_3_Y")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.y_attacks[3] = num_arg;
+  }
+  CASE("Att_3_Z")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.z_attacks[3] = num_arg;
+  }
+  CASE("Att_3_TG")
+  {
+    RANGE(0,3);
+    mob_proto[i].mob_specials.attack_tg[3] = num_arg;
+  }
+
+  CASE("Att_4")
+  {
+    RANGE(0,NUM_ATTACK_TYPES);
+    mob_proto[i].mob_specials.type_attacks[4] = num_arg;
+  }
+  CASE("Num_4")
+  {
+    RANGE(0, 25);
+    mob_proto[i].mob_specials.num_attacks[4] = num_arg;
+  }
+  CASE("Att_4_X")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.x_attacks[4] = num_arg;
+  }
+  CASE("Att_4_Y")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.y_attacks[4] = num_arg;
+  }
+  CASE("Att_4_Z")
+  {
+    RANGE(0,100);
+    mob_proto[i].mob_specials.z_attacks[4] = num_arg;
+  }
+  CASE("Att_4_TG")
+  {
+    RANGE(0,3);
+    mob_proto[i].mob_specials.attack_tg[4] = num_arg;
+  }
+
   CASE("MobMult")
   {
-    RANGE(1, 25);
+    RANGE(1, 100);
     mob_proto[i].mob_specials.mob_mult = num_arg;
   }
   CASE("BareHandAttack")
@@ -1805,13 +1993,6 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
     RANGE(3, 25);
     mob_proto[i].real_abils.str = num_arg;
   }
-
-  CASE("StrAdd")
-  {
-    RANGE(0, 100);
-    mob_proto[i].real_abils.str_add = num_arg;
-  }
-
   CASE("Int")
   {
     RANGE(3, 25);
@@ -1844,59 +2025,64 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
 
   CASE("SavingPara")
   {
-    RANGE(0, 100);
+    RANGE(-200, 100);
     mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PARA] = num_arg;
   }
 
   CASE("SavingRod")
   {
-    RANGE(0, 100);
+    RANGE(-200, 100);
     mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_ROD] = num_arg;
   }
 
   CASE("SavingPetri")
   {
-    RANGE(0, 100);
+    RANGE(-200, 100);
     mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PETRI] = num_arg;
   }
 
   CASE("SavingBreath")
   {
-    RANGE(0, 100);
+    RANGE(-200, 100);
     mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_BREATH] = num_arg;
   }
 
   CASE("SavingSpell")
   {
-    RANGE(0, 100);
+    RANGE(-200, 100);
     mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_SPELL] = num_arg;
   }
 
   CASE("RES_0")
   {
-    RANGE(-1000, 1000);
+    RANGE(-100, 100);
     mob_proto[i].points.resists[RESIST_UNARMED] = num_arg;
   }
   CASE("RES_1")
   {
-    RANGE(-1000, 1000);
+    RANGE(-100, 100);
     mob_proto[i].points.resists[RESIST_EXOTIC] = num_arg;
   }
   CASE("RES_2")
   {
-    RANGE(-1000, 1000);
+    RANGE(-100, 100);
     mob_proto[i].points.resists[RESIST_BLUNT] = num_arg;
   }
   CASE("RES_3")
   {
-    RANGE(-1000, 1000);
+    RANGE(-100, 100);
     mob_proto[i].points.resists[RESIST_PIERCE] = num_arg;
   }
   CASE("RES_4")
   {
-    RANGE(-1000, 1000);
+    RANGE(-100, 100);
     mob_proto[i].points.resists[RESIST_SLASH] = num_arg;
   }
+  CASE("RES_5")
+  {
+    RANGE(-100, 100);
+    mob_proto[i].points.resists[RESIST_MAGIC] = num_arg;
+  }  
   if (!matched)
   {
     log("SYSERR: Warning: unrecognized espec keyword %s in mob #%d",
@@ -2000,7 +2186,7 @@ void parse_mobile(FILE *mob_f, int nr)
     [2] = 0;
     MOB_FLAGS(mob_proto + i)
     [3] = 0;
-    check_bitvector_names(MOB_FLAGS(mob_proto + i)[0], action_bits_count, buf2, "mobile");
+    check_bitvector_names(0, MOB_FLAGS(mob_proto + i)[0], action_bits_count, buf2, "mobile");
 
     AFF_FLAGS(mob_proto + i)
     [0] = asciiflag_conv_aff(f2);
@@ -2011,7 +2197,7 @@ void parse_mobile(FILE *mob_f, int nr)
     AFF_FLAGS(mob_proto + i)
     [3] = 0;
 
-    GET_ALIGNMENT(mob_proto + i) = atoi(f3);
+    GET_ALIGNMENT(mob_proto + i) = atoi(f3); 
 
     /* Make some basic checks. */
     REMOVE_BIT_AR(AFF_FLAGS(mob_proto + i), AFF_CHARM);
@@ -2024,8 +2210,7 @@ void parse_mobile(FILE *mob_f, int nr)
     if (MOB_FLAGGED(mob_proto + i, MOB_AGGRESSIVE) && MOB_FLAGGED(mob_proto + i, MOB_AGGR_EVIL))
       REMOVE_BIT_AR(MOB_FLAGS(mob_proto + i), MOB_AGGR_EVIL);
 
-    check_bitvector_names(AFF_FLAGS(mob_proto + i)[0], affected_bits_count, buf2, "mobile affect");
-
+    check_bitvector_names(0, AFF_FLAGS(mob_proto + i)[0], affected_bits_count, buf2, "mobile affect");
     /* This is necessary, since if we have conventional world files, &letter is
      * loaded into f4 instead of the letter characters. So what we do, is copy
      * f4 into letter. Disadvantage is that &letter cannot be longer then 128
@@ -2053,7 +2238,7 @@ void parse_mobile(FILE *mob_f, int nr)
     MOB_FLAGS(mob_proto + i)
     [3] = asciiflag_conv(f4);
     for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
-      check_bitvector_names(MOB_FLAGS(mob_proto + i)[taeller], action_bits_count, buf2, "mobile");
+      check_bitvector_names(taeller, MOB_FLAGS(mob_proto + i)[taeller], action_bits_count, buf2, "mobile");
 
     AFF_FLAGS(mob_proto + i)
     [0] = asciiflag_conv(f5);
@@ -2067,7 +2252,7 @@ void parse_mobile(FILE *mob_f, int nr)
     GET_ALIGNMENT(mob_proto + i) = t[2];
 
     for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
-      check_bitvector_names(AFF_FLAGS(mob_proto + i)[taeller], affected_bits_count, buf2, "mobile affect");
+    check_bitvector_names(taeller, AFF_FLAGS(mob_proto + i)[taeller], affected_bits_count, buf2, "mobile affect");
   }
   else
   {
@@ -2761,7 +2946,7 @@ struct char_data *read_mobile(mob_vnum nr, int type) /* and mob_rnum */
   mob->next = character_list;
   character_list = mob;
 
-  new_mobile_data(mob);
+  new_mobile_data(mob); 
 
   if (!mob->points.max_hit)
   {
@@ -2774,11 +2959,27 @@ struct char_data *read_mobile(mob_vnum nr, int type) /* and mob_rnum */
   mob->points.hit = mob->points.max_hit;
   mob->points.mana = mob->points.max_mana;
   mob->points.move = mob->points.max_move;
-
+  
   mob->player.time.birth = time(0);
   mob->player.time.played = 0;
   mob->player.time.logon = time(0);
 
+  if (MOB_EXP_DICE_NUM(mob) < 1)
+    MOB_EXP_DICE_NUM(mob) = 1;
+  if (MOB_EXP_DICE_SIZE(mob) < 1)
+    MOB_EXP_DICE_SIZE(mob) = 1;
+  if (MOB_EXP_DICE_ADD(mob) < 1)
+    MOB_EXP_DICE_ADD(mob) = 0;
+
+  if (MOB_EXP_DICE_NUM(mob) > MAX_EXP_DICE_NUM)
+    MOB_EXP_DICE_NUM(mob) = MAX_EXP_DICE_NUM;  
+  if (MOB_EXP_DICE_SIZE(mob) > MAX_EXP_DICE_SIZE)
+    MOB_EXP_DICE_SIZE(mob) = MAX_EXP_DICE_SIZE;
+  if (MOB_EXP_DICE_ADD(mob) > MAX_EXP_DICE_ADD)
+    MOB_EXP_DICE_ADD(mob) = MAX_EXP_DICE_ADD;
+
+  GET_EXP(mob) = ldice(MOB_EXP_DICE_NUM(mob), MOB_EXP_DICE_SIZE(mob)) + MOB_EXP_DICE_ADD(mob);
+  
   mob_index[i].number++;
 
   mob->script_id = 0; // this is set later by char_script_id
@@ -2987,8 +3188,8 @@ void reset_zone(zone_rnum zone)
           }
           else
           {
-            mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : Default: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj),rarity);
-            extract_obj(obj);
+/*             mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : Default: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj),rarity);
+ */            extract_obj(obj);
             last_cmd = 1;
             tobj = obj;
           }
@@ -3026,8 +3227,8 @@ void reset_zone(zone_rnum zone)
         }
         else
         {
-          mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : Obj to Obj: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
-          extract_obj(obj);
+/*           mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : Obj to Obj: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
+ */          extract_obj(obj);
           last_cmd = 1;
           tobj = obj;
         }
@@ -3059,8 +3260,8 @@ void reset_zone(zone_rnum zone)
         }
         else
         {
-          mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : To mob inventory: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
-          extract_obj(obj);
+/*           mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : To mob inventory: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
+ */          extract_obj(obj);
           last_cmd = 1;
           tobj = obj;
         }
@@ -3105,8 +3306,8 @@ void reset_zone(zone_rnum zone)
         }
         else
         {
-          mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : To mob equipped: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
-          extract_obj(obj);
+/*           mudlog(BRF, LVL_IMMORT, TRUE, "vnum:[%d] %s : To mob equipped: Repop percentage (%d) fail", GET_OBJ_VNUM(obj), GET_OBJ_SHORT(obj), rarity);
+ */          extract_obj(obj);
           last_cmd = 1;
           tobj = obj;
         }
@@ -3989,7 +4190,6 @@ void init_char(struct char_data *ch)
   ch->player.time.played = 0;
 
   GET_AC(ch) = 100;
-  GET_COMBAT_POWER(ch) = 0;
 
   /* Bias the height and weight of the character depending on what gender
    * they have chosen. While it is possible to have a tall, heavy female it's
@@ -4186,11 +4386,11 @@ static int check_object(struct obj_data *obj)
   snprintf(objname, sizeof(objname), "Object #%d (%s)", GET_OBJ_VNUM(obj), obj->short_description);
   for (y = 0; y < TW_ARRAY_MAX; y++)
   {
-    error |= check_bitvector_names(GET_OBJ_WEAR(obj)[y], wear_bits_count, objname, "object wear");
-    error |= check_bitvector_names(GET_OBJ_EXTRA(obj)[y], extra_bits_count, objname, "object extra");
-    error |= check_bitvector_names(GET_OBJ_AFFECT(obj)[y], affected_bits_count, objname, "object affect");
+    error |= check_bitvector_names(y, GET_OBJ_WEAR(obj)[y], wear_bits_count, objname, "object wear");
+    error |= check_bitvector_names(y, GET_OBJ_EXTRA(obj)[y], extra_bits_count, objname, "object extra"); 
+    error |= check_bitvector_names(y, GET_OBJ_AFFECT(obj)[y], affected_bits_count, objname, "object affect");
   }
-
+ 
   switch (GET_OBJ_TYPE(obj))
   {
   case ITEM_DRINKCON:
@@ -4297,22 +4497,43 @@ static int check_object_level(struct obj_data *obj, int val)
   return (error);
 }
 
-static int check_bitvector_names(bitvector_t bits, size_t namecount, const char *whatami, const char *whatbits)
+static int check_bitvector_names(int arraryelement, unsigned int bits, int namecount, const char *whatami, const char *whatbits)
 {
   unsigned int flagnum;
   bool error = FALSE;
+  int maxbit_element;
+  int startflag; 
 
-  /* See if any bits are set above the ones we know about. */
+  /* See if any bits are set above the ones we know about.
   if (bits <= (~(bitvector_t)0 >> (sizeof(bitvector_t) * 8 - namecount)))
-    return (FALSE);
+    return (FALSE); */
 
-  for (flagnum = namecount; flagnum < sizeof(bitvector_t) * 8; flagnum++)
-    if ((1 << flagnum) & bits)
+  // determine which element the max bit is in
+  maxbit_element = (namecount / 32);     
+
+
+  //for (flagnum = namecount; flagnum < sizeof(bitvector_t) * 8; flagnum++)
+
+    // start looking at bits > the max bit.   
+  if (arraryelement == maxbit_element)
+    startflag = namecount - (32 * maxbit_element); 
+  else 
+    startflag = 0;
+     
+  // only look at bits in elements that contain the max bit or greater
+  if (arraryelement >= maxbit_element) 
+  {  
+    for (flagnum = startflag; flagnum < 32; flagnum++)
     {
-      log("SYSERR: %s has unknown %s flag, bit %d (0 through %d known).", whatami, whatbits, flagnum, (int)namecount - 1);
-      error = TRUE;
+      if ((1 << flagnum) & bits)
+      {
+        log("SYSERR: %s has unknown %s flag, bit %d in element %d (0 through %d known).", whatami, whatbits, flagnum, arraryelement, namecount - 1);
+        /* log("SYSERR: %s has unknown %s flag, bit %d (0 through %d known).", whatami, whatbits, flagnum, (int)namecount - 1); */
+        error = TRUE;
+      }
+    return (error);
     }
-
+  }
   return (error);
 }
 

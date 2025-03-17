@@ -10,78 +10,112 @@ E
 newbie lantern~
 This ball of light illuminates the way before you.
 ~
+A
+18 1
 #1001
 newbie signet ring~
 a Newbie Signet Ring~
 A newbie signet ring lies here.~
 ~
 9 x 0 0 0 abo 0 0 0 0 0 0 0
-5 0 0 0
+2 0 0 0
 1 200 0 0 0 100
 E
 newbie signet ring~
 This gold signet ring is in the shape of a beautiful rose.
 ~
+A
+4 1
+A
+3 1
+A
+18 1
 #1002
 newbie torc~
 a Newbie Torc~
 A simple torc made of rough bronze.~
 ~
 9 x 0 0 0 ac 0 0 0 0 0 0 0
-10 0 0 0
+3 0 0 0
 1 200 0 0 0 100
 E
 talisman quetzalcoatl jade gold~
 This ornate necklace is carved of jade, banded with gold and adorned with feathers.
 ~
+A
+18 1
+A
+5 1
 #1003
 newbie battle armor~
 Newbie Battle Armor~
 Some newbie battle armor lies here.~
 ~
 9 x 0 0 0 ad 0 0 0 0 0 0 0
-35 0 0 0
+10 0 0 0
 1 200 0 0 0 100
 E
 newbie battle armor~
 This armor is made from tanned leather and has the word 'NEWBIE' embossed on it.
 ~
+A
+1 1
+A
+2 1
+A
+6 1
+A
+18 1
 #1004
 newbie helmet~
 a Newbie Helmet~
 A newbie helmet lies here.~
 ~
 9 x 0 0 0 ae 0 0 0 0 0 0 0
-10 0 0 0
+5 0 0 0
 1 200 0 0 0 100
 E
 newbie helmet~
    The newbie helmet is made of tanned leather.
 ~
+A
+5 1
+A
+18 1
 #1005
 newbie boots~
 a Pair of Newbie Boots~
 A pair of newbie boots are lying here.~
 ~
 9 x 0 0 0 ag 0 0 0 0 0 0 0
-15 0 0 0
+5 0 0 0
 1 200 0 0 0 100
 E
 newbie boots~
 These black boots are made of some alien leather.
 ~
+A
+2 1
+A
+6 1
 #1006
 newbie greaves~
 a Pair of Newbie Greaves~
 A pair of newbie greaves stand here.~
 ~
 9 x 0 0 0 af 0 0 0 0 0 0 0
-10 0 0 0
+5 0 0 0
 1 200 0 0 0 100
 E
 newbie greaves~
 The newbie greaves are made of tanned leather.
 ~
+A
+3 1
+A
+4 1
+A
+18 1
 #1007
 bronze gauntlets newbie~
 a pair of bronze gauntlets~
@@ -94,6 +128,10 @@ E
 bronze gauntlets~
 These legendary gauntlets are made from hand hammered bronze.
 ~
+A
+1 1
+A
+18 1
 #1008
 green newbie sleeves~
 a pair of green sleeves~
@@ -106,79 +144,93 @@ E
 green sleeves~
 The sleeves are made of a fine green linen.
 ~
+A
+2 1
+A
+6 1
+A
+18 1
 #1009
 newbie cloak~
 a Newbie Cloak~
 A newbie cloak floats here.~
 ~
 9 x 0 0 0 ak 0 0 0 0 0 0 0
-10 0 0 0
+5 0 0 0
 1 200 0 0 0 100
 E
 newbie cloak~
 The cloak is exceptionally dark, and stands on its own like Dr. Strange's.
 ~
+A
+18 1
 #1010
 newbie girdle giant strength~
 a Girdle of Giant Strength~
 A Girdle of Giant Strength lies here.~
 ~
 9 x 0 0 0 al 0 0 0 0 0 0 0
-15 0 0 0
+5 0 0 0
 1 200 0 0 0 100
 E
 girdle giant strength~
 This massive leather belt with gold fittings evokes power and opulance.
 ~
 A
-1 10
+1 2
 #1011
 newbie steel bracelet~
 a Steel Bracelet~
 A steel bracelet lies here.~
 ~
 9 x 0 0 0 am 0 0 0 0 0 0 0
-10 0 0 0
+3 0 0 0
 1 200 0 0 0 100
 E
 newbie steel bracelet~
 A steel wristguard, a bit larger than a handcuff, is covered in frost.
 ~
 A
-3 2
+3 1
 A
-4 2
+4 1
+A
+18 1
 #1012
 cruciform dagger newbie~
-a Cruciform Dagger~
+a Newbie Cruciform Dagger~
 A cruciform dagger lies here.~
-Cruciform Dagger flashes in the shadows.
+The Newbie Cruciform Dagger flashes in the shadows.
 ~
 5 x 0 0 0 ano 0 0 0 0 0 0 0
-0 8 4 14
+0 10 5 14
 0 1000 0 0 0 100
 E
 cruciform dagger~
 The pattern woven steel is balanced in the hand and tapers to a fine point, perfect for stabbing.
 ~
+A
+18 1
 #1013
-newbie steel shield~
-a Newbie Shield~
-A steel shield adorned with the tabard of the newbie.~
+newbie Clipeus chrome constitution~
+a Chrome Clipeus of Constitution~
+A polished chrome shield gleams, its surface pulsing with resilient energy.~
 ~
 9 x 0 0 0 aj 0 0 0 0 0 0 0
-35 0 0 0
+10 0 0 0
 1 200 0 0 0 100
 E
 newbie steel shield~
 A steel kite shield with the pink tabard of the newbie painted on.
 ~
 A
-2 2
+2 1
 A
-5 2
+5 1
 A
-6 2
+6 1
+A
+18 1
 #1014
 cloth mask newbie~
 a Cloth Facemask~
@@ -191,6 +243,12 @@ E
 cloth mask newbie~
 This cloth facemask looks very cheap.
 ~
+A
+3 1
+A
+4 1
+A
+18 1
 #1015
 steel sword newbie~
 a Steel Newbie Sword~
@@ -216,24 +274,22 @@ wooden lyre~
 Made of simple hardwood, the lyre is practical and sturdy.
 ~
 A
-28 50
+28 5
 A
-29 50
+29 5
 A
-30 50
+30 5
 A
-25 50
+3 1
 A
-26 50
-A
-27 50
+4 1
 #1017
 newbie floating recall~
 the Newbie's Floating Recall Ability~
 A floating recall ability is here.~
 ~
 9 x 0 0 0 aq 0 0 0 defgr 0 0 0
-25 0 0 0
+0 0 0 0
 1 2000 0 0 0 100
 T 1005
 E
@@ -256,11 +312,11 @@ A
 A
 27 100
 A
-28 100
+28 10
 A
-29 100
+29 10
 A
-30 100
+30 10
 A
 18 5
 A
@@ -304,6 +360,186 @@ A simple leather backpack lies here.~
 15 ds 0 0 0 a 0 0 0 0 0 0 0
 -1 1 -1 0
 1 0 0 0 0 0
+#1021
+runestone sign~
+a runestone~
+An intricately carved runestone sits here.~
+~
+0 a 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+1000000 0 0 0 0 100
+E
+runestone sign~
+Inscribed in a spiral of younger futhark runes are the words:
+
+"Ymir will cure what ails you if you type: healme"
+~
+#1022
+runestone teleporter newbie~
+a Newbie Runestone~
+A Runestone of Teleportation to the Newbie Zones~
+~
+6 ag 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+1000000 0 0 0 0 100
+E
+runestone teleportation newbie~
+This Runestone can teleport you to a newbie zone.
+
+Syntax:  teleport <argument>
+
+Valid arguments:
+   jade
+   farm
+   chess
+   elcardo
+
+~
+#1023
+runestone teleportation midlevel~
+a Mid Level Runestone~
+A Runestone of Teleportation to the Mid Level Zones~
+~
+6 ag 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+1000000 0 0 0 0 100
+E
+runestone teleportation newbie~
+This Runestone can teleport you to a newbie zone.
+
+Syntax:  teleport <argument>
+
+Valid arguments:
+   pyramid
+   arena
+   caves
+   ant
+   
+~
+#1024
+runestone teleportation highlevel~
+a High Level Runestone~
+A Runestone of Teleportation to the High Level Zones~
+~
+6 ag 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+1000000 0 0 0 0 100
+E
+runestone teleportation newbie~
+This Runestone can teleport you to a newbie zone.
+
+Syntax:  teleport <argument>
+
+Valid arguments:
+   nuclear
+   aztec
+   dragon
+   dwarven
+   wyvern
+   
+~
+#1089
+wooden hammer~
+a Wooden Hammer~
+A wooden hammer is lying here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+0 99 99 24
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+#1090
+wooden axe~
+a Wooden Axe~
+An axe made from wood lies here~
+~
+5 abg 0 0 0 ano 0 0 0 0 0 0 0
+1 100 100 3
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+A
+28 1000
+A
+29 1000
+A
+30 1000
+#1091
+wooden rapier~
+a Wooden Rapier~
+A rapier made from wood lies here.~
+~
+5 abg 0 0 0 ano 0 0 0 0 0 0 0
+1 100 100 3
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+A
+28 1000
+A
+29 1000
+A
+30 1000
+#1092
+wooden mace~
+a Wooden Mace~
+A mace made from wood lies here~
+~
+5 abg 0 0 0 ano 0 0 0 0 0 0 0
+99 100 100 7
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+A
+28 1000
+A
+29 1000
+A
+30 1000
+#1093
+wooden claw~
+a Wooden Claw~
+A claw made from wood lies here.~
+~
+5 abgv 0 0 0 ano 0 0 0 0 0 0 0
+1 100 100 8
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+#1094
+wooden dagger~
+a Wooden Dagger~
+A dagger made from wood lies here.~
+~
+5 abg 0 0 0 ano 0 0 0 0 0 0 0
+1 100 100 14
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
+#1095
+wooden sword~
+a Wooden Sword~
+A sword made out of wood lies here.~
+~
+5 abg 0 0 0 ano 0 0 0 0 0 0 0
+1 100 100 3
+0 0 0 0 0 0
+A
+18 99
+A
+19 99
 #1096
 waterskin skin water~
 a waterskin~

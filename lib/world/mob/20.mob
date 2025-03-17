@@ -6,10 +6,32 @@ An official is trying to look important here.
    This senator is busy sucking up to the higher authorities.    
 ~
 2124 0 0 0 80 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 14400
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 14400
 8 8 1
-BareHandAttack: 13
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2001
 priest~
@@ -19,14 +41,32 @@ A priest is praying for his favorite gladiator to win.
    For a priest he seems to be enjoying the bloodshed a little too much.    
 ~
 231496 0 0 0 64 0 0 0 0 E
-15 12 9 15d15+1575 8d4+10
-253333 380000
+35 9 9 36d360+1296 4d4+18 259d1296+12960
+0 380000
 8 8 1
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 64
+SavingRod: 64
+SavingPetri: 64
+SavingBreath: 64
+SavingSpell: 64
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2002
 augur~
@@ -36,15 +76,33 @@ An augur is trying to predict the winner of the next bout.
    Known for their predictions by the reading of omens, these men are very
 popular among the rich.    
 ~
-2264 0 0 0 64 0 0 0 0 E
-10 12 11 10d10+700 8d4+7
-186666 280000
+33556696 0 0 0 64 0 0 0 0 E
+30 15 9 30d300+3000 7d15+15 150d300+90000
+0 280000
 8 8 1
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2003
 magistrate~
@@ -54,21 +112,32 @@ A magistrate is standing here with his nose stuck up in the air.
    He looks rather ridiculous and extremely full of himself.    
 ~
 2058 0 0 0 65600 0 0 0 0 E
-18 7 7 18d18+2268 8d4+12
-293333 440000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 440000
 8 8 1
-BareHandAttack: 10
-Str: 12
-Dex: 12
-Int: 12
-Wis: 12
-Con: 12
-Luck: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2004
 vestal virgin~
@@ -78,15 +147,32 @@ A Vestal Virgin brushes close against you and winks seductively.
    She doesn't look nearly as innocent as she's supposed to be.    
 ~
 256030 0 0 0 65616 0 0 0 0 E
-10 14 11 10d10+700 8d4+8
-186666 280000
+30 7 9 31d310+961 3d3+15 192d961+9610
+0 280000
 8 8 2
-BareHandAttack: 4
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2005
 samnite~
@@ -98,15 +184,32 @@ the arena until he is killed.  It could be today or years from now, but his fate
 is unavoidable.    
 ~
 67672 0 0 0 0 0 0 0 0 E
-16 11 8 16d16+1792 8d4+12
-266666 400000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 400000
 8 8 1
-BareHandAttack: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2006
 thracian warrior~
@@ -117,21 +220,32 @@ This warrior is covered in sweat, practicing his hand to hand combat skills.
 training for years.    
 ~
 67594 0 0 0 80 0 0 0 0 E
-18 9 7 18d18+2268 8d4+10
-293333 440000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 440000
 8 8 1
-BareHandAttack: 9
-Str: 12
-Dex: 12
-Int: 12
-Wis: 12
-Con: 12
-Luck: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2007
 slave~
@@ -143,15 +257,33 @@ the animals, hauling the corpses to the common grave, retrieving armor and
 weapons from the dead.  He will soon be left alone in the arena and the starved
 wild animals will feed on him for the entertainment of the populace.    
 ~
-2120 0 0 0 0 0 0 0 0 E
-11 14 10 11d11+847 8d4+8
-200000 300000
+33556552 0 0 0 0 0 0 0 0 E
+30 15 10 30d300+3000 7d15+15 150d300+90000
+0 300000
 8 8 1
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2008
 ostrich bird~
@@ -161,16 +293,33 @@ A strange bird with long legs and a long neck stands here.
    This must be one of the exotic animals from far away countries that the 
 emperor brings in to amuse his people.
 ~
-10 0 0 0 0 0 0 0 0 E
-10 14 11 10d10+700 8d4+9
-186666 280000
+33554442 0 0 0 0 0 0 0 0 E
+30 15 11 30d300+3000 7d15+15 150d300+90000
+0 280000
 8 8 1
-BareHandAttack: 4
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2009
 horse giraffe~
@@ -181,15 +330,32 @@ An odd animal, looking like a stretched-out horse, towers above you.
 happy by slaughtering them in the arena.  What sort of strange name is 'giraffe'?"
 ~
 65562 0 0 0 0 0 0 0 0 E
-13 10 9 13d13+1183 8d4+8
-226666 340000
+35 9 9 36d360+1296 4d4+18 259d1296+12960
+0 340000
 8 8 1
-BareHandAttack: 4
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 64
+SavingRod: 64
+SavingPetri: 64
+SavingBreath: 64
+SavingSpell: 64
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2010
 elephant~
@@ -201,21 +367,32 @@ riddled with arrows and then slaughtered by gladiators.  Metal tusks have been
 placed over the regular ivory ones and look very sharp.    
 ~
 65546 0 0 0 0 0 0 0 0 E
-20 7 5 20d20+3200 10d5+12
-346666 520000
+55 14 9 56d560+3136 7d7+28 627d3136+31360
+0 520000
 8 8 1
-BareHandAttack: 11
-Str: 13
-Dex: 13
-Int: 13
-Wis: 13
-Con: 13
-Luck: 13
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 44
+SavingRod: 44
+SavingPetri: 44
+SavingBreath: 44
+SavingSpell: 44
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2011
 retiarius warrior~
@@ -226,21 +403,32 @@ A warrior in training practices with a wicked looking trident.
 trident and a weighted net.
 ~
 65608 0 0 0 0 0 0 0 0 E
-19 9 7 19d19+2527 8d4+12
-306666 460000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 460000
 8 8 1
-BareHandAttack: 3
-Str: 12
-Dex: 12
-Int: 12
-Wis: 12
-Con: 12
-Luck: 12
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2012
 murmillo gladiator~
@@ -252,15 +440,32 @@ shield.  The crest of his helmet has a strange ornament of a fish on it.  He
 swings a shortsword with ease and familiarity.
 ~
 65608 0 0 0 0 0 0 0 0 E
-17 11 8 17d17+2023 8d4+11
-280000 420000
+45 11 9 46d460+2116 5d5+23 423d2116+21160
+0 420000
 8 8 1
-BareHandAttack: 3
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 54
+SavingRod: 54
+SavingPetri: 54
+SavingBreath: 54
+SavingSpell: 54
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2013
 lion~
@@ -271,15 +476,32 @@ A lion looks up as you enter.  He looks hungry.
 unarmed slaves.    
 ~
 74 0 0 0 16 0 0 0 0 E
-16 8 8 16d16+1792 8d4+10
-266666 400000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 400000
 8 8 1
-BareHandAttack: 8
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2014
 tiger~
@@ -291,15 +513,32 @@ gladiators or feed on the slaves, this large cat looks like it hasn't eaten
 in a long time.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 12 9 15d15+1575 8d4+8
-253333 380000
+55 14 9 56d560+3136 7d7+28 627d3136+31360
+0 380000
 8 8 1
-BareHandAttack: 8
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 44
+SavingRod: 44
+SavingPetri: 44
+SavingBreath: 44
+SavingSpell: 44
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2015
 Gladiator~
@@ -310,20 +549,32 @@ A professional gladiator pushes you out of his way.
 veteran of combat of all kinds.    
 ~
 204872 0 0 0 64 0 0 0 0 E
-20 9 5 20d20+3200 10d5+15
-346666 520000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 520000
 8 8 1
-Str: 13
-Dex: 13
-Int: 13
-Wis: 13
-Con: 13
-Luck: 13
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2016
 Gaul~
@@ -333,14 +584,32 @@ A Gaul is practicing.  He looks pathetic.
    This gladiator looks like he has just begun his training.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 14 11 10d10+700 8d4+7
-186666 280000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 280000
 8 8 1
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2017
 Emperor Titus~
@@ -351,21 +620,32 @@ Emperor Titus is overseeing the amphitheater.
 games to distract the ignorant masses.  He is very good at it.  
 ~
 10 0 0 0 80 0 0 0 0 E
-20 5 5 20d20+3200 10d5+14
-346666 520000
+70 17 9 71d710+5041 8d8+35 1008d5041+50410
+0 520000
 8 8 1
-BareHandAttack: 10
-Str: 13
-Dex: 13
-Int: 13
-Wis: 13
-Con: 13
-Luck: 13
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 29
+SavingRod: 29
+SavingPetri: 29
+SavingBreath: 29
+SavingSpell: 29
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2018
 knight~
@@ -375,15 +655,32 @@ This gladiator is dressed up like a knight.  He looks ridiculous.
    This gladiator is dressed up like a knight for one of the many shows.
 ~
 72 0 0 0 0 0 0 0 0 E
-15 12 9 15d15+1575 8d4+8
-253333 380000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 380000
 8 8 1
-BareHandAttack: 10
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2019
 soldier~
@@ -393,15 +690,32 @@ A soldier stands here catching his breath before the next battle.
    Another member of the dozen or so gladiators.    
 ~
 2120 0 0 0 80 0 0 0 0 E
-13 10 9 13d13+1183 8d4+7
-226666 340000
+40 10 9 41d410+1681 5d5+20 336d1681+16810
+0 340000
 8 8 1
-BareHandAttack: 5
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2020
 civilian~
@@ -411,22 +725,33 @@ A civilian is screaming at the top of his lungs, enthralled with the battle.
    He is watching the bout, screaming his encouragement to his favorite
 gladiator.  He seems to enjoy the bloodshed and death.    
 ~
-72 0 0 0 80 0 0 0 0 E
-40 -3 -13 40d40+16000 14d7+21
-666666 1000000
+33554504 0 0 0 80 0 0 0 0 E
+30 15 9 30d300+3000 7d15+15 150d300+90000
+0 1000000
 8 8 1
-BareHandAttack: 7
-Str: 25
-Dex: 25
-Int: 25
-Wis: 25
-Con: 25
-Luck: 25
-SavingPara: 10
-SavingRod: 10
-SavingPetri: 10
-SavingBreath: 10
-SavingSpell: 10
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 69
+SavingRod: 69
+SavingPetri: 69
+SavingBreath: 69
+SavingSpell: 69
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2021
 religious official~
@@ -436,14 +761,32 @@ A religious official is wandering aimlessly through the crowd.
    He walks around, spouting religious dogma to anyone who will listen.
 ~
 72 0 0 0 80 0 0 0 0 E
-15 12 9 15d15+1575 8d4+10
-253333 380000
+35 9 9 36d360+1296 4d4+18 259d1296+12960
+0 380000
 8 8 1
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 64
+SavingRod: 64
+SavingPetri: 64
+SavingBreath: 64
+SavingSpell: 64
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #2022
 lanista~
@@ -454,19 +797,31 @@ A lanista is busy training gladiators.
 retire and pass on all his skills to others.    
 ~
 196618 0 0 0 80 0 0 0 0 E
-20 8 5 20d20+3200 10d5+14
-346666 520000
+50 12 9 51d510+2601 6d6+25 520d2601+26010
+0 520000
 8 8 1
-Str: 13
-Dex: 13
-Int: 13
-Wis: 13
-Con: 13
-Luck: 13
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 1
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

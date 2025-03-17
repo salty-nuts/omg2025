@@ -7,21 +7,32 @@ A grass snake is coiled up in the grass.
 with his yellow eyes, ready to attack.
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #401
 Giant Mosquito~
@@ -32,21 +43,32 @@ A giant mosquito is here.
 It would be wise to not upset her.    
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #403
 firefly~
@@ -57,21 +79,32 @@ A firefly is here.
 much larger than any average firefly would be.
 ~
 33554440 0 0 0 0 0 0 0 -225 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #406
 bluebird bird~
@@ -82,21 +115,32 @@ A bluebird flies past you and lands on a nearby branch.
 mistake to under estimate him.    
 ~
 33554440 0 0 0 0 0 0 0 -225 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+7 16 7 7d70+700 2d4+4 35d70+4900
+0 69132
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 92
 SavingRod: 92
 SavingPetri: 92
 SavingBreath: 92
 SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #410
 bear~
@@ -107,21 +151,32 @@ A large bear is standing here.
 shreds.  Maybe it would be wise to just leave him alone.  
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #412
 chipmunk~
@@ -133,21 +188,32 @@ razor sharp and one of her ears has a small hole in it.  No doubt a battle scar.
 
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #415
 cricket~
@@ -158,21 +224,32 @@ A cricket is sitting here.
 easily hide from her enemies in here.    
 ~
 33554440 0 0 0 0 0 0 0 250 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #416
 mouse~
@@ -183,21 +260,32 @@ A cute little mouse is here.
 looks can be deceiving.  
 ~
 33554440 0 0 0 0 0 0 0 0 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #421
 zombie~
@@ -209,21 +297,32 @@ rotted away.  The skin that is left is grey and holds a nasty odor.  Strangely
 enough, his teeth are in perfectly chiseled condition.
 ~
 33554442 0 0 0 0 0 0 0 -300 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #422
 ghoul~
@@ -234,21 +333,32 @@ A mean looking ghoul is here.
 surreal.
 ~
 33554442 0 0 0 0 0 0 0 -200 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 0
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #423
 skeleton~
@@ -259,21 +369,32 @@ A skeleton stands before you.
 grinning teeth and large empty eyes seem to have a predatory gleam.
 ~
 33554442 0 0 0 0 0 0 0 -300 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 0
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #426
 slug~
@@ -284,21 +405,32 @@ An enormous slug is here.
 look like it could do much to protect itself, but looks can be deceiving.
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #430
 rat~
@@ -309,21 +441,32 @@ A rat sniffs about for food.
 uncontrollably as it scuttles about searching for something to eat.
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #433
 redbird bird~
@@ -334,21 +477,32 @@ A beautiful redbird is sitting on the side of the bridge.
 likely from previous battles.
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-7 13 5 21d14+861 1d2+7
-16415 69132
+7 16 7 7d70+700 2d4+4 35d70+4900
+0 69132
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 92
 SavingRod: 92
 SavingPetri: 92
 SavingBreath: 92
 SavingSpell: 92
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #434
 muskrat~
@@ -359,21 +513,32 @@ A muskrat is here.
 battle scars.  She hisses at any intruders, warning them to stay away.  
 ~
 33554440 0 0 0 0 0 0 0 200 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #435
 leech~
@@ -384,22 +549,33 @@ A slimy leech is here.
 watches for intruders very closely, ready to attack.  
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 2
 MobMult: 1
 BareHandAttack: 4
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #440
 bullfrog frog~
@@ -410,21 +586,32 @@ A bullfrog is sitting here.
 He is by far most bigger than most bullfrogs would ever naturally be.
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #441
 crow~
@@ -436,22 +623,33 @@ Her claws are in bad need of clipping.  You notice she is missing a few
 feathers.  
 ~
 33554440 0 0 0 0 0 0 0 -300 E
-8 12 5 24d16+984 1d2+8
-18760 79008
+8 16 7 8d80+800 2d4+4 40d80+6400
+0 79008
 8 8 2
 MobMult: 1
 BareHandAttack: 10
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 91
 SavingRod: 91
 SavingPetri: 91
 SavingBreath: 91
 SavingSpell: 91
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #444
 grasshopper~
@@ -462,21 +660,32 @@ A grasshopper hops from place to place.
 underestimate her.  She could be quite tough.
 ~
 33554440 0 0 0 0 0 0 0 200 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #447
 small boy child~
@@ -487,21 +696,32 @@ A small boy is here playing in the dirt.
 You can see a slight glowing aura within his eyes.  
 ~
 33554442 0 0 0 0 0 0 0 200 E
-11 9 3 33d22+1353 1d2+11
-25795 108636
+11 14 6 11d110+1100 3d6+6 55d110+12100
+0 108636
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 88
 SavingRod: 88
 SavingPetri: 88
 SavingBreath: 88
 SavingSpell: 88
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #449
 jedidiah~
@@ -512,21 +732,32 @@ Jedidiah is standing here, waiting to help you.
 friendly.    
 ~
 33742856 0 0 0 80 0 0 0 300 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #450
 teenager~
@@ -537,21 +768,32 @@ A teenager is standing here.
 stranger.  She looks harmless enough, but you shouldn't anger her.    
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-13 7 2 39d26+1599 1d2+13
-30485 128388
+13 13 6 13d130+1300 3d7+7 65d130+16900
+0 128388
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 86
 SavingRod: 86
 SavingPetri: 86
 SavingBreath: 86
 SavingSpell: 86
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #453
 samuel~
@@ -562,21 +804,32 @@ Samuel the shopkeeper is here.
 looks very friendly.    
 ~
 33742858 0 0 0 0 0 0 0 500 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #460
 caterpillar~
@@ -587,21 +840,32 @@ A caterpillar is here.
 larger than a normal sized caterpillar.    
 ~
 33554440 0 0 0 0 0 0 0 -200 E
-2 18 8 6d4+246 1d2+2
-4690 19752
+2 19 9 2d20+200 1d1+1 10d20+400
+0 19752
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 97
 SavingRod: 97
 SavingPetri: 97
 SavingBreath: 97
 SavingSpell: 97
-RES_0: 1
-RES_1: 1
-RES_2: 1
-RES_3: 1
-RES_4: 1
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #466
 rabbit~
@@ -612,21 +876,32 @@ A rabbit is here.
 and clean.  It doesn't look like he's ever been dirty.    
 ~
 33554440 0 0 0 0 0 0 0 -250 E
-9 11 4 27d18+1107 1d2+9
-21105 88884
+9 15 7 9d90+900 2d5+5 45d90+8100
+0 88884
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #471
 raccoon~
@@ -637,21 +912,32 @@ A raccoon is standing here.
 a low growl begins coming from within her.    
 ~
 8 0 0 0 0 0 0 0 -300 E
-9 10 4 27d18+11106 2d3+10
-21105 48888
+9 15 9 20d20+90 1d1+5 50d100+1000
+0 48888
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 90
 SavingRod: 90
 SavingPetri: 90
 SavingBreath: 90
 SavingSpell: 90
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #475
 coyote~
@@ -663,21 +949,32 @@ shouldn't have come here.  As he snarls at you, you see some blood dried to his
 teeth.    
 ~
 33558536 0 0 0 0 0 0 0 -300 E
-11 9 3 33d22+1353 1d2+11
-25795 108636
+11 14 6 11d110+1100 3d6+6 55d110+12100
+0 108636
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 88
 SavingRod: 88
 SavingPetri: 88
 SavingBreath: 88
 SavingSpell: 88
-RES_0: 3
-RES_1: 3
-RES_2: 3
-RES_3: 3
-RES_4: 3
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #480
 ghost~
@@ -688,21 +985,32 @@ A ghost is floating around before you.
 You can hear a soft crying noise coming from within it.    
 ~
 33619992 0 0 0 0 0 0 0 -300 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 0
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #481
 zachary~
@@ -713,21 +1021,32 @@ Zachary the shopkeep is standing here.
 couldn't fight him alone.    
 ~
 33742858 0 0 0 0 0 0 0 500 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #491
 finch~
@@ -738,21 +1057,32 @@ A finch is here.
 excellent condition, but looks can be deceiving.    
 ~
 33554440 0 0 0 0 0 0 0 200 E
-8 12 5 24d16+984 1d2+8
-18760 79008
+8 16 7 8d80+800 2d4+4 40d80+6400
+0 79008
 8 8 2
 MobMult: 1
 NumAttacks: 1
+Str: 8
+Dex: 8
+Int: 8
+Wis: 8
+Con: 8
+Luck: 8
 SavingPara: 91
 SavingRod: 91
 SavingPetri: 91
 SavingBreath: 91
 SavingSpell: 91
-RES_0: 2
-RES_1: 2
-RES_2: 2
-RES_3: 2
-RES_4: 2
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 #493
 wolf~
@@ -763,20 +1093,31 @@ A wolf is standing here.
 and sneak past him he won't attack you.  But then again, maybe not.    
 ~
 33558552 0 0 0 0 0 0 0 -350 E
-15 5 1 45d30+1845 1d2+15
-35175 148140
+15 12 5 15d150+1500 4d8+8 75d150+22500
+0 148140
 8 8 1
 MobMult: 1
 NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
 SavingPara: 84
 SavingRod: 84
 SavingPetri: 84
 SavingBreath: 84
 SavingSpell: 84
-RES_0: 4
-RES_1: 4
-RES_2: 4
-RES_3: 4
-RES_4: 4
+Att_0: 0
+Num_0: 0
+Att_1: 0
+Num_1: 0
+Att_2: 0
+Num_2: 0
+Att_3: 0
+Num_3: 0
+Att_4: 0
+Num_4: 0
 E
 $

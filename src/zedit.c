@@ -845,11 +845,11 @@ void zedit_parse(struct descriptor_data *d, char *arg)
 /*-------------------------------------------------------------------*/
   case ZEDIT_LEVELS:
     switch (*arg) {
-    case '1': write_to_output(d, "Enter the min level for this zone (0-%d, -1 = none): ", (LVL_IMMORT-1));
+    case '1': write_to_output(d, "Enter the min level for this zone (0-%d, -1 = none): ", LVL_IMPL);
               OLC_MODE(d) = ZEDIT_LEV_MIN;
               break;
 
-    case '2': write_to_output(d, "Enter the max level for this zone (0-%d, -1 = none): ", (LVL_IMMORT-1));
+    case '2': write_to_output(d, "Enter the max level for this zone (0-%d, -1 = none): ", LVL_IMPL);
               OLC_MODE(d) = ZEDIT_LEV_MAX;
               break;
 
@@ -860,6 +860,8 @@ void zedit_parse(struct descriptor_data *d, char *arg)
               break;
 
     case '0':
+    case 'q':
+    case 'Q':
       zedit_disp_menu(d);
       break;
 
@@ -871,7 +873,7 @@ void zedit_parse(struct descriptor_data *d, char *arg)
 /*-------------------------------------------------------------------*/
   case ZEDIT_LEV_MIN:
     pos = atoi(arg);
-    OLC_ZONE(d)->min_level = MIN(MAX(pos,-1), 100);
+    OLC_ZONE(d)->min_level = MIN(MAX(pos,-1), 105);
     OLC_ZONE(d)->number = 1;
     zedit_disp_levels(d);
     break;
@@ -879,7 +881,7 @@ void zedit_parse(struct descriptor_data *d, char *arg)
 /*-------------------------------------------------------------------*/
   case ZEDIT_LEV_MAX:
     pos = atoi(arg);
-    OLC_ZONE(d)->max_level = MIN(MAX(pos,-1), 100);
+    OLC_ZONE(d)->max_level = MIN(MAX(pos,-1), 105);
     OLC_ZONE(d)->number = 1;
     zedit_disp_levels(d);
     break;
