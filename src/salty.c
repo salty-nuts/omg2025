@@ -4495,11 +4495,11 @@ void mob_hit_tank(struct char_data *mob, struct char_data *victim, int type_atta
 void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z)
 {
   struct char_data *tank, *tch, *next_tch;
-  int chance, skill, i;
-  long ritual;
-  char buf[MSL];
+  int chance, i;
 
   if (!IS_NPC(mob))
+    return;
+  if (IS_NPC(victim))
     return;
 
   chance = rand_number(0, 601);
@@ -4521,30 +4521,11 @@ void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_atta
 
       if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
       {
-        skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_LUCK(tank);
-        if (skill >= chance)
-        {
-          sprintf(buf, "%s lunges and parries %s's attack!", GET_NAME(tank), GET_NAME(mob));
-          act(buf, false, tank, 0, mob, TO_NOTVICT);
-          sprintf(buf, "You lunge and parry the attack directed at %s!", GET_NAME(victim));
-          act(buf, false, tank, 0, mob, TO_CHAR);
-          check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-          if (IS_AFFECTED(tank, AFF_RITUAL))
-          {
-            long hexp = 0;
-            ritual = GET_EXP(mob) / 1000;
-            if (IS_HAPPYHOUR && IS_HAPPYEXP)
-            {
-              hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-              ritual = LMAX(hexp, 1);
-            }
-            gain_exp(tank, ritual);
-          }
-        }
+        if (perform_enhanced_parry(tank, tch))
+          continue;
         else /* We fail enhanced parry */
         {
-          if (!IS_NPC(victim))
-            mob_hit(mob, tch, type_attack, x, y, z);
+          mob_hit(mob, tch, type_attack, x, y, z);
           check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
         }
         fight_sanity(mob, tank);
@@ -4560,9 +4541,7 @@ void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_atta
 void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z)
 {
   struct char_data *tank, *tch, *next_tch;
-  int chance, skill, i;
-  long ritual;
-  char buf[MSL];
+  int chance, i;
 
   if (!IS_NPC(mob))
     return;
@@ -4588,27 +4567,8 @@ void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type
         {
           if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
           {
-            skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_LUCK(tank);
-            if (skill >= chance)
-            {
-              sprintf(buf, "%s lunges and parries %s's attack!", GET_NAME(tank), GET_NAME(mob));
-              act(buf, false, tank, 0, mob, TO_NOTVICT);
-              act("$n group parries your attack!", false, tank, 0, mob, TO_VICT);
-              sprintf(buf, "You lunge and parry the attack directed at %s!", GET_NAME(victim));
-              act(buf, false, tank, 0, mob, TO_CHAR);
-              check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-              if (IS_AFFECTED(tank, AFF_RITUAL))
-              {
-                long hexp = 0;
-                ritual = GET_EXP(mob) / 1000;
-                if (IS_HAPPYHOUR && IS_HAPPYEXP)
-                {
-                  hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-                  ritual = LMAX(hexp, 1);
-                }
-                gain_exp(tank, ritual);
-              }
-            }
+            if (perform_enhanced_parry(tank, tch))
+              continue;
             else /* We fail enhanced parry */
             {
               mob_hit(mob, tch, type_attack, x, y, z);
@@ -4617,12 +4577,7 @@ void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type
             fight_sanity(mob, tank);
           }
           else /* Tank isnt in able */
-          {
-            if (!IS_NPC(tch))
-            {
-              mob_hit(mob, tch, type_attack, x, y, z);
-            }
-          }
+            mob_hit(mob, tch, type_attack, x, y, z);
         }
       }
     }
@@ -4633,9 +4588,7 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
 {
   struct char_data *groupie;
   struct char_data *tank;
-  int chance, skill, i;
-  long ritual;
-  char buf[MSL];
+  int chance, i;
 
   if (!IS_NPC(mob))
     return;
@@ -4648,55 +4601,78 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
     tank = FIGHTING(mob);
     if (GROUP(tank))
     {
-      while ((groupie = (struct char_data *)simple_list(GROUP(tank)->members)) != NULL)
+      for (i = 0; i < num_attack; i++)
       {
-        for (i = 0; i < num_attack; i++)
+        while ((groupie = (struct char_data *)simple_list(GROUP(tank)->members)) != NULL)
         {
           if (GET_POS(tank) != POS_FIGHTING)
             return;
-          if (tank != groupie) /* We don't hit the tank again - that's double dipping */
+          if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
           {
-            if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
+            if (perform_enhanced_parry(tank, groupie))
+              continue;
+            else /* We fail enhanced parry */
             {
-              skill = GET_SKILL(tank, SKILL_ENHANCED_PARRY) + GET_LUCK(tank);
-              if (skill >= chance)
-              {
-                sprintf(buf, "%s lunges and parries %s's attack!", GET_NAME(tank), GET_NAME(mob));
-                act(buf, false, tank, 0, mob, TO_NOTVICT);
-                sprintf(buf, "You lunge and parry the attack directed at %s!", GET_NAME(groupie));
-                act(buf, false, tank, 0, mob, TO_CHAR);
-                check_improve(tank, SKILL_ENHANCED_PARRY, TRUE);
-                if (IS_AFFECTED(tank, AFF_RITUAL))
-                {
-                  long hexp = 0;
-                  ritual = GET_EXP(mob) / 1000;
-                  if (IS_HAPPYHOUR && IS_HAPPYEXP)
-                  {
-                    hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-                    ritual = LMAX(hexp, 1);
-                  }
-                  gain_exp(tank, ritual);
-                }
-              }
-              else /* We fail enhanced parry */
-              {
-                mob_hit(mob, groupie, type_attack, x, y, z);
-                check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
-              }
-              fight_sanity(mob, tank);
+              mob_hit(mob, groupie, type_attack, x, y, z);
+              check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
             }
-            else /* Tank isnt able */
+            fight_sanity(mob, tank);
+          }
+          else /* Tank isnt able */
+          {
+            if (!IS_NPC(groupie))
             {
-              if (!IS_NPC(groupie))
-              {
-                mob_hit(mob, groupie, type_attack, x, y, z);
-              }
+              mob_hit(mob, groupie, type_attack, x, y, z);
             }
           }
         }
       }
     }
   }
+}
+bool check_enhanced_parry(struct char_data *ch, struct char_data *helping)
+{
+  char buf[MSL];
+  struct char_data *mob;
+  int chance = rand_number(1, 800);
+  int skill = GET_SKILL(ch, SKILL_ENHANCED_PARRY) + GET_LUCK(ch) + GET_DEX(ch);
+
+  if (!FIGHTING(ch))
+    return (FALSE);
+  else
+    mob = FIGHTING(ch);
+
+  if (skill >= chance)
+  {
+    sprintf(buf, "%s lunges and parries %s's attack!", GET_NAME(ch), GET_NAME(mob));
+    act(buf, false, ch, 0, mob, TO_NOTVICT);
+    sprintf(buf, "You lunge and parry the attack directed at %s!", GET_NAME(helping));
+    act(buf, false, ch, 0, mob, TO_CHAR);
+    check_improve(ch, SKILL_ENHANCED_PARRY, TRUE);
+    return (TRUE);
+  }
+  return (FALSE);
+}
+int perform_enhanced_parry(struct char_data *ch, struct char_data *helping)
+{
+  struct char_data *mob;
+  char buf[MSL];
+  int skill = GET_SKILL(ch, SKILL_ENHANCED_PARRY) + GET_LUCK(ch) + GET_DEX(ch);
+  int chance = rand_number(1, 600);
+  mob = FIGHTING(ch);
+  if (ch == helping)
+    return (FALSE);
+  if (skill >= chance)
+  {
+    sprintf(buf, "%s lunges and parries %s's attack directed at %s!", GET_NAME(ch), GET_NAME(mob), GET_NAME(helping));
+    act(buf, false, ch, 0, mob, TO_NOTVICT);
+    act("$n group parries your attack!", false, ch, 0, mob, TO_VICT);
+    sprintf(buf, "You lunge and parry the attack directed at %s!", GET_NAME(helping));
+    act(buf, false, ch, 0, mob, TO_CHAR);
+    check_improve(ch, SKILL_ENHANCED_PARRY, TRUE);
+    return (TRUE);
+  }
+  return (FALSE);
 }
 
 int pierce_weapon(struct char_data *ch)

@@ -50,7 +50,7 @@ struct attack_hit_type attack_hit_text[] =
         {"blast", "blasts"},
         {"punch", "punches"},
         {"stab", "stabs"},
-        {"shield shove", "shield shoves"},
+        {"shove", "shoves"},
         {"slice", "slices"}, // TYPE_SLICE
         {"chop", "chops"}, // TYPE_CHOP
         {"smash", "smashes"}, // TYPE_SMASH
@@ -1885,8 +1885,6 @@ void perform_violence(void)
   int rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att;
   int off_stance_bonus = 0;
 
-  int attack_num_0,attack_num_1,attack_num_2,attack_num_3,attack_num_4;
-  int type_attack_0;
   for (ch = combat_list; ch; ch = next_combat_list)
   {
 
@@ -1944,31 +1942,23 @@ void perform_violence(void)
 
       /* If mob has default number of attacks we give it 1 hit */
 
-      attack_num_0 = wtype0_count(ch);
-      attack_num_1 = wtype1_count(ch);
-      attack_num_2 = wtype2_count(ch);
-      attack_num_3 = wtype3_count(ch);
-      attack_num_4 = wtype4_count(ch);
 
-      if (!attack_num_4)
+      if (!wtype4_count(ch))
       {
-        if (!attack_num_3)
+        if (!wtype3_count(ch))
         {
-          if (!attack_num_3)
+          if (!wtype2_count(ch))
           {
-            if (!attack_num_1)
+            if (!wtype1_count(ch))
             {
-              if (!attack_num_0)
-              {
-                type_attack_0 = TYPE_HIT;
-                attack_num_0 = 1;
-              }
+              if (!wtype0_count(ch))
+                NPC_ATTACK_NUM(ch, 0) = 1;
             }
           }
         }
       }
 
-      if (attack_num_0 > 0)
+      if (wtype0_count(ch) > 0)
       {
         if (NPC_ATTACK_TG(ch, 0) == 0)/* Tank */
           mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
@@ -1983,7 +1973,7 @@ void perform_violence(void)
           mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
                                  NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));                
       }
-      if (attack_num_1 > 0)
+      if (wtype1_count(ch) > 0)
       {
         if (NPC_ATTACK_TG(ch, 1) == 0)/* Tank */
           mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
@@ -1998,7 +1988,7 @@ void perform_violence(void)
           mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
                                  NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));                
       }
-      if (attack_num_2 > 0)
+      if (wtype2_count(ch) > 0)
       {
         if (NPC_ATTACK_TG(ch, 2) == 0)/* Tank */
           mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
@@ -2013,7 +2003,7 @@ void perform_violence(void)
           mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
                                  NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));                
       }
-      if (attack_num_3 > 0)
+      if (wtype3_count(ch) > 0)
       {
         if (NPC_ATTACK_TG(ch, 3) == 0)/* Tank */
           mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
@@ -2028,7 +2018,7 @@ void perform_violence(void)
           mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
                                  NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));                
       }
-      if (attack_num_4 > 0)
+      if (wtype4_count(ch) > 0)
       {
         if (NPC_ATTACK_TG(ch, 4) == 0)/* Tank */
           mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
@@ -2043,23 +2033,6 @@ void perform_violence(void)
           mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
                                  NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));                
       }
-
-      /* Here we attack the tank */
-/*       if (attack_num_0 > 0)
-        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
-                     NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
-      if (attack_num_1 > 0)
-        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
-                     NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
-      if (attack_num_2 > 0)
-        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
-                     NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
-      if (attack_num_3 > 0)
-        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
-                     NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
-      if (attack_num_4 > 0)
-        mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
-                     NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4)); */
 
       if (GET_POS(ch) < POS_FIGHTING)
       {

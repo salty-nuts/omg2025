@@ -982,24 +982,24 @@ SavingRod: -105
 SavingPetri: -105
 SavingBreath: -105
 SavingSpell: -105
-Att_0: 22
+Att_0: 15
 Num_0: 5
 Att_0_X: 20
-Att_0_Y: 50
-Att_0_Z: 150
-Att_0_TG: 3
-Att_1: 3
+Att_0_Y: 100
+Att_0_Z: 10
+Att_0_TG: 2
+Att_1: 5
 Num_1: 4
 Att_1_X: 99
 Att_1_Y: 99
 Att_1_Z: 100
 Att_1_TG: 0
 Att_2: 4
-Num_2: 3
+Num_2: 5
 Att_2_X: 30
-Att_2_Y: 30
-Att_2_Z: 999
-Att_2_TG: 0
+Att_2_Y: 99
+Att_2_Z: 100
+Att_2_TG: 3
 Att_3: 17
 Num_3: 0
 Att_3_X: 99
@@ -1013,5 +1013,5 @@ Att_4_Y: 99
 Att_4_Z: 100
 Att_4_TG: 1
 E
-T 1002
+T 1221
 $

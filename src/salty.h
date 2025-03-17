@@ -42,9 +42,9 @@ int wtype2_count(struct char_data *mob);
 int wtype3_count(struct char_data *mob);
 int wtype4_count(struct char_data *mob);
 int compute_thaco(struct char_data *ch, struct char_data *vict);
-
-
-
+bool check_enhanced_parry(struct char_data *ch, struct char_data *helping);
+int perform_enhanced_parry(struct char_data *ch, struct char_data *helping);
+ 
 /* Combat */
 void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, int y, int z);
 void check_improve(struct char_data *ch, int sn, bool success);

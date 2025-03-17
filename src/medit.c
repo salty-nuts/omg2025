@@ -481,7 +481,11 @@ static void medit_disp_menu(struct descriptor_data *d)
   write_to_output(d,
                   "%s6%s) Position  : %s%s\r\n"
                   "%s7%s) Default   : %s%s\r\n"
-                  "%s8%s) Attack    : %s%dx %s, %dx %s, %dx %s, %dx %s, %dx %s\r\n"
+                  "%s8%s) Attack    : %s1: %-8s %4s %2dx%s\r\n"
+                  "               %s2: %-8s %4s %2dx%s\r\n"
+                  "               %s3: %-8s %4s %2dx%s\r\n"
+                  "               %s4: %-8s %4s %2dx%s\r\n"
+                  "               %s5: %-8s %4s %2dx%s\r\n"
                   "%s0%s) Mob Multiplier : %s%d\n\r"
                   "%s9%s) Stats Menu...\r\n"
                   "%sA%s) NPC Flags : %s%s\r\n"
@@ -494,12 +498,23 @@ static void medit_disp_menu(struct descriptor_data *d)
 
                   grn, nrm, yel, position_types[(int)GET_POS(mob)],
                   grn, nrm, yel, position_types[(int)GET_DEFAULT_POS(mob)],
-                  //                grn, nrm, yel, GET_ATTACK_NUM(mob), attack_hit_text[(int)GET_ATTACK(mob)].singular,
-                  grn, nrm, yel, NPC_ATTACK_NUM(mob, 0), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 0)].singular,
-                  NPC_ATTACK_NUM(mob, 1), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 1)].singular,
-                  NPC_ATTACK_NUM(mob, 2), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 2)].singular,
-                  NPC_ATTACK_NUM(mob, 3), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 3)].singular,
-                  NPC_ATTACK_NUM(mob, 4), attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 4)].singular,
+                  grn, nrm, 
+
+                  yel, attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 0)].singular,
+                  parse_target[NPC_ATTACK_TG(mob, 0)].tg,NPC_ATTACK_NUM(mob, 0),nrm,
+                  
+                  yel, attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 1)].singular,
+                  parse_target[NPC_ATTACK_TG(mob, 1)].tg,NPC_ATTACK_NUM(mob, 1),nrm,
+
+                  yel, attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 2)].singular,
+                  parse_target[NPC_ATTACK_TG(mob, 2)].tg,NPC_ATTACK_NUM(mob, 2),nrm,
+
+                  yel, attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 3)].singular,
+                  parse_target[NPC_ATTACK_TG(mob, 3)].tg,NPC_ATTACK_NUM(mob, 3),nrm,
+
+                  yel, attack_hit_text[(int)NPC_ATTACK_TYPE(mob, 4)].singular,
+                  parse_target[NPC_ATTACK_TG(mob, 4)].tg,NPC_ATTACK_NUM(mob, 4),nrm,
+
                   grn, nrm, yel, GET_MOB_MULT(mob),
                   grn, nrm,
                   grn, nrm, cyn, flags,
@@ -522,11 +537,11 @@ static void medit_disp_attack_menu(struct descriptor_data *d)
   write_to_output(d,
                   "\r\n-- Mob Number:  %s[%s%d%s]%s\r\n"
                   "First Attack:                    Second Attack:\r\n"
-                  "  (%sA%s) Attack Type         %s[%s%4d%s]%s  (%sF%s) Attack Type         %s[%s%4d%s]%s\r\n"
-                  "  (%sB%s) Number of Attacks   %s[%s%4d%s]%s  (%sG%s) Number of Attacks   %s[%s%4d%s]%s\r\n"
-                  "  (%sC%s) Number of Dice (X)  %s[%s%4d%s]%s  (%sH%s) Number of Dice (X)  %s[%s%4d%s]%s\r\n"
-                  "  (%sD%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%sI%s) Size of Dice (Y)    %s[%s%4d%s]%s\r\n"
-                  "  (%sE%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%sJ%s) Bonus Damage (Z)    %s[%s%4d%s]%s\r\n\r\n",
+                  "  (%sA%s) Attack Type         %s[%s%5d%s]%s  (%sF%s) Attack Type         %s[%s%5d%s]%s\r\n"
+                  "  (%sB%s) Number of Attacks   %s[%s%5d%s]%s  (%sG%s) Number of Attacks   %s[%s%5d%s]%s\r\n"
+                  "  (%sC%s) Number of Dice (X)  %s[%s%5d%s]%s  (%sH%s) Number of Dice (X)  %s[%s%5d%s]%s\r\n"
+                  "  (%sD%s) Size of Dice (Y)    %s[%s%5d%s]%s  (%sI%s) Size of Dice (Y)    %s[%s%5d%s]%s\r\n"
+                  "  (%sE%s) Bonus Damage (Z)    %s[%s%5d%s]%s  (%sJ%s) Bonus Damage (Z)    %s[%s%5d%s]%s\r\n\r\n",
                   cyn, yel, OLC_NUM(d), cyn, nrm,
                   cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 0), cyn, nrm,
                   cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 1), cyn, nrm,
@@ -540,11 +555,11 @@ static void medit_disp_attack_menu(struct descriptor_data *d)
                   cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 1), cyn, nrm);
   write_to_output(d,
                   "Third Attack:                    Fourth Attack:\r\n"
-                  "  (%sK%s) Attack Type         %s[%s%4d%s]%s  (%sP%s) Attack Type         %s[%s%4d%s]%s\r\n"
-                  "  (%sL%s) Number of Attacks   %s[%s%4d%s]%s  (%sR%s) Number of Attacks   %s[%s%4d%s]%s\r\n"
-                  "  (%sM%s) Number of Dice (X)  %s[%s%4d%s]%s  (%sS%s) Number of Dice (X)  %s[%s%4d%s]%s\r\n"
-                  "  (%sN%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%sT%s) Size of Dice (Y)    %s[%s%4d%s]%s\r\n"
-                  "  (%sO%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%sU%s) Bonus Damage (Z)    %s[%s%4d%s]%s\r\n\r\n",
+                  "  (%sK%s) Attack Type         %s[%s%5d%s]%s  (%sP%s) Attack Type         %s[%s%5d%s]%s\r\n"
+                  "  (%sL%s) Number of Attacks   %s[%s%5d%s]%s  (%sR%s) Number of Attacks   %s[%s%5d%s]%s\r\n"
+                  "  (%sM%s) Number of Dice (X)  %s[%s%5d%s]%s  (%sS%s) Number of Dice (X)  %s[%s%5d%s]%s\r\n"
+                  "  (%sN%s) Size of Dice (Y)    %s[%s%5d%s]%s  (%sT%s) Size of Dice (Y)    %s[%s%5d%s]%s\r\n"
+                  "  (%sO%s) Bonus Damage (Z)    %s[%s%5d%s]%s  (%sU%s) Bonus Damage (Z)    %s[%s%5d%s]%s\r\n\r\n",
                   cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 2), cyn, nrm,
                   cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 3), cyn, nrm,
                   cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 2), cyn, nrm,
@@ -557,11 +572,11 @@ static void medit_disp_attack_menu(struct descriptor_data *d)
                   cyn, nrm, cyn, yel, NPC_ATTACK_Z(mob, 3), cyn, nrm);
   write_to_output(d,
                   "Fifth Attack:                    Attack Hits:\r\n"
-                  "  (%sV%s) Attack Type         %s[%s%4d%s]%s  (%s1%s) 1st Attack Target   %s[%s%4s%s]%s\r\n"
-                  "  (%sW%s) Number of Attacks   %s[%s%4d%s]%s  (%s2%s) 2nd Attack Target   %s[%s%4s%s]%s\r\n"
-                  "  (%sX%s) Number of Dice (X)  %s[%s%4d%s]%s  (%s3%s) 3rd Attack Target   %s[%s%4s%s]%s\r\n"
-                  "  (%sY%s) Size of Dice (Y)    %s[%s%4d%s]%s  (%s4%s) 4th Attack Target   %s[%s%4s%s]%s\r\n"
-                  "  (%sZ%s) Bonus Damage (Z)    %s[%s%4d%s]%s  (%s5%s) 5th Attack Target   %s[%s%4s%s]%s\r\n\r\n",
+                  "  (%sV%s) Attack Type         %s[%s%5d%s]%s  (%s1%s) 1st Attack Target   %s[%s%5s%s]%s\r\n"
+                  "  (%sW%s) Number of Attacks   %s[%s%5d%s]%s  (%s2%s) 2nd Attack Target   %s[%s%5s%s]%s\r\n"
+                  "  (%sX%s) Number of Dice (X)  %s[%s%5d%s]%s  (%s3%s) 3rd Attack Target   %s[%s%5s%s]%s\r\n"
+                  "  (%sY%s) Size of Dice (Y)    %s[%s%5d%s]%s  (%s4%s) 4th Attack Target   %s[%s%5s%s]%s\r\n"
+                  "  (%sZ%s) Bonus Damage (Z)    %s[%s%5d%s]%s  (%s5%s) 5th Attack Target   %s[%s%5s%s]%s\r\n\r\n",
                   cyn, nrm, cyn, yel, NPC_ATTACK_TYPE(mob, 4), cyn, nrm,
                   cyn, nrm, cyn, yel, parse_target[NPC_ATTACK_TG(mob, 0)].tg, cyn, nrm,
                   cyn, nrm, cyn, yel, NPC_ATTACK_NUM(mob, 4), cyn, nrm,
