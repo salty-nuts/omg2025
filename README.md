@@ -1,8 +1,6 @@
 
-Files for omgMUD.
+Files for omgMUD v1.0
 
-Updated Veterans Day 2021.
-
-11/11/2021
+08 JUL 2026
 
 # omg_mud
