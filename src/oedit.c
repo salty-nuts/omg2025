@@ -205,6 +205,7 @@ static void oedit_setup_new(struct descriptor_data *d)
   OLC_OBJ(d)->short_description = strdup("an unfinished object");
   SET_BIT_AR(GET_OBJ_WEAR(OLC_OBJ(d)), ITEM_WEAR_TAKE);
   OLC_VAL(d) = 0;
+  OLC_OBJ(d)->obj_flags.rarity = 100;
   OLC_ITEM_TYPE(d) = OBJ_TRIGGER;
 
   SCRIPT(OLC_OBJ(d)) = NULL;
@@ -276,7 +277,7 @@ void oedit_save_internally(struct descriptor_data *d)
       for (i = 0; S_PRODUCT(OLC_SHOP(dsc), i) != NOTHING; i++)
         if (S_PRODUCT(OLC_SHOP(dsc), i) >= robj_num)
           S_PRODUCT(OLC_SHOP(dsc), i)
-          ++;
+  ++;
 
   /* Update other people in zedit too. From: C.Raehl 4/27/99 */
   for (dsc = descriptor_list; dsc; dsc = dsc->next)
@@ -319,9 +320,10 @@ static void oedit_disp_container_flags_menu(struct descriptor_data *d)
                   "%s2%s) PICKPROOF\r\n"
                   "%s3%s) CLOSED\r\n"
                   "%s4%s) LOCKED\r\n"
+                  "%s5%s) KEYRING\r\n"
                   "Container flags: %s%s%s\r\n"
                   "Enter flag, 0 to quit : ",
-                  grn, nrm, grn, nrm, grn, nrm, grn, nrm, cyn, bits, nrm);
+                  grn, nrm, grn, nrm, grn, nrm, grn, nrm, grn, nrm, cyn, bits, nrm);
 }
 
 /* For extra descriptions. */
@@ -1002,7 +1004,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
   case OEDIT_PERM:
     if ((number = atoi(arg)) == 0)
       break;
-    if (number > 0 && number <= NUM_AFF_FLAGS)
+    if (number > 0 && number < NUM_AFF_FLAGS)
     {
       /* Setting AFF_CHARM on objects like this is dangerous. */
       if (number != AFF_CHARM)
@@ -1054,7 +1056,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
       break;
     case ITEM_CONTAINER:
       /* Needs some special handling since we are dealing with flag values here. */
-      if (number < 0 || number > 4)
+      if (number < 0 || number > 5)
         oedit_disp_container_flags_menu(d);
       else if (number != 0)
       {
@@ -1189,7 +1191,8 @@ void oedit_parse(struct descriptor_data *d, char *arg)
           }
         }
       }
-      SET_BIT_AR(GET_OBJ_EXTRA(OLC_OBJ(d)), ITEM_MAGIC);      
+      SET_BIT_AR(GET_OBJ_EXTRA(OLC_OBJ(d)), ITEM_MAGIC);
+      SET_BIT_AR(GET_OBJ_EXTRA(OLC_OBJ(d)), ITEM_LIMITED);
       OLC_OBJ(d)->affected[OLC_VAL(d)].location = number - 1;
       write_to_output(d, "Modifier : ");
       OLC_MODE(d) = OEDIT_APPLYMOD;

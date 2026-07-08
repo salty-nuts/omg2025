@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: objsave.c                                         Part of tbaMUD *
-*  Usage: loading/saving player objects for rent and crash-save           *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: objsave.c                                         Part of tbaMUD *
+ *  Usage: loading/saving player objects for rent and crash-save           *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -24,11 +24,11 @@
 #include "genolc.h" /* for strip_cr and sprintascii */
 
 /* these factors should be unique integers */
-#define RENT_FACTOR    1
-#define CRYO_FACTOR    4
+#define RENT_FACTOR 1
+#define CRYO_FACTOR 4
 
-#define LOC_INVENTORY  0
-#define MAX_BAG_ROWS   5
+#define LOC_INVENTORY 0
+#define MAX_BAG_ROWS 5
 
 /* local functions */
 static int Crash_save(struct obj_data *obj, FILE *fp, int location);
@@ -55,21 +55,24 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
 {
   int counter2;
   struct extra_descr_data *ex_desc;
-  char buf1[MAX_STRING_LENGTH +1];
+  char buf1[MAX_STRING_LENGTH + 1];
   struct obj_data *temp = NULL;
 
   if (GET_OBJ_VNUM(obj) != NOTHING)
-    temp=read_object(GET_OBJ_VNUM(obj), VIRTUAL);
-  else {
+    temp = read_object(GET_OBJ_VNUM(obj), VIRTUAL);
+  else
+  {
     temp = create_obj();
     temp->item_number = NOWHERE;
   }
 
-  if (obj->action_description) {
+  if (obj->action_description)
+  {
 
     strcpy(buf1, obj->action_description);
     strip_cr(buf1);
-  } else
+  }
+  else
     *buf1 = 0;
 
   fprintf(fp, "#%d\n", GET_OBJ_VNUM(obj));
@@ -80,21 +83,21 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
       GET_OBJ_VAL(obj, 2) != GET_OBJ_VAL(temp, 2) ||
       GET_OBJ_VAL(obj, 3) != GET_OBJ_VAL(temp, 3))
     fprintf(fp,
-             "Vals: %d %d %d %d\n",
-             GET_OBJ_VAL(obj, 0),
-             GET_OBJ_VAL(obj, 1),
-             GET_OBJ_VAL(obj, 2),
-             GET_OBJ_VAL(obj, 3)
-             );
+            "Vals: %d %d %d %d\n",
+            GET_OBJ_VAL(obj, 0),
+            GET_OBJ_VAL(obj, 1),
+            GET_OBJ_VAL(obj, 2),
+            GET_OBJ_VAL(obj, 3));
   if (GET_OBJ_EXTRA(obj) != GET_OBJ_EXTRA(temp))
     fprintf(fp, "Flag: %d %d %d %d\n", GET_OBJ_EXTRA(obj)[0], GET_OBJ_EXTRA(obj)[1], GET_OBJ_EXTRA(obj)[2], GET_OBJ_EXTRA(obj)[3]);
 
 #define TEST_OBJS(obj1, obj2, field) ((!obj1->field || !obj2->field || \
-                                      strcmp(obj1->field, obj2->field)))
+                                       strcmp(obj1->field, obj2->field)))
 #define TEST_OBJN(field) (obj->obj_flags.field != temp->obj_flags.field)
 
   if (TEST_OBJS(obj, temp, name))
     fprintf(fp, "Name: %s\n", obj->name ? obj->name : "Undefined");
+
   if (TEST_OBJS(obj, temp, short_description))
     fprintf(fp, "Shrt: %s\n", obj->short_description ? obj->short_description : "Undefined");
 
@@ -108,13 +111,13 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
       fprintf(fp, "ADes:\n%s~\n", buf1);
 
   if (TEST_OBJS(obj, temp, owner))
-	fprintf(fp,"Ownr: %s\n", obj->owner ? obj->owner : "Undefined");
+    fprintf(fp, "Ownr: %s\n", obj->owner ? obj->owner : "Undefined");
   if (TEST_OBJN(type_flag))
     fprintf(fp, "Type: %d\n", GET_OBJ_TYPE(obj));
   if (TEST_OBJN(timer))
     fprintf(fp, "Timr: %d\n", GET_OBJ_TIMER(obj));
   if (TEST_OBJN(rarity))
-		fprintf(fp, "Rare: %d\n", GET_OBJ_REPOP(obj));
+    fprintf(fp, "Rare: %d\n", GET_OBJ_REPOP(obj));
   if (TEST_OBJN(weight))
     fprintf(fp, "Wght: %d\n", GET_OBJ_WEIGHT(obj));
   if (TEST_OBJN(cost))
@@ -130,31 +133,33 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
   for (counter2 = 0; counter2 < MAX_OBJ_AFFECT; counter2++)
     if (obj->affected[counter2].modifier != temp->affected[counter2].modifier)
       fprintf(fp, "Aff : %d %d %d\n",
-               counter2,
-               obj->affected[counter2].location,
-               obj->affected[counter2].modifier
-               );
+              counter2,
+              obj->affected[counter2].location,
+              obj->affected[counter2].modifier);
 
   /* Do we have extra descriptions? */
-  if (obj->ex_description || temp->ex_description) {
+  if (obj->ex_description || temp->ex_description)
+  {
     /* To be reimplemented.  Need to handle this case in loading as
        well */
     if ((obj->ex_description && temp->ex_description &&
          obj->ex_description != temp->ex_description) ||
-        !obj->ex_description || !temp->ex_description) {
-      for (ex_desc = obj->ex_description; ex_desc; ex_desc = ex_desc->next) {
+        !obj->ex_description || !temp->ex_description)
+    {
+      for (ex_desc = obj->ex_description; ex_desc; ex_desc = ex_desc->next)
+      {
         /*. Sanity check to prevent nasty protection faults . */
-        if (!*ex_desc->keyword || !*ex_desc->description) {
+        if (!*ex_desc->keyword || !*ex_desc->description)
+        {
           continue;
         }
         strcpy(buf1, ex_desc->description);
         strip_cr(buf1);
         fprintf(fp, "EDes:\n"
-                 "%s~\n"
-                 "%s~\n",
-                 ex_desc->keyword,
-                 buf1
-                 );
+                    "%s~\n"
+                    "%s~\n",
+                ex_desc->keyword,
+                buf1);
       }
     }
   }
@@ -175,8 +180,10 @@ static void auto_equip(struct char_data *ch, struct obj_data *obj, int location)
   int j;
 
   /* Lots of checks... */
-  if (location > 0) {  /* Was wearing it. */
-    switch (j = (location - 1)) {
+  if (location > 0)
+  { /* Was wearing it. */
+    switch (j = (location - 1))
+    {
     case WEAR_LIGHT:
       break;
     case WEAR_FINGER_R:
@@ -234,42 +241,50 @@ static void auto_equip(struct char_data *ch, struct obj_data *obj, int location)
       if (!CAN_WEAR(obj, ITEM_WEAR_WIELD))
         location = LOC_INVENTORY;
       break;
-		case WEAR_OFFHAND:
-			if (!CAN_WEAR(obj, ITEM_WEAR_OFFHAND))
-				location = LOC_INVENTORY;
-			break;
+    case WEAR_OFFHAND:
+      if (!CAN_WEAR(obj, ITEM_WEAR_OFFHAND))
+        location = LOC_INVENTORY;
+      break;
     case WEAR_HOLD:
       if (!CAN_WEAR(obj, ITEM_WEAR_HOLD))
-      	location = LOC_INVENTORY;
+        location = LOC_INVENTORY;
       break;
     case WEAR_FLOATING:
       if (!CAN_WEAR(obj, ITEM_WEAR_FLOATING))
         location = LOC_INVENTORY;
       break;
-		case WEAR_FACE:
-			if (!CAN_WEAR(obj, ITEM_WEAR_FACE))
-				location = LOC_INVENTORY;
-			break;
+    case WEAR_FACE:
+      if (!CAN_WEAR(obj, ITEM_WEAR_FACE))
+        location = LOC_INVENTORY;
+      break;
+    case WEAR_KEYRING:
+      if (!CAN_WEAR(obj, ITEM_WEAR_KEYRING))
+        location = LOC_INVENTORY;
+      break;      
     default:
       location = LOC_INVENTORY;
     }
 
-    if (location > 0) {      /* Wearable. */
-      if (!GET_EQ(ch,j)) {
+    if (location > 0)
+    { /* Wearable. */
+      if (!GET_EQ(ch, j))
+      {
         /* Check the characters's alignment to prevent them from being zapped
-	 * through the auto-equipping. */
+         * through the auto-equipping. */
         if (invalid_align(ch, obj) || invalid_class(ch, obj))
           location = LOC_INVENTORY;
         else
           equip_char(ch, obj, j);
-      } else {  /* Oops, saved a player with double equipment? */
+      }
+      else
+      { /* Oops, saved a player with double equipment? */
         mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE,
                "SYSERR: autoeq: '%s' already equipped in position %d.", GET_NAME(ch), location);
         location = LOC_INVENTORY;
       }
     }
   }
-  if (location <= 0)  /* Inventory */
+  if (location <= 0) /* Inventory */
     obj_to_char(obj, ch);
 }
 
@@ -281,8 +296,9 @@ int Crash_delete_file(char *name)
   if (!get_filename(filename, sizeof(filename), CRASH_FILE, name))
     return FALSE;
 
-  if (!(fl = fopen(filename, "r"))) {
-    if (errno != ENOENT)  /* if it fails but NOT because of no file */
+  if (!(fl = fopen(filename, "r")))
+  {
+    if (errno != ENOENT) /* if it fails but NOT because of no file */
       log("SYSERR: deleting crash file %s (1): %s", filename, strerror(errno));
     return FALSE;
   }
@@ -306,17 +322,18 @@ int Crash_delete_crashfile(struct char_data *ch)
   if (!get_filename(filename, sizeof(filename), CRASH_FILE, GET_NAME(ch)))
     return FALSE;
 
-  if (!(fl = fopen(filename, "r"))) {
-    if (errno != ENOENT)  /* if it fails, NOT because of no file */
+  if (!(fl = fopen(filename, "r")))
+  {
+    if (errno != ENOENT) /* if it fails, NOT because of no file */
       log("SYSERR: checking for crash file %s (3): %s", filename, strerror(errno));
     return FALSE;
   }
-  numread = get_line(fl,line);
+  numread = get_line(fl, line);
   fclose(fl);
 
   if (numread == FALSE)
     return FALSE;
-  sscanf(line,"%d ",&rentcode);
+  sscanf(line, "%d ", &rentcode);
 
   if (rentcode == RENT_CRASH)
     Crash_delete_file(GET_NAME(ch));
@@ -336,26 +353,30 @@ int Crash_clean_file(char *name)
     return FALSE;
 
   /* Open so that permission problems will be flagged now, at boot time. */
-  if (!(fl = fopen(filename, "r"))) {
-    if (errno != ENOENT)  /* if it fails, NOT because of no file */
+  if (!(fl = fopen(filename, "r")))
+  {
+    if (errno != ENOENT) /* if it fails, NOT because of no file */
       log("SYSERR: OPENING OBJECT FILE %s (4): %s", filename, strerror(errno));
     return FALSE;
   }
 
-  numread = get_line(fl,line);
+  numread = get_line(fl, line);
   fclose(fl);
   if (numread == FALSE)
     return FALSE;
 
-  sscanf(line, "%d %d %d %d %d %d",&rentcode,&timed,&netcost,
-         &gold,&account,&nitems);
+  sscanf(line, "%d %d %d %d %d %d", &rentcode, &timed, &netcost,
+         &gold, &account, &nitems);
 
   if ((rentcode == RENT_CRASH) ||
       (rentcode == RENT_FORCED) ||
-      (rentcode == RENT_TIMEDOUT) ) {
-    if (timed < time(0) - (CONFIG_CRASH_TIMEOUT * SECS_PER_REAL_DAY)) {
+      (rentcode == RENT_TIMEDOUT))
+  {
+    if (timed < time(0) - (CONFIG_CRASH_TIMEOUT * SECS_PER_REAL_DAY))
+    {
       Crash_delete_file(name);
-      switch (rentcode) {
+      switch (rentcode)
+      {
       case RENT_CRASH:
         strcpy(filetype, "crash");
         break;
@@ -373,8 +394,10 @@ int Crash_clean_file(char *name)
       return TRUE;
     }
     /* Must retrieve rented items w/in 30 days */
-  } else if (rentcode == RENT_RENTED)
-    if (timed < time(0) - (CONFIG_RENT_TIMEOUT * SECS_PER_REAL_DAY)) {
+  }
+  else if (rentcode == RENT_RENTED)
+    if (timed < time(0) - (CONFIG_RENT_TIMEOUT * SECS_PER_REAL_DAY))
+    {
       Crash_delete_file(name);
       log("    Deleting %s's rent file.", name);
       return TRUE;
@@ -397,64 +420,68 @@ void Crash_listrent(struct char_data *ch, char *name)
   char filename[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH], line[READ_SIZE];
   obj_save_data *loaded, *current;
   int rentcode = RENT_UNDEF, timed, netcost, gold, account, nitems, numread, len;
-  
+
   if (!get_filename(filename, sizeof(filename), CRASH_FILE, name))
     return;
 
-  if (!(fl = fopen(filename, "r"))) {
+  if (!(fl = fopen(filename, "r")))
+  {
     send_to_char(ch, "%s has no rent file.\r\n", name);
     return;
   }
-  len = snprintf(buf, sizeof(buf),"%s\r\n", filename);
+  len = snprintf(buf, sizeof(buf), "%s\r\n", filename);
 
   numread = get_line(fl, line);
 
   /* Oops, can't get the data, punt. */
-  if (numread == FALSE) {
+  if (numread == FALSE)
+  {
     send_to_char(ch, "Error reading rent information.\r\n");
     fclose(fl);
     return;
   }
 
-  sscanf(line,"%d %d %d %d %d %d",
-        &rentcode,&timed,&netcost,&gold,&account,&nitems);
+  sscanf(line, "%d %d %d %d %d %d",
+         &rentcode, &timed, &netcost, &gold, &account, &nitems);
 
-  switch (rentcode) {
+  switch (rentcode)
+  {
   case RENT_RENTED:
-    len += snprintf(buf+len, sizeof(buf)-len, "Rent\r\n");
+    len += snprintf(buf + len, sizeof(buf) - len, "Rent\r\n");
     break;
   case RENT_CRASH:
-    len += snprintf(buf+len, sizeof(buf)-len,"Crash\r\n");
+    len += snprintf(buf + len, sizeof(buf) - len, "Crash\r\n");
     break;
   case RENT_CRYO:
-    len += snprintf(buf+len, sizeof(buf)-len, "Cryo\r\n");
+    len += snprintf(buf + len, sizeof(buf) - len, "Cryo\r\n");
     break;
   case RENT_TIMEDOUT:
   case RENT_FORCED:
-    len += snprintf(buf+len, sizeof(buf)-len, "TimedOut\r\n");
+    len += snprintf(buf + len, sizeof(buf) - len, "TimedOut\r\n");
     break;
   default:
-    len += snprintf(buf+len, sizeof(buf)-len, "Undef\r\n");
+    len += snprintf(buf + len, sizeof(buf) - len, "Undef\r\n");
     break;
   }
 
-	loaded = objsave_parse_objects(fl);
+  loaded = objsave_parse_objects(fl);
 
-	for (current = loaded; current != NULL; current=current->next)
-	  len += snprintf(buf+len, sizeof(buf)-len, "[%5d] (%5dau) %-20s\r\n",
-                GET_OBJ_VNUM(current->obj),
-                GET_OBJ_RENT(current->obj),
-                current->obj->short_description);
+  for (current = loaded; current != NULL; current = current->next)
+    len += snprintf(buf + len, sizeof(buf) - len, "[%5d] (%5dau) %-20s\r\n",
+                    GET_OBJ_VNUM(current->obj),
+                    GET_OBJ_RENT(current->obj),
+                    current->obj->short_description);
 
-	/* Now it's safe to free the obj_save_data list and the objects on it. */
-	while (loaded != NULL) {
-		current = loaded;
-		loaded = loaded->next;
-		extract_obj(current->obj);
-		free(current);
-	}
+  /* Now it's safe to free the obj_save_data list and the objects on it. */
+  while (loaded != NULL)
+  {
+    current = loaded;
+    loaded = loaded->next;
+    extract_obj(current->obj);
+    free(current);
+  }
 
-  page_string(ch->desc,buf,0);
+  page_string(ch->desc, buf, 0);
   fclose(fl);
 }
 
@@ -472,7 +499,8 @@ static int Crash_save(struct obj_data *obj, FILE *fp, int location)
   struct obj_data *tmp;
   int result;
 
-  if (obj) {
+  if (obj)
+  {
     Crash_save(obj->next_content, fp, location);
     Crash_save(obj->contains, fp, MIN(0, location) - 1);
 
@@ -489,7 +517,8 @@ static int Crash_save(struct obj_data *obj, FILE *fp, int location)
 
 static void Crash_restore_weight(struct obj_data *obj)
 {
-  if (obj) {
+  if (obj)
+  {
     Crash_restore_weight(obj->contains);
     Crash_restore_weight(obj->next_content);
     if (obj->in_obj)
@@ -503,7 +532,8 @@ static void Crash_extract_norent_eq(struct char_data *ch)
 {
   int j;
 
-  for (j = 0; j < NUM_WEARS; j++) {
+  for (j = 0; j < NUM_WEARS; j++)
+  {
     if (GET_EQ(ch, j) == NULL)
       continue;
 
@@ -516,7 +546,8 @@ static void Crash_extract_norent_eq(struct char_data *ch)
 
 static void Crash_extract_objs(struct obj_data *obj)
 {
-  if (obj) {
+  if (obj)
+  {
     Crash_extract_objs(obj->contains);
     Crash_extract_objs(obj->next_content);
     extract_obj(obj);
@@ -532,8 +563,9 @@ static int Crash_is_unrentable(struct obj_data *obj)
       OBJ_FLAGGED(obj, ITEM_CLONED) ||
       GET_OBJ_RENT(obj) < 0 ||
       GET_OBJ_RNUM(obj) == NOTHING ||
-      GET_OBJ_TYPE(obj) == ITEM_KEY) {
- log("Crash_is_unrentable: removing object %s", obj->short_description);
+      GET_OBJ_TYPE(obj) == ITEM_KEY)
+  {
+    log("Crash_is_unrentable: removing object %s", obj->short_description);
     return TRUE;
   }
 
@@ -542,7 +574,8 @@ static int Crash_is_unrentable(struct obj_data *obj)
 
 static void Crash_extract_norents(struct obj_data *obj)
 {
-  if (obj) {
+  if (obj)
+  {
     Crash_extract_norents(obj->contains);
     Crash_extract_norents(obj->next_content);
     if (Crash_is_unrentable(obj))
@@ -563,7 +596,8 @@ static void Crash_extract_expensive(struct obj_data *obj)
 
 static void Crash_calculate_rent(struct obj_data *obj, int *cost)
 {
-  if (obj) {
+  if (obj)
+  {
     *cost += MAX(0, GET_OBJ_RENT(obj));
     Crash_calculate_rent(obj->contains, cost);
     Crash_calculate_rent(obj->next_content, cost);
@@ -586,18 +620,21 @@ void Crash_crashsave(struct char_data *ch)
     return;
 
   if (!objsave_write_rentcode(fp, RENT_CRASH, 0, ch))
-  	return;
+    return;
 
   for (j = 0; j < NUM_WEARS; j++)
-    if (GET_EQ(ch, j)) {
-      if (!Crash_save(GET_EQ(ch, j), fp, j + 1)) {
+    if (GET_EQ(ch, j))
+    {
+      if (!Crash_save(GET_EQ(ch, j), fp, j + 1))
+      {
         fclose(fp);
         return;
       }
       Crash_restore_weight(GET_EQ(ch, j));
     }
 
-  if (!Crash_save(ch->carrying, fp, 0)) {
+  if (!Crash_save(ch->carrying, fp, 0))
+  {
     fclose(fp);
     return;
   }
@@ -635,14 +672,16 @@ void Crash_idlesave(struct char_data *ch)
     Crash_calculate_rent(GET_EQ(ch, j), &cost_eq);
 
   cost += cost_eq;
-  cost *= 2;    /* forcerent cost is 2x normal rent */
- 
-  if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) {
-    for (j = 0; j < NUM_WEARS; j++)  /* Unequip players with low gold. */
+  cost *= 2; /* forcerent cost is 2x normal rent */
+
+  if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch))
+  {
+    for (j = 0; j < NUM_WEARS; j++) /* Unequip players with low gold. */
       if (GET_EQ(ch, j))
         obj_to_char(unequip_char(ch, j), ch);
 
-    while ((cost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) && ch->carrying) {
+    while ((cost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) && ch->carrying)
+    {
       Crash_extract_expensive(ch->carrying);
       cost = 0;
       Crash_calculate_rent(ch->carrying, &cost);
@@ -650,9 +689,12 @@ void Crash_idlesave(struct char_data *ch)
     }
   }
 
-  if (ch->carrying == NULL) {
-    for (j = 0; j < NUM_WEARS && GET_EQ(ch, j) == NULL; j++) /* Nothing */ ;
-    if (j == NUM_WEARS) {  /* No equipment or inventory. */
+  if (ch->carrying == NULL)
+  {
+    for (j = 0; j < NUM_WEARS && GET_EQ(ch, j) == NULL; j++) /* Nothing */
+      ;
+    if (j == NUM_WEARS)
+    { /* No equipment or inventory. */
       fclose(fp);
       Crash_delete_file(GET_NAME(ch));
       return;
@@ -660,11 +702,14 @@ void Crash_idlesave(struct char_data *ch)
   }
 
   if (!objsave_write_rentcode(fp, RENT_TIMEDOUT, cost, ch))
-  	return;
+    return;
 
-  for (j = 0; j < NUM_WEARS; j++) {
-    if (GET_EQ(ch, j)) {
-      if (!Crash_save(GET_EQ(ch, j), fp, j + 1)) {
+  for (j = 0; j < NUM_WEARS; j++)
+  {
+    if (GET_EQ(ch, j))
+    {
+      if (!Crash_save(GET_EQ(ch, j), fp, j + 1))
+      {
         fclose(fp);
         return;
       }
@@ -672,7 +717,8 @@ void Crash_idlesave(struct char_data *ch)
       Crash_extract_objs(GET_EQ(ch, j));
     }
   }
-  if (!Crash_save(ch->carrying, fp, 0)) {
+  if (!Crash_save(ch->carrying, fp, 0))
+  {
     fclose(fp);
     return;
   }
@@ -701,9 +747,10 @@ void Crash_rentsave(struct char_data *ch, int cost)
   Crash_extract_norents(ch->carrying);
 
   if (!objsave_write_rentcode(fp, RENT_RENTED, cost, ch))
-  	return;
+    return;
 
   for (j = 0; j < NUM_WEARS; j++)
+  {
     if (GET_EQ(ch, j))
     {
       if (!Crash_save(GET_EQ(ch, j), fp, j + 1))
@@ -714,6 +761,7 @@ void Crash_rentsave(struct char_data *ch, int cost)
       Crash_restore_weight(GET_EQ(ch, j));
       Crash_extract_objs(GET_EQ(ch, j));
     }
+  }
   if (!Crash_save(ch->carrying, fp, 0))
   {
     fclose(fp);
@@ -728,19 +776,17 @@ void Crash_rentsave(struct char_data *ch, int cost)
 static int objsave_write_rentcode(FILE *fl, int rentcode, int cost_per_day, struct char_data *ch)
 {
   if (fprintf(fl, "%d %ld %d %ld %ld %d\r\n",
-          rentcode,
-          (long) time(0),
-          cost_per_day,
-          GET_GOLD(ch),
-          GET_BANK_GOLD(ch),
-          0)
-       < 1)
-    {
-       perror("Syserr: Writing rent code");
-       return FALSE;
-    }
+              rentcode,
+              (long)time(0),
+              cost_per_day,
+              GET_GOLD(ch),
+              GET_BANK_GOLD(ch),
+              0) < 1)
+  {
+    perror("Syserr: Writing rent code");
+    return FALSE;
+  }
   return TRUE;
-
 }
 
 static void Crash_cryosave(struct char_data *ch, int cost)
@@ -764,18 +810,23 @@ static void Crash_cryosave(struct char_data *ch, int cost)
   GET_GOLD(ch) = MAX(0, GET_GOLD(ch) - cost);
 
   if (!objsave_write_rentcode(fp, RENT_CRYO, 0, ch))
-  	return;
+    return;
 
   for (j = 0; j < NUM_WEARS; j++)
-    if (GET_EQ(ch, j)) {
-      if (!Crash_save(GET_EQ(ch, j), fp, j + 1)) {
+  {
+    if (GET_EQ(ch, j))
+    {
+      if (!Crash_save(GET_EQ(ch, j), fp, j + 1))
+      {
         fclose(fp);
         return;
       }
       Crash_restore_weight(GET_EQ(ch, j));
       Crash_extract_objs(GET_EQ(ch, j));
     }
-  if (!Crash_save(ch->carrying, fp, 0)) {
+  }
+  if (!Crash_save(ch->carrying, fp, 0))
+  {
     fclose(fp);
     return;
   }
@@ -788,7 +839,7 @@ static void Crash_cryosave(struct char_data *ch, int cost)
 
 /* Routines used for the receptionist. */
 static void Crash_rent_deadline(struct char_data *ch, struct char_data *recep,
-                         long cost)
+                                long cost)
 {
   long rent_deadline;
   char buf[MAX_STRING_LENGTH];
@@ -798,18 +849,21 @@ static void Crash_rent_deadline(struct char_data *ch, struct char_data *recep,
 
   rent_deadline = ((GET_GOLD(ch) + GET_BANK_GOLD(ch)) / cost);
   snprintf(buf, sizeof(buf), "$n tells you, 'You can rent for %ld day%s with the gold you have\r\n"
-         "on hand and in the bank.'\r\n", rent_deadline, rent_deadline != 1 ? "s" : "");
-act(buf, FALSE, recep, 0, ch, TO_VICT);
+                             "on hand and in the bank.'\r\n",
+           rent_deadline, rent_deadline != 1 ? "s" : "");
+  act(buf, FALSE, recep, 0, ch, TO_VICT);
 }
 
 static int Crash_report_unrentables(struct char_data *ch, struct char_data *recep,
-                             struct obj_data *obj)
+                                    struct obj_data *obj)
 {
   char buf[128];
   int has_norents = 0;
 
-  if (obj) {
-    if (Crash_is_unrentable(obj)) {
+  if (obj)
+  {
+    if (Crash_is_unrentable(obj))
+    {
       has_norents = 1;
       sprintf(buf, "$n tells you, 'You cannot store %s.'", OBJS(obj, ch));
       act(buf, FALSE, recep, 0, ch, TO_VICT);
@@ -820,16 +874,18 @@ static int Crash_report_unrentables(struct char_data *ch, struct char_data *rece
   return (has_norents);
 }
 
-static void Crash_report_rent(struct char_data *ch, struct char_data *recep, struct
-    obj_data *obj, long *cost, long *nitems, int display, int factor)
+static void Crash_report_rent(struct char_data *ch, struct char_data *recep, struct obj_data *obj, long *cost, long *nitems, int display, int factor)
 {
   static char buf[256];
 
-  if (obj) {
-    if (!Crash_is_unrentable(obj)) {
+  if (obj)
+  {
+    if (!Crash_is_unrentable(obj))
+    {
       (*nitems)++;
       *cost += MAX(0, (GET_OBJ_RENT(obj) * factor));
-      if (display) {
+      if (display)
+      {
         sprintf(buf, "$n tells you, '%5d coins for %s..'",
                 (GET_OBJ_RENT(obj) * factor), OBJS(obj, ch));
         act(buf, FALSE, recep, 0, ch, TO_VICT);
@@ -841,7 +897,7 @@ static void Crash_report_rent(struct char_data *ch, struct char_data *recep, str
 }
 
 static int Crash_offer_rent(struct char_data *ch, struct char_data *recep,
-                     int display, int factor)
+                            int display, int factor)
 {
   char buf[MAX_INPUT_LENGTH];
   int i;
@@ -861,43 +917,49 @@ static int Crash_offer_rent(struct char_data *ch, struct char_data *recep,
   for (i = 0; i < NUM_WEARS; i++)
     Crash_report_rent(ch, recep, GET_EQ(ch, i), &totalcost, &numitems, display, factor);
 
-  if (!numitems) {
+  if (!numitems)
+  {
     act("$n tells you, 'But you are not carrying anything!  Just quit!'",
         FALSE, recep, 0, ch, TO_VICT);
     return FALSE;
   }
-  if (numitems > CONFIG_MAX_OBJ_SAVE) {
+  if (numitems > CONFIG_MAX_OBJ_SAVE)
+  {
     sprintf(buf, "$n tells you, 'Sorry, but I cannot store more than %d items.'",
-        CONFIG_MAX_OBJ_SAVE);
+            CONFIG_MAX_OBJ_SAVE);
     act(buf, FALSE, recep, 0, ch, TO_VICT);
     return FALSE;
   }
-  if (display) {
+  if (display)
+  {
     sprintf(buf, "$n tells you, 'Plus, my %d coin fee..'",
-        CONFIG_MIN_RENT_COST * factor);
+            CONFIG_MIN_RENT_COST * factor);
     act(buf, FALSE, recep, 0, ch, TO_VICT);
     sprintf(buf, "$n tells you, 'For a total of %ld coins%s.'",
             totalcost, (factor == RENT_FACTOR ? " per day" : ""));
     act(buf, FALSE, recep, 0, ch, TO_VICT);
-    if (totalcost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) {
+    if (totalcost > GET_GOLD(ch) + GET_BANK_GOLD(ch))
+    {
       act("$n tells you, '...which I see you can't afford.'",
           FALSE, recep, 0, ch, TO_VICT);
       return FALSE;
-    } else if (factor == RENT_FACTOR)
+    }
+    else if (factor == RENT_FACTOR)
       Crash_rent_deadline(ch, recep, totalcost);
   }
   return (totalcost);
 }
 
 static int gen_receptionist(struct char_data *ch, struct char_data *recep, int cmd,
-    char *arg, int mode)
+                            char *arg, int mode)
 {
   int cost;
   char buf[128];
-  const char *action_table[] = { "smile", "dance", "sigh", "blush", "burp",
-	  "cough", "fart", "twiddle", "yawn" };
+  const char *action_table[] = {"smile", "dance", "sigh", "blush", "burp",
+                                "cough", "fart", "twiddle", "yawn"};
 
-  if (!cmd && !rand_number(0, 5)) {
+  if (!cmd && !rand_number(0, 5))
+  {
     do_action(recep, NULL, find_command(action_table[rand_number(0, 8)]), 0);
     return (FALSE);
   }
@@ -908,23 +970,27 @@ static int gen_receptionist(struct char_data *ch, struct char_data *recep, int c
   if (!CMD_IS("offer") && !CMD_IS("rent"))
     return (FALSE);
 
-  if (!AWAKE(recep)) {
+  if (!AWAKE(recep))
+  {
     send_to_char(ch, "%s is unable to talk to you...\r\n", HSSH(recep));
     return (TRUE);
   }
 
-  if (!CAN_SEE(recep, ch)) {
+  if (!CAN_SEE(recep, ch))
+  {
     act("$n says, 'I don't deal with people I can't see!'", FALSE, recep, 0, 0, TO_ROOM);
     return (TRUE);
   }
 
-  if (CONFIG_FREE_RENT) {
+  if (CONFIG_FREE_RENT)
+  {
     act("$n tells you, 'Rent is free here.  Just quit, and your objects will be saved!'",
-	FALSE, recep, 0, ch, TO_VICT);
+        FALSE, recep, 0, ch, TO_VICT);
     return TRUE;
   }
 
-  if (CMD_IS("rent")) {
+  if (CMD_IS("rent"))
+  {
 
     if (!(cost = Crash_offer_rent(ch, recep, FALSE, mode)))
       return (TRUE);
@@ -934,24 +1000,28 @@ static int gen_receptionist(struct char_data *ch, struct char_data *recep, int c
       snprintf(buf, sizeof(buf), "$n tells you, 'It will cost you %d gold coins to be frozen.'", cost);
     act(buf, FALSE, recep, 0, ch, TO_VICT);
 
-    if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch)) {
+    if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch))
+    {
       act("$n tells you, '...which I see you can't afford.'",
-	  FALSE, recep, 0, ch, TO_VICT);
+          FALSE, recep, 0, ch, TO_VICT);
       return (TRUE);
     }
     if (cost && (mode == RENT_FACTOR))
       Crash_rent_deadline(ch, recep, cost);
 
-    if (mode == RENT_FACTOR) {
+    if (mode == RENT_FACTOR)
+    {
       act("$n stores your belongings and helps you into your private chamber.", FALSE, recep, 0, ch, TO_VICT);
       Crash_rentsave(ch, cost);
       mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "%s has rented (%d/day, %ld tot.)",
-		GET_NAME(ch), cost, GET_GOLD(ch) + GET_BANK_GOLD(ch));
-    } else {			/* cryo */
+             GET_NAME(ch), cost, GET_GOLD(ch) + GET_BANK_GOLD(ch));
+    }
+    else
+    { /* cryo */
       act("$n stores your belongings and helps you into your private chamber.\r\n"
-	  "A white mist appears in the room, chilling you to the bone...\r\n"
-	  "You begin to lose consciousness...",
-	  FALSE, recep, 0, ch, TO_VICT);
+          "A white mist appears in the room, chilling you to the bone...\r\n"
+          "You begin to lose consciousness...",
+          FALSE, recep, 0, ch, TO_VICT);
       Crash_cryosave(ch, cost);
       mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "%s has cryo-rented.", GET_NAME(ch));
       SET_BIT_AR(PLR_FLAGS(ch), PLR_CRYO);
@@ -960,8 +1030,10 @@ static int gen_receptionist(struct char_data *ch, struct char_data *recep, int c
     act("$n helps $N into $S private chamber.", FALSE, recep, 0, ch, TO_NOTVICT);
 
     GET_LOADROOM(ch) = GET_ROOM_VNUM(IN_ROOM(ch));
-    extract_char(ch);	/* It saves. */
-  } else {
+    extract_char(ch); /* It saves. */
+  }
+  else
+  {
     Crash_offer_rent(ch, recep, TRUE, mode);
     act("$N gives $n an offer.", FALSE, ch, 0, recep, TO_ROOM);
   }
@@ -981,9 +1053,12 @@ SPECIAL(cryogenicist)
 void Crash_save_all(void)
 {
   struct descriptor_data *d;
-  for (d = descriptor_list; d; d = d->next) {
-    if ((STATE(d) == CON_PLAYING) && !IS_NPC(d->character)) {
-      if (PLR_FLAGGED(d->character, PLR_CRASH)) {
+  for (d = descriptor_list; d; d = d->next)
+  {
+    if ((STATE(d) == CON_PLAYING) && !IS_NPC(d->character))
+    {
+      if (PLR_FLAGGED(d->character, PLR_CRASH))
+      {
         Crash_crashsave(d->character);
         save_char(d->character);
         REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_CRASH);
@@ -999,7 +1074,7 @@ obj_save_data *objsave_parse_objects(FILE *fl)
 {
   obj_save_data *head, *current, *tempsave;
   char f1[128], f2[128], f3[128], f4[128], line[READ_SIZE];
-  int t[4],i, nr;
+  int t[4], i, nr;
   struct obj_data *temp;
 
   CREATE(current, obj_save_data, 1);
@@ -1007,20 +1082,27 @@ obj_save_data *objsave_parse_objects(FILE *fl)
   current->locate = 0;
 
   temp = NULL;
-  while (TRUE) {
+  while (TRUE)
+  {
     char tag[6];
     int num;
 
     /* if the file is done, wrap it all up */
-    if(get_line(fl, line) == FALSE || (*line == '$' && line[1] == '~')) {
-      if (temp == NULL && current->obj == NULL) {
+    if (get_line(fl, line) == FALSE || (*line == '$' && line[1] == '~'))
+    {
+      if (temp == NULL && current->obj == NULL)
+      {
         /* Remove current from list. */
         tempsave = head;
-        if (tempsave == current) {
+        if (tempsave == current)
+        {
           free(current);
           head = NULL;
-        } else {
-          while (tempsave) {
+        }
+        else
+        {
+          while (tempsave)
+          {
             if (tempsave->next == current)
               tempsave->next = NULL;
             tempsave = tempsave->next;
@@ -1028,53 +1110,69 @@ obj_save_data *objsave_parse_objects(FILE *fl)
           free(current);
         }
       }
-    else if (temp != NULL && current->obj == NULL)
-      current->obj = temp;
-    else if (temp == NULL && current->obj != NULL) {
-      /* Do nothing. */
-  } else if (temp != NULL && current->obj != NULL) {
-      if (temp != current->obj)
-        log("inconsistent object pointers in objsave_parse_objects: %p/%p", (void *)temp, (void *)current->obj);
+      else if (temp != NULL && current->obj == NULL)
+        current->obj = temp;
+      else if (temp == NULL && current->obj != NULL)
+      {
+        /* Do nothing. */
+      }
+      else if (temp != NULL && current->obj != NULL)
+      {
+        if (temp != current->obj)
+          log("inconsistent object pointers in objsave_parse_objects: %p/%p", (void *)temp, (void *)current->obj);
+      }
+
+      break;
     }
 
-    break;
-  }
-
     /* if it's a new record, wrap up the old one, and make space for a new one */
-    if (*line == '#') {
+    if (*line == '#')
+    {
       /* check for false alarm. */
-      if (sscanf(line, "#%d", &nr) == 1) {
+      if (sscanf(line, "#%d", &nr) == 1)
+      {
         /* If we attempt to load an object with a legal VNUM 0-65534, that
          * does not exist, skip it. If the object has a VNUM of NOTHING or
          * 65535, then we assume it doesn't exist on purpose. (Custom Item,
          * Coins, Corpse, etc...) */
-        if (real_object(nr) == NOTHING && nr != NOTHING) {
-            log("SYSERR: Prevented loading of non-existant item #%d.", nr);
-            continue;
-          }
-          
-        if (temp) {
+        if (real_object(nr) == NOTHING && nr != NOTHING)
+        {
+          log("SYSERR: Prevented loading of non-existant item #%d.", nr);
+          continue;
+        }
+
+        if (temp)
+        {
           current->obj = temp;
           CREATE(current->next, obj_save_data, 1);
-          current=current->next;
+          current = current->next;
 
           current->locate = 0;
           temp = NULL;
         }
-      } else
+      }
+      else
         continue;
-        
+
       /* we have the number, check it, load obj. */
-      if (nr == NOTHING) {   /* then it is unique */
+      if (nr == NOTHING)
+      { /* then it is unique */
         temp = create_obj();
-        temp->item_number=NOTHING;
-      } else if (nr < 0) {
+        temp->item_number = NOTHING;
+      }
+      else if (nr < 0)
+      {
         continue;
-      } else {
-        if(real_object(nr) != NOTHING) {
-          temp=read_object(nr,VIRTUAL);
-	/* Go read next line - nothing more to see here. */
-        } else {
+      }
+      else
+      {
+        if (real_object(nr) != NOTHING)
+        {
+          temp = read_object(nr, VIRTUAL);
+          /* Go read next line - nothing more to see here. */
+        }
+        else
+        {
           log("Nonexistent object %d found in rent file.", nr);
         }
       }
@@ -1083,7 +1181,7 @@ obj_save_data *objsave_parse_objects(FILE *fl)
     }
 
     /* If "temp" is NULL, we are most likely progressing through
-     * a non-existant object, so just keep continuing till we find 
+     * a non-existant object, so just keep continuing till we find
      * the next object */
     if (temp == NULL)
       continue;
@@ -1091,15 +1189,20 @@ obj_save_data *objsave_parse_objects(FILE *fl)
     tag_argument(line, tag);
     num = atoi(line);
 
-    switch(*tag) {
+    switch (*tag)
+    {
     case 'A':
-      if (!strcmp(tag, "ADes")) {
+      if (!strcmp(tag, "ADes"))
+      {
         char error[40];
-        snprintf(error, sizeof(error)-1, "rent(Ades):%s", temp->name);
+        snprintf(error, sizeof(error) - 1, "rent(Ades):%s", temp->name);
         temp->action_description = fread_string(fl, error);
-      } else if (!strcmp(tag, "Aff ")) {
+      }
+      else if (!strcmp(tag, "Aff "))
+      {
         sscanf(line, "%d %d %d", &t[0], &t[1], &t[2]);
-        if (t[0] < MAX_OBJ_AFFECT) {
+        if (t[0] < MAX_OBJ_AFFECT)
+        {
           temp->affected[t[0]].location = t[1];
           temp->affected[t[0]].modifier = t[2];
         }
@@ -1114,12 +1217,13 @@ obj_save_data *objsave_parse_objects(FILE *fl)
         temp->description = strdup(line);
       break;
     case 'E':
-      if(!strcmp(tag, "EDes")) {
+      if (!strcmp(tag, "EDes"))
+      {
         struct extra_descr_data *new_desc;
         char error[40];
-        snprintf(error, sizeof(error)-1, "rent(Edes): %s", temp->name);
+        snprintf(error, sizeof(error) - 1, "rent(Edes): %s", temp->name);
         if (temp->item_number != NOTHING && /* Regular object */
-            temp->ex_description &&   /* with ex_desc == prototype */
+            temp->ex_description &&         /* with ex_desc == prototype */
             (temp->ex_description == obj_proto[real_object(temp->item_number)].ex_description))
           temp->ex_description = NULL;
         CREATE(new_desc, struct extra_descr_data, 1);
@@ -1130,33 +1234,43 @@ obj_save_data *objsave_parse_objects(FILE *fl)
       }
       break;
     case 'F':
-      if (!strcmp(tag, "Flag")) {
+      if (!strcmp(tag, "Flag"))
+      {
         sscanf(line, "%s %s %s %s", f1, f2, f3, f4);
-        GET_OBJ_EXTRA(temp)[0] = asciiflag_conv(f1);
-        GET_OBJ_EXTRA(temp)[1] = asciiflag_conv(f2);
-        GET_OBJ_EXTRA(temp)[2] = asciiflag_conv(f3);
-        GET_OBJ_EXTRA(temp)[3] = asciiflag_conv(f4);
+        GET_OBJ_EXTRA(temp)
+        [0] = asciiflag_conv(f1);
+        GET_OBJ_EXTRA(temp)
+        [1] = asciiflag_conv(f2);
+        GET_OBJ_EXTRA(temp)
+        [2] = asciiflag_conv(f3);
+        GET_OBJ_EXTRA(temp)
+        [3] = asciiflag_conv(f4);
       }
       break;
     case 'L':
-      if(!strcmp(tag, "Loc "))
+      if (!strcmp(tag, "Loc "))
         current->locate = num;
       break;
     case 'O':
-      if (!strcmp(tag,"Ownr"))
-	temp->owner = strdup(line);
+      if (!strcmp(tag, "Ownr"))
+        temp->owner = strdup(line);
       break;
     case 'N':
       if (!strcmp(tag, "Name"))
         temp->name = strdup(line);
       break;
     case 'P':
-      if (!strcmp(tag, "Perm")) {
+      if (!strcmp(tag, "Perm"))
+      {
         sscanf(line, "%s %s %s %s", f1, f2, f3, f4);
-        GET_OBJ_AFFECT(temp)[0] = asciiflag_conv(f1);
-        GET_OBJ_AFFECT(temp)[1] = asciiflag_conv(f2);
-        GET_OBJ_AFFECT(temp)[2] = asciiflag_conv(f3);
-        GET_OBJ_AFFECT(temp)[3] = asciiflag_conv(f4);
+        GET_OBJ_AFFECT(temp)
+        [0] = asciiflag_conv(f1);
+        GET_OBJ_AFFECT(temp)
+        [1] = asciiflag_conv(f2);
+        GET_OBJ_AFFECT(temp)
+        [2] = asciiflag_conv(f3);
+        GET_OBJ_AFFECT(temp)
+        [3] = asciiflag_conv(f4);
       }
       break;
     case 'R':
@@ -1176,18 +1290,24 @@ obj_save_data *objsave_parse_objects(FILE *fl)
         GET_OBJ_TIMER(temp) = num;
       break;
     case 'W':
-      if (!strcmp(tag, "Wear")) {
+      if (!strcmp(tag, "Wear"))
+      {
         sscanf(line, "%s %s %s %s", f1, f2, f3, f4);
-        GET_OBJ_WEAR(temp)[0] = asciiflag_conv(f1);
-        GET_OBJ_WEAR(temp)[1] = asciiflag_conv(f2);
-        GET_OBJ_WEAR(temp)[2] = asciiflag_conv(f3);
-        GET_OBJ_WEAR(temp)[3] = asciiflag_conv(f4);
+        GET_OBJ_WEAR(temp)
+        [0] = asciiflag_conv(f1);
+        GET_OBJ_WEAR(temp)
+        [1] = asciiflag_conv(f2);
+        GET_OBJ_WEAR(temp)
+        [2] = asciiflag_conv(f3);
+        GET_OBJ_WEAR(temp)
+        [3] = asciiflag_conv(f4);
       }
       else if (!strcmp(tag, "Wght"))
         GET_OBJ_WEIGHT(temp) = num;
       break;
     case 'V':
-      if (!strcmp(tag, "Vals")) {
+      if (!strcmp(tag, "Vals"))
+      {
         sscanf(line, "%d %d %d %d", &t[0], &t[1], &t[2], &t[3]);
         for (i = 0; i < NUM_OBJ_VAL_POSITIONS; i++)
           GET_OBJ_VAL(temp, i) = t[i];
@@ -1201,18 +1321,19 @@ obj_save_data *objsave_parse_objects(FILE *fl)
   return head;
 }
 
-static int Crash_load_objs(struct char_data *ch) {
+static int Crash_load_objs(struct char_data *ch)
+{
   FILE *fl;
   char filename[MAX_STRING_LENGTH];
   char line[READ_SIZE];
   char buf[MAX_STRING_LENGTH];
   char str[64];
-  int i, num_of_days, orig_rent_code, num_objs=0;
+  int i, num_of_days, orig_rent_code, num_objs = 0;
   unsigned long cost;
   struct obj_data *cont_row[MAX_BAG_ROWS];
   int rentcode = RENT_UNDEF;
-  int timed=0,netcost=0,gold,account,nitems;
-	obj_save_data *loaded, *current;
+  int timed = 0, netcost = 0, gold, account, nitems;
+  obj_save_data *loaded, *current;
 
   if (!get_filename(filename, sizeof(filename), CRASH_FILE, GET_NAME(ch)))
     return 1;
@@ -1220,8 +1341,10 @@ static int Crash_load_objs(struct char_data *ch) {
   for (i = 0; i < MAX_BAG_ROWS; i++)
     cont_row[i] = NULL;
 
-  if (!(fl = fopen(filename, "r"))) {
-    if (errno != ENOENT) { /* if it fails, NOT because of no file */
+  if (!(fl = fopen(filename, "r")))
+  {
+    if (errno != ENOENT)
+    { /* if it fails, NOT because of no file */
       snprintf(buf, MAX_STRING_LENGTH, "SYSERR: READING OBJECT FILE %s (5)", filename);
       perror(buf);
       send_to_char(ch, "\r\n********************* NOTICE *********************\r\n"
@@ -1231,17 +1354,17 @@ static int Crash_load_objs(struct char_data *ch) {
     mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "%s entering game with no equipment.", GET_NAME(ch));
     return 1;
   }
- 
+
   if (!get_line(fl, line))
     mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "Failed to read player's rent code: %s.", GET_NAME(ch));
   else
-    sscanf(line,"%d %d %d %d %d %d",&rentcode, &timed, &netcost,&gold,&account,&nitems);
+    sscanf(line, "%d %d %d %d %d %d", &rentcode, &timed, &netcost, &gold, &account, &nitems);
 
   if (rentcode == RENT_RENTED || rentcode == RENT_TIMEDOUT)
   {
     sprintf(str, "%d", SECS_PER_REAL_DAY);
-    num_of_days = (int)((float) (time(0) - timed) / atoi(str));
-    cost = (unsigned int) (netcost * num_of_days);
+    num_of_days = (int)((float)(time(0) - timed) / atoi(str));
+    cost = (unsigned int)(netcost * num_of_days);
     if (cost > GET_GOLD(ch) + GET_BANK_GOLD(ch))
     {
       fclose(fl);
@@ -1257,7 +1380,8 @@ static int Crash_load_objs(struct char_data *ch) {
       save_char(ch);
     }
   }
-  switch (orig_rent_code = rentcode) {
+  switch (orig_rent_code = rentcode)
+  {
   case RENT_RENTED:
     mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE,
            "%s un-renting and entering game.", GET_NAME(ch));
@@ -1282,20 +1406,21 @@ static int Crash_load_objs(struct char_data *ch) {
     break;
   }
 
-	loaded = objsave_parse_objects(fl);
-	for (current = loaded; current != NULL; current=current->next)
-	  num_objs += handle_obj(current->obj, ch, current->locate, cont_row);
+  loaded = objsave_parse_objects(fl);
+  for (current = loaded; current != NULL; current = current->next)
+    num_objs += handle_obj(current->obj, ch, current->locate, cont_row);
 
-	/* now it's safe to free the obj_save_data list - all members of it
-	 * have been put in the correct lists by handle_obj() */
-	while (loaded != NULL) {
-		current = loaded;
-		loaded = loaded->next;
-		free(current);
-	}
+  /* now it's safe to free the obj_save_data list - all members of it
+   * have been put in the correct lists by handle_obj() */
+  while (loaded != NULL)
+  {
+    current = loaded;
+    loaded = loaded->next;
+    free(current);
+  }
 
   /* Little hoarding check. -gg 3/1/98 */
- mudlog(NRM, MAX(LVL_GOD, GET_INVIS_LEV(ch)), TRUE, "%s (level %d) has %d object%s (max %d).",
+  mudlog(NRM, MAX(LVL_GOD, GET_INVIS_LEV(ch)), TRUE, "%s (level %d) has %d object%s (max %d).",
          GET_NAME(ch), GET_LEVEL(ch), num_objs, num_objs != 1 ? "s" : "", CONFIG_MAX_OBJ_SAVE);
 
   fclose(fl);
@@ -1311,7 +1436,7 @@ static int handle_obj(struct obj_data *temp, struct char_data *ch, int locate, s
   int j;
   struct obj_data *obj1;
 
-  if (!temp)  /* this should never happen, but.... */
+  if (!temp) /* this should never happen, but.... */
     return FALSE;
 
   auto_equip(ch, temp, locate);
@@ -1327,56 +1452,75 @@ static int handle_obj(struct obj_data *temp, struct char_data *ch, int locate, s
    * with negative <locate>: If there's already a list of contents with the
    * same <locate> put obj to it if not, start a new list. Since <locate> for
    * contents is < 0 the list indices are switched to non-negative. */
-  if (locate > 0) { /* item equipped */
+  if (locate > 0)
+  { /* item equipped */
 
-    for (j = MAX_BAG_ROWS-1;j > 0;j--)
-      if (cont_row[j]) { /* no container -> back to ch's inventory */
-        for (;cont_row[j];cont_row[j] = obj1) {
+    for (j = MAX_BAG_ROWS - 1; j > 0; j--)
+      if (cont_row[j])
+      { /* no container -> back to ch's inventory */
+        for (; cont_row[j]; cont_row[j] = obj1)
+        {
           obj1 = cont_row[j]->next_content;
           obj_to_char(cont_row[j], ch);
         }
         cont_row[j] = NULL;
       }
-    if (cont_row[0]) { /* content list existing */
-      if (GET_OBJ_TYPE(temp) == ITEM_CONTAINER) {
+    if (cont_row[0])
+    { /* content list existing */
+      if (GET_OBJ_TYPE(temp) == ITEM_CONTAINER)
+      {
         /* rem item ; fill ; equip again */
-        temp = unequip_char(ch, locate-1);
+        temp = unequip_char(ch, locate - 1);
         temp->contains = NULL; /* should be empty - but who knows */
-        for (;cont_row[0];cont_row[0] = obj1) {
+        for (; cont_row[0]; cont_row[0] = obj1)
+        {
           obj1 = cont_row[0]->next_content;
           obj_to_obj(cont_row[0], temp);
         }
-        equip_char(ch, temp, locate-1);
-      } else { /* object isn't container -> empty content list */
-        for (;cont_row[0];cont_row[0] = obj1) {
+        equip_char(ch, temp, locate - 1);
+      }
+      else
+      { /* object isn't container -> empty content list */
+        for (; cont_row[0]; cont_row[0] = obj1)
+        {
           obj1 = cont_row[0]->next_content;
           obj_to_char(cont_row[0], ch);
         }
         cont_row[0] = NULL;
       }
     }
-  } else { /* locate <= 0 */
-    for (j = MAX_BAG_ROWS-1;j > -locate;j--)
-      if (cont_row[j]) { /* no container -> back to ch's inventory */
-        for (;cont_row[j];cont_row[j] = obj1) {
+  }
+  else
+  { /* locate <= 0 */
+    for (j = MAX_BAG_ROWS - 1; j > -locate; j--)
+      if (cont_row[j])
+      { /* no container -> back to ch's inventory */
+        for (; cont_row[j]; cont_row[j] = obj1)
+        {
           obj1 = cont_row[j]->next_content;
           obj_to_char(cont_row[j], ch);
         }
         cont_row[j] = NULL;
       }
 
-    if (j == -locate && cont_row[j]) { /* content list existing */
-      if (GET_OBJ_TYPE(temp) == ITEM_CONTAINER) {
+    if (j == -locate && cont_row[j])
+    { /* content list existing */
+      if (GET_OBJ_TYPE(temp) == ITEM_CONTAINER)
+      {
         /* take item ; fill ; give to char again */
         obj_from_char(temp);
         temp->contains = NULL;
-        for (;cont_row[j];cont_row[j] = obj1) {
+        for (; cont_row[j]; cont_row[j] = obj1)
+        {
           obj1 = cont_row[j]->next_content;
           obj_to_obj(cont_row[j], temp);
         }
         obj_to_char(temp, ch); /* add to inv first ... */
-      } else { /* object isn't container -> empty content list */
-        for (;cont_row[j];cont_row[j] = obj1) {
+      }
+      else
+      { /* object isn't container -> empty content list */
+        for (; cont_row[j]; cont_row[j] = obj1)
+        {
           obj1 = cont_row[j]->next_content;
           obj_to_char(cont_row[j], ch);
         }
@@ -1384,20 +1528,22 @@ static int handle_obj(struct obj_data *temp, struct char_data *ch, int locate, s
       }
     }
 
-    if (locate < 0 && locate >= -MAX_BAG_ROWS) {
+    if (locate < 0 && locate >= -MAX_BAG_ROWS)
+    {
       /* let obj be part of content list
          but put it at the list's end thus having the items
          in the same order as before renting */
       obj_from_char(temp);
-      if ((obj1 = cont_row[-locate-1])) {
+      if ((obj1 = cont_row[-locate - 1]))
+      {
         while (obj1->next_content)
           obj1 = obj1->next_content;
         obj1->next_content = temp;
-      } else
-        cont_row[-locate-1] = temp;
+      }
+      else
+        cont_row[-locate - 1] = temp;
     }
   } /* locate less than zero */
 
   return TRUE;
 }
-

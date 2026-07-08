@@ -505,6 +505,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           snprintf(str, slen, "%d", HAPPY_EXP);
         else if (!str_cmp(field, "gold") && IS_HAPPYHOUR)
           snprintf(str, slen, "%d", HAPPY_GOLD);
+        else if (!str_cmp(field, "equipment") && IS_HAPPYHOUR)
+          snprintf(str, slen, "%d", HAPPY_EQ);
         else
           snprintf(str, slen, "%d", HAPPY_TIME);
         return;
@@ -761,7 +763,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.con += addition;
             if (c->real_abils.con > max)
               c->real_abils.con = max;
@@ -787,7 +789,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.dex += addition;
             if (c->real_abils.dex > max)
               c->real_abils.dex = max;
@@ -938,7 +940,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.intel += addition;
             if (c->real_abils.intel > max)
               c->real_abils.intel = max;
@@ -1020,7 +1022,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.luck += addition;
             if (c->real_abils.luck > max)
               c->real_abils.luck = max;
@@ -1295,13 +1297,13 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
             GET_SPELLS_HEALING(c) = MAX(1, GET_SPELLS_HEALING(c) + addition);
           }
           snprintf(str, slen, "%d", GET_SPELLS_HEALING(c));
-        }        
+        }
         else if (!str_cmp(field, "str"))
         {
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.str += addition;
             if (c->real_abils.str > max)
               c->real_abils.str = max;
@@ -1381,7 +1383,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+            int max = 50;
             c->real_abils.wis += addition;
             if (c->real_abils.wis > max)
               c->real_abils.wis = max;
@@ -1397,7 +1399,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           if (subfield && *subfield)
           {
             int addition = atoi(subfield);
-            WAIT_STATE(c, addition * (PULSE_VIOLENCE / 2)); // by default violence is 2 seconds
+            GET_WAIT_STATE(c) = addition;
           }
           snprintf(str, slen, "%d", GET_WAIT_STATE(c));
         }

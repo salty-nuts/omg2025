@@ -370,13 +370,13 @@ static void print_group(struct char_data *ch)
   send_to_char(ch, "Your group consists of:\r\n");
 
   while ((k = (struct char_data *)simple_list(ch->group->members)) != NULL)
-    send_to_char(ch, "%-*s: %s[%6d/%-6d]H [%6d/%-6d]M [%6d/%-6d]V%s\r\n",
+    send_to_char(ch, "%-*s: %s[%6d/%-6d]H [%6d/%-6d]M [%6d/%-6d]V%s%s\r\n",
                  MAX_NAME_LENGTH, GET_NAME(k),
                  GROUP_LEADER(GROUP(ch)) == k ? CBGRN(ch, C_NRM) : CCGRN(ch, C_NRM),
                  GET_HIT(k), GET_MAX_HIT(k),
                  GET_MANA(k), GET_MAX_MANA(k),
                  GET_MOVE(k), GET_MAX_MOVE(k),
-                 CCNRM(ch, C_NRM));
+                 CCNRM(ch, C_NRM), IN_ROOM(ch) == IN_ROOM(k) ? "" : " (Not Here)");
 }
 
 static void display_group_list(struct char_data *ch)
@@ -591,78 +591,6 @@ ACMD(do_report)
 ACMD(do_split)
 {
   return;
-  /*
-   * Removing gold from the game
-   *
-   *    char buf[MAX_INPUT_LENGTH];
-    long lamount, share, rest;
-    long num = 0;
-    size_t len;
-    struct char_data *k;
-
-    if (IS_NPC(ch))
-      return;
-
-    one_argument(argument, buf);
-
-    if (is_long_int(buf))
-    {
-      lamount = atol(buf);
-      if (lamount <= 0) {
-        send_to_char(ch, "Sorry, you can't do that.  Value is less than or equal to zero.\r\n");
-        return;
-      }
-      if (lamount > GET_GOLD(ch))
-      {
-        send_to_char(ch, "You don't seem to have that much gold to split.\r\n");
-        return;
-      }
-
-      if (GROUP(ch))
-        while ((k = (struct char_data *) simple_list(GROUP(ch)->members)) != NULL)
-          if (IN_ROOM(ch) == IN_ROOM(k) && !IS_NPC(k))
-            num++;
-
-      if (num && GROUP(ch))
-      {
-        share = (lamount / num);
-        rest = (lamount % num);
-      }
-      else
-      {
-        send_to_char(ch, "With whom do you wish to share your gold?\r\n");
-        return;
-      }
-
-      decrease_gold(ch, share * (num - 1));
-
-      //Abusing signed/unsigned to make sizeof work.
-      len = snprintf(buf, sizeof(buf), "%s splits %s coins; you receive %s.\r\n",
-      GET_NAME(ch), add_commas(lamount), add_commas(share));
-      if (rest && len < sizeof(buf)) {
-        snprintf(buf + len, sizeof(buf) - len,
-      "%ld coin%s %s not splitable, so %s keeps the money.\r\n", rest,
-      (rest == 1) ? "" : "s", (rest == 1) ? "was" : "were", GET_NAME(ch));
-      }
-
-      while ((k = (struct char_data *) simple_list(GROUP(ch)->members)) != NULL)
-        if (k != ch && IN_ROOM(ch) == IN_ROOM(k) && !IS_NPC(k)) {
-          increase_gold(k, share);
-          send_to_char(k, "%s", buf);
-        }
-
-      send_to_char(ch, "You split %s coins among %ld members -- %s coins each.\r\n",
-        add_commas(lamount), num, add_commas(share));
-
-      if (rest) {
-        send_to_char(ch, "%ld coin%s %s not splitable, so you keep the money.\r\n",
-      rest, (rest == 1) ? "" : "s", (rest == 1) ? "was" : "were");
-        increase_gold(ch, rest);
-      }
-    } else {
-      send_to_char(ch, "How many coins do you wish to split with your group?\r\n");
-      return;
-    } */
 }
 
 ACMD(do_use)
@@ -1052,8 +980,9 @@ ACMD(do_gen_tog)
 
 static void show_happyhour(struct char_data *ch)
 {
-  char happyexp[80], happygold[80], happyqp[80];
+  char happyexp[80], happyeq[80];
   int secs_left;
+  int days, hours, minutes, seconds;
 
   if ((IS_HAPPYHOUR) || (GET_LEVEL(ch) >= LVL_GRGOD))
   {
@@ -1062,19 +991,34 @@ static void show_happyhour(struct char_data *ch)
     else
       secs_left = 0;
 
-    sprintf(happyqp, "%s+%d%%%s to Questpoints per quest\r\n", CCYEL(ch, C_NRM), HAPPY_QP, CCNRM(ch, C_NRM));
-    sprintf(happygold, "%s+%d%%%s to Gold gained per kill\r\n", CCYEL(ch, C_NRM), HAPPY_GOLD, CCNRM(ch, C_NRM));
-    sprintf(happyexp, "%s+%d%%%s to Experience per kill\r\n", CCYEL(ch, C_NRM), HAPPY_EXP, CCNRM(ch, C_NRM));
+    days = secs_left / 86400;
+    hours = (secs_left / 3600) % 24;
+    minutes = (secs_left / 60) % 60;
+    seconds = secs_left % 60;
 
-    send_to_char(ch, "tbaMUD Happy Hour!\r\n"
+
+    sprintf(happyexp, "%s+%d%%%s to Experience per kill\r\n", CCYEL(ch, C_NRM), HAPPY_EXP, CCNRM(ch, C_NRM));
+    sprintf(happyeq, "%s+%d%%%s to equipment repop percentage\r\n", CCYEL(ch, C_NRM), HAPPY_EQ, CCNRM(ch, C_NRM));
+
+/*     send_to_char(ch, "\r\n\r\ntbaMUD Happy Hour!\r\n"
                      "------------------\r\n"
-                     "%s%s%sTime Remaining: %s%d%s hours %s%d%s mins %s%d%s secs\r\n",
+                     "%s%sTime Remaining: %s%d%s hours %s%d%s mins %s%d%s secs\r\n",
                  (IS_HAPPYEXP || (GET_LEVEL(ch) >= LVL_GOD)) ? happyexp : "",
-                 (IS_HAPPYGOLD || (GET_LEVEL(ch) >= LVL_GOD)) ? happygold : "",
-                 (IS_HAPPYQP || (GET_LEVEL(ch) >= LVL_GOD)) ? happyqp : "",
+                 (IS_HAPPYEQ || (GET_LEVEL(ch) >= LVL_GOD)) ? happyeq : "",
                  CCYEL(ch, C_NRM), (secs_left / 3600), CCNRM(ch, C_NRM),
                  CCYEL(ch, C_NRM), (secs_left % 3600) / 60, CCNRM(ch, C_NRM),
-                 CCYEL(ch, C_NRM), (secs_left % 60), CCNRM(ch, C_NRM));
+                 CCYEL(ch, C_NRM), (secs_left % 60), CCNRM(ch, C_NRM)); */
+    
+    send_to_char(ch, "\r\n\r\nOMG MUD Happy Hour!\r\n"
+                     "------------------\r\n"
+                     "%s%sTime Remaining: %s%d%s days, %s%d%s hours, %s%d%s mins, %s%d%s secs.\r\n",
+                 (IS_HAPPYEXP || (GET_LEVEL(ch) >= LVL_GOD)) ? happyexp : "",
+                 (IS_HAPPYEQ || (GET_LEVEL(ch) >= LVL_GOD)) ? happyeq : "",
+                 CCYEL(ch, C_NRM), days, CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), hours, CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), minutes, CCNRM(ch, C_NRM),
+                 CCYEL(ch, C_NRM), seconds, CCNRM(ch, C_NRM));
+
   }
   else
   {
@@ -1082,6 +1026,21 @@ static void show_happyhour(struct char_data *ch)
   }
 }
 
+void check_random_happyhour()
+{
+  if (HAPPY_TIME)
+    return;
+  else
+  {
+    if (!rand_number(0,1000))
+    {
+      HAPPY_EQ = rand_number(1,100);
+      HAPPY_EXP = rand_number(50,1000);
+      HAPPY_TIME = rand_number(60,1440);
+      game_info("A random Happyhour has started!");
+    }
+  }
+}
 ACMD(do_happyhour)
 {
   char arg[MAX_INPUT_LENGTH], val[MAX_INPUT_LENGTH];
@@ -1102,11 +1061,11 @@ ACMD(do_happyhour)
     HAPPY_EXP = num;
     send_to_char(ch, "Happy Hour Exp rate set to +%d%%\r\n", HAPPY_EXP);
   }
-  else if ((is_abbrev(arg, "gold")) || (is_abbrev(arg, "coins")))
+  if (is_abbrev(arg, "equipment"))
   {
-    num = MIN(MAX((atoi(val)), 0), 100000);
-    HAPPY_GOLD = num;
-    send_to_char(ch, "Happy Hour Gold rate set to +%d%%\r\n", HAPPY_GOLD);
+    num = MIN(MAX((atoi(val)), 0), 100);
+    HAPPY_EQ = num;
+    send_to_char(ch, "Happy Hour equipment drop rate increased by +%d%%\r\n", HAPPY_EQ);
   }
   else if ((is_abbrev(arg, "time")) || (is_abbrev(arg, "ticks")))
   {
@@ -1123,37 +1082,63 @@ ACMD(do_happyhour)
                  ((HAPPY_TIME * SECS_PER_MUD_HOUR) % 3600) / 60,
                  (HAPPY_TIME * SECS_PER_MUD_HOUR) % 60);
   }
-  else if ((is_abbrev(arg, "qp")) || (is_abbrev(arg, "questpoints")))
-  {
-    num = MIN(MAX((atoi(val)), 0), 100000);
-    HAPPY_QP = num;
-    send_to_char(ch, "Happy Hour Questpoints rate set to +%d%%\r\n", HAPPY_QP);
-  }
   else if (is_abbrev(arg, "show"))
   {
     show_happyhour(ch);
   }
   else if (is_abbrev(arg, "default"))
   {
-    HAPPY_EXP = 100000;
-    HAPPY_GOLD = 100000;
-    HAPPY_QP = 100000;
+    HAPPY_EXP = 100;
+    HAPPY_TIME = 720;
+    HAPPY_EQ = 25;
+    game_info("A default Happyhour has started!");
+  }
+  else if (is_abbrev(arg, "bronze"))
+  {
+    HAPPY_EXP = 250;
+    HAPPY_TIME = 1000;
+    HAPPY_EQ = 100;
+    game_info("A Bronze Happyhour has started!");    
+  }   
+  else if (is_abbrev(arg, "silver"))
+  {
+    HAPPY_EXP = 500;
+    HAPPY_TIME = 10000;
+    HAPPY_EQ = 100;
+    game_info("A Silver Happyhour has started!");    
+  }  
+  else if (is_abbrev(arg, "gold"))
+  {
+    HAPPY_EXP = 1000;
+    HAPPY_TIME = 50000;
+    HAPPY_EQ = 100;
+    game_info("A Golden Happyhour has started!");    
+  }
+  else if (is_abbrev(arg, "platinum"))
+  {
+    HAPPY_EXP = 10000;
     HAPPY_TIME = 100000;
-    game_info("A Happyhour has started!");
+    HAPPY_EQ = 100;
+    game_info("A Platinum Happyhour has started!");    
+  }  
+  else if (is_abbrev(arg, "random"))
+  {
+    HAPPY_EQ = rand_number(1,100);
+    HAPPY_EXP = rand_number(50,1000);
+    HAPPY_TIME = rand_number(60,1440);
+    game_info("A random Happyhour has started!");
   }
   else
   {
     send_to_char(ch, "Usage: %shappyhour              %s- show usage (this info)\r\n"
                      "       %shappyhour show         %s- display current settings (what mortals see)\r\n"
                      "       %shappyhour time <ticks> %s- set happyhour time and start timer\r\n"
-                     "       %shappyhour qp <num>     %s- set qp percentage gain\r\n"
+                     "       %shappyhour eq <num>     %s- set eq repop precentage gain\r\n"
                      "       %shappyhour exp <num>    %s- set exp percentage gain\r\n"
-                     "       %shappyhour gold <num>   %s- set gold percentage gain\r\n"
                      "       \tyhappyhour default      \tw- sets a default setting for happyhour\r\n\r\n"
                      "Configure the happyhour settings and start a happyhour.\r\n"
                      "Currently 1 hour IRL = %d ticks\r\n"
                      "If no number is specified, 0 (off) is assumed.\r\nThe command \tyhappyhour time\tn will therefore stop the happyhour timer.\r\n",
-                 CCYEL(ch, C_NRM), CCNRM(ch, C_NRM),
                  CCYEL(ch, C_NRM), CCNRM(ch, C_NRM),
                  CCYEL(ch, C_NRM), CCNRM(ch, C_NRM),
                  CCYEL(ch, C_NRM), CCNRM(ch, C_NRM),

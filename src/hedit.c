@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: hedit.c                                           Part of tbaMUD *
-*  Usage: Oasis OLC Help Editor.                                          *
-* Author: Steve Wolfe, Scott Meisenholder, Rhade                          *
-*                                                                         *
-*  All rights reserved.  See license.doc for complete information.        *
-*                                                                         *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: hedit.c                                           Part of tbaMUD *
+ *  Usage: Oasis OLC Help Editor.                                          *
+ * Author: Steve Wolfe, Scott Meisenholder, Rhade                          *
+ *                                                                         *
+ *  All rights reserved.  See license.doc for complete information.        *
+ *                                                                         *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -32,7 +32,6 @@ static void hedit_setup_existing(struct descriptor_data *, int);
 static void hedit_save_to_disk(struct descriptor_data *);
 static void hedit_save_internally(struct descriptor_data *);
 
-
 ACMD(do_oasis_hedit)
 {
   char arg[MAX_INPUT_LENGTH];
@@ -43,13 +42,16 @@ ACMD(do_oasis_hedit)
   if (IS_NPC(ch) || !ch->desc || STATE(ch->desc) != CON_PLAYING)
     return;
 
-  if (!can_edit_zone(ch, HEDIT_PERMISSION)) {
+  if (!can_edit_zone(ch, HEDIT_PERMISSION))
+  {
     send_to_char(ch, "You don't have access to editing help files.\r\n");
     return;
   }
 
-  for (d = descriptor_list; d; d = d->next) {
-    if (STATE(d) == CON_HEDIT) {
+  for (d = descriptor_list; d; d = d->next)
+  {
+    if (STATE(d) == CON_HEDIT)
+    {
       send_to_char(ch, "Sorry, only one can person can edit help files at a time.\r\n");
       return;
     }
@@ -57,14 +59,16 @@ ACMD(do_oasis_hedit)
 
   one_argument(argument, arg);
 
-  if (!*arg) {
+  if (!*arg)
+  {
     send_to_char(ch, "Please specify a help entry to edit.\r\n");
     return;
   }
 
   d = ch->desc;
 
-  if (!str_cmp("save", arg)) {
+  if (!str_cmp("save", arg))
+  {
     mudlog(CMP, MAX(LVL_BUILDER, GET_INVIS_LEV(ch)), TRUE, "OLC: %s saves help files.",
            GET_NAME(ch));
     hedit_save_to_disk(d);
@@ -73,7 +77,8 @@ ACMD(do_oasis_hedit)
   }
 
   /* Give descriptor an OLC structure. */
-  if (d->olc) {
+  if (d->olc)
+  {
     mudlog(BRF, LVL_IMMORT, TRUE, "SYSERR: do_oasis: Player already had olc structure.");
     free(d->olc);
   }
@@ -81,21 +86,26 @@ ACMD(do_oasis_hedit)
   CREATE(d->olc, struct oasis_olc_data, 1);
   OLC_NUM(d) = 0;
   OLC_STORAGE(d) = strdup(arg);
-  
+
   OLC_ZNUM(d) = search_help(OLC_STORAGE(d), LVL_IMPL);
 
-  if (help_table[OLC_ZNUM(d)].duplicate) {
+  if (help_table[OLC_ZNUM(d)].duplicate)
+  {
     for (i = 0; i < top_of_helpt; i++)
-      if (help_table[i].duplicate == 0 && help_table[i].entry == help_table[OLC_ZNUM(d)].entry) {
+      if (help_table[i].duplicate == 0 && help_table[i].entry == help_table[OLC_ZNUM(d)].entry)
+      {
         OLC_ZNUM(d) = i;
         break;
       }
   }
 
-  if (OLC_ZNUM(d) == NOWHERE) {
+  if (OLC_ZNUM(d) == NOWHERE)
+  {
     send_to_char(ch, "Do you wish to add the '%s' help file? ", OLC_STORAGE(d));
     OLC_MODE(d) = HEDIT_CONFIRM_ADD;
-  } else {
+  }
+  else
+  {
     send_to_char(ch, "Do you wish to edit the '%s' help file?", help_table[OLC_ZNUM(d)].keywords);
     OLC_MODE(d) = HEDIT_CONFIRM_EDIT;
   }
@@ -103,18 +113,18 @@ ACMD(do_oasis_hedit)
   STATE(d) = CON_HEDIT;
   act("$n starts using OLC.", TRUE, d->character, 0, 0, TO_ROOM);
   SET_BIT_AR(PLR_FLAGS(ch), PLR_WRITING);
-  mudlog(CMP, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), 
-    TRUE, "OLC: %s starts editing help files.", GET_NAME(d->character));
+  mudlog(CMP, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)),
+         TRUE, "OLC: %s starts editing help files.", GET_NAME(d->character));
 }
 
 static void hedit_setup_new(struct descriptor_data *d)
 {
   CREATE(OLC_HELP(d), struct help_index_element, 1);
 
-  OLC_HELP(d)->keywords		= strdup(OLC_STORAGE(d));
-  OLC_HELP(d)->entry		= strdup("KEYWORDS\r\n\r\nThis help file is unfinished.\r\n");
-  OLC_HELP(d)->min_level	= 0;
-  OLC_HELP(d)->duplicate	= 0;
+  OLC_HELP(d)->keywords = strdup(OLC_STORAGE(d));
+  OLC_HELP(d)->entry = strdup("KEYWORDS\r\n\r\nThis help file is unfinished.\r\n");
+  OLC_HELP(d)->min_level = 0;
+  OLC_HELP(d)->duplicate = 0;
   OLC_VAL(d) = 0;
 
   hedit_disp_menu(d);
@@ -124,10 +134,10 @@ static void hedit_setup_existing(struct descriptor_data *d, int rnum)
 {
   CREATE(OLC_HELP(d), struct help_index_element, 1);
 
-  OLC_HELP(d)->keywords		= str_udup(help_table[rnum].keywords);
-  OLC_HELP(d)->entry		= str_udup(help_table[rnum].entry);
-  OLC_HELP(d)->duplicate	= help_table[rnum].duplicate;
-  OLC_HELP(d)->min_level	= help_table[rnum].min_level;
+  OLC_HELP(d)->keywords = str_udup(help_table[rnum].keywords);
+  OLC_HELP(d)->entry = str_udup(help_table[rnum].entry);
+  OLC_HELP(d)->duplicate = help_table[rnum].duplicate;
+  OLC_HELP(d)->min_level = help_table[rnum].min_level;
   OLC_VAL(d) = 0;
 
   hedit_disp_menu(d);
@@ -137,17 +147,19 @@ static void hedit_save_internally(struct descriptor_data *d)
 {
   struct help_index_element *new_help_table = NULL;
 
-  if (OLC_ZNUM(d) == NOWHERE) {
+  if (OLC_ZNUM(d) == NOWHERE)
+  {
     int i;
     CREATE(new_help_table, struct help_index_element, top_of_helpt + 2);
 
     for (i = 0; i < top_of_helpt; i++)
       new_help_table[i] = help_table[i];
-      
+
     new_help_table[top_of_helpt++] = *OLC_HELP(d);
     free(help_table);
     help_table = new_help_table;
-  } else
+  }
+  else
     help_table[OLC_ZNUM(d)] = *OLC_HELP(d);
 
   add_to_save_list(HEDIT_PERMISSION, SL_HLP);
@@ -161,12 +173,14 @@ static void hedit_save_to_disk(struct descriptor_data *d)
   int i;
 
   snprintf(index_name, sizeof(index_name), "%s%s", HLP_PREFIX, HELP_FILE);
-  if (!(fp = fopen(index_name, "w"))) {
+  if (!(fp = fopen(index_name, "w")))
+  {
     log("SYSERR: Could not write help index file");
     return;
   }
 
-  for (i = 0; i < top_of_helpt; i++) {
+  for (i = 0; i < top_of_helpt; i++)
+  {
     if (help_table[i].duplicate)
       continue;
     strncpy(buf1, help_table[i].entry ? help_table[i].entry : "Empty\r\n", sizeof(buf1) - 1);
@@ -182,7 +196,7 @@ static void hedit_save_to_disk(struct descriptor_data *d)
   remove_from_save_list(HEDIT_PERMISSION, SL_HLP);
 
   /* Reboot the help files. */
-  free_help_table();     
+  free_help_table();
   index_boot(DB_BOOT_HLP);
 }
 
@@ -192,16 +206,15 @@ static void hedit_disp_menu(struct descriptor_data *d)
   get_char_colors(d->character);
 
   write_to_output(d,
-      "%s-- Help file editor\r\n"
-      "%s1%s) Entry       :\r\n%s%s"
-      "%s2%s) Min Level   : %s%d\r\n"
-      "%sQ%s) Quit\r\n"
-      "Enter choice : ",
-       nrm,
-       grn, nrm, yel, OLC_HELP(d)->entry,
-       grn, nrm, yel, OLC_HELP(d)->min_level,
-       grn, nrm
-  );
+                  "%s-- Help file editor\r\n"
+                  "%s1%s) Entry       :\r\n%s%s"
+                  "%s2%s) Min Level   : %s%d\r\n"
+                  "%sQ%s) Quit\r\n"
+                  "Enter choice : ",
+                  nrm,
+                  grn, nrm, yel, OLC_HELP(d)->entry,
+                  grn, nrm, yel, OLC_HELP(d)->min_level,
+                  grn, nrm);
   OLC_MODE(d) = HEDIT_MAIN_MENU;
 }
 
@@ -211,9 +224,11 @@ void hedit_parse(struct descriptor_data *d, char *arg)
   char *oldtext = "";
   int number;
 
-  switch (OLC_MODE(d)) {
+  switch (OLC_MODE(d))
+  {
   case HEDIT_CONFIRM_SAVESTRING:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'y':
     case 'Y':
       snprintf(buf, sizeof(buf), "OLC: %s edits help for %s.", GET_NAME(d->character),
@@ -237,64 +252,81 @@ void hedit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case HEDIT_CONFIRM_EDIT:
-    switch (*arg)  {
-    case 'y': case 'Y':
+    switch (*arg)
+    {
+    case 'y':
+    case 'Y':
       hedit_setup_existing(d, OLC_ZNUM(d));
       break;
-    case 'q': case 'Q': 
+    case 'q':
+    case 'Q':
       cleanup_olc(d, CLEANUP_ALL);
-      break;       
-    case 'n': case 'N':
-      OLC_ZNUM(d)++;
+      break;
+    case 'n':
+    case 'N':
+      OLC_ZNUM(d)
+      ++;
       for (; OLC_ZNUM(d) < top_of_helpt; OLC_ZNUM(d)++)
         if (is_abbrev(OLC_STORAGE(d), help_table[OLC_ZNUM(d)].keywords))
           break;
         else
           OLC_ZNUM(d) = top_of_helpt + 1;
 
-      if (OLC_ZNUM(d) > top_of_helpt) {
+      if (OLC_ZNUM(d) > top_of_helpt)
+      {
         write_to_output(d, "Do you wish to add the '%s' help file? ",
-            OLC_STORAGE(d));
+                        OLC_STORAGE(d));
         OLC_MODE(d) = HEDIT_CONFIRM_ADD;
-      } else {
+      }
+      else
+      {
         write_to_output(d, "Do you wish to edit the '%s' help file? ",
-            help_table[OLC_ZNUM(d)].keywords);
+                        help_table[OLC_ZNUM(d)].keywords);
         OLC_MODE(d) = HEDIT_CONFIRM_EDIT;
-      }     
+      }
       break;
     default:
       write_to_output(d, "Invalid choice!\r\n"
                          "Do you wish to edit the '%s' help file? ",
-                         help_table[OLC_ZNUM(d)].keywords);
+                      help_table[OLC_ZNUM(d)].keywords);
       break;
     }
     return;
 
   case HEDIT_CONFIRM_ADD:
-    switch (*arg)  {
-      case 'y': case 'Y':
+    switch (*arg)
+    {
+    case 'y':
+    case 'Y':
       hedit_setup_new(d);
       break;
-    case 'n': case 'N': case 'q': case 'Q':
+    case 'n':
+    case 'N':
+    case 'q':
+    case 'Q':
       cleanup_olc(d, CLEANUP_ALL);
       break;
     default:
       write_to_output(d, "Invalid choice!\r\n"
                          "Do you wish to add the '%s' help file? ",
-                         OLC_STORAGE(d));
+                      OLC_STORAGE(d));
       break;
     }
     return;
 
   case HEDIT_MAIN_MENU:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'q':
     case 'Q':
-      if (OLC_VAL(d)) {
+      if (OLC_VAL(d))
+      {
         /* Something has been modified. */
         write_to_output(d, "Do you wish to save your changes? : ");
         OLC_MODE(d) = HEDIT_CONFIRM_SAVESTRING;
-      } else {
+      }
+      else
+      {
         write_to_output(d, "No changes made.\r\n");
         cleanup_olc(d, CLEANUP_ALL);
       }
@@ -304,7 +336,8 @@ void hedit_parse(struct descriptor_data *d, char *arg)
       clear_screen(d);
       send_editor_help(d);
       write_to_output(d, "Enter help entry: (/s saves /h for help)\r\n");
-      if (OLC_HELP(d)->entry) {
+      if (OLC_HELP(d)->entry)
+      {
         write_to_output(d, "%s", OLC_HELP(d)->entry);
         oldtext = strdup(OLC_HELP(d)->entry);
       }
@@ -340,7 +373,8 @@ void hedit_parse(struct descriptor_data *d, char *arg)
     number = atoi(arg);
     if ((number < 0) || (number > LVL_IMPL))
       write_to_output(d, "That is not a valid choice!\r\nEnter min level:-\r\n] ");
-    else {
+    else
+    {
       OLC_HELP(d)->min_level = number;
       break;
     }
@@ -359,7 +393,8 @@ void hedit_parse(struct descriptor_data *d, char *arg)
 
 void hedit_string_cleanup(struct descriptor_data *d, int terminator)
 {
-  switch (OLC_MODE(d)) {
+  switch (OLC_MODE(d))
+  {
   case HEDIT_ENTRY:
     hedit_disp_menu(d);
     break;
@@ -373,9 +408,12 @@ ACMD(do_helpcheck)
   int i, count = 0;
   size_t len = 0, nlen;
 
-  for (i = 1; *(complete_cmd_info[i].command) != '\n'; i++) {
-    if (complete_cmd_info[i].command_pointer != do_action && complete_cmd_info[i].minimum_level >= 0) {
-      if (search_help(complete_cmd_info[i].command, LVL_IMPL) == NOWHERE) {
+  for (i = 1; *(complete_cmd_info[i].command) != '\n'; i++)
+  {
+    if (complete_cmd_info[i].command_pointer != do_action && complete_cmd_info[i].minimum_level >= 0)
+    {
+      if (search_help(complete_cmd_info[i].command, LVL_IMPL) == NOWHERE)
+      {
         nlen = snprintf(buf + len, sizeof(buf) - len, "%-20.20s%s", complete_cmd_info[i].command,
                         (++count % 3 ? "" : "\r\n"));
         if (len + nlen >= sizeof(buf))
@@ -387,38 +425,40 @@ ACMD(do_helpcheck)
   if (count % 3 && len < sizeof(buf))
     snprintf(buf + len, sizeof(buf) - len, "\r\n");
 
-  if (ch->desc) {
-	if (len == 0)
-	 send_to_char(ch, "All commands have help entries.\r\n");
-	else {
-	 send_to_char(ch, "Commands without help entries:\r\n");
-	 page_string(ch->desc, buf, TRUE);
-	}
+  if (ch->desc)
+  {
+    if (len == 0)
+      send_to_char(ch, "All commands have help entries.\r\n");
+    else
+    {
+      send_to_char(ch, "Commands without help entries:\r\n");
+      page_string(ch->desc, buf, TRUE);
+    }
   }
 }
 
 ACMD(do_hindex)
 {
-  int len, len2, count = 0, count2=0, i;
+  int len, len2, count = 0, count2 = 0, i;
   char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH];
 
   skip_spaces(&argument);
 
-  if (!*argument) {
+  if (!*argument)
+  {
     send_to_char(ch, "Usage: hindex <string>\r\n");
     return;
   }
 
   len = sprintf(buf, "\t1Help index entries beginning with '%s':\t2\r\n", argument);
   len2 = sprintf(buf2, "\t1Help index entries containing '%s':\t2\r\n", argument);
-  for (i = 0; i < top_of_helpt; i++) {
-    if (is_abbrev(argument, help_table[i].keywords)
-        && (GET_LEVEL(ch) >= help_table[i].min_level))
+  for (i = 0; i < top_of_helpt; i++)
+  {
+    if (is_abbrev(argument, help_table[i].keywords) && (GET_LEVEL(ch) >= help_table[i].min_level))
       len +=
           snprintf(buf + len, sizeof(buf) - len, "%-20.20s%s", help_table[i].keywords,
                    (++count % 3 ? "" : "\r\n"));
-    else if (strstr(help_table[i].keywords, argument)
-        && (GET_LEVEL(ch) >= help_table[i].min_level))
+    else if (strstr(help_table[i].keywords, argument) && (GET_LEVEL(ch) >= help_table[i].min_level))
       len2 +=
           snprintf(buf2 + len2, sizeof(buf2) - len2, "%-20.20s%s", help_table[i].keywords,
                    (++count2 % 3 ? "" : "\r\n"));
@@ -437,7 +477,8 @@ ACMD(do_hindex)
   len += snprintf(buf + len, sizeof(buf) - len, "%s", buf2);
 
   snprintf(buf + len, sizeof(buf) - len, "\t1Applicable Index Entries: \t3%d\r\n"
-                                                 "\t1Total Index Entries: \t3%d\tn\r\n", count + count2, top_of_helpt);
+                                         "\t1Total Index Entries: \t3%d\tn\r\n",
+           count + count2, top_of_helpt);
 
   page_string(ch->desc, buf, TRUE);
 }

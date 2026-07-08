@@ -1,9 +1,9 @@
 /**************************************************************************
-*  File: oasis.c                                           Part of tbaMUD *
-*  Usage: Oasis - General.                                                *
-*                                                                         *
-* By Levork. Copyright 1996 Harvey Gilpin. 1997-2001 George Greer.        *
-**************************************************************************/
+ *  File: oasis.c                                           Part of tbaMUD *
+ *  Usage: Oasis - General.                                                *
+ *                                                                         *
+ * By Levork. Copyright 1996 Harvey Gilpin. 1997-2001 George Greer.        *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -63,8 +63,10 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
 
   /* Check for a room. free_room doesn't perform sanity checks, we must be
    * careful here. */
-  if (OLC_ROOM(d)) {
-    switch (cleanup_type) {
+  if (OLC_ROOM(d))
+  {
+    switch (cleanup_type)
+    {
     case CLEANUP_ALL:
       /* free(OLC_SCRIPT(d)) equivalent */
       free_proto_script(OLC_ROOM(d), WLD_TRIGGER);
@@ -84,7 +86,8 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
 
   /* Check for an existing object in the OLC.  The strings aren't part of the
    * prototype any longer.  They get added with strdup(). */
-  if (OLC_OBJ(d)) {
+  if (OLC_OBJ(d))
+  {
     free_object_strings(OLC_OBJ(d));
     free(OLC_OBJ(d));
   }
@@ -95,7 +98,8 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
     free_mobile(OLC_MOB(d));
 
   /* Check for a zone.  cleanup_type is irrelevant here, free() everything. */
-  if (OLC_ZONE(d)) {
+  if (OLC_ZONE(d))
+  {
     if (OLC_ZONE(d)->builders)
       free(OLC_ZONE(d)->builders);
     if (OLC_ZONE(d)->name)
@@ -109,106 +113,118 @@ void cleanup_olc(struct descriptor_data *d, byte cleanup_type)
    * careful here. OLC_SHOP(d) is a _copy_ - no pointers to the original. Just
    * go ahead and free it all. */
   if (OLC_SHOP(d))
-      free_shop(OLC_SHOP(d));
+    free_shop(OLC_SHOP(d));
 
   /* Check for a quest. */
-  if (OLC_QUEST(d)) {
-    switch (cleanup_type) {
-      case CLEANUP_ALL:
-        free_quest(OLC_QUEST(d));
-        break;
-      case CLEANUP_STRUCTS:
-        free(OLC_QUEST(d));
-        break;
-      default:
-        break;
+  if (OLC_QUEST(d))
+  {
+    switch (cleanup_type)
+    {
+    case CLEANUP_ALL:
+      free_quest(OLC_QUEST(d));
+      break;
+    case CLEANUP_STRUCTS:
+      free(OLC_QUEST(d));
+      break;
+    default:
+      break;
     }
   }
 
   /*. Check for aedit stuff -- M. Scott */
-  if (OLC_ACTION(d))  {
-    switch(cleanup_type)  {
-      case CLEANUP_ALL:
- 	free_action(OLC_ACTION(d));
- 	break;
-      case CLEANUP_STRUCTS:
-        free(OLC_ACTION(d));
-        break;
-      default:
-        /* Caller has screwed up */
- 	break;
+  if (OLC_ACTION(d))
+  {
+    switch (cleanup_type)
+    {
+    case CLEANUP_ALL:
+      free_action(OLC_ACTION(d));
+      break;
+    case CLEANUP_STRUCTS:
+      free(OLC_ACTION(d));
+      break;
+    default:
+      /* Caller has screwed up */
+      break;
     }
   }
 
   /* Used for cleanup of Hedit */
-  if (OLC_HELP(d))  {
-    switch(cleanup_type)  {
-      case CLEANUP_ALL:
- 	free_help(OLC_HELP(d));
- 	break;
-      case CLEANUP_STRUCTS:
-        free(OLC_HELP(d));
-        break;
-      default:
- 	break;
+  if (OLC_HELP(d))
+  {
+    switch (cleanup_type)
+    {
+    case CLEANUP_ALL:
+      free_help(OLC_HELP(d));
+      break;
+    case CLEANUP_STRUCTS:
+      free(OLC_HELP(d));
+      break;
+    default:
+      break;
     }
   }
 
-   if (OLC_IBT(d)) {
-	   free_olc_ibt(OLC_IBT(d));
-	   OLC_IBT(d) = NULL;
-   }
-   
-   if (OLC_MSG_LIST(d)) {
-     free_message_list(OLC_MSG_LIST(d));
-     OLC_MSG_LIST(d) = NULL;  
-     OLC_MSG(d) = NULL;
-   }
+  if (OLC_IBT(d))
+  {
+    free_olc_ibt(OLC_IBT(d));
+    OLC_IBT(d) = NULL;
+  }
+
+  if (OLC_MSG_LIST(d))
+  {
+    free_message_list(OLC_MSG_LIST(d));
+    OLC_MSG_LIST(d) = NULL;
+    OLC_MSG(d) = NULL;
+  }
 
   /* Free storage if allocated (tedit, aedit, and trigedit). This is the command
    * list - it's been copied to disk already, so just free it -Welcor. */
-   if (OLC_STORAGE(d)) {
-     free(OLC_STORAGE(d));
-     OLC_STORAGE(d) = NULL;
-   }
-   /* Free this one regardless. If we've left olc, we've either made a fresh
-    * copy of it in the trig index, or we lost connection. Either way, we need
-    * to get rid of this. */
-   if (OLC_TRIG(d)) {
-     free_trigger(OLC_TRIG(d));
-     OLC_TRIG(d) = NULL;
-   }
+  if (OLC_STORAGE(d))
+  {
+    free(OLC_STORAGE(d));
+    OLC_STORAGE(d) = NULL;
+  }
+  /* Free this one regardless. If we've left olc, we've either made a fresh
+   * copy of it in the trig index, or we lost connection. Either way, we need
+   * to get rid of this. */
+  if (OLC_TRIG(d))
+  {
+    free_trigger(OLC_TRIG(d));
+    OLC_TRIG(d) = NULL;
+  }
 
-   /* Free this one regardless. If we've left olc, we've either copied the    *
-    * preferences to the player, or we lost connection. Either way, we need   *
-    * to get rid of this. */
-   if(OLC_PREFS(d)) {
-     /*. There is nothing else really to free, except this... .*/
-     free(OLC_PREFS(d));
-     OLC_PREFS(d) = NULL;
-   }
+  /* Free this one regardless. If we've left olc, we've either copied the    *
+   * preferences to the player, or we lost connection. Either way, we need   *
+   * to get rid of this. */
+  if (OLC_PREFS(d))
+  {
+    /*. There is nothing else really to free, except this... .*/
+    free(OLC_PREFS(d));
+    OLC_PREFS(d) = NULL;
+  }
 
-   /* OLC_SCRIPT is always set as trig_proto of OLC_OBJ/MOB/ROOM. Therefore it
-    * should not be free'd here. */
+  /* OLC_SCRIPT is always set as trig_proto of OLC_OBJ/MOB/ROOM. Therefore it
+   * should not be free'd here. */
 
   /* Restore descriptor playing status. */
-  if (d->character) {
+  if (d->character)
+  {
     REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
     act("$n stops using OLC.", TRUE, d->character, NULL, NULL, TO_ROOM);
 
     if (cleanup_type == CLEANUP_CONFIG)
-      mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), 
-        TRUE, "OLC: %s stops editing the game configuration", GET_NAME(d->character));
+      mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)),
+             TRUE, "OLC: %s stops editing the game configuration", GET_NAME(d->character));
     else if (STATE(d) == CON_TEDIT)
       mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)),
-       TRUE, "OLC: %s stops editing text files.", GET_NAME(d->character));
+             TRUE, "OLC: %s stops editing text files.", GET_NAME(d->character));
     else if (STATE(d) == CON_HEDIT)
       mudlog(CMP, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)),
-       TRUE, "OLC: %s stops editing help files.", GET_NAME(d->character));
+             TRUE, "OLC: %s stops editing help files.", GET_NAME(d->character));
     else
       mudlog(CMP, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)),
-        TRUE, "OLC: %s stops editing zone %d allowed zone %d", 
-        GET_NAME(d->character), zone_table[OLC_ZNUM(d)].number, GET_OLC_ZONE(d->character));
+             TRUE, "OLC: %s stops editing zone %d allowed zone %d",
+             GET_NAME(d->character), zone_table[OLC_ZNUM(d)].number, GET_OLC_ZONE(d->character));
 
     STATE(d) = CON_PLAYING;
   }
@@ -222,7 +238,8 @@ void split_argument(char *argument, char *tag)
   char *tmp = argument, *ttag = tag, *wrt = argument;
   int i;
 
-  for (i = 0; *tmp; tmp++, i++) {
+  for (i = 0; *tmp; tmp++, i++)
+  {
     if (*tmp != ' ' && *tmp != '=')
       *(ttag++) = *tmp;
     else if (*tmp == '=')
@@ -260,7 +277,7 @@ int can_edit_zone(struct char_data *ch, zone_rnum rnum)
     return FALSE;
 
   /* If zone is flagged NOBUILD, then No-one can edit it (use zunlock to open it) */
-  if (rnum != HEDIT_PERMISSION && rnum != AEDIT_PERMISSION && ZONE_FLAGGED(rnum, ZONE_NOBUILD) )
+  if (rnum != HEDIT_PERMISSION && rnum != AEDIT_PERMISSION && ZONE_FLAGGED(rnum, ZONE_NOBUILD))
     return FALSE;
 
   if (GET_OLC_ZONE(ch) == ALL_PERMISSION)
@@ -282,7 +299,8 @@ int can_edit_zone(struct char_data *ch, zone_rnum rnum)
       return (TRUE);
 
   /* no access if you haven't been assigned a zone */
-  if (GET_OLC_ZONE(ch) == NOWHERE) {
+  if (GET_OLC_ZONE(ch) == NOWHERE)
+  {
     return FALSE;
   }
 
@@ -301,13 +319,15 @@ void send_cannot_edit(struct char_data *ch, zone_vnum zone)
 {
   char buf[MAX_STRING_LENGTH];
 
-  if (GET_OLC_ZONE(ch) != NOWHERE) {
+  if (GET_OLC_ZONE(ch) != NOWHERE)
+  {
     send_to_char(ch, "You do not have permission to edit zone %d.  Try zone %d.\r\n", zone, GET_OLC_ZONE(ch));
     sprintf(buf, "OLC: %s tried to edit zone %d (allowed zone %d).", GET_NAME(ch), zone, GET_OLC_ZONE(ch));
-  } else {
+  }
+  else
+  {
     send_to_char(ch, "You do not have permission to edit zone %d.\r\n", zone);
     sprintf(buf, "OLC: %s tried to edit zone %d.", GET_NAME(ch), zone);
   }
   mudlog(BRF, LVL_IMPL, TRUE, "%s", buf);
 }
-

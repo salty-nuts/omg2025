@@ -1,9 +1,9 @@
 /**************************************************************************
-*  File: mud_event.c                                       Part of tbaMUD *
-*  Usage: Handling of the mud event system                                *
-*                                                                         *
-*  By Vatiken. Copyright 2012 by Joseph Arnusch                           *
-**************************************************************************/
+ *  File: mud_event.c                                       Part of tbaMUD *
+ *  Usage: Handling of the mud event system                                *
+ *                                                                         *
+ *  By Vatiken. Copyright 2012 by Joseph Arnusch                           *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -11,24 +11,28 @@
 #include "utils.h"
 #include "db.h"
 #include "dg_event.h"
+#include "dg_scripts.h"
 #include "constants.h"
-#include "comm.h"  /* For access to the game pulse */
+#include "comm.h" /* For access to the game pulse */
 #include "mud_event.h"
-#include "salty.h"  /* Salty Mud Events */
+#include "salty.h" /* Salty Mud Events */
 /* Global List */
-struct list_data * world_events = NULL;
+struct list_data *world_events = NULL;
 
 /* The mud_event_index[] is merely a tool for organizing events, and giving
  * them a "const char *" name to help in potential debugging */
 struct mud_event_list mud_event_index[] = {
-  { "Null"         , NULL           , -1          },  /* eNULL */
-  { "Protocol"     , get_protocols  , EVENT_DESC  },  /* ePROTOCOLS */
-  { "Whirlwind"    , event_whirlwind, EVENT_CHAR  },  /* eWHIRLWIND */
-  { "Spell:Darkness",event_countdown, EVENT_ROOM  },  /* eSPL_DARKNESS */
-  { "Spell:Consecrate", event_countdown, EVENT_ROOM }, /* eSPL CONSECRATE*/
-  { "Spell:ChaiLightning", event_chain_lightning, EVENT_CHAR}, /*eCHAIN_LIGHTNING*/
-  { "Ritual"       ,  event_ritual, EVENT_CHAR}, /* Skald Ritual */
-};
+    {"Null", NULL, -1},                                         /* eNULL */
+    {"Protocol", get_protocols, EVENT_DESC},                    /* ePROTOCOLS */
+    {"Whirlwind", event_whirlwind, EVENT_CHAR},                 /* eWHIRLWIND */
+    {"Spell:Darkness", event_countdown, EVENT_ROOM},            /* eSPL_DARKNESS */
+    {"Spell:Consecrate", event_countdown, EVENT_ROOM},          /* eSPL CONSECRATE*/
+    {"Spell:ChaiLightning", event_chain_lightning, EVENT_CHAR}, /*eCHAIN_LIGHTNING*/
+    {"Ritual", event_ritual, EVENT_CHAR},                       /* Skald Ritual */
+    {"Spell:Desecrate", event_countdown, EVENT_ROOM},           /* eSPL_DESECRATE */
+    {"Spell:AoH", event_countdown, EVENT_ROOM},
+    {"Bolster", event_bolster, EVENT_CHAR},
+    {"Spell:BlazeOfInsight", event_countdown, EVENT_ROOM}};
 
 /* init_events() is the ideal function for starting global events. This
  * might be the case if you were to move the contents of heartbeat() into
@@ -43,55 +47,79 @@ void init_events(void)
  * go figure eh? This could be useful for skills which have an extended cooldown,
  * like "lay on hands" once every 24 hours. Simply add an event to the
  * mud_event_index[] such as:
-   * { "Lay on hands"    , event_countdown, EVENT_CHAR  }
+ * { "Lay on hands"    , event_countdown, EVENT_CHAR  }
  * and then add the event after a successful skill call:
-   * NEW_EVENT(eLAYONHANDS, ch, NULL, 24 * SECS_PER_MUD_HOUR)
+ * NEW_EVENT(eLAYONHANDS, ch, NULL, 24 * SECS_PER_MUD_HOUR)
  * and then add something like this is your skill function:
-   * if (char_has_mud_event(ch, eLAYONHANDS)) {
-   *   send_to_char(ch, "You must wait a full 24 hours before re-using this skill.\r\n");
-   *   return;
-   * }
+ * if (char_has_mud_event(ch, eLAYONHANDS)) {
+ *   send_to_char(ch, "You must wait a full 24 hours before re-using this skill.\r\n");
+ *   return;
+ * }
  * The bottom switch() is for any post-event actions, like telling the character they can
  * now access their skill again.
  */
 EVENTFUNC(event_countdown)
 {
-  struct mud_event_data * pMudEvent;
-  struct room_data * room = NULL;
+  struct char_data *tch = NULL;
+  struct mud_event_data *pMudEvent;
+  struct room_data *room = NULL;
   room_rnum rnum = NOWHERE;
 
-  pMudEvent = (struct mud_event_data * ) event_obj;
+  pMudEvent = (struct mud_event_data *)event_obj;
 
-  switch (mud_event_index[pMudEvent->iId].iEvent_Type) {
-    case EVENT_CHAR:
-      break;
-    case EVENT_ROOM:
-      room = (struct room_data * ) pMudEvent->pStruct;
-      rnum = real_room(room->number);
-      break;
-    default:
-      break;
+  switch (mud_event_index[pMudEvent->iId].iEvent_Type)
+  {
+  case EVENT_CHAR:
+    break;
+  case EVENT_ROOM:
+    room = (struct room_data *)pMudEvent->pStruct;
+    rnum = real_room(room->number);
+    break;
+  default:
+    break;
   }
 
-  switch (pMudEvent->iId) {
-    case eSPL_DARKNESS:
-      REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_DARK);
-      send_to_room(rnum, "The dark shroud disappates.\r\n");
-      break;
-    case ePROTOCOLS:
-      break;
-    case eRITUAL:
-    case eCHAIN_LIGHTNING:
-    case eWHIRLWIND:
-      break;
-    case eSPL_CONSECRATE:
-      REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_CONSECRATE);
-      send_to_room(rnum, "The aura of consecration fades away.\r\n");
-      break;      
-    case eNULL:
-      break;
+  switch (pMudEvent->iId)
+  {
+  case eSPL_DARKNESS:
+    REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_MAGICAL_DARKNESS);
+    send_to_room(rnum, "The unnatural darkness receedes.\r\n");
+    break;
+  case ePROTOCOLS:
+    break;
+  case eRITUAL:
+  case eBOLSTER:
+  case eCHAIN_LIGHTNING:
+  case eWHIRLWIND:
+    break;
+  case eSPL_BLAZE_OF_INSIGHT:
+    REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_BLAZE_INSIGHT);
+    for (tch = world[rnum].people; tch; tch = tch->next_in_room)
+      if (IS_NPC(tch))
+      {
+        perform_set_dg_var(tch, tch, "blaze 0");
+        perform_set_dg_var(tch, tch, "cooldown 20");
+      }
+    send_to_room(rnum, "The blaze of insight fades away.\r\n");
+    break;
+  case eSPL_AURA_OF_HEALING:
+    REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_AURA_HEALING);
+    for (tch = world[rnum].people; tch; tch = tch->next_in_room)
+      if (IS_NPC(tch))
+        perform_set_dg_var(tch, tch, "aura 0");
+    send_to_room(rnum, "The aura of healing dissipates.\r\n");
+    break;
+  case eSPL_CONSECRATE:
+    REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_CONSECRATE);
+    send_to_room(rnum, "The aura of consecration fades away.\r\n");
+    break;
+  case eSPL_DESECRATE:
+    REMOVE_BIT_AR(ROOM_FLAGS(rnum), ROOM_DESECRATE);
+    send_to_room(rnum, "The aura of descretation fades away.\r\n");
+    break;
+  case eNULL:
+    break;
   }
-
   return 0;
 }
 /* As of 3.63, there are only global, descriptor, and character events. This
@@ -101,38 +129,39 @@ EVENTFUNC(event_countdown)
  * library was, and should be available in a future release. - Vat */
 void attach_mud_event(struct mud_event_data *pMudEvent, long time)
 {
-  struct event * pEvent;
-  struct descriptor_data * d;
-  struct char_data * ch;
-  struct room_data * room;
-   
+  struct event *pEvent;
+  struct descriptor_data *d;
+  struct char_data *ch;
+  struct room_data *room;
+
   pEvent = event_create(mud_event_index[pMudEvent->iId].func, pMudEvent, time);
   pEvent->isMudEvent = TRUE;
-  pMudEvent->pEvent = pEvent;        
+  pMudEvent->pEvent = pEvent;
 
-  switch (mud_event_index[pMudEvent->iId].iEvent_Type) {
-    case EVENT_WORLD:
-      add_to_list(pEvent, world_events);
+  switch (mud_event_index[pMudEvent->iId].iEvent_Type)
+  {
+  case EVENT_WORLD:
+    add_to_list(pEvent, world_events);
     break;
-    case EVENT_DESC:
-      d = (struct descriptor_data *) pMudEvent->pStruct;
-      add_to_list(pEvent, d->events);
+  case EVENT_DESC:
+    d = (struct descriptor_data *)pMudEvent->pStruct;
+    add_to_list(pEvent, d->events);
     break;
-    case EVENT_CHAR:
-      ch = (struct char_data *) pMudEvent->pStruct;
-      
-      if (ch->events == NULL)
-        ch->events = create_list();
-              
-      add_to_list(pEvent, ch->events);
+  case EVENT_CHAR:
+    ch = (struct char_data *)pMudEvent->pStruct;
+
+    if (ch->events == NULL)
+      ch->events = create_list();
+
+    add_to_list(pEvent, ch->events);
     break;
-    case EVENT_ROOM:
-      room = (struct room_data *) pMudEvent->pStruct;
-      
-      if (room->events == NULL)
-        room->events = create_list();      
-      
-      add_to_list(pEvent, room->events);
+  case EVENT_ROOM:
+    room = (struct room_data *)pMudEvent->pStruct;
+
+    if (room->events == NULL)
+      room->events = create_list();
+
+    add_to_list(pEvent, room->events);
     break;
   }
 }
@@ -145,45 +174,48 @@ struct mud_event_data *new_mud_event(event_id iId, void *pStruct, char *sVariabl
   CREATE(pMudEvent, struct mud_event_data, 1);
   varString = (sVariables != NULL) ? strdup(sVariables) : NULL;
 
-  pMudEvent->iId         = iId;
-  pMudEvent->pStruct     = pStruct;
-  pMudEvent->sVariables  = varString;
-  pMudEvent->pEvent      = NULL;
+  pMudEvent->iId = iId;
+  pMudEvent->pStruct = pStruct;
+  pMudEvent->sVariables = varString;
+  pMudEvent->pEvent = NULL;
 
   return (pMudEvent);
 }
 
 void free_mud_event(struct mud_event_data *pMudEvent)
 {
-  struct descriptor_data * d;
-  struct char_data * ch;
-  struct room_data * room;
+  struct descriptor_data *d;
+  struct char_data *ch;
+  struct room_data *room;
 
-  switch (mud_event_index[pMudEvent->iId].iEvent_Type) {
-    case EVENT_WORLD:
-      remove_from_list(pMudEvent->pEvent, world_events);
+  switch (mud_event_index[pMudEvent->iId].iEvent_Type)
+  {
+  case EVENT_WORLD:
+    remove_from_list(pMudEvent->pEvent, world_events);
     break;
-    case EVENT_DESC:
-      d = (struct descriptor_data *) pMudEvent->pStruct;
-      remove_from_list(pMudEvent->pEvent, d->events);
+  case EVENT_DESC:
+    d = (struct descriptor_data *)pMudEvent->pStruct;
+    remove_from_list(pMudEvent->pEvent, d->events);
     break;
-    case EVENT_CHAR:
-      ch = (struct char_data *) pMudEvent->pStruct;
-      remove_from_list(pMudEvent->pEvent, ch->events);
-      
-      if (ch->events->iSize == 0) {
-        free_list(ch->events);
-        ch->events = NULL;
-      }
+  case EVENT_CHAR:
+    ch = (struct char_data *)pMudEvent->pStruct;
+    remove_from_list(pMudEvent->pEvent, ch->events);
+
+    if (ch->events->iSize == 0)
+    {
+      free_list(ch->events);
+      ch->events = NULL;
+    }
     break;
-    case EVENT_ROOM:
-      room = (struct room_data *) pMudEvent->pStruct;
-      remove_from_list(pMudEvent->pEvent, room->events);
-      
-      if (room->events && (room->events->iSize == 0)) { 
-        free_list(room->events);
-        room->events = NULL;
-      }      
+  case EVENT_ROOM:
+    room = (struct room_data *)pMudEvent->pStruct;
+    remove_from_list(pMudEvent->pEvent, room->events);
+
+    if (room->events && (room->events->iSize == 0))
+    {
+      free_list(room->events);
+      room->events = NULL;
+    }
     break;
   }
 
@@ -194,10 +226,10 @@ void free_mud_event(struct mud_event_data *pMudEvent)
   free(pMudEvent);
 }
 
-struct mud_event_data * char_has_mud_event(struct char_data * ch, event_id iId)
+struct mud_event_data *char_has_mud_event(struct char_data *ch, event_id iId)
 {
-  struct event * pEvent;
-  struct mud_event_data * pMudEvent = NULL;
+  struct event *pEvent;
+  struct mud_event_data *pMudEvent = NULL;
   bool found = FALSE;
 
   if (ch->events == NULL)
@@ -206,28 +238,30 @@ struct mud_event_data * char_has_mud_event(struct char_data * ch, event_id iId)
   if (ch->events->iSize == 0)
     return NULL;
 
-  clear_simple_list();  
+  clear_simple_list();
 
-  while ((pEvent = (struct event *) simple_list(ch->events)) != NULL) {
+  while ((pEvent = (struct event *)simple_list(ch->events)) != NULL)
+  {
     if (!pEvent->isMudEvent)
       continue;
-     pMudEvent = (struct mud_event_data * ) pEvent->event_obj;
-    if (pMudEvent->iId == iId) {
-     found = TRUE;
-     break;
+    pMudEvent = (struct mud_event_data *)pEvent->event_obj;
+    if (pMudEvent->iId == iId)
+    {
+      found = TRUE;
+      break;
     }
   }
 
   if (found)
     return (pMudEvent);
-  
-  return NULL;
-} 
 
-void clear_char_mud_event(struct char_data * ch, event_id iId)
+  return NULL;
+}
+
+void clear_char_mud_event(struct char_data *ch, event_id iId)
 {
-  struct event * pEvent;
-  struct mud_event_data * pMudEvent = NULL;
+  struct event *pEvent;
+  struct mud_event_data *pMudEvent = NULL;
   bool found = FALSE;
 
   if (ch->events == NULL)
@@ -238,15 +272,16 @@ void clear_char_mud_event(struct char_data * ch, event_id iId)
 
   clear_simple_list();
 
-  while ((pEvent = (struct event *) simple_list(ch->events)) != NULL)
+  while ((pEvent = (struct event *)simple_list(ch->events)) != NULL)
   {
+    mudlog(CMP, LVL_GRGOD, TRUE, "clear_char_has_mud_event.");
     if (!pEvent->isMudEvent)
       continue;
-     pMudEvent = (struct mud_event_data * ) pEvent->event_obj;
+    pMudEvent = (struct mud_event_data *)pEvent->event_obj;
     if (pMudEvent->iId == iId)
     {
-     found = TRUE;
-     break;
+      found = TRUE;
+      break;
     }
   }
 
@@ -256,19 +291,18 @@ void clear_char_mud_event(struct char_data * ch, event_id iId)
   return;
 }
 
-void clear_char_event_list(struct char_data * ch)
+void clear_char_event_list(struct char_data *ch)
 {
-  struct event * pEvent;
-    
+  struct event *pEvent;
+
   if (ch->events == NULL)
     return;
-    
+
   if (ch->events->iSize == 0)
     return;
-    
-  clear_simple_list();  
 
-  while ((pEvent = (struct event *) simple_list(ch->events)) != NULL) {
+  clear_simple_list();
+
+  while ((pEvent = (struct event *)simple_list(ch->events)) != NULL)
     event_cancel(pEvent);
-  } 
 }

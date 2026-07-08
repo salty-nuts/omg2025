@@ -1,9 +1,9 @@
 /**************************************************************************
-*  File: sedit.c                                           Part of tbaMUD *
-*  Usage: Oasis OLC - Shops.                                              *
-*                                                                         *
-* Copyright 1996 Harvey Gilpin. 1997-2001 George Greer.                   *
-**************************************************************************/
+ *  File: sedit.c                                           Part of tbaMUD *
+ *  Usage: Oasis OLC - Shops.                                              *
+ *                                                                         *
+ * Copyright 1996 Harvey Gilpin. 1997-2001 George Greer.                   *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -32,7 +32,6 @@ static void sedit_no_trade_menu(struct descriptor_data *d);
 static void sedit_types_menu(struct descriptor_data *d);
 static void sedit_disp_menu(struct descriptor_data *d);
 
-
 void sedit_save_internally(struct descriptor_data *d)
 {
   OLC_SHOP(d)->vnum = OLC_NUM(d);
@@ -56,15 +55,19 @@ ACMD(do_oasis_sedit)
   /* No building as a mob or while being forced. */
   if (IS_NPC(ch) || !ch->desc || STATE(ch->desc) != CON_PLAYING)
     return;
-    
+
   /* Parse any arguments. */
   two_arguments(argument, buf1, buf2);
 
-  if (!*buf1) {
+  if (!*buf1)
+  {
     send_to_char(ch, "Specify a shop VNUM to edit.\r\n");
     return;
-  } else if (!isdigit(*buf1)) {
-    if (str_cmp("save", buf1) != 0) {
+  }
+  else if (!isdigit(*buf1))
+  {
+    if (str_cmp("save", buf1) != 0)
+    {
       send_to_char(ch, "Yikes!  Stop that, someone will get hurt!\r\n");
       return;
     }
@@ -73,7 +76,8 @@ ACMD(do_oasis_sedit)
 
     if (is_number(buf2))
       number = atoi(buf2);
-    else if (GET_OLC_ZONE(ch) > 0) {
+    else if (GET_OLC_ZONE(ch) > 0)
+    {
       zone_rnum zlok;
 
       if ((zlok = real_zone(GET_OLC_ZONE(ch))) == NOWHERE)
@@ -82,7 +86,8 @@ ACMD(do_oasis_sedit)
         number = genolc_zone_bottom(zlok);
     }
 
-    if (number == NOWHERE) {
+    if (number == NOWHERE)
+    {
       send_to_char(ch, "Save which zone?\r\n");
       return;
     }
@@ -92,17 +97,21 @@ ACMD(do_oasis_sedit)
   if (number == NOWHERE)
     number = atoi(buf1);
 
-  if (number < IDXTYPE_MIN || number > IDXTYPE_MAX) {
+  if (number < IDXTYPE_MIN || number > IDXTYPE_MAX)
+  {
     send_to_char(ch, "That shop VNUM can't exist.\r\n");
     return;
   }
 
   /* Check that the shop isn't already being edited. */
-  for (d = descriptor_list; d; d = d->next) {
-    if (STATE(d) == CON_SEDIT) {
-      if (d->olc && OLC_NUM(d) == number) {
+  for (d = descriptor_list; d; d = d->next)
+  {
+    if (STATE(d) == CON_SEDIT)
+    {
+      if (d->olc && OLC_NUM(d) == number)
+      {
         send_to_char(ch, "That shop is currently being edited by %s.\r\n",
-          PERS(d->character, ch));
+                     PERS(d->character, ch));
         return;
       }
     }
@@ -112,9 +121,10 @@ ACMD(do_oasis_sedit)
   d = ch->desc;
 
   /* Give the descriptor an OLC structure. */
-  if (d->olc) {
+  if (d->olc)
+  {
     mudlog(BRF, LVL_IMMORT, TRUE,
-      "SYSERR: do_oasis_sedit: Player already had olc structure.");
+           "SYSERR: do_oasis_sedit: Player already had olc structure.");
     free(d->olc);
   }
 
@@ -122,7 +132,8 @@ ACMD(do_oasis_sedit)
 
   /* Find the zone. */
   OLC_ZNUM(d) = save ? real_zone(number) : real_zone_by_thing(number);
-  if (OLC_ZNUM(d) == NOWHERE) {
+  if (OLC_ZNUM(d) == NOWHERE)
+  {
     send_to_char(ch, "Sorry, there is no zone for that number!\r\n");
     free(d->olc);
     d->olc = NULL;
@@ -130,7 +141,8 @@ ACMD(do_oasis_sedit)
   }
 
   /* Everyone but IMPLs can only edit zones they have been assigned. */
-  if (!can_edit_zone(ch, OLC_ZNUM(d))) {
+  if (!can_edit_zone(ch, OLC_ZNUM(d)))
+  {
     send_cannot_edit(ch, zone_table[OLC_ZNUM(d)].number);
     /* Free the OLC structure. */
     free(d->olc);
@@ -138,12 +150,13 @@ ACMD(do_oasis_sedit)
     return;
   }
 
-  if (save) {
+  if (save)
+  {
     send_to_char(ch, "Saving all shops in zone %d.\r\n",
-      zone_table[OLC_ZNUM(d)].number);
+                 zone_table[OLC_ZNUM(d)].number);
     mudlog(CMP, MAX(LVL_BUILDER, GET_INVIS_LEV(ch)), TRUE,
-      "OLC: %s saves shop info for zone %d.",
-      GET_NAME(ch), zone_table[OLC_ZNUM(d)].number);
+           "OLC: %s saves shop info for zone %d.",
+           GET_NAME(ch), zone_table[OLC_ZNUM(d)].number);
 
     /* Save the shops to the shop file. */
     save_shops(OLC_ZNUM(d));
@@ -168,7 +181,7 @@ ACMD(do_oasis_sedit)
   SET_BIT_AR(PLR_FLAGS(ch), PLR_WRITING);
 
   mudlog(CMP, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "OLC: %s starts editing zone %d allowed zone %d",
-    GET_NAME(ch), zone_table[OLC_ZNUM(d)].number, GET_OLC_ZONE(ch));
+         GET_NAME(ch), zone_table[OLC_ZNUM(d)].number, GET_OLC_ZONE(ch));
 }
 
 static void sedit_setup_new(struct descriptor_data *d)
@@ -203,7 +216,7 @@ static void sedit_setup_new(struct descriptor_data *d)
 
   S_BUYTYPE(shop, 0) = NOTHING;
 
-   /* Presto! A shop. */
+  /* Presto! A shop. */
   OLC_SHOP(d) = shop;
 }
 
@@ -227,16 +240,18 @@ static void sedit_products_menu(struct descriptor_data *d)
 
   clear_screen(d);
   write_to_output(d, "##     VNUM     Product\r\n");
-  for (i = 0; S_PRODUCT(shop, i) != NOTHING; i++) {
+  for (i = 0; S_PRODUCT(shop, i) != NOTHING; i++)
+  {
     write_to_output(d, "%2d - [%s%5d%s] - %s%s%s\r\n", i,
-	    cyn, obj_index[S_PRODUCT(shop, i)].vnum, nrm,
-	    yel, obj_proto[S_PRODUCT(shop, i)].short_description, nrm);
+                    cyn, obj_index[S_PRODUCT(shop, i)].vnum, nrm,
+                    yel, obj_proto[S_PRODUCT(shop, i)].short_description, nrm);
   }
   write_to_output(d, "\r\n"
-	  "%sA%s) Add a new product.\r\n"
-	  "%sD%s) Delete a product.\r\n"
-	  "%sQ%s) Quit\r\n"
-	  "Enter choice : ", grn, nrm, grn, nrm, grn, nrm);
+                     "%sA%s) Add a new product.\r\n"
+                     "%sD%s) Delete a product.\r\n"
+                     "%sQ%s) Quit\r\n"
+                     "Enter choice : ",
+                  grn, nrm, grn, nrm, grn, nrm);
 
   OLC_MODE(d) = SEDIT_PRODUCTS_MENU;
 }
@@ -250,19 +265,24 @@ static void sedit_compact_rooms_menu(struct descriptor_data *d)
   get_char_colors(d->character);
 
   clear_screen(d);
-  for (i = 0; S_ROOM(shop, i) != NOWHERE; i++) {
-    if (real_room(S_ROOM(shop, i)) != NOWHERE) {
+  for (i = 0; S_ROOM(shop, i) != NOWHERE; i++)
+  {
+    if (real_room(S_ROOM(shop, i)) != NOWHERE)
+    {
       write_to_output(d, "%2d - [@\t%5d\tn] - \ty%s\tn\r\n", i, S_ROOM(shop, i), world[real_room(S_ROOM(shop, i))].name);
-    } else {
+    }
+    else
+    {
       write_to_output(d, "%2d - [\tR!Removed Room!\tn]\r\n", i);
     }
   }
   write_to_output(d, "\r\n"
-	  "%sA%s) Add a new room.\r\n"
-	  "%sD%s) Delete a room.\r\n"
-	  "%sL%s) Long display.\r\n"
-	  "%sQ%s) Quit\r\n"
-	  "Enter choice : ", grn, nrm, grn, nrm, grn, nrm, grn, nrm);
+                     "%sA%s) Add a new room.\r\n"
+                     "%sD%s) Delete a room.\r\n"
+                     "%sL%s) Long display.\r\n"
+                     "%sQ%s) Quit\r\n"
+                     "Enter choice : ",
+                  grn, nrm, grn, nrm, grn, nrm, grn, nrm);
 
   OLC_MODE(d) = SEDIT_ROOMS_MENU;
 }
@@ -278,7 +298,8 @@ static void sedit_rooms_menu(struct descriptor_data *d)
 
   clear_screen(d);
   write_to_output(d, "##     VNUM     Room\r\n\r\n");
-  for (i = 0; S_ROOM(shop, i) != NOWHERE; i++) {
+  for (i = 0; S_ROOM(shop, i) != NOWHERE; i++)
+  {
     rnum = real_room(S_ROOM(shop, i));
     /* if the room has been deleted, this may crash us otherwise. */
     /* set to 0 to be deletable.   -- Welcor 09/04                */
@@ -286,14 +307,15 @@ static void sedit_rooms_menu(struct descriptor_data *d)
       S_ROOM(shop, i) = rnum = 0;
 
     write_to_output(d, "%2d - [%s%5d%s] - %s%s%s\r\n", i, cyn, S_ROOM(shop, i), nrm,
-	    yel, world[rnum].name, nrm);
+                    yel, world[rnum].name, nrm);
   }
   write_to_output(d, "\r\n"
-	  "%sA%s) Add a new room.\r\n"
-	  "%sD%s) Delete a room.\r\n"
-	  "%sC%s) Compact Display.\r\n"
-	  "%sQ%s) Quit\r\n"
-	  "Enter choice : ", grn, nrm, grn, nrm, grn, nrm, grn, nrm);
+                     "%sA%s) Add a new room.\r\n"
+                     "%sD%s) Delete a room.\r\n"
+                     "%sC%s) Compact Display.\r\n"
+                     "%sQ%s) Quit\r\n"
+                     "Enter choice : ",
+                  grn, nrm, grn, nrm, grn, nrm, grn, nrm);
 
   OLC_MODE(d) = SEDIT_ROOMS_MENU;
 }
@@ -308,16 +330,18 @@ static void sedit_namelist_menu(struct descriptor_data *d)
 
   clear_screen(d);
   write_to_output(d, "##              Type   Namelist\r\n\r\n");
-  for (i = 0; S_BUYTYPE(shop, i) != NOTHING; i++) {
+  for (i = 0; S_BUYTYPE(shop, i) != NOTHING; i++)
+  {
     write_to_output(d, "%2d - %s%15s%s - %s%s%s\r\n", i, cyn,
-		item_types[S_BUYTYPE(shop, i)], nrm, yel,
-		S_BUYWORD(shop, i) ? S_BUYWORD(shop, i) : "<None>", nrm);
+                    item_types[S_BUYTYPE(shop, i)], nrm, yel,
+                    S_BUYWORD(shop, i) ? S_BUYWORD(shop, i) : "<None>", nrm);
   }
   write_to_output(d, "\r\n"
-	  "%sA%s) Add a new entry.\r\n"
-	  "%sD%s) Delete an entry.\r\n"
-	  "%sQ%s) Quit\r\n"
-	  "Enter choice : ", grn, nrm, grn, nrm, grn, nrm);
+                     "%sA%s) Add a new entry.\r\n"
+                     "%sD%s) Delete an entry.\r\n"
+                     "%sQ%s) Quit\r\n"
+                     "Enter choice : ",
+                  grn, nrm, grn, nrm, grn, nrm);
 
   OLC_MODE(d) = SEDIT_NAMELIST_MENU;
 }
@@ -329,13 +353,14 @@ static void sedit_shop_flags_menu(struct descriptor_data *d)
 
   get_char_colors(d->character);
   clear_screen(d);
-  for (i = 0; i < NUM_SHOP_FLAGS; i++) {
+  for (i = 0; i < NUM_SHOP_FLAGS; i++)
+  {
     write_to_output(d, "%s%2d%s) %-20.20s   %s", grn, i + 1, nrm, shop_bits[i],
-		!(++count % 2) ? "\r\n" : "");
+                    !(++count % 2) ? "\r\n" : "");
   }
   sprintbit(S_BITVECTOR(OLC_SHOP(d)), shop_bits, bits, sizeof(bits));
   write_to_output(d, "\r\nCurrent Shop Flags : %s%s%s\r\nEnter choice : ",
-		cyn, bits, nrm);
+                  cyn, bits, nrm);
   OLC_MODE(d) = SEDIT_SHOP_FLAGS;
 }
 
@@ -346,13 +371,15 @@ static void sedit_no_trade_menu(struct descriptor_data *d)
 
   get_char_colors(d->character);
   clear_screen(d);
-  for (i = 0; i < NUM_TRADERS; i++) {
+  for (i = 0; i < NUM_TRADERS; i++)
+  {
     write_to_output(d, "%s%2d%s) %-20.20s   %s", grn, i + 1, nrm, trade_letters[i],
-		!(++count % 2) ? "\r\n" : "");
+                    !(++count % 2) ? "\r\n" : "");
   }
   sprintbit(S_NOTRADE(OLC_SHOP(d)), trade_letters, bits, sizeof(bits));
   write_to_output(d, "\r\nCurrently won't trade with: %s%s%s\r\n"
-	  "Enter choice : ", cyn, bits, nrm);
+                     "Enter choice : ",
+                  cyn, bits, nrm);
   OLC_MODE(d) = SEDIT_NOTRADE;
 }
 
@@ -363,9 +390,10 @@ static void sedit_types_menu(struct descriptor_data *d)
   get_char_colors(d->character);
 
   clear_screen(d);
-  for (i = 0; i < NUM_ITEM_TYPES; i++) {
+  for (i = 0; i < NUM_ITEM_TYPES; i++)
+  {
     write_to_output(d, "%s%2d%s) %s%-20s%s  %s", grn, i, nrm, cyn, item_types[i],
-		nrm, !(++count % 3) ? "\r\n" : "");
+                    nrm, !(++count % 3) ? "\r\n" : "");
   }
   write_to_output(d, "%sEnter choice : ", nrm);
   OLC_MODE(d) = SEDIT_TYPE_MENU;
@@ -385,47 +413,46 @@ static void sedit_disp_menu(struct descriptor_data *d)
   sprintbit(S_NOTRADE(shop), trade_letters, buf1, sizeof(buf1));
   sprintbit(S_BITVECTOR(shop), shop_bits, buf2, sizeof(buf2));
   write_to_output(d,
-	  "-- Shop Number : [%s%d%s]\r\n"
-	  "%s0%s) Keeper      : [%s%d%s] %s%s\r\n"
-          "%s1%s) Open 1      : %s%4d%s          %s2%s) Close 1     : %s%4d\r\n"
-          "%s3%s) Open 2      : %s%4d%s          %s4%s) Close 2     : %s%4d\r\n"
-	  "%s5%s) Sell rate   : %s%1.2f%s          %s6%s) Buy rate    : %s%1.2f\r\n"
-	  "%s7%s) Keeper no item : %s%s\r\n"
-	  "%s8%s) Player no item : %s%s\r\n"
-	  "%s9%s) Keeper no cash : %s%s\r\n"
-	  "%sA%s) Player no cash : %s%s\r\n"
-	  "%sB%s) Keeper no buy  : %s%s\r\n"
-	  "%sC%s) Buy success    : %s%s\r\n"
-	  "%sD%s) Sell success   : %s%s\r\n"
-	  "%sE%s) No Trade With  : %s%s\r\n"
-	  "%sF%s) Shop flags     : %s%s\r\n"
-	  "%sR%s) Rooms Menu\r\n"
-	  "%sP%s) Products Menu\r\n"
-	  "%sT%s) Accept Types Menu\r\n"
-          "%sW%s) Copy Shop\r\n"
-	  "%sQ%s) Quit\r\n"
-	  "Enter Choice : ",
+                  "-- Shop Number : [%s%d%s]\r\n"
+                  "%s0%s) Keeper      : [%s%d%s] %s%s\r\n"
+                  "%s1%s) Open 1      : %s%4d%s          %s2%s) Close 1     : %s%4d\r\n"
+                  "%s3%s) Open 2      : %s%4d%s          %s4%s) Close 2     : %s%4d\r\n"
+                  "%s5%s) Sell rate   : %s%1.2f%s          %s6%s) Buy rate    : %s%1.2f\r\n"
+                  "%s7%s) Keeper no item : %s%s\r\n"
+                  "%s8%s) Player no item : %s%s\r\n"
+                  "%s9%s) Keeper no cash : %s%s\r\n"
+                  "%sA%s) Player no cash : %s%s\r\n"
+                  "%sB%s) Keeper no buy  : %s%s\r\n"
+                  "%sC%s) Buy success    : %s%s\r\n"
+                  "%sD%s) Sell success   : %s%s\r\n"
+                  "%sE%s) No Trade With  : %s%s\r\n"
+                  "%sF%s) Shop flags     : %s%s\r\n"
+                  "%sR%s) Rooms Menu\r\n"
+                  "%sP%s) Products Menu\r\n"
+                  "%sT%s) Accept Types Menu\r\n"
+                  "%sW%s) Copy Shop\r\n"
+                  "%sQ%s) Quit\r\n"
+                  "Enter Choice : ",
 
-	  cyn, OLC_NUM(d), nrm,
-	  grn, nrm, cyn, S_KEEPER(shop) == NOBODY ? -1 : mob_index[S_KEEPER(shop)].vnum,
-	  nrm, yel, S_KEEPER(shop) == NOBODY ? "None" : mob_proto[S_KEEPER(shop)].player.short_descr,
-	  grn, nrm, cyn, S_OPEN1(shop), nrm,
-	  grn, nrm, cyn, S_CLOSE1(shop),
-	  grn, nrm, cyn, S_OPEN2(shop), nrm,
-	  grn, nrm, cyn, S_CLOSE2(shop),
-	  grn, nrm, cyn, S_BUYPROFIT(shop), nrm,
-	  grn, nrm, cyn, S_SELLPROFIT(shop),
-	  grn, nrm, yel, S_NOITEM1(shop),
-	  grn, nrm, yel, S_NOITEM2(shop),
-	  grn, nrm, yel, S_NOCASH1(shop),
-	  grn, nrm, yel, S_NOCASH2(shop),
-	  grn, nrm, yel, S_NOBUY(shop),
-	  grn, nrm, yel, S_BUY(shop),
-	  grn, nrm, yel, S_SELL(shop),
-	  grn, nrm, cyn, buf1,
-	  grn, nrm, cyn, buf2,
-	  grn, nrm, grn, nrm, grn, nrm, grn, nrm, grn, nrm
-  );
+                  cyn, OLC_NUM(d), nrm,
+                  grn, nrm, cyn, S_KEEPER(shop) == NOBODY ? -1 : mob_index[S_KEEPER(shop)].vnum,
+                  nrm, yel, S_KEEPER(shop) == NOBODY ? "None" : mob_proto[S_KEEPER(shop)].player.short_descr,
+                  grn, nrm, cyn, S_OPEN1(shop), nrm,
+                  grn, nrm, cyn, S_CLOSE1(shop),
+                  grn, nrm, cyn, S_OPEN2(shop), nrm,
+                  grn, nrm, cyn, S_CLOSE2(shop),
+                  grn, nrm, cyn, S_BUYPROFIT(shop), nrm,
+                  grn, nrm, cyn, S_SELLPROFIT(shop),
+                  grn, nrm, yel, S_NOITEM1(shop),
+                  grn, nrm, yel, S_NOITEM2(shop),
+                  grn, nrm, yel, S_NOCASH1(shop),
+                  grn, nrm, yel, S_NOCASH2(shop),
+                  grn, nrm, yel, S_NOBUY(shop),
+                  grn, nrm, yel, S_BUY(shop),
+                  grn, nrm, yel, S_SELL(shop),
+                  grn, nrm, cyn, buf1,
+                  grn, nrm, cyn, buf2,
+                  grn, nrm, grn, nrm, grn, nrm, grn, nrm, grn, nrm);
 
   OLC_MODE(d) = SEDIT_MAIN_MENU;
 }
@@ -435,25 +462,31 @@ void sedit_parse(struct descriptor_data *d, char *arg)
 {
   int i;
 
-  if (OLC_MODE(d) > SEDIT_NUMERICAL_RESPONSE) {
-    if (!isdigit(arg[0]) && ((*arg == '-') && (!isdigit(arg[1])))) {
+  if (OLC_MODE(d) > SEDIT_NUMERICAL_RESPONSE)
+  {
+    if (!isdigit(arg[0]) && ((*arg == '-') && (!isdigit(arg[1]))))
+    {
       write_to_output(d, "Field must be numerical, try again : ");
       return;
     }
   }
-  switch (OLC_MODE(d)) {
+  switch (OLC_MODE(d))
+  {
   case SEDIT_CONFIRM_SAVESTRING:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'y':
     case 'Y':
       sedit_save_internally(d);
       mudlog(CMP, MAX(LVL_BUILDER, GET_INVIS_LEV(d->character)), TRUE,
              "OLC: %s edits shop %d", GET_NAME(d->character),
              OLC_NUM(d));
-      if (CONFIG_OLC_SAVE) {
+      if (CONFIG_OLC_SAVE)
+      {
         sedit_save_to_disk(real_zone_by_thing(OLC_NUM(d)));
         write_to_output(d, "Shop saved to disk.\r\n");
-      } else
+      }
+      else
         write_to_output(d, "Shop saved to memory.\r\n");
 
       cleanup_olc(d, CLEANUP_STRUCTS);
@@ -463,13 +496,14 @@ void sedit_parse(struct descriptor_data *d, char *arg)
       cleanup_olc(d, CLEANUP_ALL);
       return;
     default:
-     write_to_output(d, "Invalid choice!\r\nDo you wish to save your changes? : ");
+      write_to_output(d, "Invalid choice!\r\nDo you wish to save your changes? : ");
       return;
     }
 
   case SEDIT_MAIN_MENU:
     i = 0;
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'w':
     case 'W':
       write_to_output(d, "Copy what shop? ");
@@ -477,11 +511,13 @@ void sedit_parse(struct descriptor_data *d, char *arg)
       return;
     case 'q':
     case 'Q':
-      if (OLC_VAL(d)) {		/* Anything been changed? */
-	write_to_output(d, "Do you wish to save your changes? : ");
-	OLC_MODE(d) = SEDIT_CONFIRM_SAVESTRING;
-      } else
-	cleanup_olc(d, CLEANUP_ALL);
+      if (OLC_VAL(d))
+      { /* Anything been changed? */
+        write_to_output(d, "Do you wish to save your changes? : ");
+        OLC_MODE(d) = SEDIT_CONFIRM_SAVESTRING;
+      }
+      else
+        cleanup_olc(d, CLEANUP_ALL);
       return;
     case '0':
       OLC_MODE(d) = SEDIT_KEEPER;
@@ -579,7 +615,8 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case SEDIT_NAMELIST_MENU:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'a':
     case 'A':
       sedit_types_menu(d);
@@ -596,7 +633,8 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case SEDIT_PRODUCTS_MENU:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'a':
     case 'A':
       write_to_output(d, "\r\nEnter new product vnum number : ");
@@ -614,7 +652,8 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case SEDIT_ROOMS_MENU:
-    switch (*arg) {
+    switch (*arg)
+    {
     case 'a':
     case 'A':
       write_to_output(d, "\r\nEnter new room vnum number : ");
@@ -669,7 +708,8 @@ void sedit_parse(struct descriptor_data *d, char *arg)
       modify_shop_string(&S_SELL(OLC_SHOP(d)), arg);
     break;
   case SEDIT_NAMELIST:
-    if (genolc_checkstring(d, arg)) {
+    if (genolc_checkstring(d, arg))
+    {
       struct shop_buy_data new_entry;
 
       BUY_TYPE(new_entry) = OLC_VAL(d);
@@ -682,9 +722,10 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     /* Numerical responses. */
   case SEDIT_KEEPER:
     if ((i = atoi(arg)) != -1)
-      if ((i = real_mobile(i)) == NOBODY) {
-	write_to_output(d, "That mobile does not exist, try again : ");
-	return;
+      if ((i = real_mobile(i)) == NOBODY)
+      {
+        write_to_output(d, "That mobile does not exist, try again : ");
+        return;
       }
     S_KEEPER(OLC_SHOP(d)) = i;
     if (i == -1)
@@ -722,9 +763,10 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     return;
   case SEDIT_NEW_PRODUCT:
     if ((i = atoi(arg)) != -1)
-      if ((i = real_object(i)) == NOTHING) {
-	write_to_output(d, "That object does not exist, try again : ");
-	return;
+      if ((i = real_object(i)) == NOTHING)
+      {
+        write_to_output(d, "That object does not exist, try again : ");
+        return;
       }
     if (i > 0)
       add_shop_to_int_list(&(S_PRODUCTS(OLC_SHOP(d))), i);
@@ -736,9 +778,10 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     return;
   case SEDIT_NEW_ROOM:
     if ((i = atoi(arg)) != -1)
-      if ((i = real_room(i)) == NOWHERE) {
-	write_to_output(d, "That room does not exist, try again : ");
-	return;
+      if ((i = real_room(i)) == NOWHERE)
+      {
+        write_to_output(d, "That room does not exist, try again : ");
+        return;
       }
     if (i >= 0)
       add_shop_to_int_list(&(S_ROOMS(OLC_SHOP(d))), atoi(arg));
@@ -749,23 +792,27 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     sedit_rooms_menu(d);
     return;
   case SEDIT_SHOP_FLAGS:
-    if ((i = LIMIT(atoi(arg), 0, NUM_SHOP_FLAGS)) > 0) {
+    if ((i = LIMIT(atoi(arg), 0, NUM_SHOP_FLAGS)) > 0)
+    {
       TOGGLE_BIT(S_BITVECTOR(OLC_SHOP(d)), 1 << (i - 1));
       sedit_shop_flags_menu(d);
       return;
     }
     break;
   case SEDIT_NOTRADE:
-    if ((i = LIMIT(atoi(arg), 0, NUM_TRADERS)) > 0) {
+    if ((i = LIMIT(atoi(arg), 0, NUM_TRADERS)) > 0)
+    {
       TOGGLE_BIT(S_NOTRADE(OLC_SHOP(d)), 1 << (i - 1));
       sedit_no_trade_menu(d);
       return;
     }
     break;
   case SEDIT_COPY:
-    if ((i = real_shop(atoi(arg))) != NOWHERE) {
+    if ((i = real_shop(atoi(arg))) != NOWHERE)
+    {
       sedit_setup_existing(d, i);
-    } else
+    }
+    else
       write_to_output(d, "That shop does not exist.\r\n");
     break;
 
@@ -777,8 +824,8 @@ void sedit_parse(struct descriptor_data *d, char *arg)
     break;
   }
 
-/* If we get here, we have probably changed something, and now want to return 
-   to main menu.  Use OLC_VAL as a 'has changed' flag. */
+  /* If we get here, we have probably changed something, and now want to return
+     to main menu.  Use OLC_VAL as a 'has changed' flag. */
   OLC_VAL(d) = 1;
   sedit_disp_menu(d);
 }

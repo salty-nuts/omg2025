@@ -154,15 +154,15 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sh_int mod, char *m
     GET_HEIGHT(ch) += mod;
     break;
 
-  case APPLY_MANA:
+  case APPLY_MAX_MANA:
     GET_MAX_MANA(ch) += mod;
     break;
 
-  case APPLY_HIT:
+  case APPLY_MAX_HITP:
     GET_MAX_HIT(ch) += mod;
     break;
 
-  case APPLY_MOVE:
+  case APPLY_MAX_MOVE:
     GET_MAX_MOVE(ch) += mod;
     break;
 
@@ -256,13 +256,20 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sh_int mod, char *m
   case APPLY_RESIST_SLASH:
     GET_RESISTS(ch, RESIST_SLASH) += mod;
     break;
-  
+
   case APPLY_RESIST_MAGIC:
     GET_RESISTS(ch, RESIST_MAGIC) += mod;
     break;
 
-/*   case APPLY_SANCTUARY:
-    break; */
+  case APPLY_MANA:
+    GET_MANA(ch) += mod;
+    break;
+  case APPLY_HITP:
+    GET_HIT(ch) += mod;
+    break;
+  case APPLY_MOVE:
+    GET_MOVE(ch) += mod;
+    break;
 
   default:
     log("SYSERR: Unknown apply adjust %d attempt (%s, affect_modify).", loc, __FILE__);
@@ -327,16 +334,14 @@ void affect_total(struct char_data *ch)
   for (af = ch->affected; af; af = af->next)
     affect_modify_ar(ch, af->location, af->modifier, af->bitvector, TRUE);
 
-  /* Make certain values are between 0..25, not < 0 and not > 25! */
-  //  i = (IS_NPC(ch) || GET_LEVEL(ch) >= LVL_GRGOD ) ? 25 : 18;
 
   /*
-   * Allow for str above 18 on mortals
-   * Salty 04 JAN 2019
    * 
+   * Salty 04 JAN 2019
+   *
    * Increase max to 50 due to race
-  */
-  i = (!IS_NPC(ch)) ? 50 : 25;
+   */
+  i = 50;
 
   GET_DEX(ch) = MAX(0, MIN(GET_DEX(ch), i));
   GET_INT(ch) = MAX(0, MIN(GET_INT(ch), i));
@@ -375,7 +380,7 @@ void affect_remove(struct char_data *ch, struct affected_type *af)
 
   if (ch->affected == NULL)
   {
-//    core_dump(); Salty, 30 JAN 2025
+    //    core_dump(); Salty, 30 JAN 2025
     return;
   }
 
@@ -432,7 +437,11 @@ void affect_join(struct char_data *ch, struct affected_type *af,
       else if (avg_dur)
         af->duration = (af->duration + hjp->duration) / 2;
       if (add_mod)
+      {
         af->modifier += hjp->modifier;
+        if (af->modifier > 999)
+          af->modifier = 999;
+      }
       else if (avg_mod)
         af->modifier = (af->modifier + hjp->modifier) / 2;
 
@@ -554,7 +563,7 @@ static int apply_ac(struct char_data *ch, int eq_pos)
 
   if (GET_EQ(ch, eq_pos) == NULL)
   {
-//    core_dump(); Salty, 30 JAN 2025
+    //    core_dump(); Salty, 30 JAN 2025
     return (0);
   }
 
@@ -567,7 +576,7 @@ static int apply_ac(struct char_data *ch, int eq_pos)
     {
     case WEAR_BODY:
       factor = 3;
-      break; 
+      break;
     case WEAR_HEAD:
     case WEAR_LEGS:
     case WEAR_FEET:
@@ -598,7 +607,7 @@ static int apply_ac(struct char_data *ch, int eq_pos)
       factor = 1;
       break; /* all others 10% */
     }
-  }  
+  }
   return (factor * GET_OBJ_VAL(GET_EQ(ch, eq_pos), 0));
 }
 
@@ -619,7 +628,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
 
   if (pos < 0 || pos >= NUM_WEARS)
   {
-//    core_dump(); Salty, 30 JAN 2025
+    //    core_dump(); Salty, 30 JAN 2025
     return;
   }
 
@@ -641,10 +650,19 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   }
   if (invalid_align(ch, obj) || invalid_class(ch, obj))
   {
-    act("You are zapped by $p and instantly let go of it.", FALSE, ch, obj, 0, TO_CHAR);
-    act("$n is zapped by $p and instantly lets go of it.", FALSE, ch, obj, 0, TO_ROOM);
     /* Changed to drop in inventory instead of the ground. */
-    obj_to_char(obj, ch);
+    if (OBJ_FLAGGED(obj, ITEM_ANTI_MORTAL))
+    {
+      act("When you equip $p, but is taken away by the gods.", FALSE, ch, obj, 0, TO_CHAR);
+      act("$n equips $p, but it it is taken away by the gods.", FALSE, ch, obj, 0, TO_ROOM);
+      extract_obj(obj);
+    }
+    else
+    {
+      act("You are zapped by $p and instantly let go of it.", FALSE, ch, obj, 0, TO_CHAR);
+      act("$n is zapped by $p and instantly lets go of it.", FALSE, ch, obj, 0, TO_ROOM);
+      obj_to_char(obj, ch);
+    }
     return;
   }
 
@@ -679,7 +697,7 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
 
   if ((pos < 0 || pos >= NUM_WEARS) || GET_EQ(ch, pos) == NULL)
   {
-//    core_dump(); Salty, 30 JAN 2025
+    //    core_dump(); Salty, 30 JAN 2025
     return (NULL);
   }
 
@@ -981,7 +999,7 @@ void extract_obj(struct obj_data *obj)
     if (obj->events->iSize > 0)
     {
       struct event *pEvent;
-
+      mudlog(CMP, LVL_GRGOD, TRUE, "extract_obj");
       while ((pEvent = simple_list(obj->events)) != NULL)
         event_cancel(pEvent);
     }
@@ -1187,6 +1205,8 @@ void extract_char(struct char_data *ch)
     SET_BIT_AR(PLR_FLAGS(ch), PLR_NOTDEADYET);
     ++extractions_pending;
   }
+  else if (!IS_NPC(ch) && PLR_FLAGGED(ch, PLR_NOTDEADYET))
+    ++extractions_pending;
 }
 
 /* I'm not particularly pleased with the MOB/PLR hoops that have to be jumped
@@ -1321,11 +1341,53 @@ struct char_data *get_char_world_vis(struct char_data *ch, char *name, int *numb
   }
   return (NULL);
 }
+struct char_data *get_char_zone_vis(struct char_data *ch, char *name, int *number)
+{
+  struct char_data *i;
+  int num;
+
+  if (!number)
+  {
+    number = &num;
+    num = get_number(&name);
+  }
+
+  if ((i = get_char_room_vis(ch, name, number)) != NULL)
+    return (i);
+
+  if (*number == 0)
+    return get_player_vis(ch, name, NULL, 0);
+
+  for (i = character_list; i && *number; i = i->next)
+  {
+    if (IN_ROOM(ch) == IN_ROOM(i))
+      continue;
+    if (world[IN_ROOM(ch)].zone != world[IN_ROOM(i)].zone)
+      continue;
+    if (!isname(name, i->player.name))
+      continue;
+    if (!CAN_SEE(ch, i))
+      continue;
+    if (--(*number) != 0)
+      continue;
+
+    return (i);
+  }
+  return (NULL);
+}
+
+
 
 struct char_data *get_char_vis(struct char_data *ch, char *name, int *number, int where)
 {
+  if (AFF_FLAGGED(ch, AFF_BLIND) || AFF_FLAGGED(ch, AFF_AEGIS_LIGHT))
+    return (NULL);
+  if (IS_MAGICALLY_DARK(IN_ROOM(ch)) && !PRF_FLAGGED(ch, PRF_HOLYLIGHT))
+    return (NULL);
   if (where == FIND_CHAR_ROOM)
     return get_char_room_vis(ch, name, number);
+  else if (where == FIND_CHAR_ZONE)
+    return get_char_zone_vis(ch, name, number);
   else if (where == FIND_CHAR_WORLD)
     return get_char_world_vis(ch, name, number);
   else

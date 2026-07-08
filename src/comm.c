@@ -104,8 +104,6 @@ unsigned long pulse = 0;                        /* number of pulses since game s
 ush_int port;
 socket_t mother_desc;
 int next_tick = SECS_PER_MUD_HOUR; /* Tick countdown */
-/* used with do_tell and handle_webster_file utility */
-long last_webster_teller = -1L;
 
 /* static local global variable declarations (current file scope only) */
 static struct txt_block *bufpool = 0; /* pool of large output buffers */
@@ -113,14 +111,11 @@ static int max_players = 0;           /* max descriptors available */
 static int tics_passed = 0;           /* for extern checkpointing */
 static struct timeval null_time;      /* zero-valued time structure */
 static byte reread_wizlist;           /* signal: SIGUSR1 */
-/* normally signal SIGUSR2, currently orphaned in favor of Webster dictionary
- * lookup
+
 static byte emergency_unban;
-*/
 static int dg_act_check; /* toggle for act_trigger */
 static bool fCopyOver;   /* Are we booting in copyover mode? */
 static char *last_act_message = NULL;
-static byte webster_file_ready = FALSE; /* signal: SIGUSR2 */
 
 /* static local function prototypes (current file scope only) */
 static RETSIGTYPE reread_wizlists(int sig);
@@ -160,9 +155,6 @@ static int open_logfile(const char *filename, FILE *stderr_fp);
 #if defined(POSIX)
 static sigfunc *my_signal(int signo, sigfunc *func);
 #endif
-/* Webster Dictionary Lookup functions */
-static RETSIGTYPE websterlink(int sig);
-static void handle_webster_file(void);
 
 static void msdp_update(void); /* KaVir plugin*/
 
@@ -918,20 +910,10 @@ void game_loop(socket_t local_mother_desc)
        * state, no subtraction.  If there is a wait state then 1 is subtracted.
        * Therefore we don't go less than 0 ever and don't require an 'if'
        * bracket. -gg 2/27/99 */
+
       if (d->character)
       {
-        if (IS_AFFECTED(d->character, AFF_HASTE))
-        {
-          GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
-          GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
-        }
-        else if (PLR_FLAGGED(d->character, PLR_RANK_QUICKCAST))
-        {
-          GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
-          GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
-        }
-        else
-          GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
+        GET_WAIT_STATE(d->character) -= (GET_WAIT_STATE(d->character) > 0);
 
         if (GET_WAIT_STATE(d->character))
           continue;
@@ -1033,19 +1015,13 @@ void game_loop(socket_t local_mother_desc)
       mudlog(CMP, LVL_IMMORT, TRUE, "Signal received - rereading wizlists.");
       reboot_wizlists();
     }
-    /* Orphaned right now as signal trapping is used for Webster lookup
-        if (emergency_unban) {
-          emergency_unban = FALSE;
-          mudlog(BRF, LVL_IMMORT, TRUE, "Received SIGUSR2 - completely unrestricting game (emergent)");
-          ban_list = NULL;
-          circle_restrict = 0;
-          num_invalid = 0;
-        }
-    */
-    if (webster_file_ready)
+    if (emergency_unban)
     {
-      webster_file_ready = FALSE;
-      handle_webster_file();
+      emergency_unban = FALSE;
+      mudlog(BRF, LVL_IMMORT, TRUE, "Received SIGUSR2 - completely unrestricting game (emergent)");
+      ban_list = NULL;
+      circle_restrict = 0;
+      num_invalid = 0;
     }
 
 #ifdef CIRCLE_UNIX
@@ -1090,6 +1066,7 @@ void heartbeat(int heart_pulse)
     affect_update();
     point_update();
     check_timed_quests();
+    check_random_happyhour();
   }
 
   if (CONFIG_AUTO_SAVE && !(heart_pulse % PULSE_AUTOSAVE))
@@ -1705,16 +1682,16 @@ static int new_descriptor(socket_t s)
   /* create a new descriptor */
   CREATE(newd, struct descriptor_data, 1);
 
-/*   
- *
- * Salty first attempt at whitelist
- * 
-  if (!strcmp(newd->host, "192.168.1.179"))
-  {
-    close_socket(newd);
-    return (0);
-  }
-*/
+  /*
+   *
+   * Salty first attempt at whitelist
+   *
+    if (!strcmp(newd->host, "192.168.1.179"))
+    {
+      close_socket(newd);
+      return (0);
+    }
+  */
   /* find the sitename */
   if (CONFIG_NS_IS_SLOW ||
       !(from = gethostbyaddr((char *)&peer.sin_addr,
@@ -2381,7 +2358,7 @@ void close_socket(struct descriptor_data *d)
   if (d->events->iSize > 0)
   {
     struct event *pEvent;
-
+    mudlog(CMP, LVL_GRGOD, TRUE, "close socket");
     while ((pEvent = simple_list(d->events)) != NULL)
       event_cancel(pEvent);
   }
@@ -2504,16 +2481,9 @@ static RETSIGTYPE reread_wizlists(int sig)
   reread_wizlist = TRUE;
 }
 
-/* Orphaned right now in place of Webster ...
 static RETSIGTYPE unrestrict_game(int sig)
 {
   emergency_unban = TRUE;
-}
-*/
-
-static RETSIGTYPE websterlink(int sig)
-{
-  webster_file_ready = TRUE;
 }
 
 #ifdef CIRCLE_UNIX
@@ -2545,7 +2515,7 @@ static RETSIGTYPE checkpointing(int sig)
 static RETSIGTYPE hupsig(int sig)
 {
   log("SYSERR: Received SIGHUP, SIGINT, or SIGTERM.  Shutting down...");
-  exit(1); /* perhaps something more elegant should substituted */
+  //  exit(1); /* perhaps something more elegant should substituted */
 }
 
 #endif /* CIRCLE_UNIX */
@@ -2589,10 +2559,10 @@ static void signal_setup(void)
 
   /* user signal 1: reread wizlists.  Used by autowiz system. */
   my_signal(SIGUSR1, reread_wizlists);
+  my_signal(SIGUSR2, unrestrict_game);
 
   /* user signal 2: unrestrict game.  Used for emergencies if you lock
    * yourself out of the MUD somehow. */
-  my_signal(SIGUSR2, websterlink);
 
   /* set up the deadlock-protection so that the MUD aborts itself if it gets
    * caught in an infinite loop for more than 3 minutes. */
@@ -2727,8 +2697,11 @@ void send_to_group(struct char_data *ch, struct group_data *group, const char *m
   if (msg == NULL)
     return;
 
+  //  mudlog(CMP,LVL_GRGOD, TRUE, "send_to_group");
+
   while ((tch = simple_list(group->members)) != NULL)
   {
+
     if (tch != ch && !IS_NPC(tch) && tch->desc && STATE(tch->desc) == CON_PLAYING)
     {
       write_to_output(tch->desc, "%s[%sGroup%s]%s ",
@@ -3031,7 +3004,7 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
     }
     return last_act_message;
   }
-  if (type == TO_NOTBRIEF)
+  if (type == TO_BRIEF)
   {
     if (ch && IN_ROOM(ch) != NOWHERE)
       to = world[IN_ROOM(ch)].people;
@@ -3145,48 +3118,6 @@ static void circle_sleep(struct timeval *timeout)
 }
 
 #endif /* CIRCLE_WINDOWS */
-
-static void handle_webster_file(void)
-{
-  FILE *fl;
-  struct char_data *ch = find_char(last_webster_teller);
-  char retval[MAX_STRING_LENGTH], line[READ_SIZE];
-  size_t len = 0, nlen = 0;
-
-  last_webster_teller = -1L;
-
-  if (!ch) /* they quit ? */
-    return;
-
-  fl = fopen("websterinfo", "r");
-  if (!fl)
-  {
-    send_to_char(ch, "It seems the dictionary is offline..\r\n");
-    return;
-  }
-
-  unlink("websterinfo");
-
-  get_line(fl, line);
-  while (!feof(fl))
-  {
-    nlen = snprintf(retval + len, sizeof(retval) - len, "%s\r\n", line);
-    if (len + nlen >= sizeof(retval))
-      break;
-    len += nlen;
-    get_line(fl, line);
-  }
-
-  if (len >= sizeof(retval))
-  {
-    const char *overflow = "\r\n**OVERFLOW**\r\n";
-    strcpy(retval + sizeof(retval) - strlen(overflow) - 1, overflow); /* strcpy: OK */
-  }
-  fclose(fl);
-
-  send_to_char(ch, "You get this feedback from Merriam-Webster:\r\n");
-  page_string(ch->desc, retval, 1);
-}
 
 /* KaVir's plugin*/
 static void msdp_update(void)

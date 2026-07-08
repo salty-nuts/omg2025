@@ -802,6 +802,12 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
   /* check the object for a script */
   do_sstat_object(ch, j);
 }
+struct npc_attack_tg parse[] =
+    {
+        {"Tank"},
+        {"Attk"},
+        {"Grou"},
+        {"Room"}};
 
 static void do_stat_character(struct char_data *ch, struct char_data *k)
 {
@@ -855,7 +861,7 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
     sprinttype(k->player.chclass, pc_class_types, class, sizeof(class));
     sprinttype(k->player.chrace, pc_race_types, race, sizeof(race));
 
-    send_to_char(ch, "Class: %s, Race: %s, Lev: [%s%2d%s], XP: [%s%7ld%s], Align: [%s%4d%s]\r\n",
+    send_to_char(ch, "Class: %s, Race: %s, Lev: [%s%2d%s], TotalXP: [%s%7ld%s], Align: [%s%4d%s]\r\n",
                  class,
                  race,
                  CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
@@ -942,14 +948,57 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
                GET_RESISTS(k, RESIST_PIERCE),
                GET_RESISTS(k, RESIST_SLASH),
                GET_RESISTS(k, RESIST_MAGIC));
-  if (IS_NPC(k))
+  /*   if (IS_NPC(k))
+    {
+      send_to_char(ch, "Attacks: [%dx %s, %dx %s, %dx %s, %dx %s, %dx %s]\r\n",
+                   NPC_ATTACK_NUM(k, 0), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 0)].singular,
+                   NPC_ATTACK_NUM(k, 1), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 1)].singular,
+                   NPC_ATTACK_NUM(k, 2), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 2)].singular,
+                   NPC_ATTACK_NUM(k, 3), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 3)].singular,
+                   NPC_ATTACK_NUM(k, 4), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 4)].singular);
+    } */
+  if (IS_NPC(k)) /* Updated for custom attacks */
   {
-    send_to_char(ch, "Attacks: [%dx %s, %dx %s, %dx %s, %dx %s, %dx %s]\r\n",
-                 NPC_ATTACK_NUM(k, 0), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 0)].singular,
-                 NPC_ATTACK_NUM(k, 1), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 1)].singular,
-                 NPC_ATTACK_NUM(k, 2), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 2)].singular,
-                 NPC_ATTACK_NUM(k, 3), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 3)].singular,
-                 NPC_ATTACK_NUM(k, 4), attack_hit_text[(int)NPC_ATTACK_TYPE(k, 4)].singular);
+    send_to_char(ch, "Attacks:\r\n");
+    send_to_char(ch, "#1, %dx %s, %dd%d+%d, hits %s.\r\n",
+                 NPC_ATTACK_NUM(k, 0),
+                 attack_hit_text[(int)NPC_ATTACK_TYPE(k, 0)].singular,
+                 NPC_ATTACK_X(k, 0),
+                 NPC_ATTACK_Y(k, 0),
+                 NPC_ATTACK_Z(k, 0),
+                 parse[NPC_ATTACK_TG(k, 0)].tg);
+
+    send_to_char(ch, "#2, %dx %s, %dd%d+%d, hits %s.\r\n",
+                 NPC_ATTACK_NUM(k, 1),
+                 attack_hit_text[(int)NPC_ATTACK_TYPE(k, 1)].singular,
+                 NPC_ATTACK_X(k, 1),
+                 NPC_ATTACK_Y(k, 1),
+                 NPC_ATTACK_Z(k, 1),
+                 parse[NPC_ATTACK_TG(k, 1)].tg);
+
+    send_to_char(ch, "#2, %dx %s, %dd%d+%d, hits %s.\r\n",
+                 NPC_ATTACK_NUM(k, 2),
+                 attack_hit_text[(int)NPC_ATTACK_TYPE(k, 2)].singular,
+                 NPC_ATTACK_X(k, 2),
+                 NPC_ATTACK_Y(k, 2),
+                 NPC_ATTACK_Z(k, 2),
+                 parse[NPC_ATTACK_TG(k, 2)].tg);
+
+    send_to_char(ch, "#4, %dx %s, %dd%d+%d, hits %s.\r\n",
+                 NPC_ATTACK_NUM(k, 3),
+                 attack_hit_text[(int)NPC_ATTACK_TYPE(k, 3)].singular,
+                 NPC_ATTACK_X(k, 3),
+                 NPC_ATTACK_Y(k, 3),
+                 NPC_ATTACK_Z(k, 3),
+                 parse[NPC_ATTACK_TG(k, 3)].tg);
+
+    send_to_char(ch, "#5, %dx %s, %dd%d+%d, hits %s.\r\n",
+                 NPC_ATTACK_NUM(k, 4),
+                 attack_hit_text[(int)NPC_ATTACK_TYPE(k, 4)].singular,
+                 NPC_ATTACK_X(k, 4),
+                 NPC_ATTACK_Y(k, 4),
+                 NPC_ATTACK_Z(k, 4),
+                 parse[NPC_ATTACK_TG(k, 4)].tg);
   }
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
@@ -1045,7 +1094,7 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
       {
         if (aff->modifier)
           send_to_char(ch, ", ");
-        for (i = 0; i < NUM_AFF_FLAGS; i++)
+        for (i = 1; i < NUM_AFF_FLAGS; i++)
         {
           if (IS_SET_AR(aff->bitvector, i))
           {
@@ -2730,7 +2779,17 @@ ACMD(do_wizutil)
       act("A sudden fireball conjured from nowhere thaws $n!", FALSE, vict, 0, 0, TO_ROOM);
       break;
     case SCMD_UNAFFECT:
-      if (vict->affected || AFF_FLAGS(vict))
+      if (vict->affected)
+      {
+        while (vict->affected)
+          affect_remove(vict, vict->affected);
+        for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
+          AFF_FLAGS(vict)
+        [taeller] = 0;
+        send_to_char(vict, "There is a brief flash of light!\r\nYou feel slightly different.\r\n");
+        send_to_char(ch, "All spells removed.\r\n");
+      }
+      else if (AFF_FLAGS(vict))
       {
         while (vict->affected)
           affect_remove(vict, vict->affected);
@@ -3257,39 +3316,40 @@ static struct set_struct
     {"thief", LVL_GOD, PC, BINARY}, /* 50 */
     {"thirst", LVL_BUILDER, BOTH, MISC},
     {"title", LVL_GOD, PC, MISC},
-    {"variable", LVL_GRGOD, PC, MISC},
+    //    {"variable", LVL_GRGOD, PC, MISC},
+    {"variable", LVL_GRGOD, BOTH, MISC},
     {"weight", LVL_BUILDER, BOTH, NUMBER},
     {"wis", LVL_BUILDER, BOTH, NUMBER}, /* 55 */
     {"questpoints", LVL_GOD, PC, NUMBER},
     {"questhistory", LVL_GOD, PC, NUMBER},
     {"totalexp", LVL_BUILDER, PC, LNUMBER},
     {"multiclass (removed)", LVL_IMPL, PC, BINARY},
-    {"resist_unarmed", LVL_IMPL, PC, NUMBER},
+    {"resist_unarmed", LVL_IMPL, PC, NUMBER}, /* 60*/
     {"resist_exotic", LVL_IMPL, PC, NUMBER},
     {"resist_blunt", LVL_IMPL, PC, NUMBER},
     {"resist_pierce", LVL_IMPL, PC, NUMBER},
     {"resist_slash", LVL_IMPL, PC, NUMBER},
-    {"hitp_regen", LVL_IMPL, PC, NUMBER},
+    {"hitp_regen", LVL_IMPL, PC, NUMBER}, /* 65*/
     {"mana_regen", LVL_IMPL, PC, NUMBER},
     {"move_regen", LVL_IMPL, PC, NUMBER},
     {"trains", LVL_IMPL, PC, NUMBER},
     {"trainmeta", LVL_IMPL, PC, NUMBER},
-    {"spells_healing", LVL_IMPL, PC, NUMBER},
+    {"spells_healing", LVL_IMPL, PC, NUMBER}, /* 70 */
     {"spells_damage", LVL_IMPL, PC, NUMBER},
     {"spells_affects", LVL_IMPL, PC, NUMBER},
     {"combat_power", LVL_IMPL, PC, NUMBER},
     {"resist_magic", LVL_IMPL, PC, NUMBER},
-    {"race", LVL_IMPL, PC, MISC},
+    {"race", LVL_IMPL, PC, MISC}, /* 75 */
     {"rank_regen", LVL_IMPL, PC, BINARY},
     {"rank_resist", LVL_IMPL, PC, BINARY},
     {"rank_spells", LVL_IMPL, PC, BINARY},
     {"rank_fury", LVL_IMPL, PC, BINARY},
-    {"rank_haste", LVL_IMPL, PC, BINARY},
+    {"rank_haste", LVL_IMPL, PC, BINARY}, /* 80 */
     {"rank_recall", LVL_IMPL, PC, BINARY},
     {"rank_reloc", LVL_IMPL, PC, BINARY},
     {"rank_quickcast", LVL_IMPL, PC, BINARY},
     {"rank_truesight", LVL_IMPL, PC, BINARY},
-    {"rank_identify", LVL_IMPL, PC, BINARY},
+    {"rank_identify", LVL_IMPL, PC, BINARY}, /* 85 */
     {"rank_sanctuary", LVL_IMPL, PC, BINARY},
     {"\n", 0, BOTH, MISC}};
 
@@ -3890,11 +3950,13 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     {
       send_to_char(ch, "You remove rank_fury flag on %s\r\n", GET_NAME(vict));
       REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_FURY);
+      REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_RANK_FURY);
     }
     else
     {
       send_to_char(ch, "You add rank_fury flag on %s\r\n", GET_NAME(vict));
       SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_FURY);
+      SET_BIT_AR(AFF_FLAGS(vict), AFF_RANK_FURY);
     }
     break;
   case 80:
@@ -3902,11 +3964,13 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     {
       send_to_char(ch, "You remove rank_haste flag on %s\r\n", GET_NAME(vict));
       REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_HASTE);
+      REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_RANK_HASTE);
     }
     else
     {
       send_to_char(ch, "You add rank_haste flag on %s\r\n", GET_NAME(vict));
       SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_HASTE);
+      SET_BIT_AR(AFF_FLAGS(vict), AFF_RANK_HASTE);
     }
     break;
   case 81:
@@ -3938,11 +4002,13 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     {
       send_to_char(ch, "You remove rank_quickcast flag on %s\r\n", GET_NAME(vict));
       REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_QUICKCAST);
+      REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_RANK_QUICKCAST);
     }
     else
     {
       send_to_char(ch, "You add rank_quickcast flag on %s\r\n", GET_NAME(vict));
       SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_QUICKCAST);
+      SET_BIT_AR(AFF_FLAGS(vict), AFF_RANK_QUICKCAST);
     }
     break;
   case 84:
@@ -3950,6 +4016,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     {
       send_to_char(ch, "You remove rank_truesight flag on %s\r\n", GET_NAME(vict));
       REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_TRUESIGHT);
+      REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_RANK_TRUESIGHT);
     }
     else
     {
@@ -3974,11 +4041,13 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     {
       send_to_char(ch, "You remove rank_sanctuary flag on %s\r\n", GET_NAME(vict));
       REMOVE_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SANC);
+      REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_RANK_SANC);
     }
     else
     {
       send_to_char(ch, "You add rank_sanctuary flag on %s\r\n", GET_NAME(vict));
       SET_BIT_AR(PLR_FLAGS(vict), PLR_RANK_SANC);
+      SET_BIT_AR(AFF_FLAGS(vict), AFF_RANK_SANC);
     }
     break;
   default:
@@ -4230,7 +4299,7 @@ ACMD(do_links)
 #define MAX_OBJ_GOLD_ALLOWED 1000000
 
 /* Armor class limits*/
-#define TOTAL_WEAR_CHECKS (NUM_ITEM_WEARS - 3) /*minus Wield, Off-hand and Take*/
+#define TOTAL_WEAR_CHECKS (NUM_ITEM_WEARS - 4) /*minus Wield, Off-hand, Take and Keyring*/
 static struct zcheck_armor
 {
   bitvector_t bitvector; /* from Structs.h                       */
@@ -4274,9 +4343,9 @@ static struct zcheck_affs
     {APPLY_AGE, -10, 10, "age"},
     {APPLY_CHAR_WEIGHT, -50, 50, "character weight"},
     {APPLY_CHAR_HEIGHT, -50, 50, "character height"},
-    {APPLY_MANA, -50, 50, "mana"},
-    {APPLY_HIT, -50, 50, "hit points"},
-    {APPLY_MOVE, -50, 50, "movement"},
+    {APPLY_MAX_MANA, -50, 50, "max mana"},
+    {APPLY_MAX_HITP, -50, 50, "max hitp"},
+    {APPLY_MAX_MOVE, -50, 50, "max move"},
     {APPLY_GOLD, 0, 0, "gold"},
     {APPLY_EXP, 0, 0, "experience"},
     {APPLY_AC, -10, 10, "magical AC"},
@@ -4299,7 +4368,10 @@ static struct zcheck_affs
     {APPLY_RESIST_BLUNT, 0, 20, "resist blunt"},
     {APPLY_RESIST_PIERCE, 0, 20, "resist pierce"},
     {APPLY_RESIST_SLASH, 0, 20, "resist slash"},
-    {APPLY_RESIST_MAGIC, 0, 20, "resist magic"}};
+    {APPLY_RESIST_MAGIC, 0, 20, "resist magic"},
+    {APPLY_MANA, -500, 500, "mana"},
+    {APPLY_HITP, -500, 500, "hitp"},
+    {APPLY_MOVE, -500, 500, "move"}};
 
 /* These are ABS() values. */
 #define MAX_APPLY_HITROLL_TOTAL 5
@@ -4955,10 +5027,6 @@ ACMD(do_copyover)
   struct descriptor_data *d, *d_next;
   char buf[100], buf2[100];
 
-  /*
-    Lets save just in case
-    Salty, 05 JAN 2019
-  */
   save_all();
   House_save_all();
 
@@ -4968,6 +5036,16 @@ ACMD(do_copyover)
     send_to_char(ch, "Copyover file not writeable, aborted.\n\r");
     return;
   }
+  /*
+   * Automatically backs up player files and player objects when copyover is ran
+   * and before any changes are made to the descriptor list.
+   * 
+  */
+  int backup = system("/bin/bash /home/bear/omg9000/lib/backup.sh");
+  if (backup == -1)
+    mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: backup failed to run.");
+  else
+    mudlog(BRF, LVL_IMPL, TRUE, "Backup ran with status: %d", backup);
 
   sprintf(buf, "\n\r *** COPYOVER by %s - please remain seated!\n\r", GET_NAME(ch));
 
@@ -5019,7 +5097,7 @@ ACMD(do_copyover)
   }
 
   /* Close reserve and other always-open files and release other resources */
-  execl(EXE_FILE, "circle", buf2, buf, (char *)NULL);
+  execl(EXE_FILE, "omgmud", buf2, buf, (char *)NULL);
 
   /* Failed - successful exec will not return */
   perror("do_copyover: execl");

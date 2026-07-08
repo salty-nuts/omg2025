@@ -18,5 +18,7 @@
         "interpreter.h": "c",
         "cstddef": "c",
         "utils.h": "c"
-    }
+    },
+    "makefile.configureOnOpen": true,
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc"
 }

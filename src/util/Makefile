@@ -26,20 +26,16 @@ default: all
 
 all: $(BINDIR)/asciipasswd \
 	$(BINDIR)/autowiz \
-	$(BINDIR)/plrtoascii \
 	$(BINDIR)/rebuildIndex \
 	$(BINDIR)/rebuildMailIndex \
 	$(BINDIR)/shopconv \
 	$(BINDIR)/sign \
 	$(BINDIR)/split \
 	$(BINDIR)/wld2html \
-	$(BINDIR)/webster 
 
 asciipasswd: $(BINDIR)/asciipasswd
 
 autowiz: $(BINDIR)/autowiz
-
-plrtoascii: $(BINDIR)/plrtoascii
 
 rebuildIndex: $(BINDIR)/rebuildIndex
 
@@ -53,16 +49,11 @@ split: $(BINDIR)/split
 
 wld2html: $(BINDIR)/wld2html
 
-webster: $(BINDIR)/webster
-
 $(BINDIR)/asciipasswd: asciipasswd.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/asciipasswd asciipasswd.c -lcrypt
 
 $(BINDIR)/autowiz: autowiz.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/autowiz autowiz.c
-
-$(BINDIR)/plrtoascii: plrtoascii.c
-	$(CC) $(CFLAGS) -o $(BINDIR)/plrtoascii plrtoascii.c
 
 $(BINDIR)/rebuildIndex: rebuildAsciiIndex.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/rebuildIndex rebuildAsciiIndex.c
@@ -81,9 +72,6 @@ $(BINDIR)/split: split.c
 
 $(BINDIR)/wld2html: wld2html.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/wld2html wld2html.c
-
-$(BINDIR)/webster: webster.c
-	$(CC) $(CFLAGS) -o $(BINDIR)/webster webster.c
 
 # Dependencies for the object files (automagically generated with
 # gcc -MM)

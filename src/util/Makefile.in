@@ -32,7 +32,6 @@ all: $(BINDIR)/asciipasswd \
 	$(BINDIR)/sign \
 	$(BINDIR)/split \
 	$(BINDIR)/wld2html \
-	$(BINDIR)/webster 
 
 asciipasswd: $(BINDIR)/asciipasswd
 
@@ -51,8 +50,6 @@ sign: $(BINDIR)/sign
 split: $(BINDIR)/split
 
 wld2html: $(BINDIR)/wld2html
-
-webster: $(BINDIR)/webster
 
 $(BINDIR)/asciipasswd: asciipasswd.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/asciipasswd asciipasswd.c @CRYPTLIB@
@@ -80,9 +77,6 @@ $(BINDIR)/split: split.c
 
 $(BINDIR)/wld2html: wld2html.c
 	$(CC) $(CFLAGS) -o $(BINDIR)/wld2html wld2html.c
-
-$(BINDIR)/webster: webster.c
-	$(CC) $(CFLAGS) -o $(BINDIR)/webster webster.c
 
 # Dependencies for the object files (automagically generated with
 # gcc -MM)

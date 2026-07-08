@@ -27,7 +27,7 @@ OBJFILES := $(patsubst %.c,%.o,$(SRCFILES))
 default: all
 
 all: .accepted
-	$(MAKE) $(BINDIR)/circle
+	$(MAKE) $(BINDIR)/omgmud
 	$(MAKE) utils
 
 .accepted:
@@ -37,10 +37,10 @@ utils: .accepted
 	(cd util; $(MAKE) all)
 
 circle:
-	$(MAKE) $(BINDIR)/circle
+	$(MAKE) $(BINDIR)/omgmud
 
-$(BINDIR)/circle : $(OBJFILES)
-	$(CC) -o $(BINDIR)/circle $(PROFILE) $(OBJFILES) $(LIBS)
+$(BINDIR)/omgmud : $(OBJFILES)
+	$(CC) -o $(BINDIR)/omgmud $(PROFILE) $(OBJFILES) $(LIBS)
 
 $%.o: %.c
 	$(CC) $< $(CFLAGS) -c -o $@ 
@@ -55,3 +55,5 @@ depend:
 	$(CC) -MM *.c > depend
 
 -include depend
+
+

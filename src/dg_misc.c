@@ -83,7 +83,8 @@ void do_dg_cast(void *go, struct script_data *sc, trig_data *trig, int type, cha
 
   /* spellnum = search_block(s, spells, 0); */
   spellnum = find_skill_num(s);
-  if ((spellnum < 1) || (spellnum > MAX_SPELLS))
+  //  if ((spellnum < 1) || (spellnum > MAX_SPELLS))
+  if ((spellnum < 1) || (spellnum > MAX_SONGS))
   {
     script_log("Trigger: %s, VNum %d. dg_cast: invalid spell name (%s)",
                GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), orig_cmd);
@@ -259,10 +260,10 @@ void do_dg_affect(void *go, struct script_data *sc, trig_data *trig,
     SET_BIT_AR(af.bitvector, i);
   }
 
-/*   if (af.bitvector || af.location != APPLY_NONE) */
-    affect_join(ch, &af, TRUE, FALSE, TRUE, FALSE);
+  /*   if (af.bitvector || af.location != APPLY_NONE) */
+  affect_join(ch, &af, TRUE, FALSE, TRUE, FALSE);
 
-/*  affect_to_char(ch, &af); */
+  /*  affect_to_char(ch, &af); */
 }
 
 void send_char_pos(struct char_data *ch, int dam)

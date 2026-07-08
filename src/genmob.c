@@ -367,15 +367,15 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
   if (GET_LUCK(mob) != 11)
     fprintf(fd, "Luck: %d\n", GET_LUCK(mob));
   if (GET_SAVE(mob, SAVING_PARA) != 0)
-    fprintf(fd, "SavingPara: %d\n", GET_SAVE(mob, SAVING_PARA));
+    fprintf(fd, "SavingPara: %d\n", MAX(-20, GET_SAVE(mob, SAVING_PARA)));
   if (GET_SAVE(mob, SAVING_ROD) != 0)
-    fprintf(fd, "SavingRod: %d\n", GET_SAVE(mob, SAVING_ROD));
+    fprintf(fd, "SavingRod: %d\n", MAX(-20, GET_SAVE(mob, SAVING_ROD)));
   if (GET_SAVE(mob, SAVING_PETRI) != 0)
-    fprintf(fd, "SavingPetri: %d\n", GET_SAVE(mob, SAVING_PETRI));
+    fprintf(fd, "SavingPetri: %d\n", MAX(-20, GET_SAVE(mob, SAVING_PETRI)));
   if (GET_SAVE(mob, SAVING_BREATH) != 0)
-    fprintf(fd, "SavingBreath: %d\n", GET_SAVE(mob, SAVING_BREATH));
+    fprintf(fd, "SavingBreath: %d\n", MAX(-20, GET_SAVE(mob, SAVING_BREATH)));
   if (GET_SAVE(mob, SAVING_SPELL) != 0)
-    fprintf(fd, "SavingSpell: %d\n", GET_SAVE(mob, SAVING_SPELL));
+    fprintf(fd, "SavingSpell: %d\n", MAX(-20, GET_SAVE(mob, SAVING_SPELL)));
   if (GET_RESISTS(mob, 0) != 0)
     fprintf(fd, "RES_0: %d\n", GET_RESISTS(mob, RESIST_UNARMED));
   if (GET_RESISTS(mob, 1) != 0)
@@ -415,7 +415,6 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
   if (NPC_ATTACK_TG(mob, 1) >= 0)
     fprintf(fd, "Att_1_TG: %d\n", NPC_ATTACK_TG(mob, 1));
 
-
   if (NPC_ATTACK_TYPE(mob, 2) >= 0)
     fprintf(fd, "Att_2: %d\n", NPC_ATTACK_TYPE(mob, 2));
   if (NPC_ATTACK_NUM(mob, 2) >= 0)
@@ -428,7 +427,6 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "Att_2_Z: %d\n", NPC_ATTACK_Z(mob, 2));
   if (NPC_ATTACK_TG(mob, 2) >= 0)
     fprintf(fd, "Att_2_TG: %d\n", NPC_ATTACK_TG(mob, 2));
-    
 
   if (NPC_ATTACK_TYPE(mob, 3) >= 0)
     fprintf(fd, "Att_3: %d\n", NPC_ATTACK_TYPE(mob, 3));
@@ -455,7 +453,7 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "Att_4_Z: %d\n", NPC_ATTACK_Z(mob, 4));
   if (NPC_ATTACK_TG(mob, 4) >= 0)
     fprintf(fd, "Att_4_TG: %d\n", NPC_ATTACK_TG(mob, 4));
-  
+
   fputs("E\n", fd);
   return TRUE;
 }

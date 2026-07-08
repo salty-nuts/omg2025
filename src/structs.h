@@ -37,13 +37,13 @@
 #define NOBODY ((IDXTYPE)~0)  /**< Sets to ush_int_MAX, or 65,535 */
 #define NOFLAG ((IDXTYPE)~0)  /**< Sets to ush_int_MAX, or 65,535 */
 #else
-#define IDXTYPE sh_int        /**< Index types are unsigned short ints */
-#define IDXTYPE_MAX SHRT_MAX  /**< Used for compatibility checks. */
-#define IDXTYPE_MIN SHRT_MIN  /**< Used for compatibility checks. */
-#define NOWHERE ((IDXTYPE)-1) /**< nil reference for rooms */
-#define NOTHING ((IDXTYPE)-1) /**< nil reference for objects */
-#define NOBODY ((IDXTYPE)-1)  /**< nil reference for mobiles  */
-#define NOFLAG ((IDXTYPE)-1)  /**< nil reference for flags   */
+#define IDXTYPE sh_int          /**< Index types are unsigned short ints */
+#define IDXTYPE_MAX SHRT_MAX    /**< Used for compatibility checks. */
+#define IDXTYPE_MIN SHRT_MIN    /**< Used for compatibility checks. */
+#define NOWHERE ((IDXTYPE) - 1) /**< nil reference for rooms */
+#define NOTHING ((IDXTYPE) - 1) /**< nil reference for objects */
+#define NOBODY ((IDXTYPE) - 1)  /**< nil reference for mobiles  */
+#define NOFLAG ((IDXTYPE) - 1)  /**< nil reference for flags   */
 #endif
 
 /** Function macro for the mob, obj and room special functions */
@@ -94,8 +94,13 @@
 #define ROOM_REGEN 22 // Regen Room, Salty 08 JAN 2019
 #define ROOM_CONSECRATE 23
 #define ROOM_MAGIC_DAMPEN 24
+#define ROOM_DESECRATE 25
+#define ROOM_PURGATORY 26
+#define ROOM_AURA_HEALING 27
+#define ROOM_BLAZE_INSIGHT 28
+#define ROOM_MAGICAL_DARKNESS 29
 /** The total number of Room Flags */
-#define NUM_ROOM_FLAGS 25
+#define NUM_ROOM_FLAGS 30
 
 /* Zone info: Used in zone_data.zone_flags */
 #define ZONE_CLOSED 0    /**< Zone is closed - players cannot enter */
@@ -167,18 +172,15 @@
 #define RACE_UNDEFINED (-1)
 #define RACE_HUMAN 0
 #define RACE_DWARF 1
-#define RACE_ELF   2
+#define RACE_ELF 2
 #define RACE_HOBBIT 3
-#define RACE_ORC   4
+#define RACE_ORC 4
 #define RACE_GOBLIN 5
 #define RACE_GNOME 6
 #define RACE_DROW 7
 #define RACE_FAIRY 8
 
 #define NUM_RACES 6
-
-
-
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define NPC_CLASS_OTHER 0    /**< NPC Class Other (or undefined) */
@@ -242,7 +244,6 @@
 #define PLR_RANK_TRUESIGHT 30
 #define PLR_RANK_IDENTIFY 31
 
-
 /* Mobile flags: used by char_data.char_specials.act */
 #define MOB_SPEC 0          /**< Mob has a callable spec-proc */
 #define MOB_SENTINEL 1      /**< Mob should not move */
@@ -264,9 +265,9 @@
 #define MOB_NOBLIND 17      /**< Mob can't be blinded */
 #define MOB_NOKILL 18       /**< Mob can't be attacked */
 #define MOB_NOTDEADYET 19   /**< (R) Mob being extracted */
-#define MOB_HIT_ATTACKERS 20
-#define MOB_HIT_ROOM 21
-#define MOB_HIT_GROUP 22
+#define MOB_NO_DEBUFF 20
+#define MOB_SWITCHES 21
+#define MOB_NO_DISEMBOWEL 22
 #define MOB_DODGE 23
 #define MOB_PARRY 24
 #define MOB_NEWBIE 25
@@ -275,7 +276,16 @@
 #define MOB_MELEE 28
 #define MOB_TANK 29
 #define MOB_BLOCK 30
-#define NUM_MOB_FLAGS 31
+#define MOB_EVADE 31
+#define MOB_NOSILENCE 32
+#define MOB_NO_DAZE 33
+#define MOB_WIZARD 34
+#define MOB_PRIEST 35
+#define MOB_ROGUE 36
+#define MOB_FIGHTER 37
+#define MOB_KNIGHT 38
+#define MOB_BARD 39
+#define NUM_MOB_FLAGS 40
 
 /* Preference flags: used by char_data.player_specials.pref */
 #define PRF_BRIEF 0       /**< Room descs won't normally be shown */
@@ -320,7 +330,7 @@
 #define PRF_DISP_VICT 39
 #define PRF_DISP_NAME 40
 #define PRF_AUTOEXIT_L 41
-#define PRF_SHORT_LOOK  42
+#define PRF_SHORT_LOOK 42
 /** Total number of available PRF flags */
 #define NUM_PRF_FLAGS 43
 
@@ -331,57 +341,74 @@
 
 /* Affect bits: used in char_data.char_specials.saved.affected_by */
 /* WARNING: In the world files, NEVER set the bits marked "R" ("Reserved") */
-#define AFF_DONTUSE 0          /**< DON'T USE! */
-#define AFF_BLIND 1            /**< (R) Char is blind */
-#define AFF_INVISIBLE 2        /**< Char is invisible */
-#define AFF_DETECT_ALIGN 3     /**< Char is sensitive to align */  // remove for truesight
-#define AFF_DETECT_INVIS 4     /**< Char can see invis chars */  // remove for truesight
-#define AFF_DETECT_MAGIC 5     /**< Char is sensitive to magic */  // remove for truesight
-#define AFF_SENSE_LIFE 6       /**< Char can sense hidden life */  // remove for truesight
-#define AFF_WATERWALK 7        /**< Char can walk on water */
-#define AFF_SANCTUARY 8        /**< Char protected by sanct */
-#define AFF_UNUSED 9           /**< (R) Char is grouped */
-#define AFF_CURSE 10           /**< Char is cursed */
-#define AFF_INFRAVISION 11     /**< Char can see in dark */  // remove for truesight
-#define AFF_POISON 12          /**< (R) Char is poisoned */
-#define AFF_RESIST_EVIL 13    /**< Char protected from evil */ 
-#define AFF_RESIST_GOOD 14    /**< Char protected from good */
-#define AFF_SLEEP 15           /**< (R) Char magically asleep */
-#define AFF_NOTRACK 16         /**< Char can't be tracked */
-#define AFF_FLYING 17          /**< Char is flying */
-#define AFF_PASS_DOOR 18       /**< Pass through unlocked doors */
-#define AFF_SNEAK 19           /**< Char can move quietly */
-#define AFF_HIDE 20            /**< Char is hidden */
-#define AFF_IMP_PASS_DOOR 21   /**< Pass through locked doors */
-#define AFF_CHARM 22           /**< Char is charmed */
-#define AFF_FURY 23            // Fury spell
-#define AFF_OFFENSE 24         // Offence Fighting Style
-#define AFF_DEFENSE 25         // Defense Fighting Style
-#define AFF_HASTE 26           // Haste Spell
-#define AFF_REGEN 27           // Regeneration Spell
-#define AFF_QUICKCAST 28       // (R) Quickcast  // remove for skill
-#define AFF_PARA 29            // (R) char is paralyzed
-#define AFF_MIRROR_IMAGES 30   // (R) char has mirror images
-#define AFF_RAGE 31            // Fighter Rage
-#define AFF_IMPROVED_INVIS 32  // char has improved invisibility
-#define AFF_HARMONY 33         // (R) bard harmony chant
-#define AFF_DISSONANCE 34      // (R) bard dissonance chant
-#define AFF_SLOW     35        // (R) slow
-#define AFF_RITUAL 36         // (R) from ritual event
-#define AFF_WAR_DANCE 37       // (R) bard war dance
-#define AFF_SLOW_DANCE 38      // (R) bard slow dance
-#define AFF_WITHER 39          // (R) wither spell
-#define AFF_DISRUPT 40         // (R) Disruption spell
-#define AFF_SPELL_SHIELD 41    // (R) NPC/PC cannot be debuffed
-#define AFF_DAZED 42           // Increases incoming damage
-#define AFF_GUARD 43           // PC is guarding their group members
-#define AFF_RALLY 44           // PC is rallied by Bard
+#define AFF_DONTUSE 0                                         /**< DON'T USE! This allows 0 to mean "no bits set" in the database */
+#define AFF_BLIND 1                                           /**< (R) Char is blind */
+#define AFF_INVISIBLE 2                                       /**< Char is invisible */
+#define AFF_DETECT_ALIGN 3 /**< Char is sensitive to align */ // remove for truesight
+#define AFF_DETECT_INVIS 4 /**< Char can see invis chars */   // remove for truesight
+#define AFF_DETECT_MAGIC 5 /**< Char is sensitive to magic */ // remove for truesight
+#define AFF_SENSE_LIFE 6 /**< Char can sense hidden life */   // remove for truesight
+#define AFF_WATERWALK 7                                       /**< Char can walk on water */
+#define AFF_SANCTUARY 8                                       /**< Char protected by sanct */
+#define AFF_UNUSED 9                                          /**< (R) Char is grouped */
+#define AFF_CURSE 10                                          /**< Char is cursed */
+#define AFF_INFRAVISION 11 /**< Char can see in dark */       // remove for truesight
+#define AFF_POISON 12                                         /**< (R) Char is poisoned */
+#define AFF_RESIST_EVIL 13                                    /**< Char protected from evil */
+#define AFF_RESIST_GOOD 14                                    /**< Char protected from good */
+#define AFF_SLEEP 15                                          /**< (R) Char magically asleep */
+#define AFF_NOTRACK 16                                        /**< Char can't be tracked */
+#define AFF_FLYING 17                                         /**< Char is flying */
+#define AFF_PASS_DOOR 18                                      /**< Pass through unlocked doors */
+#define AFF_SNEAK 19                                          /**< Char can move quietly */
+#define AFF_HIDE 20                                           /**< Char is hidden */
+#define AFF_IMP_PASS_DOOR 21                                  /**< Pass through locked doors */
+#define AFF_CHARM 22                                          /**< Char is charmed */
+#define AFF_FURY 23                                           // Fury spell
+#define AFF_OFFENSE 24                                        // Offence Fighting Style
+#define AFF_DEFENSE 25                                        // Defense Fighting Style
+#define AFF_HASTE 26                                          // Haste Spell
+#define AFF_REGEN 27                                          // Regeneration Spell
+#define AFF_QUICKCAST 28                                      // (R) Quickcast  // remove for skill
+#define AFF_PARA 29                                           // (R) char is paralyzed
+#define AFF_MIRROR_IMAGES 30                                  // (R) char has mirror images
+#define AFF_RAGE 31                                           // Fighter Rage
+#define AFF_IMPROVED_INVIS 32                                 // char has improved invisibility
+#define AFF_SUITE_OF_SERAPHIM 33                              // (R) 
+#define AFF_DIRGE_OF_DEVILS 34                                // (R) 
+#define AFF_SLOW 35                                           // (R) slow
+#define AFF_RITUAL 36                                         // (R) from ritual event
+#define AFF_WAR_DANCE 37                                      // (R) bard war dance
+#define AFF_SLOW_DANCE 38                                     // (R) bard slow dance
+#define AFF_WITHER 39                                         // (R) wither spell
+#define AFF_DISRUPT 40                                        // (R) Disruption spell
+#define AFF_SPELL_SHIELD 41                                   // (R) NPC/PC cannot be debuffed
+#define AFF_DAZED 42                                          // Increases incoming damage
+#define AFF_GUARD 43                                          // PC is guarding their group members
+#define AFF_RALLY 44                                          // PC is rallied by Bard
 #define AFF_EXPGAIN 45
-
+#define AFF_RANK_SANC 46
+#define AFF_RANK_HASTE 47
+#define AFF_RANK_QUICKCAST 48
+#define AFF_RANK_TRUESIGHT 49
+#define AFF_RANK_FURY 50
+#define AFF_SILENCE 51
+#define AFF_FOCUSED 52
+#define AFF_PURGATORY 53
+#define AFF_DIVINE_SHIELD 54
+#define AFF_AEGIS_LIGHT 55
+#define AFF_FEEBLE 56
+#define AFF_BOLSTER_ALLY 57
+#define AFF_SUNDER_SOUL 58
+#define AFF_FLAMES_INSIGHT 59
+#define AFF_FIRESHIELD 60
+#define AFF_MANASHIELD 61
+#define AFF_INTELLECT 62
 /** Total number of affect flags including the don't use flag.
  *  Zero indexed.
  */
-#define NUM_AFF_FLAGS 46
+/** Total number of affect flags not including the don't use flag. */
+#define NUM_AFF_FLAGS 63
 
 /* Modes of connectedness: used by descriptor_data.state 		*/
 #define CON_PLAYING 0       /**< Playing - Nominal state 		*/
@@ -450,8 +477,9 @@
 #define WEAR_HOLD 18     /**< Equipment Location held in offhand */
 #define WEAR_FLOATING 19 // Salty
 #define WEAR_FACE 20
+#define WEAR_KEYRING 21
 /** Total number of available equipment lcoations */
-#define NUM_WEARS 21
+#define NUM_WEARS 22
 
 /* object-related defines */
 /* Item types: used by obj_data.obj_flags.type_flag */
@@ -482,26 +510,27 @@
 #define NUM_ITEM_TYPES 24
 
 /* Take/Wear flags: used by obj_data.obj_flags.wear_flags */
-#define ITEM_WEAR_TAKE 0   /**< Item can be taken */
-#define ITEM_WEAR_FINGER 1 /**< Item can be worn on finger */
-#define ITEM_WEAR_NECK 2   /**< Item can be worn around neck */
-#define ITEM_WEAR_BODY 3   /**< Item can be worn on body */
-#define ITEM_WEAR_HEAD 4   /**< Item can be worn on head */
-#define ITEM_WEAR_LEGS 5   /**< Item can be worn on legs */
-#define ITEM_WEAR_FEET 6   /**< Item can be worn on feet */
-#define ITEM_WEAR_HANDS 7  /**< Item can be worn on hands	*/
-#define ITEM_WEAR_ARMS 8   /**< Item can be worn on arms */
-#define ITEM_WEAR_SHIELD 9 /**< Item can be used as a shield */
-#define ITEM_WEAR_ABOUT 10 /**< Item can be worn about body */
-#define ITEM_WEAR_WAIST 11 /**< Item can be worn around waist */
-#define ITEM_WEAR_WRIST 12 /**< Item can be worn on wrist */
-#define ITEM_WEAR_WIELD 13 /**< Item can be wielded */
-#define ITEM_WEAR_OFFHAND 14
+#define ITEM_WEAR_TAKE 0      /**< Item can be taken */
+#define ITEM_WEAR_FINGER 1    /**< Item can be worn on finger */
+#define ITEM_WEAR_NECK 2      /**< Item can be worn around neck */
+#define ITEM_WEAR_BODY 3      /**< Item can be worn on body */
+#define ITEM_WEAR_HEAD 4      /**< Item can be worn on head */
+#define ITEM_WEAR_LEGS 5      /**< Item can be worn on legs */
+#define ITEM_WEAR_FEET 6      /**< Item can be worn on feet */
+#define ITEM_WEAR_HANDS 7     /**< Item can be worn on hands	*/
+#define ITEM_WEAR_ARMS 8      /**< Item can be worn on arms */
+#define ITEM_WEAR_SHIELD 9    /**< Item can be used as a shield */
+#define ITEM_WEAR_ABOUT 10    /**< Item can be worn about body */
+#define ITEM_WEAR_WAIST 11    /**< Item can be worn around waist */
+#define ITEM_WEAR_WRIST 12    /**< Item can be worn on wrist */
+#define ITEM_WEAR_WIELD 13    /**< Item can be wielded */
+#define ITEM_WEAR_OFFHAND 14  /**< Item can be wielded in offhand:  useful for rogues & fighters, stat stick for others */
 #define ITEM_WEAR_HOLD 15     /**< Item can be held */
-#define ITEM_WEAR_FLOATING 16 // Salty
-#define ITEM_WEAR_FACE 17
+#define ITEM_WEAR_FLOATING 16 /**< Item can be released as a floating object */
+#define ITEM_WEAR_FACE 17     /**< Item can be worn on face */
+#define ITEM_WEAR_KEYRING 18  /**< Item can be grabbed / held as keyring */
 /** Total number of item wears */
-#define NUM_ITEM_WEARS 18
+#define NUM_ITEM_WEARS 19
 
 /* Extra object flags: used by obj_data.obj_flags.extra_flags */
 #define ITEM_GLOW 0          /**< Item is glowing */
@@ -524,12 +553,11 @@
 #define ITEM_ANTI_BARD 17    /* Not usable by bards*/
 #define ITEM_NOSELL 18       /**< Shopkeepers won't touch it */
 #define ITEM_QUEST 19        /**< Item is a quest item         */
-#define ITEM_IMPROVED 20     // Weapon has been improved
+#define ITEM_ANTI_MORTAL 20  // Weapon cannot be used by mortals
 #define ITEM_FIST_WEAPON 21  // Fist Weapon, for fighter
 #define ITEM_DECAYING 22     // Item decays with timer
 #define ITEM_NEWBIE 23       // Newbie Items
 #define ITEM_CLONED 24       // Cloned items via clone obj spell
-
 
 /** Total number of item flags */
 #define NUM_ITEM_FLAGS 25
@@ -547,9 +575,9 @@
 #define APPLY_AGE 9            /**< Apply to age			*/
 #define APPLY_CHAR_WEIGHT 10   /**< Apply to weight		*/
 #define APPLY_CHAR_HEIGHT 11   /**< Apply to height		*/
-#define APPLY_MANA 12          /**< Apply to max mana		*/
-#define APPLY_HIT 13           /**< Apply to max hit points	*/
-#define APPLY_MOVE 14          /**< Apply to max move points	*/
+#define APPLY_MAX_MANA 12      /**< Apply to max mana		*/
+#define APPLY_MAX_HITP 13      /**< Apply to max hit points	*/
+#define APPLY_MAX_MOVE 14      /**< Apply to max move points	*/
 #define APPLY_GOLD 15          /**< Reserved			*/
 #define APPLY_EXP 16           /**< Reserved			*/
 #define APPLY_AC 17            /**< Apply to Armor Class		*/
@@ -567,24 +595,27 @@
 #define APPLY_SPELLS_DAMAGE 29
 #define APPLY_SPELLS_AFFECTS 30
 #define APPLY_MIRROR_IMAGE 31
-#define APPLY_RESIST_UNARMED 32 
+#define APPLY_RESIST_UNARMED 32
 #define APPLY_RESIST_EXOTIC 33
 #define APPLY_RESIST_BLUNT 34
 #define APPLY_RESIST_PIERCE 35
 #define APPLY_RESIST_SLASH 36
 #define APPLY_RESIST_MAGIC 37
-//#define APPLY_SANCTUARY 38
+#define APPLY_MANA 38
+#define APPLY_HITP 39
+#define APPLY_MOVE 40
 /** Total number of applies  (ZERO INDEXED) */
-#define NUM_APPLIES 38
+#define NUM_APPLIES 41
 
 /* Equals the total number of SAVING_* defines in spells.h */
 #define NUM_OF_SAVING_THROWS 5
 
 /* Container flags - value[1] */
-#define CONT_CLOSEABLE (1 << 0) /**< Container can be closed	*/
-#define CONT_PICKPROOF (1 << 1) /**< Container is pickproof	*/
-#define CONT_CLOSED (1 << 2)    /**< Container is closed		*/
-#define CONT_LOCKED (1 << 3)    /**< Container is locked		*/
+#define CONT_CLOSEABLE (1 << 0) /**< Container can be closed	 0 */
+#define CONT_PICKPROOF (1 << 1) /**< Container is pickproof	   2 */
+#define CONT_CLOSED (1 << 2)    /**< Container is closed		   4 */
+#define CONT_LOCKED (1 << 3)    /**< Container is locked		   8 */
+#define CONT_KEYRING (1 << 4)   /**< Container is a keyring   16 */
 
 /* Some different kind of liquids for use in values of drink containers */
 #define LIQ_WATER 0       /**< Liquid type water */
@@ -685,12 +716,16 @@
  */
 #define RL_SEC *PASSES_PER_SEC
 
+/** Controls casting speed */
+#define PULSE_CASTING 10
 /** Controls when a zone update will occur. */
 #define PULSE_ZONE (10 RL_SEC)
 /** Controls when mobile (NPC) actions and updates will occur. */
 #define PULSE_MOBILE (10 RL_SEC)
 /** Controls the time between turns of combat. */
-#define PULSE_VIOLENCE (2 RL_SEC)
+
+#define PULSE_VIOLENCE 15
+/* #define PULSE_VIOLENCE (2 RL_SEC) */
 /** Controls when characters and houses (if implemented) will be autosaved.
  * @see CONFIG_AUTO_SAVE
  */
@@ -719,10 +754,10 @@
 #define MAX_INPUT_LENGTH 512             /**< Max length per *line* of input */
 #define MAX_RAW_INPUT_LENGTH (12 * 1024) /**< Max size of *raw* input */
 #define MAX_MESSAGES 100                 /**< Max Different attack message types */
-#define MAX_NAME_LENGTH 20               /**< Max PC/NPC name length */
+#define MAX_NAME_LENGTH 12               /**< Max PC/NPC name length */
 #define MAX_PWD_LENGTH 30                /**< Max PC password length */
 #define MAX_TITLE_LENGTH 40              /**< Max PC title length */
-#define HOST_LENGTH 100                   /**< Max hostname resolution length */
+#define HOST_LENGTH 100                  /**< Max hostname resolution length */
 #define PLR_DESC_LENGTH 4096             /**< Max length for PC description */
 #define MAX_SKILLS 600                   /**< Max number of skills/spells */
 #define MAX_AFFECT 50                    /**< Max number of player affections */
@@ -1041,16 +1076,30 @@ struct char_point_data
   long bank_gold; /**< Gold the char has in a bank account	*/
   long exp;       /**< The experience points, or value, of the character. */
 
-  int hitroll;      /**< Any bonus or penalty to the hit roll */
-  int damroll;      /**< Any bonus or penalty to the damage roll */
-  int combat_power; /* Level based combat power */
-  int kills;  /* Number of kills */
-  int deaths; /* Number of deaths */
-  int exp_dice_num;  /* Number of exp dice */
-  int exp_dice_size; /* Size of exp dice */
-  int exp_dice_add;  /* Additional exp added to dice roll, ie: exp = dice(exp_dice_num, exp_dice_size) + exp_dice_add */
+  int hitroll;       /**< Any bonus or penalty to the hit roll */
+  int damroll;       /**< Any bonus or penalty to the damage roll */
+  int combat_power;  /* Level based combat power */
+  int kills;         /* Number of kills */
+  int deaths;        /* Number of deaths */
+  unsigned int exp_dice_num;  /* Number of exp dice */
+  unsigned int exp_dice_size; /* Size of exp dice */
+  unsigned int exp_dice_add;  /* Additional exp added to dice roll, ie: exp = dice(exp_dice_num, exp_dice_size) + exp_dice_add */
   int resists[NUM_RESISTS];
   int shepherd;  /* shepherd spell */
+  int focused;   /* We're focued fired by an NPC */
+  int purgatory; /* we're in purgatory */
+  int blast; /* blasting spell */
+  long total_exp;                        // Total exp for ranks
+  int rank;                              // Salty, 06 JAN 2019
+  int stat_trains;                       // Number of trains for mainstat
+  int stat_trained;                      // Number of trains used
+  int hitp_regen;                        // Bonus to hitpoint regen
+  int mana_regen;                        // Bonus to mana regen
+  int move_regen;                        // Bonus to move regen
+  int spells_healing;                    // Bonus to healing spells
+  int spells_damage;                     // Bonus to damage spells
+  int spells_affects;                    // Bonus to affect spells
+  int rank_resists;                      // Bonus to resistances  
 };
 
 /** char_special_data_saved: specials which both a PC and an NPC have in
@@ -1105,8 +1154,8 @@ struct player_special_data_saved
   int quest_counter;                     /**< Count of targets left to get  */
   time_t lastmotd;                       /**< Last time player read motd */
   time_t lastnews;                       /**< Last time player read news */
-  long total_exp;                        // Total exp for ranks
-  int rank;                              // Salty, 06 JAN 2019
+/*  long total_exp;                        // Total exp for ranks
+   int rank;                              // Salty, 06 JAN 2019
   int stat_trains;                       // Number of trains for mainstat
   int stat_trained;                      // Number of trains used
   int hitp_regen;                        // Bonus to hitpoint regen
@@ -1115,6 +1164,7 @@ struct player_special_data_saved
   int spells_healing;                    // Bonus to healing spells
   int spells_damage;                     // Bonus to damage spells
   int spells_affects;                    // Bonus to affect spells
+  int rank_resists;                      // Bonus to resistances */
 };
 
 /** Specials needed only by PCs, not NPCs.  Space for this structure is
@@ -1138,34 +1188,32 @@ struct player_special_data
 #define MAX_ATTACKS 5
 struct mob_special_data
 {
-  memory_rec *memory; /**< List of PCs to remember */
-  byte attack_type;   /**< The primary attack type (bite, sting, hit, etc.) */
-  byte default_pos;   /**< Default position (standing, sleeping, etc.) */
-  int damnodice;     /**< The number of dice to roll for damage */
-  int damsizedice;   /**< The size of each die rolled for damage. */
-  byte attack_num;    /* The number of our xdy+z attacks we are making*/
-  byte mob_mult;      /* medit.c mob multiplier */
+  memory_rec *memory;               /**< List of PCs to remember */
+  byte attack_type;                 /**< The primary attack type (bite, sting, hit, etc.) */
+  byte default_pos;                 /**< Default position (standing, sleeping, etc.) */
+  int damnodice;                    /**< The number of dice to roll for damage */
+  int damsizedice;                  /**< The size of each die rolled for damage. */
+  byte attack_num;                  /* The number of our xdy+z attacks we are making*/
+  byte mob_mult;                    /* medit.c mob multiplier */
   sh_int type_attacks[MAX_ATTACKS]; /* definable NPC attack types */
-  sh_int num_attacks[MAX_ATTACKS]; /* number of definable attack types */
+  sh_int num_attacks[MAX_ATTACKS];  /* number of definable attack types */
   sh_int x_attacks[MAX_ATTACKS];
   sh_int y_attacks[MAX_ATTACKS];
   sh_int z_attacks[MAX_ATTACKS];
   sh_int attack_tg[MAX_ATTACKS];
 };
-#define NPC_ATTACK_TYPE(mob,i) ((mob)->mob_specials.type_attacks[i])
-#define NPC_ATTACK_NUM(mob,i) ((mob)->mob_specials.num_attacks[i])
-#define NPC_ATTACK_X(mob,i) ((mob)->mob_specials.x_attacks[i])
-#define NPC_ATTACK_Y(mob,i) ((mob)->mob_specials.y_attacks[i])
-#define NPC_ATTACK_Z(mob,i) ((mob)->mob_specials.z_attacks[i])
-#define NPC_ATTACK_TG(mob,i) ((mob)->mob_specials.attack_tg[i])
-
+#define NPC_ATTACK_TYPE(mob, i) ((mob)->mob_specials.type_attacks[i])
+#define NPC_ATTACK_NUM(mob, i) ((mob)->mob_specials.num_attacks[i])
+#define NPC_ATTACK_X(mob, i) ((mob)->mob_specials.x_attacks[i])
+#define NPC_ATTACK_Y(mob, i) ((mob)->mob_specials.y_attacks[i])
+#define NPC_ATTACK_Z(mob, i) ((mob)->mob_specials.z_attacks[i])
+#define NPC_ATTACK_TG(mob, i) ((mob)->mob_specials.attack_tg[i])
 
 /** An affect structure. */
 struct affected_type
 {
   sh_int spell;                /**< The spell that caused this */
   sh_int duration;             /**< For how long its effects will last      */
-                               //  sbyte modifier;  /**< Added/subtracted to/from apropriate ability     */
   sh_int modifier;             /**< Added/subtracted to/from apropriate ability     */
   byte location;               /**< Tells which ability to change(APPLY_XXX). */
   int bitvector[AF_ARRAY_MAX]; /**< Tells which bits to set (AFF_XXX). */
@@ -1371,7 +1419,7 @@ struct str_app_type
 {
   sh_int tohit;   /**< To Hit (THAC0) Bonus/Penalty        */
   sh_int todam;   /**< Damage Bonus/Penalty                */
-  int carry_w; /**< Maximum weight that can be carrried */
+  int carry_w;    /**< Maximum weight that can be carrried */
   sh_int wield_w; /**< Maximum weight that can be wielded  */
 };
 
@@ -1447,6 +1495,7 @@ struct happyhour
   int exp_rate;
   int gold_rate;
   int ticks_left;
+  int eq;
 };
 
 /** structure for list of recent players (see 'recent' command) */

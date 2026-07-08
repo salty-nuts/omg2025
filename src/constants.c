@@ -89,7 +89,12 @@ const char *room_bits[] = {
     "REGEN",
     "CONSECRATE",
     "MAGIC_DAMPEN",
-    "\n" // 25
+    "DESECRATE", // 25
+    "PURGATORY",
+    "AURA_HEALING-DU",
+    "BLAZE_INSIGHT_DU",
+    "MAGICAL_DARKNESS",
+    "\n" // 26
 };
 
 /** Room flag descriptions. (ZONE_x)
@@ -193,7 +198,10 @@ const char *player_bits[] = {
     "RANK_HASTE",
     "RANK_RECALL",
     "RANK_RELOC",
-    "\n" // 29
+    "RANK_QUICKCAST",
+    "RANK_TRUESIGHT", // 30
+    "RANK_IDENTIFY",
+    "\n"
 };
 
 /** Mob action flags.
@@ -219,10 +227,10 @@ const char *action_bits[] = {
     "NO_BASH",
     "NO_BLIND",
     "NO_KILL",
-    "DEAD",           /* You should never see this. */
-    "HITS_ATTACKERS", // 20
-    "HITS_ROOM",
-    "HITS_GROUP",
+    "DEAD",      /* You should never see this. */
+    "NO_DEBUFF", // 20
+    "SWITCHES",
+    "NO_DISEMBOWEL",
     "DODGE",
     "PARRY",
     "NEWBIE", // 25
@@ -231,6 +239,15 @@ const char *action_bits[] = {
     "MELEE",
     "TANK",
     "BLOCK", // 30
+    "EVADE",
+    "NO_SILENCE",
+    "NO_DAZE",
+    "WIZARD",
+    "PRIEST",
+    "ROGUE",
+    "FIGHTER",
+    "KNIGHT",
+    "BARD"
     "\n"};
 
 /** PC Preference flags.
@@ -279,7 +296,7 @@ const char *preference_bits[] = {
     "D_VICT",
     "D_NAME",
     "AUTOEXIT_L",
-    "D_SPELLS",
+    "SHORT_LOOK",
     "\n"};
 
 /** Affected bits.
@@ -317,11 +334,11 @@ const char *affected_bits[] =
         "REGEN",
         "QUICKCAST",
         "PARALYZE",
-        "MIRROR_IMAGE-DU", // 30
+        "MIRRORIMAGE", // 30
         "RAGE",
         "IMPROVED_INVIS",
-        "HARMONY-DU",
-        "DISSONANCE-DU",
+        "SUITE_OF_SERAPHIM",
+        "DIRGE_OF_DEVILS",
         "SLOW", // 35
         "RITUAL-DU",
         "WAR_DANCE-DU",  // war dance skill
@@ -329,10 +346,27 @@ const char *affected_bits[] =
         "WITHER",
         "DISRUPT-DU", // 40,
         "SPELL_SHIELD",
-        "DAZED_DU", // Dazed affect
+        "DAZED-DU", // Dazed affect
         "GUARD-DU",
         "RALLY-DU",
         "EXPGAIN-DU",
+        "RANK_SANC-DU",
+        "RANK_HASTE-DU",
+        "RANK_QUICKCAST-DU",
+        "RANK_TRUESIGHT-DU",
+        "RANK_FURY-DU",
+        "SILENCE",
+        "FOCUSED-DU",
+        "PURGATORY-DU",
+        "DIVINE_SHIELD-DU",
+        "AEGIS-LIGHT-DU",
+        "FEEBLE",
+        "BOLSTER-DU",
+        "SUNDER-SOUL-DU",
+        "FLAMES-INSIGHT-DU",
+        "FIRESHIELD",
+        "MANASHIELD",
+        "INTELLECT",
         "\n"};
 
 /** Connection type descriptions.
@@ -398,7 +432,9 @@ const char *wear_where[] = {
     "Off-hand",
     "Held    ",
     "Floating",
-    "Face    "};
+    "Face    ",
+    "Keyring "
+    };
 
 /* Describes where an item can be worn.
  * @pre Must be in the same order as the defines.
@@ -425,6 +461,7 @@ const char *equipment_types[] = {
     "Held",
     "Floating nearby",
     "Worn on Face",
+    "Used as keyring",
     "\n"};
 
 /** Describes the type of object.
@@ -479,6 +516,7 @@ const char *wear_bits[] = {
     "HOLD",
     "FLOATING",
     "FACE",
+    "KEYRING",
     "\n"};
 
 /** Describes the extra flags applied to an item.
@@ -505,7 +543,7 @@ const char *extra_bits[] = {
     "ANTI_BARD",
     "NO_SELL",
     "QUEST_ITEM",
-    "IMPROVED",
+    "ANTI_MORTAL",
     "FIST_WEAPON",
     "DECAYING",
     "NEWBIE",
@@ -547,13 +585,16 @@ const char *apply_types[] = {
     "SPELLS_HEALING",
     "SPELLS_DAMAGE",
     "SPELLS_AFFECTS",
-    "DONT USE",
+    "MIRRORIMAGE",
     "RESIST_UNARMED",
     "RESIST_EXOTIC",
     "RESIST_BLUNT",
     "RESIST_PIERCE",
     "RESIST_SLASH",
     "RESIST_MAGIC",
+    "MANA",
+    "HITP",
+    "MOVE",
     "\n"};
 
 /** Describes the closure mechanism for a container.
@@ -564,6 +605,7 @@ const char *container_bits[] = {
     "PICKPROOF",
     "CLOSED",
     "LOCKED",
+    "KEYRING",
     "\n",
 };
 

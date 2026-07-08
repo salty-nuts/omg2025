@@ -150,8 +150,6 @@ SPECIAL(guild)
     }
     if ((GET_LEVEL(ch) < spell_info[skill_num].min_level[(int)GET_CLASS(ch)]))
     {
-      send_to_char(ch, "%s, %d\r\n",spell_info[skill_num].name, skill_num);
-
       send_to_char(ch, "You do not know of that %s.\r\n", SPLSKL(ch));
       return (TRUE);
     }
@@ -216,99 +214,99 @@ SPECIAL(dump)
 SPECIAL(mayor)
 {
   return (FALSE);
-/*   char actbuf[MAX_INPUT_LENGTH];
+  /*   char actbuf[MAX_INPUT_LENGTH];
 
-  const char open_path[] =
-      "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S.";
-  const char close_path[] =
-      "W3a3003b33000c111d0d111CE333333CE22c222112212111a1S.";
+    const char open_path[] =
+        "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S.";
+    const char close_path[] =
+        "W3a3003b33000c111d0d111CE333333CE22c222112212111a1S.";
 
-  static const char *path = NULL;
-  static int path_index;
-  static bool move = FALSE;
+    static const char *path = NULL;
+    static int path_index;
+    static bool move = FALSE;
 
-  if (!move)
-  {
-    if (time_info.hours == 6)
+    if (!move)
     {
-      move = TRUE;
-      path = open_path;
-      path_index = 0;
+      if (time_info.hours == 6)
+      {
+        move = TRUE;
+        path = open_path;
+        path_index = 0;
+      }
+      else if (time_info.hours == 20)
+      {
+        move = TRUE;
+        path = close_path;
+        path_index = 0;
+      }
     }
-    else if (time_info.hours == 20)
+    if (cmd || !move || (GET_POS(ch) < POS_SLEEPING) ||
+        (GET_POS(ch) == POS_FIGHTING))
+      return (FALSE);
+
+    switch (path[path_index])
     {
-      move = TRUE;
-      path = close_path;
-      path_index = 0;
+    case '0':
+    case '1':
+    case '2':
+    case '3':
+      perform_move(ch, path[path_index] - '0', 1);
+      break;
+
+    case 'W':
+      GET_POS(ch) = POS_STANDING;
+      act("$n awakens and groans loudly.", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'S':
+      GET_POS(ch) = POS_SLEEPING;
+      act("$n lies down and instantly falls asleep.", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'a':
+      act("$n says 'Hello Honey!'", FALSE, ch, 0, 0, TO_ROOM);
+      act("$n smirks.", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'b':
+      act("$n says 'What a view!  I must get something done about that dump!'",
+          FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'c':
+      act("$n says 'Vandals!  Youngsters nowadays have no respect for anything!'",
+          FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'd':
+      act("$n says 'Good day, citizens!'", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'e':
+      act("$n says 'I hereby declare the bazaar open!'", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'E':
+      act("$n says 'I hereby declare Midgaard closed!'", FALSE, ch, 0, 0, TO_ROOM);
+      break;
+
+    case 'O':
+      do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_UNLOCK);
+      do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_OPEN);
+      break;
+
+    case 'C':
+      do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_CLOSE);
+      do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_LOCK);
+      break;
+
+    case '.':
+      move = FALSE;
+      break;
     }
-  }
-  if (cmd || !move || (GET_POS(ch) < POS_SLEEPING) ||
-      (GET_POS(ch) == POS_FIGHTING))
-    return (FALSE);
 
-  switch (path[path_index])
-  {
-  case '0':
-  case '1':
-  case '2':
-  case '3':
-    perform_move(ch, path[path_index] - '0', 1);
-    break;
-
-  case 'W':
-    GET_POS(ch) = POS_STANDING;
-    act("$n awakens and groans loudly.", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'S':
-    GET_POS(ch) = POS_SLEEPING;
-    act("$n lies down and instantly falls asleep.", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'a':
-    act("$n says 'Hello Honey!'", FALSE, ch, 0, 0, TO_ROOM);
-    act("$n smirks.", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'b':
-    act("$n says 'What a view!  I must get something done about that dump!'",
-        FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'c':
-    act("$n says 'Vandals!  Youngsters nowadays have no respect for anything!'",
-        FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'd':
-    act("$n says 'Good day, citizens!'", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'e':
-    act("$n says 'I hereby declare the bazaar open!'", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'E':
-    act("$n says 'I hereby declare Midgaard closed!'", FALSE, ch, 0, 0, TO_ROOM);
-    break;
-
-  case 'O':
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_UNLOCK); 
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_OPEN); 
-    break;
-
-  case 'C':
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_CLOSE);
-    do_gen_door(ch, strcpy(actbuf, "gate"), 0, SCMD_LOCK);
-    break;
-
-  case '.':
-    move = FALSE;
-    break;
-  }
-
-  path_index++;
-  return (FALSE); */
+    path_index++;
+    return (FALSE); */
 }
 
 /* General special procedures for mobiles. */

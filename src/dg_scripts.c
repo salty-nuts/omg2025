@@ -1,16 +1,16 @@
 /**
-* @file dg_scripts.c
-* Contains the main script driver interface.
-* 
-* Part of the core tbaMUD source code distribution, which is a derivative
-* of, and continuation of, CircleMUD.
-* 
-* This source code, which was not part of the CircleMUD legacy code,
-* was created by the following people:                                      
-* $Author: Mark A. Heilpern/egreen/Welcor $                              
-* $Date: 2004/10/11 12:07:00$                                            
-* $Revision: 1.0.14 $                                                    
-*/
+ * @file dg_scripts.c
+ * Contains the main script driver interface.
+ *
+ * Part of the core tbaMUD source code distribution, which is a derivative
+ * of, and continuation of, CircleMUD.
+ *
+ * This source code, which was not part of the CircleMUD legacy code,
+ * was created by the following people:
+ * $Author: Mark A. Heilpern/egreen/Welcor $
+ * $Date: 2004/10/11 12:07:00$
+ * $Revision: 1.0.14 $
+ */
 
 #include "conf.h"
 #include "sysdep.h"
@@ -30,7 +30,7 @@
 #include "act.h"
 #include "modify.h"
 
-#define PULSES_PER_MUD_HOUR     (SECS_PER_MUD_HOUR*PASSES_PER_SEC)
+#define PULSES_PER_MUD_HOUR (SECS_PER_MUD_HOUR * PASSES_PER_SEC)
 
 /* Local functions not used elsewhere */
 static obj_data *find_obj(long n);
@@ -40,26 +40,26 @@ static void script_stat(char_data *ch, struct script_data *sc);
 static int remove_trigger(struct script_data *sc, char *name);
 static int is_num(char *arg);
 static void eval_op(char *op, char *lhs, char *rhs, char *result, void *go,
-          struct script_data *sc, trig_data *trig);
+                    struct script_data *sc, trig_data *trig);
 static char *matching_paren(char *p);
 static void eval_expr(char *line, char *result, void *go, struct script_data *sc,
-          trig_data *trig, int type);
+                      trig_data *trig, int type);
 static int eval_lhs_op_rhs(char *expr, char *result, void *go, struct script_data *sc,
-          trig_data *trig, int type);
+                           trig_data *trig, int type);
 static int process_if(char *cond, void *go, struct script_data *sc,
-          trig_data *trig, int type);
+                      trig_data *trig, int type);
 static struct cmdlist_element *find_end(trig_data *trig, struct cmdlist_element *cl);
 static struct cmdlist_element *find_else_end(trig_data *trig,
-          struct cmdlist_element *cl, void *go, struct script_data *sc, int type);
+                                             struct cmdlist_element *cl, void *go, struct script_data *sc, int type);
 static void process_wait(void *go, trig_data *trig, int type, char *cmd,
-          struct cmdlist_element *cl);
+                         struct cmdlist_element *cl);
 static void process_set(struct script_data *sc, trig_data *trig, char *cmd);
 static void process_attach(void *go, struct script_data *sc, trig_data *trig,
-          int type, char *cmd);
+                           int type, char *cmd);
 static void process_detach(void *go, struct script_data *sc, trig_data *trig,
-          int type, char *cmd);
+                           int type, char *cmd);
 static void makeuid_var(void *go, struct script_data *sc, trig_data *trig,
-          int type, char *cmd);
+                        int type, char *cmd);
 static int process_return(trig_data *trig, char *cmd);
 static void process_unset(struct script_data *sc, trig_data *trig, char *cmd);
 static void process_remote(struct script_data *sc, trig_data *trig, char *cmd);
@@ -68,16 +68,15 @@ static void process_global(struct script_data *sc, trig_data *trig, char *cmd, l
 static void process_context(struct script_data *sc, trig_data *trig, char *cmd);
 static void extract_value(struct script_data *sc, trig_data *trig, char *cmd);
 static void dg_letter_value(struct script_data *sc, trig_data *trig, char *cmd);
-static struct cmdlist_element * find_case(struct trig_data *trig, struct cmdlist_element *cl,
-          void *go, struct script_data *sc, int type, char *cond);
+static struct cmdlist_element *find_case(struct trig_data *trig, struct cmdlist_element *cl,
+                                         void *go, struct script_data *sc, int type, char *cond);
 static struct cmdlist_element *find_done(struct cmdlist_element *cl);
 static struct char_data *find_char_by_uid_in_lookup_table(long uid);
 static struct obj_data *find_obj_by_uid_in_lookup_table(long uid);
 static EVENTFUNC(trig_wait_event);
 
-
-/* Return pointer to first occurrence of string ct in cs, or NULL if not 
- * present.  Case insensitive. All of ct must be found in cs for it to be 
+/* Return pointer to first occurrence of string ct in cs, or NULL if not
+ * present.  Case insensitive. All of ct must be found in cs for it to be
  * a match.
  * @todo Move this function to string util library.
  * @param cs The string to search.
@@ -91,7 +90,8 @@ char *str_str(char *cs, char *ct)
   if (!cs || !ct || !*ct)
     return NULL;
 
-  while (*cs) {
+  while (*cs)
+  {
     t = ct;
 
     while (*cs && (LOWER(*cs) != LOWER(*t)))
@@ -99,7 +99,8 @@ char *str_str(char *cs, char *ct)
 
     s = cs;
 
-    while (*t && *cs && (LOWER(*cs) == LOWER(*t))) {
+    while (*t && *cs && (LOWER(*cs) == LOWER(*t)))
+    {
       t++;
       cs++;
     }
@@ -117,23 +118,23 @@ char *str_str(char *cs, char *ct)
  * @param vnum The virtual number of a room.
  * @retval int Returns -1 if the room does not exist, or the total number of
  * PCs and NPCs in the room. */
-int trgvar_in_room(room_vnum vnum) 
+int trgvar_in_room(room_vnum vnum)
 {
-    room_rnum rnum = real_room(vnum);
-    int i = 0;
-    char_data *ch;
+  room_rnum rnum = real_room(vnum);
+  int i = 0;
+  char_data *ch;
 
-    if (rnum == NOWHERE) {
-        script_log("people.vnum: world[rnum] does not exist");
-        return (-1);
-    }
+  if (rnum == NOWHERE)
+  {
+    script_log("people.vnum: world[rnum] does not exist");
+    return (-1);
+  }
 
-    for (ch = world[rnum].people; ch !=NULL; ch = ch->next_in_room)
-        i++;
+  for (ch = world[rnum].people; ch != NULL; ch = ch->next_in_room)
+    i++;
 
-    return i;
+  return i;
 }
-
 
 /** Find out if an object is within a list of objects.
  * @param name Either the unique id of an object or a string identifying the
@@ -144,23 +145,25 @@ int trgvar_in_room(room_vnum vnum)
  */
 obj_data *get_obj_in_list(char *name, obj_data *list)
 {
-    obj_data *i;
-    long id;
+  obj_data *i;
+  long id;
 
-    if (*name == UID_CHAR){
-      id = atoi(name + 1);
+  if (*name == UID_CHAR)
+  {
+    id = atoi(name + 1);
 
-      for (i = list; i; i = i->next_content)
-        if (id == i->script_id)
-          return i;
-      
-    } else {
-      for (i = list; i; i = i->next_content)
-        if (isname(name, i->name))
-          return i;
-    }
+    for (i = list; i; i = i->next_content)
+      if (id == i->script_id)
+        return i;
+  }
+  else
+  {
+    for (i = list; i; i = i->next_content)
+      if (isname(name, i->name))
+        return i;
+  }
 
-    return NULL;
+  return NULL;
 }
 
 /** Find out if an NPC or PC is carrying an object.
@@ -170,7 +173,7 @@ obj_data *get_obj_in_list(char *name, obj_data *list)
  * @retval obj_data * Either a pointer to the first object found that matches
  * the name argument, or the NULL if the object isn't found.
  */
-obj_data *get_object_in_equip(char_data * ch, char *name)
+obj_data *get_object_in_equip(char_data *ch, char *name)
 {
   int j, n = 0, number;
   obj_data *obj;
@@ -178,20 +181,25 @@ obj_data *get_object_in_equip(char_data * ch, char *name)
   char *tmp = tmpname;
   long id;
 
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     id = atoi(name + 1);
 
     for (j = 0; j < NUM_WEARS; j++)
       if ((obj = GET_EQ(ch, j)))
         if (id == obj->script_id)
           return (obj);
-  } else if (is_number(name)) {
+  }
+  else if (is_number(name))
+  {
     obj_vnum ovnum = atoi(name);
     for (j = 0; j < NUM_WEARS; j++)
       if ((obj = GET_EQ(ch, j)))
         if (GET_OBJ_VNUM(obj) == ovnum)
           return (obj);
-  } else {
+  }
+  else
+  {
     snprintf(tmpname, sizeof(tmpname), "%s", name);
     if (!(number = get_number(&tmp)))
       return NULL;
@@ -207,8 +215,8 @@ obj_data *get_object_in_equip(char_data * ch, char *name)
 }
 
 /** Figures out if the argument is a valid location to 'wear' equipment.
- * Handles 'held', 'light' and 'wield' positions - Welcor. After idea from 
- * Byron Ellacott. 
+ * Handles 'held', 'light' and 'wield' positions - Welcor. After idea from
+ * Byron Ellacott.
  * @param arg Either the name of the position, or the number of a wear
  * location definition to check for.
  * @retval int If arg is not a valid wear location name or number, return
@@ -217,38 +225,40 @@ obj_data *get_object_in_equip(char_data * ch, char *name)
 int find_eq_pos_script(char *arg)
 {
   int i;
-  struct eq_pos_list {
+  struct eq_pos_list
+  {
     const char *pos;
     int where;
   } eq_pos[] = {
-    {"light",    WEAR_LIGHT},
-    {"rfinger",  WEAR_FINGER_R},
-    {"lfinger",  WEAR_FINGER_L},
-    {"neck1",    WEAR_NECK_1},
-    {"neck2",    WEAR_NECK_2},
-    {"body",     WEAR_BODY},
-    {"head",     WEAR_HEAD},
-    {"legs",     WEAR_LEGS},
-    {"feet",     WEAR_FEET},
-    {"hands",    WEAR_HANDS},
-    {"arms",     WEAR_ARMS},
-    {"shield",   WEAR_SHIELD},
-    {"about",    WEAR_ABOUT},
-    {"waist",    WEAR_WAIST},
-    {"rwrist",   WEAR_WRIST_R},
-    {"lwrist",   WEAR_WRIST_L},
-    {"wield",    WEAR_WIELD},
-    {"offhand",  WEAR_OFFHAND},
-    {"hold",     WEAR_HOLD},
-    {"float",    WEAR_FLOATING},
-    {"face",     WEAR_FACE},
-    {"none", -1}
-  };
+      {"light", WEAR_LIGHT},
+      {"rfinger", WEAR_FINGER_R},
+      {"lfinger", WEAR_FINGER_L},
+      {"neck1", WEAR_NECK_1},
+      {"neck2", WEAR_NECK_2},
+      {"body", WEAR_BODY},
+      {"head", WEAR_HEAD},
+      {"legs", WEAR_LEGS},
+      {"feet", WEAR_FEET},
+      {"hands", WEAR_HANDS},
+      {"arms", WEAR_ARMS},
+      {"shield", WEAR_SHIELD},
+      {"about", WEAR_ABOUT},
+      {"waist", WEAR_WAIST},
+      {"rwrist", WEAR_WRIST_R},
+      {"lwrist", WEAR_WRIST_L},
+      {"wield", WEAR_WIELD},
+      {"offhand", WEAR_OFFHAND},
+      {"hold", WEAR_HOLD},
+      {"float", WEAR_FLOATING},
+      {"face", WEAR_FACE},
+      {"keyring", WEAR_KEYRING},
+      {"none", -1}};
 
   if (is_number(arg) && (i = atoi(arg)) >= 0 && i < NUM_WEARS)
     return i;
 
-  for (i = 0;eq_pos[i].where != -1;i++) {
+  for (i = 0; eq_pos[i].where != -1; i++)
+  {
     if (!str_cmp(eq_pos[i].pos, arg))
       return eq_pos[i].where;
   }
@@ -262,27 +272,44 @@ int find_eq_pos_script(char *arg)
  */
 int can_wear_on_pos(struct obj_data *obj, int pos)
 {
-  switch (pos) {
-    case WEAR_HOLD:
-    case WEAR_LIGHT:    return CAN_WEAR(obj, ITEM_WEAR_HOLD);
-    case WEAR_WIELD:    return CAN_WEAR(obj, ITEM_WEAR_WIELD);
-    case WEAR_FINGER_R:
-    case WEAR_FINGER_L: return CAN_WEAR(obj, ITEM_WEAR_FINGER);
-    case WEAR_NECK_1:
-    case WEAR_NECK_2:   return CAN_WEAR(obj, ITEM_WEAR_NECK);
-    case WEAR_BODY:     return CAN_WEAR(obj, ITEM_WEAR_BODY);
-    case WEAR_HEAD:     return CAN_WEAR(obj, ITEM_WEAR_HEAD);
-    case WEAR_LEGS:     return CAN_WEAR(obj, ITEM_WEAR_LEGS);
-    case WEAR_FEET:     return CAN_WEAR(obj, ITEM_WEAR_FEET);
-    case WEAR_HANDS:    return CAN_WEAR(obj, ITEM_WEAR_HANDS);
-    case WEAR_ARMS:     return CAN_WEAR(obj, ITEM_WEAR_ARMS);
-    case WEAR_SHIELD:   return CAN_WEAR(obj, ITEM_WEAR_SHIELD);
-    case WEAR_ABOUT:    return CAN_WEAR(obj, ITEM_WEAR_ABOUT);
-    case WEAR_WAIST:    return CAN_WEAR(obj, ITEM_WEAR_WAIST);
-    case WEAR_WRIST_R:
-    case WEAR_WRIST_L:  return CAN_WEAR(obj, ITEM_WEAR_WRIST);
-    case WEAR_FACE:	return CAN_WEAR(obj, ITEM_WEAR_FACE);
-    default: return FALSE;
+  switch (pos)
+  {
+  case WEAR_HOLD:
+  case WEAR_LIGHT:
+    return CAN_WEAR(obj, ITEM_WEAR_HOLD);
+  case WEAR_WIELD:
+    return CAN_WEAR(obj, ITEM_WEAR_WIELD);
+  case WEAR_FINGER_R:
+  case WEAR_FINGER_L:
+    return CAN_WEAR(obj, ITEM_WEAR_FINGER);
+  case WEAR_NECK_1:
+  case WEAR_NECK_2:
+    return CAN_WEAR(obj, ITEM_WEAR_NECK);
+  case WEAR_BODY:
+    return CAN_WEAR(obj, ITEM_WEAR_BODY);
+  case WEAR_HEAD:
+    return CAN_WEAR(obj, ITEM_WEAR_HEAD);
+  case WEAR_LEGS:
+    return CAN_WEAR(obj, ITEM_WEAR_LEGS);
+  case WEAR_FEET:
+    return CAN_WEAR(obj, ITEM_WEAR_FEET);
+  case WEAR_HANDS:
+    return CAN_WEAR(obj, ITEM_WEAR_HANDS);
+  case WEAR_ARMS:
+    return CAN_WEAR(obj, ITEM_WEAR_ARMS);
+  case WEAR_SHIELD:
+    return CAN_WEAR(obj, ITEM_WEAR_SHIELD);
+  case WEAR_ABOUT:
+    return CAN_WEAR(obj, ITEM_WEAR_ABOUT);
+  case WEAR_WAIST:
+    return CAN_WEAR(obj, ITEM_WEAR_WAIST);
+  case WEAR_WRIST_R:
+  case WEAR_WRIST_L:
+    return CAN_WEAR(obj, ITEM_WEAR_WRIST);
+  case WEAR_FACE:
+    return CAN_WEAR(obj, ITEM_WEAR_FACE);
+  default:
+    return FALSE;
   }
 }
 
@@ -293,7 +320,7 @@ int can_wear_on_pos(struct obj_data *obj, int pos)
  */
 struct char_data *find_char(long n)
 {
-  if (n>=ROOM_ID_BASE) /* See note in dg_scripts.h */
+  if (n >= ROOM_ID_BASE) /* See note in dg_scripts.h */
     return NULL;
 
   return find_char_by_uid_in_lookup_table(n);
@@ -322,7 +349,7 @@ static room_data *find_room(long n)
   room_rnum rnum;
 
   n -= ROOM_ID_BASE;
-  if (n<0)
+  if (n < 0)
     return NULL;
   rnum = real_room((room_vnum)n);
 
@@ -333,20 +360,23 @@ static room_data *find_room(long n)
 }
 
 /* Generic searches based only on name. */
-/** Search the entire world for an NPC or PC by name. 
- * @param name String describing the name or the unique id of the char. 
+/** Search the entire world for an NPC or PC by name.
+ * @param name String describing the name or the unique id of the char.
  * Note the unique id must be prefixed with UID_CHAR.
  * @retval char_data * Pointer to the char or NULL if char is not found. */
 char_data *get_char(char *name)
 {
   char_data *i;
 
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     i = find_char(atoi(name + 1));
 
     if (i && valid_dg_target(i, DG_ALLOW_GODS))
       return i;
-  } else {
+  }
+  else
+  {
     for (i = character_list; i; i = i->next)
       if (isname(name, i->player.name) &&
           valid_dg_target(i, DG_ALLOW_GODS))
@@ -358,7 +388,7 @@ char_data *get_char(char *name)
 
 /** Find a character by name in the same room as a known object.
  * @todo Should this function not be constrained to the same room as an object
- * if 'name' is a unique id? 
+ * if 'name' is a unique id?
  * @param obj An object that will constrain the search to the location that
  * the object is in *if* the name argument is not a unique id.
  * @param name Character name keyword to search for, or unique ID. Unique
@@ -369,12 +399,15 @@ char_data *get_char_near_obj(obj_data *obj, char *name)
 {
   char_data *ch;
 
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     ch = find_char(atoi(name + 1));
 
     if (ch && valid_dg_target(ch, DG_ALLOW_GODS))
       return ch;
-  } else {
+  }
+  else
+  {
     room_rnum num;
     if ((num = obj_room(obj)) != NOWHERE)
       for (ch = world[num].people; ch; ch = ch->next_in_room)
@@ -387,9 +420,9 @@ char_data *get_char_near_obj(obj_data *obj, char *name)
 }
 
 /** Find a character by name in a specific room.
- * @todo Should this function not be constrained to the room 
- * if 'name' is a unique id? 
- * @param room A room that will constrain the search to that location 
+ * @todo Should this function not be constrained to the room
+ * if 'name' is a unique id?
+ * @param room A room that will constrain the search to that location
  * *if* the name argument is not a unique id.
  * @param name Character name keyword to search for, or unique ID. Unique
  * id must be prefixed with UID_CHAR.
@@ -399,18 +432,20 @@ char_data *get_char_in_room(room_data *room, char *name)
 {
   char_data *ch;
 
-
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     ch = find_char(atoi(name + 1));
 
     if (ch && valid_dg_target(ch, DG_ALLOW_GODS))
       return ch;
-  } else {
+  }
+  else
+  {
     for (ch = room->people; ch; ch = ch->next_in_room)
       if (isname(name, ch->player.name) &&
           valid_dg_target(ch, DG_ALLOW_GODS))
         return ch;
-    }
+  }
 
   return NULL;
 }
@@ -421,7 +456,7 @@ char_data *get_char_in_room(room_data *room, char *name)
  * @param name The keyword of the object to search for. If 'self' or 'me'
  * are passed in as arguments, obj is returned. Can also be a unique object
  * id, and if so it must be prefixed with UID_CHAR.
-* @retval obj_data * Pointer to the object if found, NULL if not. */
+ * @retval obj_data * Pointer to the object if found, NULL if not. */
 obj_data *get_obj_near_obj(obj_data *obj, char *name)
 {
   obj_data *i = NULL;
@@ -437,13 +472,16 @@ obj_data *get_obj_near_obj(obj_data *obj, char *name)
     return i;
 
   /* or outside ? */
-  if (obj->in_obj) {
-    if (*name == UID_CHAR) {
-       id = atoi(name + 1);
+  if (obj->in_obj)
+  {
+    if (*name == UID_CHAR)
+    {
+      id = atoi(name + 1);
 
       if (id == obj->in_obj->script_id)
         return obj->in_obj;
-    } else if (isname(name, obj->in_obj->name))
+    }
+    else if (isname(name, obj->in_obj->name))
       return obj->in_obj;
   }
   /* or worn ?*/
@@ -451,15 +489,16 @@ obj_data *get_obj_near_obj(obj_data *obj, char *name)
     return i;
   /* or carried ? */
   else if (obj->carried_by &&
-          (i = get_obj_in_list(name, obj->carried_by->carrying)))
+           (i = get_obj_in_list(name, obj->carried_by->carrying)))
     return i;
-  else if ((rm = obj_room(obj)) != NOWHERE) {
+  else if ((rm = obj_room(obj)) != NOWHERE)
+  {
     /* check the floor */
     if ((i = get_obj_in_list(name, world[rm].contents)))
       return i;
 
     /* check peoples' inventory */
-    for (ch = world[rm].people;ch ; ch = ch->next_in_room)
+    for (ch = world[rm].people; ch; ch = ch->next_in_room)
       if ((i = get_object_in_equip(ch, name)))
         return i;
   }
@@ -473,7 +512,8 @@ obj_data *get_obj(char *name)
 
   if (*name == UID_CHAR)
     return find_obj(atoi(name + 1));
-  else {
+  else
+  {
     for (obj = object_list; obj; obj = obj->next)
       if (isname(name, obj->name))
         return obj;
@@ -495,18 +535,21 @@ room_data *get_room(char *name)
     return &world[nr];
 }
 
-/* Returns a pointer to the first character in world by name name, or NULL if 
+/* Returns a pointer to the first character in world by name name, or NULL if
  * none found.  Starts searching with the person owing the object. */
 char_data *get_char_by_obj(obj_data *obj, char *name)
 {
   char_data *ch;
 
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     ch = find_char(atoi(name + 1));
 
     if (ch && valid_dg_target(ch, DG_ALLOW_GODS))
       return ch;
-  } else {
+  }
+  else
+  {
     if (obj->carried_by &&
         isname(name, obj->carried_by->player.name) &&
         valid_dg_target(obj->carried_by, DG_ALLOW_GODS))
@@ -526,18 +569,21 @@ char_data *get_char_by_obj(obj_data *obj, char *name)
   return NULL;
 }
 
-/* Returns a pointer to the first character in world by name name, or NULL if 
+/* Returns a pointer to the first character in world by name name, or NULL if
  * none found.  Starts searching in room room first. */
 char_data *get_char_by_room(room_data *room, char *name)
 {
   char_data *ch;
 
-  if (*name == UID_CHAR) {
+  if (*name == UID_CHAR)
+  {
     ch = find_char(atoi(name + 1));
 
     if (ch && valid_dg_target(ch, DG_ALLOW_GODS))
       return ch;
-  } else {
+  }
+  else
+  {
     for (ch = room->people; ch; ch = ch->next_in_room)
       if (isname(name, ch->player.name) &&
           valid_dg_target(ch, DG_ALLOW_GODS))
@@ -552,7 +598,7 @@ char_data *get_char_by_room(room_data *room, char *name)
   return NULL;
 }
 
-/* Returns the object in the world with name name, or NULL if not found search 
+/* Returns the object in the world with name name, or NULL if not found search
  * based on obj. */
 obj_data *get_obj_by_obj(obj_data *obj, char *name)
 {
@@ -569,13 +615,13 @@ obj_data *get_obj_by_obj(obj_data *obj, char *name)
     return i;
 
   if (obj->in_obj && isname(name, obj->in_obj->name))
-      return obj->in_obj;
+    return obj->in_obj;
 
   if (obj->worn_by && (i = get_object_in_equip(obj->worn_by, name)))
     return i;
 
   if (obj->carried_by &&
-     (i = get_obj_in_list(name, obj->carried_by->carrying)))
+      (i = get_obj_in_list(name, obj->carried_by->carrying)))
     return i;
 
   if (((rm = obj_room(obj)) != NOWHERE) &&
@@ -591,15 +637,18 @@ obj_data *get_obj_in_room(room_data *room, char *name)
   obj_data *obj;
   long id;
 
-  if (*name == UID_CHAR) {
-      id = atoi(name + 1);
-      for (obj = room->contents; obj; obj = obj->next_content)
-          if (id == obj->script_id)
-              return obj;
-  } else {
-      for (obj = room->contents; obj; obj = obj->next_content)
-          if (isname(name, obj->name))
-              return obj;
+  if (*name == UID_CHAR)
+  {
+    id = atoi(name + 1);
+    for (obj = room->contents; obj; obj = obj->next_content)
+      if (id == obj->script_id)
+        return obj;
+  }
+  else
+  {
+    for (obj = room->contents; obj; obj = obj->next_content)
+      if (isname(name, obj->name))
+        return obj;
   }
 
   return NULL;
@@ -611,7 +660,7 @@ obj_data *get_obj_by_room(room_data *room, char *name)
   obj_data *obj;
 
   if (*name == UID_CHAR)
-    return find_obj(atoi(name+1));
+    return find_obj(atoi(name + 1));
 
   for (obj = room->contents; obj; obj = obj->next_content)
     if (isname(name, obj->name))
@@ -629,12 +678,14 @@ void script_trigger_check(void)
 {
   char_data *ch;
   obj_data *obj;
-  struct room_data *room=NULL;
+  struct room_data *room = NULL;
   room_rnum nr;
   struct script_data *sc;
 
-  for (ch = character_list; ch; ch = ch->next) {
-    if (SCRIPT(ch)) {
+  for (ch = character_list; ch; ch = ch->next)
+  {
+    if (SCRIPT(ch))
+    {
       sc = SCRIPT(ch);
 
       if (IS_SET(SCRIPT_TYPES(sc), WTRIG_RANDOM) &&
@@ -644,8 +695,10 @@ void script_trigger_check(void)
     }
   }
 
-  for (obj = object_list; obj; obj = obj->next) {
-    if (SCRIPT(obj)) {
+  for (obj = object_list; obj; obj = obj->next)
+  {
+    if (SCRIPT(obj))
+    {
       sc = SCRIPT(obj);
 
       if (IS_SET(SCRIPT_TYPES(sc), OTRIG_RANDOM))
@@ -653,8 +706,10 @@ void script_trigger_check(void)
     }
   }
 
-  for (nr = 0; nr <= top_of_world; nr++) {
-    if (SCRIPT(&world[nr])) {
+  for (nr = 0; nr <= top_of_world; nr++)
+  {
+    if (SCRIPT(&world[nr]))
+    {
       room = &world[nr];
       sc = SCRIPT(room);
 
@@ -670,12 +725,14 @@ void check_time_triggers(void)
 {
   char_data *ch;
   obj_data *obj;
-  struct room_data *room=NULL;
+  struct room_data *room = NULL;
   int nr;
   struct script_data *sc;
 
-  for (ch = character_list; ch; ch = ch->next) {
-    if (SCRIPT(ch)) {
+  for (ch = character_list; ch; ch = ch->next)
+  {
+    if (SCRIPT(ch))
+    {
       sc = SCRIPT(ch);
 
       if (IS_SET(SCRIPT_TYPES(sc), WTRIG_TIME) &&
@@ -685,8 +742,10 @@ void check_time_triggers(void)
     }
   }
 
-  for (obj = object_list; obj; obj = obj->next) {
-    if (SCRIPT(obj)) {
+  for (obj = object_list; obj; obj = obj->next)
+  {
+    if (SCRIPT(obj))
+    {
       sc = SCRIPT(obj);
 
       if (IS_SET(SCRIPT_TYPES(sc), OTRIG_TIME))
@@ -694,8 +753,10 @@ void check_time_triggers(void)
     }
   }
 
-  for (nr = 0; nr <= top_of_world; nr++) {
-    if (SCRIPT(&world[nr])) {
+  for (nr = 0; nr <= top_of_world; nr++)
+  {
+    if (SCRIPT(&world[nr]))
+    {
       room = &world[nr];
       sc = SCRIPT(room);
 
@@ -721,28 +782,35 @@ static EVENTFUNC(trig_wait_event)
   free(wait_event_obj);
   GET_TRIG_WAIT(trig) = NULL;
 
-#if 1  /* debugging */
+#if 1 /* debugging */
   {
     int found = FALSE;
-    if (type == MOB_TRIGGER) {
+    if (type == MOB_TRIGGER)
+    {
       struct char_data *tch;
-      for (tch = character_list;tch && !found;tch = tch->next)
+      for (tch = character_list; tch && !found; tch = tch->next)
         if (tch == (struct char_data *)go)
           found = TRUE;
-    } else if (type == OBJ_TRIGGER) {
+    }
+    else if (type == OBJ_TRIGGER)
+    {
       struct obj_data *obj;
-      for (obj = object_list;obj && !found;obj = obj->next)
+      for (obj = object_list; obj && !found; obj = obj->next)
         if (obj == (struct obj_data *)go)
           found = TRUE;
-    } else {
+    }
+    else
+    {
       room_rnum i;
-      for (i = 0;i<top_of_world && !found;i++)
+      for (i = 0; i < top_of_world && !found; i++)
         if (&world[i] == (struct room_data *)go)
           found = TRUE;
     }
-    if (!found) {
+    if (!found)
+    {
       log("Trigger restarted on unknown entity. Vnum: %d", GET_TRIG_VNUM(trig));
-      log("Type: %s trigger", type==MOB_TRIGGER ? "Mob" : type == OBJ_TRIGGER ? "Obj" : "Room");
+      log("Type: %s trigger", type == MOB_TRIGGER ? "Mob" : type == OBJ_TRIGGER ? "Obj"
+                                                                                : "Room");
       log("attached %d places", trig_index[trig->nr]->number);
       script_log("Trigger restart attempt on unknown entity.");
       return 0;
@@ -758,53 +826,61 @@ static EVENTFUNC(trig_wait_event)
 
 static void do_stat_trigger(struct char_data *ch, trig_data *trig)
 {
-    struct cmdlist_element *cmd_list;
-    char sb[MAX_STRING_LENGTH], buf[MAX_STRING_LENGTH];
-    int len = 0;
+  struct cmdlist_element *cmd_list;
+  char sb[MAX_STRING_LENGTH], buf[MAX_STRING_LENGTH];
+  int len = 0;
 
-    if (!trig)
+  if (!trig)
+  {
+    log("SYSERR: NULL trigger passed to do_stat_trigger.");
+    return;
+  }
+
+  len += snprintf(sb, sizeof(sb), "Name: '%s%s%s',  VNum: [%s%5d%s], RNum: [%5d]\r\n",
+                  CCYEL(ch, C_NRM), GET_TRIG_NAME(trig), CCNRM(ch, C_NRM),
+                  CCGRN(ch, C_NRM), GET_TRIG_VNUM(trig), CCNRM(ch, C_NRM),
+                  GET_TRIG_RNUM(trig));
+
+  if (trig->attach_type == OBJ_TRIGGER)
+  {
+    len += snprintf(sb + len, sizeof(sb) - len, "Trigger Intended Assignment: Objects\r\n");
+    sprintbit(GET_TRIG_TYPE(trig), otrig_types, buf, sizeof(buf));
+  }
+  else if (trig->attach_type == WLD_TRIGGER)
+  {
+    len += snprintf(sb + len, sizeof(sb) - len, "Trigger Intended Assignment: Rooms\r\n");
+    sprintbit(GET_TRIG_TYPE(trig), wtrig_types, buf, sizeof(buf));
+  }
+  else
+  {
+    len += snprintf(sb + len, sizeof(sb) - len, "Trigger Intended Assignment: Mobiles\r\n");
+    sprintbit(GET_TRIG_TYPE(trig), trig_types, buf, sizeof(buf));
+  }
+
+  len += snprintf(sb + len, sizeof(sb) - len, "Trigger Type: %s, Numeric Arg: %d, Arg list: %s\r\n",
+                  buf, GET_TRIG_NARG(trig),
+                  ((GET_TRIG_ARG(trig) && *GET_TRIG_ARG(trig))
+                       ? GET_TRIG_ARG(trig)
+                       : "None"));
+
+  len += snprintf(sb + len, sizeof(sb) - len, "Commands:\r\n");
+
+  cmd_list = trig->cmdlist;
+  while (cmd_list)
+  {
+    if (cmd_list->cmd)
+      len += snprintf(sb + len, sizeof(sb) - len, "%s\r\n", cmd_list->cmd);
+
+    if (len > MAX_STRING_LENGTH - 80)
     {
-        log("SYSERR: NULL trigger passed to do_stat_trigger.");
-        return;
+      snprintf(sb + len, sizeof(sb) - len, "*** Overflow - script too long! ***\r\n");
+      break;
     }
 
-    len += snprintf(sb, sizeof(sb), "Name: '%s%s%s',  VNum: [%s%5d%s], RNum: [%5d]\r\n",
-              CCYEL(ch, C_NRM), GET_TRIG_NAME(trig), CCNRM(ch, C_NRM),
-              CCGRN(ch, C_NRM), GET_TRIG_VNUM(trig), CCNRM(ch, C_NRM),
-              GET_TRIG_RNUM(trig));
+    cmd_list = cmd_list->next;
+  }
 
-    if (trig->attach_type==OBJ_TRIGGER) {
-      len += snprintf(sb + len, sizeof(sb)-len, "Trigger Intended Assignment: Objects\r\n");
-      sprintbit(GET_TRIG_TYPE(trig), otrig_types, buf, sizeof(buf));
-    } else if (trig->attach_type==WLD_TRIGGER) {
-      len += snprintf(sb + len, sizeof(sb)-len, "Trigger Intended Assignment: Rooms\r\n");
-      sprintbit(GET_TRIG_TYPE(trig), wtrig_types, buf, sizeof(buf));
-    } else {
-      len += snprintf(sb + len, sizeof(sb)-len, "Trigger Intended Assignment: Mobiles\r\n");
-      sprintbit(GET_TRIG_TYPE(trig), trig_types, buf, sizeof(buf));
-    }
-
-    len += snprintf(sb + len, sizeof(sb)-len, "Trigger Type: %s, Numeric Arg: %d, Arg list: %s\r\n",
-                     buf, GET_TRIG_NARG(trig),
-                    ((GET_TRIG_ARG(trig) && *GET_TRIG_ARG(trig))
-                     ? GET_TRIG_ARG(trig) : "None"));
-
-    len += snprintf(sb + len, sizeof(sb)-len, "Commands:\r\n");
-
-    cmd_list = trig->cmdlist;
-    while (cmd_list) {
-      if (cmd_list->cmd)
-        len += snprintf(sb + len, sizeof(sb)-len, "%s\r\n", cmd_list->cmd);
-
-      if (len>MAX_STRING_LENGTH-80) {
-        snprintf(sb + len, sizeof(sb)-len, "*** Overflow - script too long! ***\r\n");
-        break;
-      }
-      
-      cmd_list = cmd_list->next;
-    }
-
-    page_string(ch->desc, sb, 1);
+  page_string(ch->desc, sb, 1);
 }
 
 /* find the name of what the uid points to */
@@ -822,7 +898,7 @@ void find_uid_name(char *uid, char *name, size_t nlen)
 }
 
 /* general function to display stats on script sc */
-static void script_stat (char_data *ch, struct script_data *sc)
+static void script_stat(char_data *ch, struct script_data *sc)
 {
   struct trig_var_data *tv;
   trig_data *t;
@@ -833,58 +909,71 @@ static void script_stat (char_data *ch, struct script_data *sc)
   send_to_char(ch, "Global Variables: %s\r\n", sc->global_vars ? "" : "None");
   send_to_char(ch, "Global context: %ld\r\n", sc->context);
 
-  for (tv = sc->global_vars; tv; tv = tv->next) {
+  for (tv = sc->global_vars; tv; tv = tv->next)
+  {
     snprintf(namebuf, sizeof(namebuf), "%s:%ld", tv->name, tv->context);
-    if (*(tv->value) == UID_CHAR) {
+    if (*(tv->value) == UID_CHAR)
+    {
       find_uid_name(tv->value, name, sizeof(name));
-      send_to_char(ch, "    %15s:  %s\r\n", tv->context?namebuf:tv->name, name);
-    } else
-      send_to_char(ch, "    %15s:  %s\r\n", tv->context?namebuf:tv->name, tv->value);
+      send_to_char(ch, "    %15s:  %s\r\n", tv->context ? namebuf : tv->name, name);
+    }
+    else
+      send_to_char(ch, "    %15s:  %s\r\n", tv->context ? namebuf : tv->name, tv->value);
   }
 
-  for (t = TRIGGERS(sc); t; t = t->next) {
+  for (t = TRIGGERS(sc); t; t = t->next)
+  {
     send_to_char(ch, "\r\n  Trigger: %s%s%s, VNum: [%s%5d%s], RNum: [%5d]\r\n",
-            CCYEL(ch, C_NRM), GET_TRIG_NAME(t), CCNRM(ch, C_NRM),
-            CCGRN(ch, C_NRM), GET_TRIG_VNUM(t), CCNRM(ch, C_NRM),
-            GET_TRIG_RNUM(t));
+                 CCYEL(ch, C_NRM), GET_TRIG_NAME(t), CCNRM(ch, C_NRM),
+                 CCGRN(ch, C_NRM), GET_TRIG_VNUM(t), CCNRM(ch, C_NRM),
+                 GET_TRIG_RNUM(t));
 
-    if (t->attach_type==OBJ_TRIGGER) {
+    if (t->attach_type == OBJ_TRIGGER)
+    {
       send_to_char(ch, "  Trigger Intended Assignment: Objects\r\n");
       sprintbit(GET_TRIG_TYPE(t), otrig_types, buf1, sizeof(buf1));
-    } else if (t->attach_type==WLD_TRIGGER) {
+    }
+    else if (t->attach_type == WLD_TRIGGER)
+    {
       send_to_char(ch, "  Trigger Intended Assignment: Rooms\r\n");
       sprintbit(GET_TRIG_TYPE(t), wtrig_types, buf1, sizeof(buf1));
-    } else {
+    }
+    else
+    {
       send_to_char(ch, "  Trigger Intended Assignment: Mobiles\r\n");
       sprintbit(GET_TRIG_TYPE(t), trig_types, buf1, sizeof(buf1));
     }
 
     send_to_char(ch, "  Trigger Type: %s, Numeric Arg: %d, Arg list: %s\r\n",
-            buf1, GET_TRIG_NARG(t),
-            ((GET_TRIG_ARG(t) && *GET_TRIG_ARG(t)) ? GET_TRIG_ARG(t) :
-             "None"));
+                 buf1, GET_TRIG_NARG(t),
+                 ((GET_TRIG_ARG(t) && *GET_TRIG_ARG(t)) ? GET_TRIG_ARG(t) : "None"));
 
-    if (GET_TRIG_WAIT(t)) {
+    if (GET_TRIG_WAIT(t))
+    {
       send_to_char(ch, "    Wait: %ld, Current line: %s\r\n",
-              event_time(GET_TRIG_WAIT(t)),
-              t->curr_state ? t->curr_state->cmd : "End of Script");
+                   event_time(GET_TRIG_WAIT(t)),
+                   t->curr_state ? t->curr_state->cmd : "End of Script");
       send_to_char(ch, "  Variables: %s\r\n", GET_TRIG_VARS(t) ? "" : "None");
 
-      for (tv = GET_TRIG_VARS(t); tv; tv = tv->next) {
-        if (*(tv->value) == UID_CHAR) {
+      for (tv = GET_TRIG_VARS(t); tv; tv = tv->next)
+      {
+        if (*(tv->value) == UID_CHAR)
+        {
           find_uid_name(tv->value, name, sizeof(name));
           send_to_char(ch, "    %15s:  %s\r\n", tv->name, name);
-        } else
+        }
+        else
           send_to_char(ch, "    %15s:  %s\r\n", tv->name, tv->value);
       }
     }
   }
 }
 
-void do_sstat_room(struct char_data * ch, struct room_data *rm)
+void do_sstat_room(struct char_data *ch, struct room_data *rm)
 {
   send_to_char(ch, "Triggers:\r\n");
-  if (!SCRIPT(rm)) {
+  if (!SCRIPT(rm))
+  {
     send_to_char(ch, "  None.\r\n");
     return;
   }
@@ -895,7 +984,8 @@ void do_sstat_room(struct char_data * ch, struct room_data *rm)
 void do_sstat_object(char_data *ch, obj_data *j)
 {
   send_to_char(ch, "Triggers:\r\n");
-  if (!SCRIPT(j)) {
+  if (!SCRIPT(j))
+  {
     send_to_char(ch, "  None.\r\n");
     return;
   }
@@ -906,7 +996,8 @@ void do_sstat_object(char_data *ch, obj_data *j)
 void do_sstat_character(char_data *ch, char_data *k)
 {
   send_to_char(ch, "Triggers:\r\n");
-  if (!SCRIPT(k)) {
+  if (!SCRIPT(k))
+  {
     send_to_char(ch, "  None.\r\n");
     return;
   }
@@ -914,21 +1005,25 @@ void do_sstat_character(char_data *ch, char_data *k)
   script_stat(ch, SCRIPT(k));
 }
 
-/* Adds the trigger t to script sc in in location loc.  loc = -1 means add to 
+/* Adds the trigger t to script sc in in location loc.  loc = -1 means add to
  * the end, loc = 0 means add before all other triggers. */
 void add_trigger(struct script_data *sc, trig_data *t, int loc)
 {
   trig_data *i;
   int n;
 
-  for (n = loc, i = TRIGGERS(sc); i && i->next && (n != 0); n--, i = i->next);
+  for (n = loc, i = TRIGGERS(sc); i && i->next && (n != 0); n--, i = i->next)
+    ;
 
-  if (!loc) {
-          t->next = TRIGGERS(sc);
+  if (!loc)
+  {
+    t->next = TRIGGERS(sc);
     TRIGGERS(sc) = t;
-  } else if (!i)
+  }
+  else if (!i)
     TRIGGERS(sc) = t;
-  else {
+  else
+  {
     t->next = i->next;
     i->next = t;
   }
@@ -953,7 +1048,8 @@ ACMD(do_attach)
   argument = two_arguments(argument, arg, trig_name);
   two_arguments(argument, targ_name, loc_name);
 
-  if (!*arg || !*targ_name || !*trig_name) {
+  if (!*arg || !*targ_name || !*trig_name)
+  {
     send_to_char(ch, "Usage: attach { mob | obj | room } { trigger } { name } [ location ]\r\n");
     return;
   }
@@ -962,29 +1058,35 @@ ACMD(do_attach)
   tn = atoi(trig_name);
   loc = (*loc_name) ? atoi(loc_name) : -1;
 
-  if (is_abbrev(arg, "mobile") || is_abbrev(arg, "mtr")) {
+  if (is_abbrev(arg, "mobile") || is_abbrev(arg, "mtr"))
+  {
     victim = get_char_vis(ch, targ_name, NULL, FIND_CHAR_WORLD);
-    if (!victim) { /* search room for one with this vnum */
-      for (victim = world[IN_ROOM(ch)].people;victim;victim=victim->next_in_room)
+    if (!victim)
+    { /* search room for one with this vnum */
+      for (victim = world[IN_ROOM(ch)].people; victim; victim = victim->next_in_room)
         if (GET_MOB_VNUM(victim) == num_arg)
           break;
 
-      if (!victim) {
+      if (!victim)
+      {
         send_to_char(ch, "That mob does not exist.\r\n");
         return;
       }
     }
-    if (!IS_NPC(victim) && !CONFIG_SCRIPT_PLAYERS)  {
+    if (!IS_NPC(victim) && !CONFIG_SCRIPT_PLAYERS)
+    {
       send_to_char(ch, "Players can't have scripts.\r\n");
       return;
     }
-    if (!can_edit_zone(ch, world[IN_ROOM(ch)].zone)) {
+    if (!can_edit_zone(ch, world[IN_ROOM(ch)].zone))
+    {
       send_to_char(ch, "You can only attach triggers in your own zone.\r\n");
       return;
     }
     /* have a valid mob, now get trigger */
     rn = real_trigger(tn);
-    if ((rn == NOTHING) || !(trig = read_trigger(rn))) {
+    if ((rn == NOTHING) || !(trig = read_trigger(rn)))
+    {
       send_to_char(ch, "That trigger does not exist.\r\n");
       return;
     }
@@ -994,39 +1096,45 @@ ACMD(do_attach)
     add_trigger(SCRIPT(victim), trig, loc);
 
     if (IS_NPC(victim))
-    send_to_char(ch, "Trigger %d (%s) attached to %s [%d].\r\n",
-                 tn, GET_TRIG_NAME(trig), GET_SHORT(victim), GET_MOB_VNUM(victim));
-    else 
-    send_to_char(ch, "Trigger %d (%s) attached to player named %s.\r\n", 
-                 tn, GET_TRIG_NAME(trig), GET_NAME(victim));
+      send_to_char(ch, "Trigger %d (%s) attached to %s [%d].\r\n",
+                   tn, GET_TRIG_NAME(trig), GET_SHORT(victim), GET_MOB_VNUM(victim));
+    else
+      send_to_char(ch, "Trigger %d (%s) attached to player named %s.\r\n",
+                   tn, GET_TRIG_NAME(trig), GET_NAME(victim));
   }
 
-  else if (is_abbrev(arg, "object") || is_abbrev(arg, "otr")) {
+  else if (is_abbrev(arg, "object") || is_abbrev(arg, "otr"))
+  {
     object = get_obj_vis(ch, targ_name, NULL);
-    if (!object) { /* search room for one with this vnum */
-      for (object = world[IN_ROOM(ch)].contents;object;object=object->next_content)
+    if (!object)
+    { /* search room for one with this vnum */
+      for (object = world[IN_ROOM(ch)].contents; object; object = object->next_content)
         if (GET_OBJ_VNUM(object) == num_arg)
           break;
 
-      if (!object) { /* search inventory for one with this vnum */
-        for (object = ch->carrying;object;object=object->next_content)
+      if (!object)
+      { /* search inventory for one with this vnum */
+        for (object = ch->carrying; object; object = object->next_content)
           if (GET_OBJ_VNUM(object) == num_arg)
             break;
 
-        if (!object) {
+        if (!object)
+        {
           send_to_char(ch, "That object does not exist.\r\n");
           return;
         }
       }
     }
 
-    if (!can_edit_zone(ch, world[IN_ROOM(ch)].zone)) {
+    if (!can_edit_zone(ch, world[IN_ROOM(ch)].zone))
+    {
       send_to_char(ch, "You can only attach triggers in your own zone.\r\n");
       return;
     }
     /* have a valid obj, now get trigger */
     rn = real_trigger(tn);
-    if ((rn == NOTHING) || !(trig = read_trigger(rn))) {
+    if ((rn == NOTHING) || !(trig = read_trigger(rn)))
+    {
       send_to_char(ch, "That trigger does not exist.\r\n");
       return;
     }
@@ -1037,12 +1145,12 @@ ACMD(do_attach)
 
     send_to_char(ch, "Trigger %d (%s) attached to %s [%d].\r\n",
                  tn, GET_TRIG_NAME(trig),
-                 (object->short_description ?
-                  object->short_description : object->name),
-                  GET_OBJ_VNUM(object));
+                 (object->short_description ? object->short_description : object->name),
+                 GET_OBJ_VNUM(object));
   }
 
-  else if (is_abbrev(arg, "room") || is_abbrev(arg, "wtr")) {
+  else if (is_abbrev(arg, "room") || is_abbrev(arg, "wtr"))
+  {
     if (strchr(targ_name, '.'))
       rnum = IN_ROOM(ch);
     else if (isdigit(*targ_name))
@@ -1050,18 +1158,21 @@ ACMD(do_attach)
     else
       rnum = NOWHERE;
 
-    if (rnum == NOWHERE) {
+    if (rnum == NOWHERE)
+    {
       send_to_char(ch, "You need to supply a room number or . for current room.\r\n");
       return;
     }
 
-    if (!can_edit_zone(ch, world[rnum].zone)) {
+    if (!can_edit_zone(ch, world[rnum].zone))
+    {
       send_to_char(ch, "You can only attach triggers in your own zone.\r\n");
       return;
     }
     /* have a valid room, now get trigger */
     rn = real_trigger(tn);
-    if ((rn == NOTHING) || !(trig = read_trigger(rn))) {
+    if ((rn == NOTHING) || !(trig = read_trigger(rn)))
+    {
       send_to_char(ch, "That trigger does not exist.\r\n");
       return;
     }
@@ -1081,10 +1192,10 @@ ACMD(do_attach)
 }
 
 /* Removes the trigger specified by name, and the script of o if it removes the
- * last trigger.  name can either be a number, or a 'silly' name for the 
+ * last trigger.  name can either be a number, or a 'silly' name for the
  * trigger, including things like 2.beggar-death. Returns 0 if did not find the
- * trigger, otherwise 1.  If it matters, you might need to check to see if all 
- * the triggers were removed after this function returns, in order to remove 
+ * trigger, otherwise 1.  If it matters, you might need to check to see if all
+ * the triggers were removed after this function returns, in order to remove
  * the script. */
 static int remove_trigger(struct script_data *sc, char *name)
 {
@@ -1092,28 +1203,32 @@ static int remove_trigger(struct script_data *sc, char *name)
   int num = 0, string = FALSE, n;
   char *cname;
 
-
   if (!sc)
     return 0;
 
-  if ((cname = strstr(name,".")) || (!isdigit(*name)) ) {
+  if ((cname = strstr(name, ".")) || (!isdigit(*name)))
+  {
     string = TRUE;
-    if (cname) {
+    if (cname)
+    {
       *cname = '\0';
       num = atoi(name);
       name = ++cname;
     }
-  } else
+  }
+  else
     num = atoi(name);
 
-  for (n = 0, j = NULL, i = TRIGGERS(sc); i; j = i, i = i->next) {
-    if (string) {
+  for (n = 0, j = NULL, i = TRIGGERS(sc); i; j = i, i = i->next)
+  {
+    if (string)
+    {
       if (isname(name, GET_TRIG_NAME(i)))
         if (++n >= num)
           break;
     }
 
-    /* This isn't clean. A numeric value will match if it's position OR vnum 
+    /* This isn't clean. A numeric value will match if it's position OR vnum
      * is found. originally the number was position-only. */
     else if (++n >= num)
       break;
@@ -1121,14 +1236,17 @@ static int remove_trigger(struct script_data *sc, char *name)
       break;
   }
 
-  if (i) {
-    if (j) {
+  if (i)
+  {
+    if (j)
+    {
       j->next = i->next;
       extract_trigger(i);
     }
 
     /* this was the first trigger */
-    else {
+    else
+    {
       TRIGGERS(sc) = i->next;
       extract_trigger(i);
     }
@@ -1139,7 +1257,8 @@ static int remove_trigger(struct script_data *sc, char *name)
       SCRIPT_TYPES(sc) |= GET_TRIG_TYPE(i);
 
     return 1;
-  } else
+  }
+  else
     return 0;
 }
 
@@ -1160,16 +1279,18 @@ ACMD(do_detach)
   rn = real_trigger(tn);
   trig = read_trigger(rn);
 
-  if (!*arg1 || !*arg2) {
+  if (!*arg1 || !*arg2)
+  {
     send_to_char(ch, "Usage: detach [ mob | object | room ] { target } { trigger |"
-                 " 'all' }\r\n");
+                     " 'all' }\r\n");
     return;
   }
 
   /* vnum of mob/obj, if given */
   num_arg = atoi(arg2);
 
-  if (!str_cmp(arg1, "room") || !str_cmp(arg1, "wtr")) {
+  if (!str_cmp(arg1, "room") || !str_cmp(arg1, "wtr"))
+  {
     if (!*arg3 || (strchr(arg2, '.')))
       rnum = IN_ROOM(ch);
     else if (isdigit(*arg2))
@@ -1177,47 +1298,57 @@ ACMD(do_detach)
     else
       rnum = NOWHERE;
 
-    if (rnum == NOWHERE) {
+    if (rnum == NOWHERE)
+    {
       send_to_char(ch, "That's not a valid room.\r\n");
       return;
     }
 
-    room = &world[rnum]; 
-    if (!can_edit_zone(ch, room->zone)) {
+    room = &world[rnum];
+    if (!can_edit_zone(ch, room->zone))
+    {
       send_to_char(ch, "You can only detach triggers in your own zone\r\n");
       return;
     }
     if (!SCRIPT(room))
       send_to_char(ch, "This room does not have any triggers.\r\n");
-    else if (!str_cmp(arg2, "all") || !str_cmp(arg3, "all")) {
+    else if (!str_cmp(arg2, "all") || !str_cmp(arg3, "all"))
+    {
       extract_script(room, WLD_TRIGGER);
       send_to_char(ch, "All triggers removed from room %d.\r\n", world[rnum].number);
-    } else {
+    }
+    else
+    {
       if (*arg3)
         snum = arg3;
       else
         snum = arg2;
 
-    if (remove_trigger(SCRIPT(room), snum)) {
-      send_to_char(ch, "Trigger %d (%s) removed from %d.\r\n", tn, GET_TRIG_NAME(trig), world[rnum].number);
-      
-      if (!TRIGGERS(SCRIPT(room)))
-        extract_script(room, WLD_TRIGGER);
+      if (remove_trigger(SCRIPT(room), snum))
+      {
+        send_to_char(ch, "Trigger %d (%s) removed from %d.\r\n", tn, GET_TRIG_NAME(trig), world[rnum].number);
 
-    } else
-      send_to_char(ch, "That trigger was not found.\r\n");
-   }
+        if (!TRIGGERS(SCRIPT(room)))
+          extract_script(room, WLD_TRIGGER);
+      }
+      else
+        send_to_char(ch, "That trigger was not found.\r\n");
+    }
   }
 
-  else {
-    if (is_abbrev(arg1, "mobile") || !str_cmp(arg1, "mtr")) {
+  else
+  {
+    if (is_abbrev(arg1, "mobile") || !str_cmp(arg1, "mtr"))
+    {
       victim = get_char_vis(ch, arg2, NULL, FIND_CHAR_WORLD);
-      if (!victim) { /* search room for one with this vnum */
-        for (victim = world[IN_ROOM(ch)].people;victim;victim=victim->next_in_room)
+      if (!victim)
+      { /* search room for one with this vnum */
+        for (victim = world[IN_ROOM(ch)].people; victim; victim = victim->next_in_room)
           if (GET_MOB_VNUM(victim) == num_arg)
             break;
 
-        if (!victim) {
+        if (!victim)
+        {
           send_to_char(ch, "No such mobile around.\r\n");
           return;
         }
@@ -1229,19 +1360,23 @@ ACMD(do_detach)
         trigger = arg3;
     }
 
-    else if (is_abbrev(arg1, "object") || !str_cmp(arg1, "otr")) {
+    else if (is_abbrev(arg1, "object") || !str_cmp(arg1, "otr"))
+    {
       object = get_obj_vis(ch, arg2, NULL);
-      if (!object) { /* search room for one with this vnum */
-        for (object = world[IN_ROOM(ch)].contents;object;object=object->next_content)
+      if (!object)
+      { /* search room for one with this vnum */
+        for (object = world[IN_ROOM(ch)].contents; object; object = object->next_content)
           if (GET_OBJ_VNUM(object) == num_arg)
             break;
 
-        if (!object) { /* search inventory for one with this vnum */
-          for (object = ch->carrying;object;object=object->next_content)
+        if (!object)
+        { /* search inventory for one with this vnum */
+          for (object = ch->carrying; object; object = object->next_content)
             if (GET_OBJ_VNUM(object) == num_arg)
               break;
 
-          if (!object) { /* give up */
+          if (!object)
+          { /* give up */
             send_to_char(ch, "No such object around.\r\n");
             return;
           }
@@ -1253,97 +1388,115 @@ ACMD(do_detach)
       else
         trigger = arg3;
     }
-    else  {
+    else
+    {
       /* Thanks to Carlos Myers for fixing the line below */
-      if ((object = get_obj_in_equip_vis(ch, arg1, NULL, ch->equipment)));
-      else if ((object = get_obj_in_list_vis(ch, arg1, NULL, ch->carrying)));
-      else if ((victim = get_char_room_vis(ch, arg1, NULL)));
-      else if ((object = get_obj_in_list_vis(ch, arg1, NULL, world[IN_ROOM(ch)].contents)));
-      else if ((victim = get_char_vis(ch, arg1, NULL, FIND_CHAR_WORLD)));
-      else if ((object = get_obj_vis(ch, arg1, NULL)));
+      if ((object = get_obj_in_equip_vis(ch, arg1, NULL, ch->equipment)))
+        ;
+      else if ((object = get_obj_in_list_vis(ch, arg1, NULL, ch->carrying)))
+        ;
+      else if ((victim = get_char_room_vis(ch, arg1, NULL)))
+        ;
+      else if ((object = get_obj_in_list_vis(ch, arg1, NULL, world[IN_ROOM(ch)].contents)))
+        ;
+      else if ((victim = get_char_vis(ch, arg1, NULL, FIND_CHAR_WORLD)))
+        ;
+      else if ((object = get_obj_vis(ch, arg1, NULL)))
+        ;
       else
         send_to_char(ch, "Nothing around by that name.\r\n");
 
       trigger = arg2;
     }
 
-    if (victim) {
+    if (victim)
+    {
 
-      if (!SCRIPT(victim)) 
-        send_to_char(ch, "That %s doesn't have any triggers.\r\n", IS_NPC(victim) ? "mob" : "player");  
-      else if (!can_edit_zone(ch, real_zone_by_thing(GET_MOB_VNUM(victim))) && IS_NPC(victim)) {
+      if (!SCRIPT(victim))
+        send_to_char(ch, "That %s doesn't have any triggers.\r\n", IS_NPC(victim) ? "mob" : "player");
+      else if (!can_edit_zone(ch, real_zone_by_thing(GET_MOB_VNUM(victim))) && IS_NPC(victim))
+      {
         send_to_char(ch, "You can only detach triggers in your own zone\r\n");
         return;
       }
-      else if (trigger && !str_cmp(trigger, "all")) {
+      else if (trigger && !str_cmp(trigger, "all"))
+      {
         extract_script(victim, MOB_TRIGGER);
         send_to_char(ch, "All triggers removed from %s.\r\n", IS_NPC(victim) ? GET_SHORT(victim) : GET_NAME(victim));
       }
 
-      else if (trigger && remove_trigger(SCRIPT(victim), trigger)) {
-        send_to_char(ch, "Trigger %d (%s) removed from %s.\r\n", 
-          tn, GET_TRIG_NAME(trig), IS_NPC(victim) ? GET_SHORT(victim) : GET_NAME(victim));
+      else if (trigger && remove_trigger(SCRIPT(victim), trigger))
+      {
+        send_to_char(ch, "Trigger %d (%s) removed from %s.\r\n",
+                     tn, GET_TRIG_NAME(trig), IS_NPC(victim) ? GET_SHORT(victim) : GET_NAME(victim));
 
-        if (!TRIGGERS(SCRIPT(victim))) {
+        if (!TRIGGERS(SCRIPT(victim)))
+        {
           extract_script(victim, MOB_TRIGGER);
         }
-      } else
+      }
+      else
         send_to_char(ch, "That trigger was not found.\r\n");
     }
 
-    else if (object) {
+    else if (object)
+    {
       if (!SCRIPT(object))
         send_to_char(ch, "That object doesn't have any triggers.\r\n");
 
-      else if (!can_edit_zone(ch, real_zone_by_thing(GET_OBJ_VNUM(object)))) {
+      else if (!can_edit_zone(ch, real_zone_by_thing(GET_OBJ_VNUM(object))))
+      {
         send_to_char(ch, "You can only detach triggers in your own zone\r\n");
         return;
       }
-      else if (trigger && !str_cmp(trigger, "all")) {
+      else if (trigger && !str_cmp(trigger, "all"))
+      {
         extract_script(object, OBJ_TRIGGER);
         send_to_char(ch, "All triggers removed from %s.\r\n",
-                object->short_description ? object->short_description :
-                object->name);
+                     object->short_description ? object->short_description : object->name);
       }
 
-      else if (remove_trigger(SCRIPT(object), trigger)) {
-        send_to_char(ch, "Trigger %d (%s) removed from %s.\r\n", 
-          tn, GET_TRIG_NAME(trig), object->short_description ? object->short_description : 
-          object->name);
-        if (!TRIGGERS(SCRIPT(object))) {
+      else if (remove_trigger(SCRIPT(object), trigger))
+      {
+        send_to_char(ch, "Trigger %d (%s) removed from %s.\r\n",
+                     tn, GET_TRIG_NAME(trig), object->short_description ? object->short_description : object->name);
+        if (!TRIGGERS(SCRIPT(object)))
+        {
           extract_script(object, OBJ_TRIGGER);
         }
-      } else
+      }
+      else
         send_to_char(ch, "That trigger was not found.\r\n");
     }
   }
 }
 
-/* Logs any errors caused by scripts to the system log. Will eventually allow 
+/* Logs any errors caused by scripts to the system log. Will eventually allow
  * on-line view of script errors. */
 void script_vlog(const char *format, va_list args)
 {
   char output[MAX_STRING_LENGTH];
   struct descriptor_data *i;
 
-  /* parse the args, making the error message */ 
-  vsnprintf(output, sizeof(output) - 2, format, args); 
+  /* parse the args, making the error message */
+  vsnprintf(output, sizeof(output) - 2, format, args);
 
-  /* Save to the syslog file */ 
-  basic_mud_log("SCRIPT ERROR: %s", output); 
+  /* Save to the syslog file */
+  basic_mud_log("SCRIPT ERROR: %s", output);
 
-  /* And send to imms */ 
-  for (i = descriptor_list; i; i = i->next) { 
-    if (STATE(i) != CON_PLAYING || IS_NPC(i->character)) /* switch */ 
-      continue; 
-    if (GET_LEVEL(i->character) < LVL_BUILDER) 
-      continue; 
-    if (PLR_FLAGGED(i->character, PLR_WRITING)) 
-      continue; 
-    if (NRM > (PRF_FLAGGED(i->character, PRF_LOG1) ? 1 : 0) + (PRF_FLAGGED(i->character, PRF_LOG2) ? 2 : 0)) 
-      continue; 
+  /* And send to imms */
+  for (i = descriptor_list; i; i = i->next)
+  {
+    if (STATE(i) != CON_PLAYING || IS_NPC(i->character)) /* switch */
+      continue;
+    if (GET_LEVEL(i->character) < LVL_BUILDER)
+      continue;
+    if (PLR_FLAGGED(i->character, PLR_WRITING))
+      continue;
+    if (NRM > (PRF_FLAGGED(i->character, PRF_LOG1) ? 1 : 0) + (PRF_FLAGGED(i->character, PRF_LOG2) ? 2 : 0))
+      continue;
 
-    send_to_char(i->character, "%s[ %s ]%s\r\n", CCGRN(i->character, C_NRM), output, CCNRM(i->character, C_NRM)); 
+    send_to_char(i->character, "%s[ %s ]%s\r\n", CCGRN(i->character, C_NRM), output, CCNRM(i->character, C_NRM));
   }
 }
 
@@ -1356,28 +1509,28 @@ void script_log(const char *format, ...)
   va_end(args);
 }
 
-/* Returns 1 if string is all digits, else 0. Bugfixed - would have returned 
+/* Returns 1 if string is all digits, else 0. Bugfixed - would have returned
  * true on num="------". */
 static int is_num(char *arg)
 {
-   if (*arg == '\0')
+  if (*arg == '\0')
+    return FALSE;
+
+  if (*arg == '+' || *arg == '-')
+    arg++;
+
+  for (; *arg != '\0'; arg++)
+  {
+    if (!isdigit(*arg))
       return FALSE;
+  }
 
-   if (*arg == '+' || *arg == '-')
-      arg++;
-
-   for (; *arg != '\0'; arg++)
-   {
-      if (!isdigit(*arg))
-         return FALSE;
-   }
-
-   return TRUE;
+  return TRUE;
 }
 
 /* evaluates 'lhs op rhs', and copies to result */
 static void eval_op(char *op, char *lhs, char *rhs, char *result, void *go,
-             struct script_data *sc, trig_data *trig)
+                    struct script_data *sc, trig_data *trig)
 {
   unsigned char *p;
   int n;
@@ -1388,63 +1541,74 @@ static void eval_op(char *op, char *lhs, char *rhs, char *result, void *go,
   while (*rhs && isspace(*rhs))
     rhs++;
 
-  for (p = (unsigned char *) lhs; *p; p++);
-  for (--p; isspace(*p) && ((char *)p > lhs); *p-- = '\0');
-  for (p = (unsigned char *) rhs; *p; p++);
-  for (--p; isspace(*p) && ((char *)p > rhs); *p-- = '\0');
-
+  for (p = (unsigned char *)lhs; *p; p++)
+    ;
+  for (--p; isspace(*p) && ((char *)p > lhs); *p-- = '\0')
+    ;
+  for (p = (unsigned char *)rhs; *p; p++)
+    ;
+  for (--p; isspace(*p) && ((char *)p > rhs); *p-- = '\0')
+    ;
 
   /* find the op, and figure out the value */
-  if (!strcmp("||", op)) {
+  if (!strcmp("||", op))
+  {
     if ((!*lhs || (*lhs == '0')) && (!*rhs || (*rhs == '0')))
       strcpy(result, "0");
     else
       strcpy(result, "1");
   }
 
-  else if (!strcmp("&&", op)) {
+  else if (!strcmp("&&", op))
+  {
     if (!*lhs || (*lhs == '0') || !*rhs || (*rhs == '0'))
-      strcpy (result, "0");
+      strcpy(result, "0");
     else
-      strcpy (result, "1");
+      strcpy(result, "1");
   }
 
-  else if (!strcmp("==", op)) {
+  else if (!strcmp("==", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) == atoi(rhs));
     else
       sprintf(result, "%d", !str_cmp(lhs, rhs));
   }
 
-  else if (!strcmp("!=", op)) {
+  else if (!strcmp("!=", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) != atoi(rhs));
     else
       sprintf(result, "%d", str_cmp(lhs, rhs));
   }
 
-  else if (!strcmp("<=", op)) {
+  else if (!strcmp("<=", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) <= atoi(rhs));
     else
       sprintf(result, "%d", str_cmp(lhs, rhs) <= 0);
   }
 
-  else if (!strcmp(">=", op)) {
+  else if (!strcmp(">=", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) >= atoi(rhs));
     else
       sprintf(result, "%d", str_cmp(lhs, rhs) <= 0);
   }
 
-  else if (!strcmp("<", op)) {
+  else if (!strcmp("<", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) < atoi(rhs));
     else
       sprintf(result, "%d", str_cmp(lhs, rhs) < 0);
   }
 
-  else if (!strcmp(">", op)) {
+  else if (!strcmp(">", op))
+  {
     if (is_num(lhs) && is_num(rhs))
       sprintf(result, "%d", atoi(lhs) > atoi(rhs));
     else
@@ -1466,7 +1630,8 @@ static void eval_op(char *op, char *lhs, char *rhs, char *result, void *go,
   else if (!strcmp("-", op))
     sprintf(result, "%d", atoi(lhs) - atoi(rhs));
 
-  else if (!strcmp("!", op)) {
+  else if (!strcmp("!", op))
+  {
     if (is_num(rhs))
       sprintf(result, "%d", !atoi(rhs));
     else
@@ -1474,11 +1639,12 @@ static void eval_op(char *op, char *lhs, char *rhs, char *result, void *go,
   }
 }
 
-/* p points to the first quote, returns the matching end quote, or the last 
+/* p points to the first quote, returns the matching end quote, or the last
  * non-null char in p.*/
 char *matching_quote(char *p)
 {
-  for (p++; *p && (*p != '"'); p++) {
+  for (p++; *p && (*p != '"'); p++)
+  {
     if (*p == '\\')
       p++;
   }
@@ -1489,13 +1655,14 @@ char *matching_quote(char *p)
   return p;
 }
 
-/* p points to the first paren.  returns a pointer to the matching closing 
+/* p points to the first paren.  returns a pointer to the matching closing
  * paren, or the last non-null char in p. */
 static char *matching_paren(char *p)
 {
   int i;
 
-  for (p++, i = 1; *p && i; p++) {
+  for (p++, i = 1; *p && i; p++)
+  {
     if (*p == '(')
       i++;
     else if (*p == ')')
@@ -1509,16 +1676,18 @@ static char *matching_paren(char *p)
 
 /* evaluates line, and returns answer in result */
 static void eval_expr(char *line, char *result, void *go, struct script_data *sc,
-               trig_data *trig, int type)
+                      trig_data *trig, int type)
 {
   char expr[MAX_INPUT_LENGTH], *p;
 
   while (*line && isspace(*line))
     line++;
 
-  if (eval_lhs_op_rhs(line, result, go, sc, trig, type));
+  if (eval_lhs_op_rhs(line, result, go, sc, trig, type))
+    ;
 
-  else if (*line == '(') {
+  else if (*line == '(')
+  {
     strcpy(expr, line);
     p = matching_paren(expr);
     *p = '\0';
@@ -1532,7 +1701,7 @@ static void eval_expr(char *line, char *result, void *go, struct script_data *sc
 /* Evaluates expr if it is in the form lhs op rhs, and copies answer in result.
  * Returns 1 if expr is evaluated, else 0. */
 static int eval_lhs_op_rhs(char *expr, char *result, void *go, struct script_data *sc,
-                    trig_data *trig, int type)
+                           trig_data *trig, int type)
 {
   char *p, *tokens[MAX_INPUT_LENGTH];
   char line[MAX_INPUT_LENGTH], lhr[MAX_INPUT_LENGTH], rhr[MAX_INPUT_LENGTH];
@@ -1543,35 +1712,36 @@ static int eval_lhs_op_rhs(char *expr, char *result, void *go, struct script_dat
    * each must also be defined in eval_op()
    */
   static char *ops[] = {
-    "||",
-    "&&",
-    "==",
-    "!=",
-    "<=",
-    ">=",
-    "<",
-    ">",
-    "/=",
-    "-",
-    "+",
-    "/",
-    "*",
-    "!",
-    "\n"
-  };
+      "||",
+      "&&",
+      "==",
+      "!=",
+      "<=",
+      ">=",
+      "<",
+      ">",
+      "/=",
+      "-",
+      "+",
+      "/",
+      "*",
+      "!",
+      "\n"};
 
   p = strcpy(line, expr);
 
-  /* Initialize tokens, an array of pointers to locations in line where the 
+  /* Initialize tokens, an array of pointers to locations in line where the
    * ops could possibly occur. */
-  for (j = 0; *p; j++) {
+  for (j = 0; *p; j++)
+  {
     tokens[j] = p;
     if (*p == '(')
       p = matching_paren(p) + 1;
     else if (*p == '"')
       p = matching_quote(p) + 1;
     else if (isalnum(*p))
-      for (p++; *p && (isalnum(*p) || isspace(*p)); p++);
+      for (p++; *p && (isalnum(*p) || isspace(*p)); p++)
+        ;
     else
       p++;
   }
@@ -1579,7 +1749,8 @@ static int eval_lhs_op_rhs(char *expr, char *result, void *go, struct script_dat
 
   for (i = 0; *ops[i] != '\n'; i++)
     for (j = 0; tokens[j]; j++)
-      if (!strn_cmp(ops[i], tokens[j], strlen(ops[i]))) {
+      if (!strn_cmp(ops[i], tokens[j], strlen(ops[i])))
+      {
         *tokens[j] = '\0';
         p = tokens[j] + strlen(ops[i]);
 
@@ -1595,7 +1766,7 @@ static int eval_lhs_op_rhs(char *expr, char *result, void *go, struct script_dat
 
 /* returns 1 if cond is true, else 0 */
 static int process_if(char *cond, void *go, struct script_data *sc,
-               trig_data *trig, int type)
+                      trig_data *trig, int type)
 {
   char result[MAX_INPUT_LENGTH], *p;
 
@@ -1617,13 +1788,16 @@ static struct cmdlist_element *find_end(trig_data *trig, struct cmdlist_element 
   struct cmdlist_element *c;
   char *p;
 
-  if (!(cl->next)) { /* rryan: if this is the last line, theres no end */
+  if (!(cl->next))
+  { /* rryan: if this is the last line, theres no end */
     script_log("Trigger VNum %d has 'if' without 'end'. (error 1)", GET_TRIG_VNUM(trig));
     return cl;
   }
 
-  for (c = cl->next; c; c = c->next) {
-    for (p = c->cmd; *p && isspace(*p); p++);
+  for (c = cl->next; c; c = c->next)
+  {
+    for (p = c->cmd; *p && isspace(*p); p++)
+      ;
 
     if (!strn_cmp("if ", p, 3))
       c = find_end(trig, c);
@@ -1631,7 +1805,8 @@ static struct cmdlist_element *find_end(trig_data *trig, struct cmdlist_element 
       return c;
 
     /* thanks to Russell Ryan for this fix */
-    if(!c->next) { /* rryan: this is the last line, we didn't find an end. */
+    if (!c->next)
+    { /* rryan: this is the last line, we didn't find an end. */
       script_log("Trigger VNum %d has 'if' without 'end'. (error 2)", GET_TRIG_VNUM(trig));
       return c;
     }
@@ -1642,10 +1817,10 @@ static struct cmdlist_element *find_end(trig_data *trig, struct cmdlist_element 
   return c;
 }
 
-/* Searches for valid elseif, else, or end to continue execution at. Returns 
+/* Searches for valid elseif, else, or end to continue execution at. Returns
  * line of elseif, else, or end if found, or last line of trigger. */
 static struct cmdlist_element *find_else_end(trig_data *trig,
-    struct cmdlist_element *cl, void *go, struct script_data *sc, int type)
+                                             struct cmdlist_element *cl, void *go, struct script_data *sc, int type)
 {
   struct cmdlist_element *c;
   char *p;
@@ -1653,21 +1828,28 @@ static struct cmdlist_element *find_else_end(trig_data *trig,
   if (!(cl->next))
     return cl;
 
-  for (c = cl->next;c->next; c = c->next) {
-    for (p = c->cmd; *p && isspace(*p); p++); /* skip spaces */
+  for (c = cl->next; c->next; c = c->next)
+  {
+    for (p = c->cmd; *p && isspace(*p); p++)
+      ; /* skip spaces */
 
     if (!strn_cmp("if ", p, 3))
       c = find_end(trig, c);
 
-    else if (!strn_cmp("elseif ", p, 7)) {
-      if (process_if(p + 7, go, sc, trig, type)) {
-        GET_TRIG_DEPTH(trig)++;
+    else if (!strn_cmp("elseif ", p, 7))
+    {
+      if (process_if(p + 7, go, sc, trig, type))
+      {
+        GET_TRIG_DEPTH(trig)
+        ++;
         return c;
       }
     }
 
-    else if (!strn_cmp("else", p, 4)) {
-      GET_TRIG_DEPTH(trig)++;
+    else if (!strn_cmp("else", p, 4))
+    {
+      GET_TRIG_DEPTH(trig)
+      ++;
       return c;
     }
 
@@ -1675,22 +1857,24 @@ static struct cmdlist_element *find_else_end(trig_data *trig,
       return c;
 
     /* thanks to Russell Ryan for this fix */
-    if(!c->next) { /* rryan: this is the last line, return. */
+    if (!c->next)
+    { /* rryan: this is the last line, return. */
       script_log("Trigger VNum %d has 'if' without 'end'. (error 4)", GET_TRIG_VNUM(trig));
       return c;
     }
   }
 
   /* rryan: if we got here, it's the last line, if its not an end, log it. */
-  for (p = c->cmd; *p && isspace(*p); p++); /* skip spaces */
-  if(strn_cmp("end", p, 3))
+  for (p = c->cmd; *p && isspace(*p); p++)
+    ; /* skip spaces */
+  if (strn_cmp("end", p, 3))
     script_log("Trigger VNum %d has 'if' without 'end'. (error 5)", GET_TRIG_VNUM(trig));
   return c;
 }
 
 /* processes any 'wait' commands in a trigger */
 static void process_wait(void *go, trig_data *trig, int type, char *cmd,
-                  struct cmdlist_element *cl)
+                         struct cmdlist_element *cl)
 {
   char buf[MAX_INPUT_LENGTH], *arg;
   struct wait_event_data *wait_event_obj;
@@ -1700,13 +1884,15 @@ static void process_wait(void *go, trig_data *trig, int type, char *cmd,
   arg = any_one_arg(cmd, buf);
   skip_spaces(&arg);
 
-  if (!*arg) {
+  if (!*arg)
+  {
     script_log("Trigger: %s, VNum %d. wait w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cl->cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cl->cmd);
     return;
   }
 
-  if (!strn_cmp(arg, "until ", 6)) {
+  if (!strn_cmp(arg, "until ", 6))
+  {
 
     /* valid forms of time are 14:30 and 1430 */
     if (sscanf(arg, "until %ld:%ld", &hr, &min) == 2)
@@ -1719,7 +1905,7 @@ static void process_wait(void *go, trig_data *trig, int type, char *cmd,
 
     /* calculate pulse of day of current time */
     when = (pulse % (SECS_PER_MUD_HOUR * PASSES_PER_SEC)) +
-      (time_info.hours * SECS_PER_MUD_HOUR * PASSES_PER_SEC);
+           (time_info.hours * SECS_PER_MUD_HOUR * PASSES_PER_SEC);
 
     if (when >= ntime) /* adjust for next day */
       when = (SECS_PER_MUD_DAY * PASSES_PER_SEC) - when + ntime;
@@ -1727,8 +1913,10 @@ static void process_wait(void *go, trig_data *trig, int type, char *cmd,
       when = ntime - when;
   }
 
-  else {
-    if (sscanf(arg, "%ld %c", &when, &c) == 2) {
+  else
+  {
+    if (sscanf(arg, "%ld %c", &when, &c) == 2)
+    {
       if (c == 't')
         when *= PULSES_PER_MUD_HOUR;
       else if (c == 's')
@@ -1754,31 +1942,32 @@ static void process_set(struct script_data *sc, trig_data *trig, char *cmd)
 
   skip_spaces(&value);
 
-  if (!*name) {
+  if (!*name)
+  {
     script_log("Trigger: %s, VNum %d. set w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
   add_var(&GET_TRIG_VARS(trig), name, value, sc ? sc->context : 0);
-
 }
 
 /* processes a script eval command */
 void process_eval(void *go, struct script_data *sc, trig_data *trig,
-                 int type, char *cmd)
+                  int type, char *cmd)
 {
   char arg[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
   char result[MAX_INPUT_LENGTH], *expr;
 
-  expr = one_argument(cmd, arg); /* cut off 'eval' */
+  expr = one_argument(cmd, arg);   /* cut off 'eval' */
   expr = one_argument(expr, name); /* cut off name */
 
   skip_spaces(&expr);
 
-  if (!*name) {
+  if (!*name)
+  {
     script_log("Trigger: %s, VNum %d. eval w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
@@ -1788,46 +1977,52 @@ void process_eval(void *go, struct script_data *sc, trig_data *trig,
 
 /* script attaching a trigger to something */
 static void process_attach(void *go, struct script_data *sc, trig_data *trig,
-                    int type, char *cmd)
+                           int type, char *cmd)
 {
   char arg[MAX_INPUT_LENGTH], trignum_s[MAX_INPUT_LENGTH];
   char result[MAX_INPUT_LENGTH], *id_p;
   trig_data *newtrig;
-  char_data *c=NULL;
-  obj_data *o=NULL;
-  room_data *r=NULL;
+  char_data *c = NULL;
+  obj_data *o = NULL;
+  room_data *r = NULL;
   long trignum, id;
 
   id_p = two_arguments(cmd, arg, trignum_s);
   skip_spaces(&id_p);
 
-  if (!*trignum_s) {
+  if (!*trignum_s)
+  {
     script_log("Trigger: %s, VNum %d. attach w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
-  if (!id_p || !*id_p || atoi(id_p)==0) {
+  if (!id_p || !*id_p || atoi(id_p) == 0)
+  {
     script_log("Trigger: %s, VNum %d. attach invalid id arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
   /* parse and locate the id specified */
   eval_expr(id_p, result, go, sc, trig, type);
-  if (!(id = atoi(result))) {
+  if (!(id = atoi(result)))
+  {
     script_log("Trigger: %s, VNum %d. attach invalid id arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
   c = find_char(id);
-  if (!c) {
+  if (!c)
+  {
     o = find_obj(id);
-    if (!o) {
+    if (!o)
+    {
       r = find_room(id);
-      if (!r) {
+      if (!r)
+      {
         script_log("Trigger: %s, VNum %d. attach invalid id arg: '%s'",
-                GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+                   GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
         return;
       }
     }
@@ -1835,16 +2030,19 @@ static void process_attach(void *go, struct script_data *sc, trig_data *trig,
 
   /* locate and load the trigger specified */
   trignum = real_trigger(atoi(trignum_s));
-  if (trignum == NOTHING || !(newtrig=read_trigger(trignum))) {
+  if (trignum == NOTHING || !(newtrig = read_trigger(trignum)))
+  {
     script_log("Trigger: %s, VNum %d. attach invalid trigger: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), trignum_s);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), trignum_s);
     return;
   }
 
-  if (c) {
-    if (!IS_NPC(c) && !CONFIG_SCRIPT_PLAYERS) {
+  if (c)
+  {
+    if (!IS_NPC(c) && !CONFIG_SCRIPT_PLAYERS)
+    {
       script_log("Trigger: %s, VNum %d. attach invalid target: '%s'",
-              GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), GET_NAME(c));
+                 GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), GET_NAME(c));
       return;
     }
     if (!SCRIPT(c))
@@ -1853,14 +2051,16 @@ static void process_attach(void *go, struct script_data *sc, trig_data *trig,
     return;
   }
 
-  if (o) {
+  if (o)
+  {
     if (!SCRIPT(o))
       CREATE(SCRIPT(o), struct script_data, 1);
     add_trigger(SCRIPT(o), newtrig, -1);
     return;
   }
 
-  if (r) {
+  if (r)
+  {
     if (!SCRIPT(r))
       CREATE(SCRIPT(r), struct script_data, 1);
     add_trigger(SCRIPT(r), newtrig, -1);
@@ -1870,104 +2070,124 @@ static void process_attach(void *go, struct script_data *sc, trig_data *trig,
 
 /* script detaching a trigger from something */
 static void process_detach(void *go, struct script_data *sc, trig_data *trig,
-    int type, char *cmd)
+                           int type, char *cmd)
 {
   char arg[MAX_INPUT_LENGTH], trignum_s[MAX_INPUT_LENGTH];
   char result[MAX_INPUT_LENGTH], *id_p;
-  char_data *c=NULL;
-  obj_data *o=NULL;
-  room_data *r=NULL;
+  char_data *c = NULL;
+  obj_data *o = NULL;
+  room_data *r = NULL;
   long id;
 
   id_p = two_arguments(cmd, arg, trignum_s);
   skip_spaces(&id_p);
 
-  if (!*trignum_s) {
+  if (!*trignum_s)
+  {
     script_log("Trigger: %s, VNum %d. detach w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
-  if (!id_p || !*id_p || atoi(id_p)==0) {
+  if (!id_p || !*id_p || atoi(id_p) == 0)
+  {
     script_log("Trigger: %s, VNum %d. detach invalid id arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
   /* parse and locate the id specified */
   eval_expr(id_p, result, go, sc, trig, type);
-  if (!(id = atoi(result))) {
+  if (!(id = atoi(result)))
+  {
     script_log("Trigger: %s, VNum %d. detach invalid id arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
   c = find_char(id);
-  if (!c) {
+  if (!c)
+  {
     o = find_obj(id);
-    if (!o) {
+    if (!o)
+    {
       r = find_room(id);
-      if (!r) {
+      if (!r)
+      {
         script_log("Trigger: %s, VNum %d. detach invalid id arg: '%s'",
-                GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+                   GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
         return;
       }
     }
   }
 
-
-  if (c && SCRIPT(c)) {
-    if (!strcmp(trignum_s, "all")) {
+  if (c && SCRIPT(c))
+  {
+    if (!strcmp(trignum_s, "all"))
+    {
       extract_script(c, MOB_TRIGGER);
       return;
     }
-    if (remove_trigger(SCRIPT(c), trignum_s)) {
-      if (!TRIGGERS(SCRIPT(c))) {
+    if (remove_trigger(SCRIPT(c), trignum_s))
+    {
+      if (!TRIGGERS(SCRIPT(c)))
+      {
         extract_script(c, MOB_TRIGGER);
       }
     }
     return;
   }
 
-  if (o && SCRIPT(o)) {
-    if (!strcmp(trignum_s, "all")) {
+  if (o && SCRIPT(o))
+  {
+    if (!strcmp(trignum_s, "all"))
+    {
       extract_script(o, OBJ_TRIGGER);
       return;
     }
-    if (remove_trigger(SCRIPT(o), trignum_s)) {
-      if (!TRIGGERS(SCRIPT(o))) {
+    if (remove_trigger(SCRIPT(o), trignum_s))
+    {
+      if (!TRIGGERS(SCRIPT(o)))
+      {
         extract_script(o, OBJ_TRIGGER);
       }
     }
     return;
   }
 
-  if (r && SCRIPT(r)) {
-    if (!strcmp(trignum_s, "all")) {
+  if (r && SCRIPT(r))
+  {
+    if (!strcmp(trignum_s, "all"))
+    {
       extract_script(r, WLD_TRIGGER);
       return;
     }
-    if (remove_trigger(SCRIPT(r), trignum_s)) {
-      if (!TRIGGERS(SCRIPT(r))) {
+    if (remove_trigger(SCRIPT(r), trignum_s))
+    {
+      if (!TRIGGERS(SCRIPT(r)))
+      {
         extract_script(r, WLD_TRIGGER);
       }
     }
     return;
   }
-
 }
 
 struct room_data *dg_room_of_obj(struct obj_data *obj)
 {
-  if (IN_ROOM(obj) != NOWHERE) return &world[IN_ROOM(obj)];
-  if (obj->carried_by)        return &world[IN_ROOM(obj->carried_by)];
-  if (obj->worn_by)           return &world[IN_ROOM(obj->worn_by)];
-  if (obj->in_obj)            return (dg_room_of_obj(obj->in_obj));
+  if (IN_ROOM(obj) != NOWHERE)
+    return &world[IN_ROOM(obj)];
+  if (obj->carried_by)
+    return &world[IN_ROOM(obj->carried_by)];
+  if (obj->worn_by)
+    return &world[IN_ROOM(obj->worn_by)];
+  if (obj->in_obj)
+    return (dg_room_of_obj(obj->in_obj));
   return NULL;
 }
 
 /* create a UID variable from the id number */
 static void makeuid_var(void *go, struct script_data *sc, trig_data *trig,
-                 int type, char *cmd)
+                        int type, char *cmd)
 {
   char junk[MAX_INPUT_LENGTH], varname[MAX_INPUT_LENGTH];
   char arg[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
@@ -1979,82 +2199,98 @@ static void makeuid_var(void *go, struct script_data *sc, trig_data *trig,
   half_chop(cmd, arg, cmd);     /* numerical id or 'obj' 'mob' or 'room' */
   half_chop(cmd, name, cmd);    /* if the above was obj, mob or room, this is the name */
 
-  if (!*varname) {
+  if (!*varname)
+  {
     script_log("Trigger: %s, VNum %d. makeuid w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
 
     return;
   }
 
-  if (!*arg) {
+  if (!*arg)
+  {
     script_log("Trigger: %s, VNum %d. makeuid invalid id arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
-  if (atoi(arg)!=0) { /* easy, if you pass an id number */
+  if (atoi(arg) != 0)
+  { /* easy, if you pass an id number */
     char result[MAX_INPUT_LENGTH];
 
     eval_expr(arg, result, go, sc, trig, type);
     snprintf(uid, sizeof(uid), "%c%s", UID_CHAR, result);
-  } else { /* a lot more work without it */
-    if (!*name) {
+  }
+  else
+  { /* a lot more work without it */
+    if (!*name)
+    {
       script_log("Trigger: %s, VNum %d. makeuid needs name: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+                 GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
       return;
     }
 
-    if (is_abbrev(arg, "mob")) {
+    if (is_abbrev(arg, "mob"))
+    {
       struct char_data *c = NULL;
-      switch (type) {
-        case WLD_TRIGGER:
-          c = get_char_in_room((struct room_data *)go, name);
-          break;
-        case OBJ_TRIGGER:
-          c = get_char_near_obj((struct obj_data *)go, name);
-          break;
-        case MOB_TRIGGER:
-          c = get_char_room_vis((struct char_data *)go, name, NULL);
-          break;
+      switch (type)
+      {
+      case WLD_TRIGGER:
+        c = get_char_in_room((struct room_data *)go, name);
+        break;
+      case OBJ_TRIGGER:
+        c = get_char_near_obj((struct obj_data *)go, name);
+        break;
+      case MOB_TRIGGER:
+        c = get_char_room_vis((struct char_data *)go, name, NULL);
+        break;
       }
       if (c)
         snprintf(uid, sizeof(uid), "%c%ld", UID_CHAR, char_script_id(c));
-    } else if (is_abbrev(arg, "obj")) {
+    }
+    else if (is_abbrev(arg, "obj"))
+    {
       struct obj_data *o = NULL;
-      switch (type) {
-        case WLD_TRIGGER:
-          o = get_obj_in_room((struct room_data *)go, name);
-          break;
-        case OBJ_TRIGGER:
-          o = get_obj_near_obj((struct obj_data *)go, name);
-          break;
-        case MOB_TRIGGER:
-          if ((o = get_obj_in_list_vis((struct char_data *)go, name, NULL,
-                    ((struct char_data *)go)->carrying)) == NULL)
-            o = get_obj_in_list_vis((struct char_data *)go, name, NULL,
-                    world[IN_ROOM((struct char_data *)go)].contents);
-          break;
+      switch (type)
+      {
+      case WLD_TRIGGER:
+        o = get_obj_in_room((struct room_data *)go, name);
+        break;
+      case OBJ_TRIGGER:
+        o = get_obj_near_obj((struct obj_data *)go, name);
+        break;
+      case MOB_TRIGGER:
+        if ((o = get_obj_in_list_vis((struct char_data *)go, name, NULL,
+                                     ((struct char_data *)go)->carrying)) == NULL)
+          o = get_obj_in_list_vis((struct char_data *)go, name, NULL,
+                                  world[IN_ROOM((struct char_data *)go)].contents);
+        break;
       }
       if (o)
         snprintf(uid, sizeof(uid), "%c%ld", UID_CHAR, obj_script_id(o));
-    } else if (is_abbrev(arg, "room")) {
+    }
+    else if (is_abbrev(arg, "room"))
+    {
       room_rnum r = NOWHERE;
-      switch (type) {
-        case WLD_TRIGGER:
-          r = real_room(((struct room_data *) go)->number);
-          break;
-        case OBJ_TRIGGER:
-          r = obj_room((struct obj_data *)go);
-          break;
-        case MOB_TRIGGER:
-          r = IN_ROOM((struct char_data *)go);
-          break;
+      switch (type)
+      {
+      case WLD_TRIGGER:
+        r = real_room(((struct room_data *)go)->number);
+        break;
+      case OBJ_TRIGGER:
+        r = obj_room((struct obj_data *)go);
+        break;
+      case MOB_TRIGGER:
+        r = IN_ROOM((struct char_data *)go);
+        break;
       }
       if (r != NOWHERE)
         snprintf(uid, sizeof(uid), "%c%ld", UID_CHAR, room_script_id(world + r));
-    } else {
+    }
+    else
+    {
       script_log("Trigger: %s, VNum %d. makeuid syntax error: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+                 GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
 
       return;
     }
@@ -2063,7 +2299,7 @@ static void makeuid_var(void *go, struct script_data *sc, trig_data *trig,
     add_var(&GET_TRIG_VARS(trig), varname, uid, sc ? sc->context : 0);
 }
 
-/* Processes a script return command. Returns the new value for the script to 
+/* Processes a script return command. Returns the new value for the script to
  * return. */
 static int process_return(trig_data *trig, char *cmd)
 {
@@ -2071,9 +2307,10 @@ static int process_return(trig_data *trig, char *cmd)
 
   two_arguments(cmd, arg1, arg2);
 
-  if (!*arg2) {
+  if (!*arg2)
+  {
     script_log("Trigger: %s, VNum %d. return w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
 
     return 1;
   }
@@ -2081,7 +2318,7 @@ static int process_return(trig_data *trig, char *cmd)
   return atoi(arg2);
 }
 
-/* Removes a variable from the global vars of sc, or the local vars of trig if 
+/* Removes a variable from the global vars of sc, or the local vars of trig if
  * not found in global list. */
 static void process_unset(struct script_data *sc, trig_data *trig, char *cmd)
 {
@@ -2091,9 +2328,10 @@ static void process_unset(struct script_data *sc, trig_data *trig, char *cmd)
 
   skip_spaces(&var);
 
-  if (!*var) {
+  if (!*var)
+  {
     script_log("Trigger: %s, VNum %d. unset w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
@@ -2106,7 +2344,7 @@ static void process_unset(struct script_data *sc, trig_data *trig, char *cmd)
 static void process_remote(struct script_data *sc, trig_data *trig, char *cmd)
 {
   struct trig_var_data *vd;
-  struct script_data *sc_remote=NULL;
+  struct script_data *sc_remote = NULL;
   char *line, *var, *uid_p;
   char arg[MAX_INPUT_LENGTH], buf[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH];
   long uid, context;
@@ -2121,10 +2359,10 @@ static void process_remote(struct script_data *sc, trig_data *trig, char *cmd)
   skip_spaces(&var);
   skip_spaces(&uid_p);
 
-
-  if (!*buf || !*buf2) {
+  if (!*buf || !*buf2)
+  {
     script_log("Trigger: %s, VNum %d. remote: invalid arguments '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
@@ -2136,50 +2374,61 @@ static void process_remote(struct script_data *sc, trig_data *trig, char *cmd)
   if (!vd)
     for (vd = sc->global_vars; vd; vd = vd->next)
       if (!str_cmp(vd->name, var) &&
-          (vd->context==0 || vd->context==sc->context))
+          (vd->context == 0 || vd->context == sc->context))
         break;
 
-  if (!vd) {
+  if (!vd)
+  {
     script_log("Trigger: %s, VNum %d. local var '%s' not found in remote call",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf);
     return;
   }
   /* find the target script from the uid number */
   uid = atoi(buf2);
-  if (uid<=0) {
+  if (uid <= 0)
+  {
     script_log("Trigger: %s, VNum %d. remote: illegal uid '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf2);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf2);
     return;
   }
 
-  /* For all but PC's, context comes from the existing context. For PC's, 
+  /* For all but PC's, context comes from the existing context. For PC's,
    * context is 0 (global) */
   context = vd->context;
 
-  if ((room = find_room(uid))) {
+  if ((room = find_room(uid)))
+  {
     sc_remote = SCRIPT(room);
-  } else if ((mob = find_char(uid))) {
+  }
+  else if ((mob = find_char(uid)))
+  {
     sc_remote = SCRIPT(mob);
-    if (!IS_NPC(mob)) context = 0;
-  } else if ((obj = find_obj(uid))) {
+    if (!IS_NPC(mob))
+      context = 0;
+  }
+  else if ((obj = find_obj(uid)))
+  {
     sc_remote = SCRIPT(obj);
-  } else {
+  }
+  else
+  {
     script_log("Trigger: %s, VNum %d. remote: uid '%ld' invalid",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), uid);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), uid);
     return;
   }
 
-  if (sc_remote==NULL) return; /* no script to assign */
+  if (sc_remote == NULL)
+    return; /* no script to assign */
 
   add_var(&(sc_remote->global_vars), vd->name, vd->value, context);
 }
 
-/* Command-line interface to rdelete. Named vdelete so people didn't think it 
+/* Command-line interface to rdelete. Named vdelete so people didn't think it
  * was to delete rooms. */
 ACMD(do_vdelete)
 {
-  struct trig_var_data *vd, *vd_prev=NULL;
-  struct script_data *sc_remote=NULL;
+  struct trig_var_data *vd, *vd_prev = NULL;
+  struct script_data *sc_remote = NULL;
   char *var, *uid_p;
   char buf[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH];
   long uid;
@@ -2193,43 +2442,55 @@ ACMD(do_vdelete)
   skip_spaces(&var);
   skip_spaces(&uid_p);
 
-
-  if (!*buf || !*buf2) {
+  if (!*buf || !*buf2)
+  {
     send_to_char(ch, "Usage: vdelete { <variablename> | * | all } <id>\r\n");
     return;
   }
 
   /* find the target script from the uid number */
   uid = atoi(buf2);
-  if (uid<=0) {
+  if (uid <= 0)
+  {
     send_to_char(ch, "vdelete: illegal id specified.\r\n");
     return;
   }
 
-  if ((room = find_room(uid))) {
+  if ((room = find_room(uid)))
+  {
     sc_remote = SCRIPT(room);
-  } else if ((mob = find_char(uid))) {
+  }
+  else if ((mob = find_char(uid)))
+  {
     sc_remote = SCRIPT(mob);
-  } else if ((obj = find_obj(uid))) {
+  }
+  else if ((obj = find_obj(uid)))
+  {
     sc_remote = SCRIPT(obj);
-  } else {
+  }
+  else
+  {
     send_to_char(ch, "vdelete: cannot resolve specified id.\r\n");
     return;
   }
 
-  if (sc_remote==NULL) {
+  if (sc_remote == NULL)
+  {
     send_to_char(ch, "That id represents no global variables.(1)\r\n");
     return;
   }
 
-  if (sc_remote->global_vars==NULL) {
+  if (sc_remote->global_vars == NULL)
+  {
     send_to_char(ch, "That id represents no global variables.(2)\r\n");
     return;
   }
 
-  if (*var == '*' || is_abbrev(var, "all")) {
+  if (*var == '*' || is_abbrev(var, "all"))
+  {
     struct trig_var_data *vd_next;
-    for (vd = sc_remote->global_vars; vd; vd = vd_next) {
+    for (vd = sc_remote->global_vars; vd; vd = vd_next)
+    {
       vd_next = vd->next;
       free(vd->value);
       free(vd->name);
@@ -2245,14 +2506,17 @@ ACMD(do_vdelete)
     if (!str_cmp(vd->name, var))
       break;
 
-  if (!vd) {
+  if (!vd)
+  {
     send_to_char(ch, "That variable cannot be located.\r\n");
     return;
   }
 
   /* ok, delete the variable */
-  if (vd_prev) vd_prev->next = vd->next;
-  else sc_remote->global_vars = vd->next;
+  if (vd_prev)
+    vd_prev->next = vd->next;
+  else
+    sc_remote->global_vars = vd->next;
 
   /* and free up the space */
   free(vd->value);
@@ -2262,7 +2526,7 @@ ACMD(do_vdelete)
   send_to_char(ch, "Deleted.\r\n");
 }
 
-/* Called from do_set - return 0 for failure, 1 for success.  ch and vict are 
+/* Called from do_set - return 0 for failure, 1 for success.  ch and vict are
  * verified. */
 int perform_set_dg_var(struct char_data *ch, struct char_data *vict, char *val_arg)
 {
@@ -2270,7 +2534,8 @@ int perform_set_dg_var(struct char_data *ch, struct char_data *vict, char *val_a
 
   var_value = any_one_arg(val_arg, var_name);
 
-  if (!*var_name || var_value == NULL || !*var_value) {
+  if (!*var_name || var_value == NULL || !*var_value)
+  {
     send_to_char(ch, "Usage: set <char> <varname> <value>\r\n");
     return 0;
   }
@@ -2285,8 +2550,8 @@ int perform_set_dg_var(struct char_data *ch, struct char_data *vict, char *val_a
  * 'rdelete <variable_name> <uid>' */
 static void process_rdelete(struct script_data *sc, trig_data *trig, char *cmd)
 {
-  struct trig_var_data *vd, *vd_prev=NULL;
-  struct script_data *sc_remote=NULL;
+  struct trig_var_data *vd, *vd_prev = NULL;
+  struct script_data *sc_remote = NULL;
   char *line, *var, *uid_p;
   char arg[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH];
   long uid;
@@ -2301,46 +2566,60 @@ static void process_rdelete(struct script_data *sc, trig_data *trig, char *cmd)
   skip_spaces(&var);
   skip_spaces(&uid_p);
 
-  if (!*buf || !*buf2) {
+  if (!*buf || !*buf2)
+  {
     script_log("Trigger: %s, VNum %d. rdelete: invalid arguments '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
   /* find the target script from the uid number */
   uid = atoi(buf2);
-  if (uid<=0) {
+  if (uid <= 0)
+  {
     script_log("Trigger: %s, VNum %d. rdelete: illegal uid '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf2);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), buf2);
     return;
   }
 
-  if ((room = find_room(uid))) {
+  if ((room = find_room(uid)))
+  {
     sc_remote = SCRIPT(room);
-  } else if ((mob = find_char(uid))) {
+  }
+  else if ((mob = find_char(uid)))
+  {
     sc_remote = SCRIPT(mob);
-  } else if ((obj = find_obj(uid))) {
+  }
+  else if ((obj = find_obj(uid)))
+  {
     sc_remote = SCRIPT(obj);
-  } else {
+  }
+  else
+  {
     script_log("Trigger: %s, VNum %d. remote: uid '%ld' invalid",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), uid);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), uid);
     return;
   }
 
-  if (sc_remote==NULL) return; /* no script to delete a trigger from */
-  if (sc_remote->global_vars==NULL) return; /* no script globals */
+  if (sc_remote == NULL)
+    return; /* no script to delete a trigger from */
+  if (sc_remote->global_vars == NULL)
+    return; /* no script globals */
 
   /* find the global */
   for (vd = sc_remote->global_vars; vd; vd_prev = vd, vd = vd->next)
     if (!str_cmp(vd->name, var) &&
-        (vd->context==0 || vd->context==sc->context))
+        (vd->context == 0 || vd->context == sc->context))
       break;
 
-  if (!vd) return; /* the variable doesn't exist, or is the wrong context */
+  if (!vd)
+    return; /* the variable doesn't exist, or is the wrong context */
 
   /* ok, delete the variable */
-  if (vd_prev) vd_prev->next = vd->next;
-  else sc_remote->global_vars = vd->next;
+  if (vd_prev)
+    vd_prev->next = vd->next;
+  else
+    sc_remote->global_vars = vd->next;
 
   /* and free up the space */
   free(vd->value);
@@ -2358,9 +2637,10 @@ static void process_global(struct script_data *sc, trig_data *trig, char *cmd, l
 
   skip_spaces(&var);
 
-  if (!*var) {
+  if (!*var)
+  {
     script_log("Trigger: %s, VNum %d. global w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
@@ -2368,9 +2648,10 @@ static void process_global(struct script_data *sc, trig_data *trig, char *cmd, l
     if (!str_cmp(vd->name, var))
       break;
 
-  if (!vd) {
+  if (!vd)
+  {
     script_log("Trigger: %s, VNum %d. local var '%s' not found in global call",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), var);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), var);
     return;
   }
 
@@ -2387,9 +2668,10 @@ static void process_context(struct script_data *sc, trig_data *trig, char *cmd)
 
   skip_spaces(&var);
 
-  if (!*var) {
+  if (!*var)
+  {
     script_log("Trigger: %s, VNum %d. context w/o an arg: '%s'",
-            GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
+               GET_TRIG_NAME(trig), GET_TRIG_VNUM(trig), cmd);
     return;
   }
 
@@ -2408,14 +2690,16 @@ static void extract_value(struct script_data *sc, trig_data *trig, char *cmd)
   strcpy(to, buf2);
 
   num = atoi(buf);
-  if (num < 1) {
+  if (num < 1)
+  {
     script_log("extract number < 1!");
     return;
   }
 
   half_chop(buf, buf3, buf2);
 
-  while (num>0) {
+  while (num > 0)
+  {
     half_chop(buf2, buf, buf2);
     num--;
   }
@@ -2425,7 +2709,7 @@ static void extract_value(struct script_data *sc, trig_data *trig, char *cmd)
 
 /* Thanks to Jamie Nelson for 4 dimensions for this addition.
  * Syntax :
- * dg_letter <new varname> <letter position> <string to get from>. 
+ * dg_letter <new varname> <letter position> <string to get from>.
  *   set string L337-String
  *   dg_letter var1 4 %string%
  *   dg_letter var2 11 %string%
@@ -2440,7 +2724,7 @@ static void dg_letter_value(struct script_data *sc, trig_data *trig, char *cmd)
   char string[MAX_INPUT_LENGTH];
   int num;
 
-  half_chop(cmd, junk, cmd);   /* "dg_letter" */
+  half_chop(cmd, junk, cmd); /* "dg_letter" */
   half_chop(cmd, varname, cmd);
   half_chop(cmd, num_s, string);
 
@@ -2449,26 +2733,27 @@ static void dg_letter_value(struct script_data *sc, trig_data *trig, char *cmd)
   script_log("The use of dg_letter is deprecated");
   script_log("- Use 'set <new variable> %%<text/var>.charat(index)%%' instead.");
 
-
-  if (num < 1) {
+  if (num < 1)
+  {
     script_log("Trigger #%d : dg_letter number < 1!", GET_TRIG_VNUM(trig));
     return;
   }
 
-  if ((size_t)num > strlen(string)) {
+  if ((size_t)num > strlen(string))
+  {
     script_log("Trigger #%d : dg_letter number > strlen!", GET_TRIG_VNUM(trig));
     return;
   }
 
-  *junk = string[num-1];
-  *(junk+1) = '\0';
+  *junk = string[num - 1];
+  *(junk + 1) = '\0';
   add_var(&GET_TRIG_VARS(trig), varname, junk, sc->context);
 }
 
 /* This is the core driver for scripts.
  * Arguments:
  * void *go_adress
- *   A pointer to a pointer to the entity running the script. The reason for 
+ *   A pointer to a pointer to the entity running the script. The reason for
  *   this approcah is that we want to be able to see from the calling function,
  *   if the entity has been free'd.
  *
@@ -2492,46 +2777,49 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
   unsigned long loops = 0;
   void *go = NULL;
 
-  void obj_command_interpreter(obj_data *obj, char *argument);
-  void wld_command_interpreter(struct room_data *room, char *argument);
+  void obj_command_interpreter(obj_data * obj, char *argument);
+  void wld_command_interpreter(struct room_data * room, char *argument);
 
-  switch (type) {
-    case MOB_TRIGGER:
-      go = *(char_data **)go_adress;
-      sc = SCRIPT((char_data *) go);
-      break;
-    case OBJ_TRIGGER:
-      go = *(obj_data **)go_adress;
-      sc = SCRIPT((obj_data *) go);
-      break;
-    case WLD_TRIGGER:
-      go = *(room_data **)go_adress;
-      sc = SCRIPT((room_data *) go);
-      break;
+  switch (type)
+  {
+  case MOB_TRIGGER:
+    go = *(char_data **)go_adress;
+    sc = SCRIPT((char_data *)go);
+    break;
+  case OBJ_TRIGGER:
+    go = *(obj_data **)go_adress;
+    sc = SCRIPT((obj_data *)go);
+    break;
+  case WLD_TRIGGER:
+    go = *(room_data **)go_adress;
+    sc = SCRIPT((room_data *)go);
+    break;
   }
 
-  if (depth > MAX_SCRIPT_DEPTH) {
+  if (depth > MAX_SCRIPT_DEPTH)
+  {
     script_log("Trigger %d recursed beyond maximum allowed depth.", GET_TRIG_VNUM(trig));
-    switch (type) {
-      case MOB_TRIGGER:
-        script_log("It was attached to %s [%d]",
-           GET_NAME((char_data *) go), GET_MOB_VNUM((char_data *) go));
-        break;
-      case OBJ_TRIGGER:
-        script_log("It was attached to %s [%d]",
-           ((obj_data *) go)->short_description, GET_OBJ_VNUM((obj_data *) go));
-        break;
-      case WLD_TRIGGER:
-        script_log("It was attached to %s [%d]",
-           ((room_data *) go)->name, ((room_data *) go)->number);
-        break;
+    switch (type)
+    {
+    case MOB_TRIGGER:
+      script_log("It was attached to %s [%d]",
+                 GET_NAME((char_data *)go), GET_MOB_VNUM((char_data *)go));
+      break;
+    case OBJ_TRIGGER:
+      script_log("It was attached to %s [%d]",
+                 ((obj_data *)go)->short_description, GET_OBJ_VNUM((obj_data *)go));
+      break;
+    case WLD_TRIGGER:
+      script_log("It was attached to %s [%d]",
+                 ((room_data *)go)->name, ((room_data *)go)->number);
+      break;
     }
 
     extract_script(go, type);
 
-    /* extract_script() works on rooms, but on mobiles and objects, it will be 
-     * called again if the caller is load_mtrigger or load_otrigger if it is 
-     * one of these, we must make sure the script is not just reloaded on the 
+    /* extract_script() works on rooms, but on mobiles and objects, it will be
+     * called again if the caller is load_mtrigger or load_otrigger if it is
+     * one of these, we must make sure the script is not just reloaded on the
      * next mob. We make the calling code decide how to handle it, so it does
      * not get totally removed unless it's a load_xtrigger(). */
     return SCRIPT_ERROR_CODE;
@@ -2539,7 +2827,8 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
 
   depth++;
 
-  if (mode == TRIG_NEW) {
+  if (mode == TRIG_NEW)
+  {
     GET_TRIG_DEPTH(trig) = 1;
     GET_TRIG_LOOPS(trig) = 0;
     sc->context = 0;
@@ -2548,89 +2837,124 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
   dg_owner_purged = 0;
 
   for (cl = (mode == TRIG_NEW) ? trig->cmdlist : trig->curr_state;
-      cl && GET_TRIG_DEPTH(trig); cl = cl->next) {
-    for (p = cl->cmd; *p && isspace(*p); p++);
+       cl && GET_TRIG_DEPTH(trig); cl = cl->next)
+  {
+    for (p = cl->cmd; *p && isspace(*p); p++)
+      ;
 
     if (*p == '*') /* comment */
       continue;
 
-    else if (!strn_cmp(p, "if ", 3)) {
+    else if (!strn_cmp(p, "if ", 3))
+    {
       if (process_if(p + 3, go, sc, trig, type))
-        GET_TRIG_DEPTH(trig)++;
+        GET_TRIG_DEPTH(trig)
+        ++;
       else
         cl = find_else_end(trig, cl, go, sc, type);
     }
 
     else if (!strn_cmp("elseif ", p, 7) ||
-       !strn_cmp("else", p, 4)) {
+             !strn_cmp("else", p, 4))
+    {
       /* If not in an if-block, ignore the extra 'else[if]' and warn about it. */
-      if (GET_TRIG_DEPTH(trig) == 1) {
+      if (GET_TRIG_DEPTH(trig) == 1)
+      {
         script_log("Trigger VNum %d has 'else' without 'if'.",
                    GET_TRIG_VNUM(trig));
         continue;
       }
       cl = find_end(trig, cl);
-      GET_TRIG_DEPTH(trig)--;
-    } else if (!strn_cmp("while ", p, 6)) {
+      GET_TRIG_DEPTH(trig)
+      --;
+    }
+    else if (!strn_cmp("while ", p, 6))
+    {
       temp = find_done(cl);
-      if (!temp) {
+      if (!temp)
+      {
         script_log("Trigger VNum %d has 'while' without 'done'.",
                    GET_TRIG_VNUM(trig));
         return ret_val;
       }
-      if (process_if(p + 6, go, sc, trig, type)) {
-         temp->original = cl;
-      } else {
-         cl = temp;
-         loops = 0;
+      if (process_if(p + 6, go, sc, trig, type))
+      {
+        temp->original = cl;
       }
-    } else if (!strn_cmp("switch ", p, 7)) {
+      else
+      {
+        cl = temp;
+        loops = 0;
+      }
+    }
+    else if (!strn_cmp("switch ", p, 7))
+    {
       cl = find_case(trig, cl, go, sc, type, p + 7);
-    } else if (!strn_cmp("end", p, 3)) {
+    }
+    else if (!strn_cmp("end", p, 3))
+    {
       /* If not in an if-block, ignore the extra 'end' and warn about it. */
-      if (GET_TRIG_DEPTH(trig) == 1) {
+      if (GET_TRIG_DEPTH(trig) == 1)
+      {
         script_log("Trigger VNum %d has 'end' without 'if'.",
                    GET_TRIG_VNUM(trig));
         continue;
       }
-      GET_TRIG_DEPTH(trig)--;
-    } else if (!strn_cmp("done", p, 4)) {
+      GET_TRIG_DEPTH(trig)
+      --;
+    }
+    else if (!strn_cmp("done", p, 4))
+    {
       /* if in a while loop, cl->original is non-NULL */
-      if (cl->original) {
-      char *orig_cmd = cl->original->cmd;
-      while (*orig_cmd && isspace(*orig_cmd)) orig_cmd++;
-      if (cl->original && process_if(orig_cmd + 6, go, sc, trig,
-          type)) {
-        cl = cl->original;
-        loops++;
-        GET_TRIG_LOOPS(trig)++;
-        if (loops == 30) {
-          process_wait(go, trig, type, "wait 1", cl);
-           depth--;
-          return ret_val;
-        }
-          if (GET_TRIG_LOOPS(trig) >= 100) {
-          script_log("Trigger VNum %d has looped 100 times!!!",
-            GET_TRIG_VNUM(trig));
+      if (cl->original)
+      {
+        char *orig_cmd = cl->original->cmd;
+        while (*orig_cmd && isspace(*orig_cmd))
+          orig_cmd++;
+        if (cl->original && process_if(orig_cmd + 6, go, sc, trig,
+                                       type))
+        {
+          cl = cl->original;
+          loops++;
+          GET_TRIG_LOOPS(trig)
+          ++;
+          if (loops == 30)
+          {
+            process_wait(go, trig, type, "wait 1", cl);
+            depth--;
+            return ret_val;
+          }
+          if (GET_TRIG_LOOPS(trig) >= 100)
+          {
+            script_log("Trigger VNum %d has looped 100 times!!!",
+                       GET_TRIG_VNUM(trig));
             break;
           }
-        } else {
-         /* if we're falling through a switch statement, this ends it. */
+        }
+        else
+        {
+          /* if we're falling through a switch statement, this ends it. */
         }
       }
-    } else if (!strn_cmp("break", p, 5)) {
+    }
+    else if (!strn_cmp("break", p, 5))
+    {
       cl = find_done(cl);
-    } else if (!strn_cmp("case", p, 4)) {
-       /* Do nothing, this allows multiple cases to a single instance */
+    }
+    else if (!strn_cmp("case", p, 4))
+    {
+      /* Do nothing, this allows multiple cases to a single instance */
     }
 
-    else {
+    else
+    {
       var_subst(go, sc, trig, type, p, cmd);
 
       if (!strn_cmp(cmd, "eval ", 5))
         process_eval(go, sc, trig, type, cmd);
 
-      else if (!strn_cmp(cmd, "nop ", 4)); /* nop: do nothing */
+      else if (!strn_cmp(cmd, "nop ", 4))
+        ; /* nop: do nothing */
 
       else if (!strn_cmp(cmd, "extract ", 8))
         extract_value(sc, trig, cmd);
@@ -2671,7 +2995,8 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
       else if (!strn_cmp(cmd, "unset ", 6))
         process_unset(sc, trig, cmd);
 
-      else if (!strn_cmp(cmd, "wait ", 5)) {
+      else if (!strn_cmp(cmd, "wait ", 5))
+      {
         process_wait(go, trig, type, cmd, cl);
         depth--;
         return ret_val;
@@ -2683,20 +3008,23 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
       else if (!strn_cmp(cmd, "detach ", 7))
         process_detach(go, sc, trig, type, cmd);
 
-      else {
-        switch (type) {
-          case MOB_TRIGGER:
-            if (!script_command_interpreter((char_data *) go, cmd))
-            command_interpreter((char_data *) go, cmd);
-            break;
-          case OBJ_TRIGGER:
-            obj_command_interpreter((obj_data *) go, cmd);
-            break;
-          case WLD_TRIGGER:
-            wld_command_interpreter((struct room_data *) go, cmd);
-            break;
+      else
+      {
+        switch (type)
+        {
+        case MOB_TRIGGER:
+          if (!script_command_interpreter((char_data *)go, cmd))
+            command_interpreter((char_data *)go, cmd);
+          break;
+        case OBJ_TRIGGER:
+          obj_command_interpreter((obj_data *)go, cmd);
+          break;
+        case WLD_TRIGGER:
+          wld_command_interpreter((struct room_data *)go, cmd);
+          break;
         }
-        if (dg_owner_purged) {
+        if (dg_owner_purged)
+        {
           depth--;
           if (type == OBJ_TRIGGER)
             *(obj_data **)go_adress = NULL;
@@ -2706,13 +3034,20 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
     }
   }
 
-  switch (type) { /* the script may have been detached */
-    case MOB_TRIGGER:    sc = SCRIPT((char_data *) go);           break;
-    case OBJ_TRIGGER:    sc = SCRIPT((obj_data *) go);            break;
-    case WLD_TRIGGER:    sc = SCRIPT((room_data *) go);    break;
+  switch (type)
+  { /* the script may have been detached */
+  case MOB_TRIGGER:
+    sc = SCRIPT((char_data *)go);
+    break;
+  case OBJ_TRIGGER:
+    sc = SCRIPT((obj_data *)go);
+    break;
+  case WLD_TRIGGER:
+    sc = SCRIPT((room_data *)go);
+    break;
   }
   if (sc)
-  free_varlist(GET_TRIG_VARS(trig));
+    free_varlist(GET_TRIG_VARS(trig));
   GET_TRIG_VARS(trig) = NULL;
   GET_TRIG_DEPTH(trig) = 0;
 
@@ -2732,7 +3067,8 @@ trig_rnum real_trigger(trig_vnum vnum)
     return (NOTHING);
 
   /* perform binary search on trigger-table */
-  while (bot <= top) {
+  while (bot <= top)
+  {
     mid = (bot + top) / 2;
 
     if (trig_index[mid]->vnum == vnum)
@@ -2751,19 +3087,22 @@ ACMD(do_tstat)
   char str[MAX_INPUT_LENGTH];
 
   half_chop(argument, str, argument);
-  if (*str) {
+  if (*str)
+  {
     rnum = real_trigger(atoi(str));
-    if (rnum == NOTHING) {
+    if (rnum == NOTHING)
+    {
       send_to_char(ch, "That vnum does not exist.\r\n");
       return;
     }
 
     do_stat_trigger(ch, trig_index[rnum]->proto);
-  } else
+  }
+  else
     send_to_char(ch, "Usage: tstat <vnum>\r\n");
 }
 
-/* Scans for a case/default instance. Returns the line containg the correct 
+/* Scans for a case/default instance. Returns the line containg the correct
  * case instance, or the last line of the trigger if not found. */
 static struct cmdlist_element *
 find_case(struct trig_data *trig, struct cmdlist_element *cl,
@@ -2778,29 +3117,34 @@ find_case(struct trig_data *trig, struct cmdlist_element *cl,
   if (!(cl->next))
     return cl;
 
-  for (c = cl->next; c->next; c = c->next) {
-    for (p = c->cmd; *p && isspace(*p); p++);
+  for (c = cl->next; c->next; c = c->next)
+  {
+    for (p = c->cmd; *p && isspace(*p); p++)
+      ;
 
     if (!strn_cmp("while ", p, 6) || !strn_cmp("switch", p, 6))
       c = find_done(c);
-    else if (!strn_cmp("case ", p, 5)) {
-      buf = (char*)malloc(MAX_STRING_LENGTH);
+    else if (!strn_cmp("case ", p, 5))
+    {
+      buf = (char *)malloc(MAX_STRING_LENGTH);
       eval_op("==", result, p + 5, buf, go, sc, trig);
-      if (*buf && *buf!='0') {
+      if (*buf && *buf != '0')
+      {
         free(buf);
         return c;
       }
       free(buf);
-    } else if (!strn_cmp("default", p, 7))
+    }
+    else if (!strn_cmp("default", p, 7))
       return c;
     else if (!strn_cmp("done", p, 3))
-     return c;
+      return c;
   }
   return c;
 }
 
-/* Scans for end of while/switch-blocks. Returns the line containg 'end', or 
- * the last line of the trigger if not found. Malformed scripts may cause NULL 
+/* Scans for end of while/switch-blocks. Returns the line containg 'end', or
+ * the last line of the trigger if not found. Malformed scripts may cause NULL
  * to be returned. */
 static struct cmdlist_element *find_done(struct cmdlist_element *cl)
 {
@@ -2810,8 +3154,10 @@ static struct cmdlist_element *find_done(struct cmdlist_element *cl)
   if (!cl || !(cl->next))
     return cl;
 
-  for (c = cl->next; c && c->next; c = c->next) {
-    for (p = c->cmd; *p && isspace(*p); p++);
+  for (c = cl->next; c && c->next; c = c->next)
+  {
+    for (p = c->cmd; *p && isspace(*p); p++)
+      ;
 
     if (!strn_cmp("while ", p, 6) || !strn_cmp("switch ", p, 7))
       c = find_done(c);
@@ -2821,7 +3167,6 @@ static struct cmdlist_element *find_done(struct cmdlist_element *cl)
 
   return c;
 }
-
 
 /* load in a character's saved variables */
 void read_saved_vars(struct char_data *ch)
@@ -2833,28 +3178,31 @@ void read_saved_vars(struct char_data *ch)
   char varname[32];
   char context_str[16];
 
-  /* If getting to the menu from inside the game, the vars aren't removed. So 
+  /* If getting to the menu from inside the game, the vars aren't removed. So
    * let's not allocate them again. */
   if (SCRIPT(ch))
     return;
 
   /* Create the space for the script structure which holds the vars. We need to
-   * do this first, because later calls to 'remote' will need. A script already 
+   * do this first, because later calls to 'remote' will need. A script already
    * assigned. */
   CREATE(SCRIPT(ch), struct script_data, 1);
 
   /* find the file that holds the saved variables and open it*/
   get_filename(fn, sizeof(fn), SCRIPT_VARS_FILE, GET_NAME(ch));
-  file = fopen(fn,"r");
+  file = fopen(fn, "r");
 
   /* if we failed to open the file, return */
-  if( !file ) {
+  if (!file)
+  {
     log("%s had no variable file", GET_NAME(ch));
     return;
   }
   /* walk through each line in the file parsing variables */
-  do {
-    if (get_line(file, input_line)>0) {
+  do
+  {
+    if (get_line(file, input_line) > 0)
+    {
       p = temp = strdup(input_line);
       temp = any_one_arg(temp, varname);
       temp = any_one_arg(temp, context_str);
@@ -2864,7 +3212,7 @@ void read_saved_vars(struct char_data *ch)
       add_var(&(SCRIPT(ch)->global_vars), varname, temp, context);
       free(p); /* plug memory hole */
     }
-  } while( !feof(file) );
+  } while (!feof(file));
 
   /* close the file and return */
   fclose(file);
@@ -2877,30 +3225,35 @@ void save_char_vars(struct char_data *ch)
   char fn[127];
   struct trig_var_data *vars;
 
-  /* Immediate return if no script (and therefore no variables) structure has 
+  /* Immediate return if no script (and therefore no variables) structure has
    * been created. this will happen when the player is logging in */
-  if (SCRIPT(ch) == NULL) return;
+  if (SCRIPT(ch) == NULL)
+    return;
 
   /* we should never be called for an NPC, but just in case... */
-  if (IS_NPC(ch)) return;
+  if (IS_NPC(ch))
+    return;
 
   get_filename(fn, sizeof(fn), SCRIPT_VARS_FILE, GET_NAME(ch));
   unlink(fn);
 
   /* make sure this char has global variables to save */
-  if (ch->script->global_vars == NULL) return;
+  if (ch->script->global_vars == NULL)
+    return;
   vars = ch->script->global_vars;
 
-  file = fopen(fn,"wt");
-  if (!file) {
-    mudlog( NRM, LVL_GOD, TRUE,
-            "SYSERR: Could not open player variable file %s for writing.:%s",
-            fn, strerror(errno));
+  file = fopen(fn, "wt");
+  if (!file)
+  {
+    mudlog(NRM, LVL_GOD, TRUE,
+           "SYSERR: Could not open player variable file %s for writing.:%s",
+           fn, strerror(errno));
     return;
   }
-  /* Note that currently, context will always be zero. This may change in the 
+  /* Note that currently, context will always be zero. This may change in the
    * future. */
-  while (vars) {
+  while (vars)
+  {
     if (*vars->name != '-') /* don't save if it begins with - */
       fprintf(file, "%s %ld %s\n", vars->name, vars->context, vars->value);
     vars = vars->next;
@@ -2918,7 +3271,7 @@ void read_saved_vars_ascii(FILE *file, struct char_data *ch, int count)
   char context_str[READ_SIZE];
   int i;
 
-  /* If getting to the menu from inside the game, the vars aren't removed. So 
+  /* If getting to the menu from inside the game, the vars aren't removed. So
    * let's not allocate them again. */
   if (SCRIPT(ch))
     return;
@@ -2931,7 +3284,8 @@ void read_saved_vars_ascii(FILE *file, struct char_data *ch, int count)
   /* walk through each line in the file parsing variables */
   for (i = 0; i < count; i++)
   {
-    if (get_line(file, input_line)>0) {
+    if (get_line(file, input_line) > 0)
+    {
       p = temp = strdup(input_line);
       temp = any_one_arg(temp, varname);
       temp = any_one_arg(temp, context_str);
@@ -2949,28 +3303,32 @@ void save_char_vars_ascii(FILE *file, struct char_data *ch)
 {
   struct trig_var_data *vars;
   int count = 0;
-  /* Immediate return if no script (and therefore no variables) structure has 
+  /* Immediate return if no script (and therefore no variables) structure has
    * been created. this will happen when the player is logging in */
-  if (SCRIPT(ch) == NULL) return;
+  if (SCRIPT(ch) == NULL)
+    return;
 
   /* we should never be called for an NPC, but just in case... */
-  if (IS_NPC(ch)) return;
+  if (IS_NPC(ch))
+    return;
 
   /* make sure this char has global variables to save */
-  if (ch->script->global_vars == NULL) return;
+  if (ch->script->global_vars == NULL)
+    return;
 
-  /* Note that currently, context will always be zero. This may change in the 
+  /* Note that currently, context will always be zero. This may change in the
    * future */
-  for (vars = ch->script->global_vars;vars;vars = vars->next)
+  for (vars = ch->script->global_vars; vars; vars = vars->next)
     if (*vars->name != '-')
       count++;
 
-  if (count != 0) {
-	  fprintf(file, "Vars: %d\n", count);
+  if (count != 0)
+  {
+    fprintf(file, "Vars: %d\n", count);
 
-  for (vars = ch->script->global_vars;vars;vars = vars->next)
-    if (*vars->name != '-') /* don't save if it begins with - */
-      fprintf(file, "%s %ld %s\n", vars->name, vars->context, vars->value);
+    for (vars = ch->script->global_vars; vars; vars = vars->next)
+      if (*vars->name != '-') /* don't save if it begins with - */
+        fprintf(file, "%s %ld %s\n", vars->name, vars->context, vars->value);
   }
 }
 
@@ -2980,9 +3338,10 @@ void save_char_vars_ascii(FILE *file, struct char_data *ch)
 /* To recognize an empty bucket. */
 #define UID_OUT_OF_RANGE 1000000000
 
-struct lookup_table_t {
+struct lookup_table_t
+{
   long uid;
-  void * c;
+  void *c;
   struct lookup_table_t *next;
 };
 static struct lookup_table_t lookup_table[BUCKET_COUNT];
@@ -2990,19 +3349,21 @@ static struct lookup_table_t lookup_table[BUCKET_COUNT];
 void init_lookup_table(void)
 {
   int i;
-  for (i = 0; i < BUCKET_COUNT; i++) {
-    lookup_table[i].uid  = UID_OUT_OF_RANGE;
-    lookup_table[i].c    = NULL;
+  for (i = 0; i < BUCKET_COUNT; i++)
+  {
+    lookup_table[i].uid = UID_OUT_OF_RANGE;
+    lookup_table[i].c = NULL;
     lookup_table[i].next = NULL;
   }
 }
 
 static struct char_data *find_char_by_uid_in_lookup_table(long uid)
 {
-  int bucket = (int) (uid & (BUCKET_COUNT - 1));
+  int bucket = (int)(uid & (BUCKET_COUNT - 1));
   struct lookup_table_t *lt = &lookup_table[bucket];
 
-  for (;lt && lt->uid != uid ; lt = lt->next) ;
+  for (; lt && lt->uid != uid; lt = lt->next)
+    ;
 
   if (lt)
     return (struct char_data *)(lt->c);
@@ -3013,10 +3374,11 @@ static struct char_data *find_char_by_uid_in_lookup_table(long uid)
 
 static struct obj_data *find_obj_by_uid_in_lookup_table(long uid)
 {
-  int bucket = (int) (uid & (BUCKET_COUNT - 1));
+  int bucket = (int)(uid & (BUCKET_COUNT - 1));
   struct lookup_table_t *lt = &lookup_table[bucket];
 
-  for (;lt && lt->uid != uid ; lt = lt->next) ;
+  for (; lt && lt->uid != uid; lt = lt->next)
+    ;
 
   if (lt)
     return (struct obj_data *)(lt->c);
@@ -3027,17 +3389,19 @@ static struct obj_data *find_obj_by_uid_in_lookup_table(long uid)
 
 void add_to_lookup_table(long uid, void *c)
 {
-  int bucket = (int) (uid & (BUCKET_COUNT - 1));
+  int bucket = (int)(uid & (BUCKET_COUNT - 1));
   struct lookup_table_t *lt = &lookup_table[bucket];
 
-  if (lt && lt->uid == uid) {
-   log("add_to_lookup updating existing value for uid=%ld (%p -> %p)", uid, lt->c, c);
-   lt->c = c;
-   return;
+  if (lt && lt->uid == uid)
+  {
+    log("add_to_lookup updating existing value for uid=%ld (%p -> %p)", uid, lt->c, c);
+    lt->c = c;
+    return;
   }
 
-  for (;lt && lt->next; lt = lt->next)
-    if (lt->next->uid == uid) {
+  for (; lt && lt->next; lt = lt->next)
+    if (lt->next->uid == uid)
+    {
       log("add_to_lookup updating existing value for uid=%ld (%p -> %p)", uid, lt->next->c, c);
       return;
     }
@@ -3049,20 +3413,21 @@ void add_to_lookup_table(long uid, void *c)
 
 void remove_from_lookup_table(long uid)
 {
-  int bucket = (int) (uid & (BUCKET_COUNT - 1));
+  int bucket = (int)(uid & (BUCKET_COUNT - 1));
   struct lookup_table_t *lt = &lookup_table[bucket], *flt = NULL;
 
-  /* This is not supposed to happen. UID 0 is not used. However, while I'm 
+  /* This is not supposed to happen. UID 0 is not used. However, while I'm
    * debugging the issue, let's just return right away. - Welcor */
   if (uid == 0)
     return;
 
-  for (;lt;lt = lt->next)
+  for (; lt; lt = lt->next)
     if (lt->uid == uid)
       flt = lt;
 
-  if (flt) {
-    for (lt = &lookup_table[bucket];lt->next != flt;lt = lt->next)
+  if (flt)
+  {
+    for (lt = &lookup_table[bucket]; lt->next != flt; lt = lt->next)
       ;
     lt->next = flt->next;
     free(flt);
@@ -3072,49 +3437,55 @@ void remove_from_lookup_table(long uid)
   log("remove_from_lookup. UID %ld not found.", uid);
 }
 
-bool check_flags_by_name_ar(int *array, int numflags, char *search, const char *namelist[]) 
-{ 
-  int i, item=-1; 
+bool check_flags_by_name_ar(int *array, int numflags, char *search, const char *namelist[])
+{
+  int i, item = -1;
 
-  for (i=0; i<numflags && item < 0; i++) 
-    if (!strcmp(search, namelist[i])) item = i; 
+  for (i = 0; i < numflags && item < 0; i++)
+    if (!strcmp(search, namelist[i]))
+      item = i;
 
-  if (item < 0) return FALSE; 
+  if (item < 0)
+    return FALSE;
 
-  if (IS_SET_AR(array, item)) return TRUE; 
+  if (IS_SET_AR(array, item))
+    return TRUE;
 
-  return FALSE; 
+  return FALSE;
 }
 
-int trig_is_attached(struct script_data *sc, int trig_num) 
-{ 
-  trig_data *t; 
+int trig_is_attached(struct script_data *sc, int trig_num)
+{
+  trig_data *t;
 
-  if (!sc || !TRIGGERS(sc)) return 0; 
+  if (!sc || !TRIGGERS(sc))
+    return 0;
 
-  for (t = TRIGGERS(sc); t; t = t->next) 
-    if (GET_TRIG_VNUM(t) == trig_num) 
-      return 1; 
+  for (t = TRIGGERS(sc); t; t = t->next)
+    if (GET_TRIG_VNUM(t) == trig_num)
+      return 1;
 
-  return 0; 
+  return 0;
 }
 
 /**
-* Fetches the char's script id -- may also set it here if it's not set yet.
-*
-* This function was provided by EmpireMUD to help reduce how quickly DG Scripts
-* runs out of id space.
-*
-* @param char_data *ch The character.
-* @return long The unique ID.
-*/
+ * Fetches the char's script id -- may also set it here if it's not set yet.
+ *
+ * This function was provided by EmpireMUD to help reduce how quickly DG Scripts
+ * runs out of id space.
+ *
+ * @param char_data *ch The character.
+ * @return long The unique ID.
+ */
 long char_script_id(char_data *ch)
 {
-  if (ch->script_id == 0) {
+  if (ch->script_id == 0)
+  {
     ch->script_id = max_mob_id++;
     add_to_lookup_table(ch->script_id, (void *)ch);
-    
-    if (max_mob_id >= ROOM_ID_BASE) {
+
+    if (max_mob_id >= ROOM_ID_BASE)
+    {
       mudlog(CMP, LVL_BUILDER, TRUE, "SYSERR: Script IDs for mobiles have exceeded the limit -- reboot to fix this");
     }
   }
@@ -3122,20 +3493,21 @@ long char_script_id(char_data *ch)
 }
 
 /**
-* Fetches the object's script id -- may also set it here if it's not set yet.
-*
-* This function was provided by EmpireMUD to help reduce how quickly DG Scripts
-* runs out of id space.
-*
-* @param obj_data *obj The object.
-* @return long The unique ID.
-*/
+ * Fetches the object's script id -- may also set it here if it's not set yet.
+ *
+ * This function was provided by EmpireMUD to help reduce how quickly DG Scripts
+ * runs out of id space.
+ *
+ * @param obj_data *obj The object.
+ * @return long The unique ID.
+ */
 long obj_script_id(obj_data *obj)
 {
-  if (obj->script_id == 0) {
+  if (obj->script_id == 0)
+  {
     obj->script_id = max_obj_id++;
     add_to_lookup_table(obj->script_id, (void *)obj);
-    
+
     /* objs don't run out of idspace, currently
     if (max_obj_id > x && reboot_control.time > 16) {
       mudlog(CMP, LVL_BUILDER, TRUE, "SYSERR: Script IDs for objects have exceeded the limit -- reboot to fix this");

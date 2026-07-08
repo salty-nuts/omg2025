@@ -1,14 +1,14 @@
 /**
-* @file utils.c
-* Various utility functions used within the core mud code.
-*
-* Part of the core tbaMUD source code distribution, which is a derivative
-* of, and continuation of, CircleMUD.
-*
-* All rights reserved.  See license for complete information.
-* Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University
-* CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.
-*/
+ * @file utils.c
+ * Various utility functions used within the core mud code.
+ *
+ * Part of the core tbaMUD source code distribution, which is a derivative
+ * of, and continuation of, CircleMUD.
+ *
+ * All rights reserved.  See license for complete information.
+ * Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University
+ * CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.
+ */
 
 #include "conf.h"
 #include "sysdep.h"
@@ -23,14 +23,14 @@
 #include "interpreter.h"
 #include "class.h"
 
-
 /** Aportable random number function.
  * @param from The lower bounds of the random number.
  * @param to The upper bounds of the random number. */
 int rand_number(int from, int to)
 {
   /* error checking in case people call this incorrectly */
-  if (from > to) {
+  if (from > to)
+  {
     int tmp = from;
     from = to;
     to = tmp;
@@ -48,7 +48,8 @@ int rand_number(int from, int to)
 int rand_long(long from, long to)
 {
   /* error checking in case people call this incorrectly */
-  if (from > to) {
+  if (from > to)
+  {
     long tmp = from;
     from = to;
     to = tmp;
@@ -93,7 +94,6 @@ int ldice(long num, long size)
   return (sum);
 }
 
-
 /** Return the smaller number. Original note: Be wary of sign issues with this.
  * @param a The first number.
  * @param b The second number. */
@@ -126,7 +126,6 @@ long LMAX(long a, long b)
   return (a > b ? a : b);
 }
 
-
 /** Used to capitalize a string. Will not change any mud specific color codes.
  * @param txt The string to capitalize. */
 char *CAP(char *txt)
@@ -134,12 +133,17 @@ char *CAP(char *txt)
   char *p = txt;
 
   /* Skip all preceeding color codes and ANSI codes */
-  while ((*p == '\t' && *(p+1)) || (*p == '\x1B' && *(p+1) == '[')) {
-    if (*p == '\t') p += 2;  /* Skip \t sign and color letter/number */
-    else {
-      p += 2;                          /* Skip the CSI section of the ANSI code */
-      while (*p && !isalpha(*p)) p++;  /* Skip until a 'letter' is found */
-      if (*p) p++;                     /* Skip the letter */
+  while ((*p == '\t' && *(p + 1)) || (*p == '\x1B' && *(p + 1) == '['))
+  {
+    if (*p == '\t')
+      p += 2; /* Skip \t sign and color letter/number */
+    else
+    {
+      p += 2; /* Skip the CSI section of the ANSI code */
+      while (*p && !isalpha(*p))
+        p++; /* Skip until a 'letter' is found */
+      if (*p)
+        p++; /* Skip the letter */
     }
   }
 
@@ -158,7 +162,7 @@ char *CAP(char *txt)
  * function, in case your system does not have strlcpy. */
 size_t strlcpy(char *dest, const char *source, size_t totalsize)
 {
-  strncpy(dest, source, totalsize - 1);	/* strncpy: OK (we must assume 'totalsize' is correct) */
+  strncpy(dest, source, totalsize - 1); /* strncpy: OK (we must assume 'totalsize' is correct) */
   dest[totalsize - 1] = '\0';
   return strlen(source);
 }
@@ -195,14 +199,15 @@ int str_cmp(const char *arg1, const char *arg2)
 {
   int chk, i;
 
-  if (arg1 == NULL || arg2 == NULL) {
+  if (arg1 == NULL || arg2 == NULL)
+  {
     log("SYSERR: str_cmp() passed a NULL pointer, %p or %p.", (void *)arg1, (void *)arg2);
     return (0);
   }
 
   for (i = 0; arg1[i] || arg2[i]; i++)
     if ((chk = LOWER(arg1[i]) - LOWER(arg2[i])) != 0)
-      return (chk);	/* not equal */
+      return (chk); /* not equal */
 
   return (0);
 }
@@ -216,14 +221,15 @@ int strn_cmp(const char *arg1, const char *arg2, int n)
 {
   int chk, i;
 
-  if (arg1 == NULL || arg2 == NULL) {
+  if (arg1 == NULL || arg2 == NULL)
+  {
     log("SYSERR: strn_cmp() passed a NULL pointer, %p or %p.", (void *)arg1, (void *)arg2);
     return (0);
   }
 
   for (i = 0; (arg1[i] || arg2[i]) && (n > 0); i++, n--)
     if ((chk = LOWER(arg1[i]) - LOWER(arg2[i])) != 0)
-      return (chk);	/* not equal */
+      return (chk); /* not equal */
 
   return (0);
 }
@@ -242,7 +248,8 @@ void basic_mud_vlog(const char *format, va_list args)
   char timestr[21];
   int i;
 
-  if (logfile == NULL) {
+  if (logfile == NULL)
+  {
     puts("SYSERR: Using log() before stream was initialized!");
     return;
   }
@@ -250,7 +257,8 @@ void basic_mud_vlog(const char *format, va_list args)
   if (format == NULL)
     format = "SYSERR: log() received a NULL format.";
 
-  for (i=0;i<21;i++) timestr[i]=0;
+  for (i = 0; i < 21; i++)
+    timestr[i] = 0;
   strftime(timestr, sizeof(timestr), "%b %d %H:%M:%S %Y", localtime(&ct));
 
   fprintf(logfile, "%-20.20s :: ", timestr);
@@ -283,10 +291,13 @@ int touch(const char *path)
 {
   FILE *fl;
 
-  if (!(fl = fopen(path, "a"))) {
+  if (!(fl = fopen(path, "a")))
+  {
     log("SYSERR: %s: %s", path, strerror(errno));
     return (-1);
-  } else {
+  }
+  else
+  {
     fclose(fl);
     return (0);
   }
@@ -309,9 +320,10 @@ void mudlog(int type, int level, int file, const char *str, ...)
   va_list args;
 
   if (str == NULL)
-    return;	/* eh, oh well. */
+    return; /* eh, oh well. */
 
-  if (file) {
+  if (file)
+  {
     va_start(args, str);
     basic_mud_vlog(str, args);
     va_end(args);
@@ -320,13 +332,14 @@ void mudlog(int type, int level, int file, const char *str, ...)
   if (level < 0)
     return;
 
-  strcpy(buf, "[ ");	/* strcpy: OK */
+  strcpy(buf, "[ "); /* strcpy: OK */
   va_start(args, str);
   vsnprintf(buf + 2, sizeof(buf) - 6, str, args);
   va_end(args);
-  strcat(buf, " ]\r\n");	/* strcat: OK */
+  strcat(buf, " ]\r\n"); /* strcat: OK */
 
-  for (i = descriptor_list; i; i = i->next) {
+  for (i = descriptor_list; i; i = i->next)
+  {
     if (STATE(i) != CON_PLAYING || IS_NPC(i->character)) /* switch */
       continue;
     if (GET_LEVEL(i->character) < level)
@@ -339,8 +352,6 @@ void mudlog(int type, int level, int file, const char *str, ...)
     send_to_char(i->character, "%s%s%s", CCGRN(i->character, C_NRM), buf, CCNRM(i->character, C_NRM));
   }
 }
-
-
 
 /** Take a bitvector and return a human readable
  * description of which bits are set in it.
@@ -367,8 +378,10 @@ size_t sprintbit(bitvector_t bitvector, const char *names[], char *result, size_
 
   *result = '\0';
 
-  for (nr = 0; bitvector && len < reslen; bitvector >>= 1) {
-    if (IS_SET(bitvector, 1)) {
+  for (nr = 0; bitvector && len < reslen; bitvector >>= 1)
+  {
+    if (IS_SET(bitvector, 1))
+    {
       nlen = snprintf(result + len, reslen - len, "%s ", *names[nr] != '\n' ? names[nr] : "UNDEFINED");
       if (len + nlen >= reslen || nlen < 0)
         break;
@@ -402,7 +415,8 @@ size_t sprinttype(int type, const char *names[], char *result, size_t reslen)
 {
   int nr = 0;
 
-  while (type && *names[nr] != '\n') {
+  while (type && *names[nr] != '\n')
+  {
     type--;
     nr++;
   }
@@ -436,17 +450,17 @@ void sprintbitarray(int bitvector[], const char *names[], int maxar, char *resul
 
   *result = '\0';
 
-  for(teller = 0; teller < maxar && !found; teller++)
+  for (teller = 0; teller < maxar && !found; teller++)
   {
     for (nr = 0; nr < 32 && !found; nr++)
     {
-      if (IS_SET_AR(bitvector, (teller*32)+nr))
+      if (IS_SET_AR(bitvector, (teller * 32) + nr))
       {
-        if (*names[(teller*32)+nr] != '\n')
+        if (*names[(teller * 32) + nr] != '\n')
         {
-          if (*names[(teller*32)+nr] != '\0')
+          if (*names[(teller * 32) + nr] != '\0')
           {
-            strcat(result, names[(teller*32)+nr]);
+            strcat(result, names[(teller * 32) + nr]);
             strcat(result, " ");
           }
         }
@@ -455,7 +469,7 @@ void sprintbitarray(int bitvector[], const char *names[], int maxar, char *resul
           strcat(result, "UNDEFINED ");
         }
       }
-      if (*names[(teller*32)+nr] == '\n')
+      if (*names[(teller * 32) + nr] == '\n')
         found = TRUE;
     }
   }
@@ -476,10 +490,10 @@ struct time_info_data *real_time_passed(time_t t2, time_t t1)
 
   secs = t2 - t1;
 
-  now.hours = (secs / SECS_PER_REAL_HOUR) % 24;	/* 0..23 hours */
+  now.hours = (secs / SECS_PER_REAL_HOUR) % 24; /* 0..23 hours */
   secs -= SECS_PER_REAL_HOUR * now.hours;
 
-  now.day = (secs / SECS_PER_REAL_DAY);	/* 0..34 days  */
+  now.day = (secs / SECS_PER_REAL_DAY); /* 0..34 days  */
   /* secs -= SECS_PER_REAL_DAY * now.day; - Not used. */
 
   now.month = -1;
@@ -498,16 +512,16 @@ struct time_info_data *mud_time_passed(time_t t2, time_t t1)
 
   secs = t2 - t1;
 
-  now.hours = (secs / SECS_PER_MUD_HOUR) % 24;	/* 0..23 hours */
+  now.hours = (secs / SECS_PER_MUD_HOUR) % 24; /* 0..23 hours */
   secs -= SECS_PER_MUD_HOUR * now.hours;
 
-  now.day = (secs / SECS_PER_MUD_DAY) % 35;	/* 0..34 days  */
+  now.day = (secs / SECS_PER_MUD_DAY) % 35; /* 0..34 days  */
   secs -= SECS_PER_MUD_DAY * now.day;
 
-  now.month = (secs / SECS_PER_MUD_MONTH) % 17;	/* 0..16 months */
+  now.month = (secs / SECS_PER_MUD_MONTH) % 17; /* 0..16 months */
   secs -= SECS_PER_MUD_MONTH * now.month;
 
-  now.year = (secs / SECS_PER_MUD_YEAR);	/* 0..XX? years */
+  now.year = (secs / SECS_PER_MUD_YEAR); /* 0..XX? years */
 
   return (&now);
 }
@@ -518,9 +532,9 @@ time_t mud_time_to_secs(struct time_info_data *now)
 {
   time_t when = 0;
 
-  when += now->year  * SECS_PER_MUD_YEAR;
+  when += now->year * SECS_PER_MUD_YEAR;
   when += now->month * SECS_PER_MUD_MONTH;
-  when += now->day   * SECS_PER_MUD_DAY;
+  when += now->day * SECS_PER_MUD_DAY;
   when += now->hours * SECS_PER_MUD_HOUR;
   return (time(NULL) - when);
 }
@@ -535,7 +549,7 @@ struct time_info_data *age(struct char_data *ch)
 
   player_age = *mud_time_passed(time(0), ch->player.time.birth);
 
-  player_age.year += 17;	/* All players start at 17 */
+  player_age.year += 17; /* All players start at 17 */
 
   return (&player_age);
 }
@@ -549,7 +563,8 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 {
   struct char_data *k;
 
-  for (k = victim; k; k = k->master) {
+  for (k = victim; k; k = k->master)
+  {
     if (k == ch)
       return (TRUE);
   }
@@ -571,30 +586,38 @@ void stop_follower(struct char_data *ch)
   struct follow_type *j, *k;
 
   /* Makes sure this function is not called when it shouldn't be called. */
-  if (ch->master == NULL) {
-  //  core_dump(); Salty, 30 JAN 2025
+  if (ch->master == NULL)
+  {
+    //  core_dump(); Salty, 30 JAN 2025
     return;
   }
 
-  if (AFF_FLAGGED(ch, AFF_CHARM)) {
+  if (AFF_FLAGGED(ch, AFF_CHARM))
+  {
     act("You realize that $N is a jerk!", FALSE, ch, 0, ch->master, TO_CHAR);
     act("$n realizes that $N is a jerk!", FALSE, ch, 0, ch->master, TO_NOTVICT);
     act("$n hates your guts!", FALSE, ch, 0, ch->master, TO_VICT);
     if (affected_by_spell(ch, SPELL_CHARM))
       affect_from_char(ch, SPELL_CHARM);
-  } else {
+  }
+  else
+  {
     act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
     act("$n stops following $N.", TRUE, ch, 0, ch->master, TO_NOTVICT);
     if (CAN_SEE(ch->master, ch))
       act("$n stops following you.", TRUE, ch, 0, ch->master, TO_VICT);
   }
 
-  if (ch->master->followers->follower == ch) {	/* Head of follower-list? */
+  if (ch->master->followers->follower == ch)
+  { /* Head of follower-list? */
     k = ch->master->followers;
     ch->master->followers = k->next;
     free(k);
-  } else {			/* locate follower who is not head of list */
-    for (k = ch->master->followers; k->next->follower != ch; k = k->next);
+  }
+  else
+  { /* locate follower who is not head of list */
+    for (k = ch->master->followers; k->next->follower != ch; k = k->next)
+      ;
 
     j = k->next;
     k->next = j->next;
@@ -634,7 +657,8 @@ void die_follower(struct char_data *ch)
   if (ch->master)
     stop_follower(ch);
 
-  for (k = ch->followers; k; k = j) {
+  for (k = ch->followers; k; k = j)
+  {
     j = k->next;
     stop_follower(k->follower);
   }
@@ -650,9 +674,9 @@ void add_follower(struct char_data *ch, struct char_data *leader)
 {
   struct follow_type *k;
 
-  if (ch->master) 
+  if (ch->master)
   {
-//    core_dump(); Salty, 30 JAN 2025
+    //    core_dump(); Salty, 30 JAN 2025
     return;
   }
 
@@ -686,7 +710,8 @@ int get_line(FILE *fl, char *buf)
   int lines = 0;
   int sl;
 
-  do {
+  do
+  {
     if (!fgets(temp, READ_SIZE, fl))
       return (0);
     lines++;
@@ -718,15 +743,17 @@ int get_line(FILE *fl, char *buf)
 int get_filename(char *filename, size_t fbufsize, int mode, const char *orig_name)
 {
   const char *prefix, *middle, *suffix;
-  char name[PATH_MAX], *ptr;
+  char name[MAX_PATH_LENGTH], *ptr;
 
-  if (orig_name == NULL || *orig_name == '\0' || filename == NULL) {
+  if (orig_name == NULL || *orig_name == '\0' || filename == NULL)
+  {
     log("SYSERR: NULL pointer or empty string passed to get_filename(), %p or %p.",
-		(const void *)orig_name, (void *)filename);
+        (const void *)orig_name, (void *)filename);
     return (0);
   }
 
-  switch (mode) {
+  switch (mode)
+  {
   case CRASH_FILE:
     prefix = LIB_PLROBJS;
     suffix = SUF_OBJS;
@@ -751,20 +778,42 @@ int get_filename(char *filename, size_t fbufsize, int mode, const char *orig_nam
   for (ptr = name; *ptr; ptr++)
     *ptr = LOWER(*ptr);
 
-  switch (LOWER(*name)) {
-  case 'a':  case 'b':  case 'c':  case 'd':  case 'e':
+  switch (LOWER(*name))
+  {
+  case 'a':
+  case 'b':
+  case 'c':
+  case 'd':
+  case 'e':
     middle = "A-E";
     break;
-  case 'f':  case 'g':  case 'h':  case 'i':  case 'j':
+  case 'f':
+  case 'g':
+  case 'h':
+  case 'i':
+  case 'j':
     middle = "F-J";
     break;
-  case 'k':  case 'l':  case 'm':  case 'n':  case 'o':
+  case 'k':
+  case 'l':
+  case 'm':
+  case 'n':
+  case 'o':
     middle = "K-O";
     break;
-  case 'p':  case 'q':  case 'r':  case 's':  case 't':
+  case 'p':
+  case 'q':
+  case 'r':
+  case 's':
+  case 't':
     middle = "P-T";
     break;
-  case 'u':  case 'v':  case 'w':  case 'x':  case 'y':  case 'z':
+  case 'u':
+  case 'v':
+  case 'w':
+  case 'x':
+  case 'y':
+  case 'z':
     middle = "U-Z";
     break;
   default:
@@ -772,7 +821,7 @@ int get_filename(char *filename, size_t fbufsize, int mode, const char *orig_nam
     break;
   }
 
-  snprintf(filename, fbufsize, "%s%s"SLASH"%s.%s", prefix, middle, name, suffix);
+  snprintf(filename, fbufsize, "%s%s" SLASH "%s.%s", prefix, middle, name, suffix);
   return (1);
 }
 
@@ -791,7 +840,6 @@ int num_pc_in_room(struct room_data *room)
   return (i);
 }
 
-
 /** This function (derived from basic fork() abort() idea by Erwin S Andreasen)
  * causes your MUD to dump core (assuming you can) but continue running. The
  * core dump will allow post-mortem debugging that is less severe than assert();
@@ -805,7 +853,7 @@ void core_dump_real(const char *who, int line)
 {
   log("SYSERR: Assertion failed at %s:%d!", who, line);
 
-#if 1	/* By default, let's not litter. */
+#if 1 /* By default, let's not litter. */
 #if defined(CIRCLE_UNIX)
   /* These would be duplicated otherwise...make very sure. */
   fflush(stdout);
@@ -830,12 +878,14 @@ int count_color_chars(char *string)
   int i, len;
   int num = 0;
 
-	if (!string || !*string)
-		return 0;
+  if (!string || !*string)
+    return 0;
 
-	len = strlen(string);
-  for (i = 0; i < len; i++) {
-    while (string[i] == '\t') {
+  len = strlen(string);
+  for (i = 0; i < len; i++)
+  {
+    while (string[i] == '\t')
+    {
       if (string[i + 1] == '\t')
         num++;
       else
@@ -849,43 +899,49 @@ int count_color_chars(char *string)
 /* Not the prettiest thing I've ever written but it does the task which
  * is counting all characters in a string which are not part of the
  * protocol system. This is with the exception of detailed MXP codes. */
-int count_non_protocol_chars(char * str)
+int count_non_protocol_chars(char *str)
 {
   int count = 0;
   char *string = str;
-  
-  while (*string) {
-    if (*string == '\r' || *string == '\n') {
+
+  while (*string)
+  {
+    if (*string == '\r' || *string == '\n')
+    {
       string++;
       continue;
     }
-    if (*string == '@' || *string == '\t') {
+    if (*string == '@' || *string == '\t')
+    {
       string++;
       if (*string != '[' && *string != '<' && *string != '>' && *string != '(' && *string != ')')
         string++;
-      else if (*string == '[') {
+      else if (*string == '[')
+      {
         while (*string && *string != ']')
           string++;
         string++;
-      } else
+      }
+      else
         string++;
       continue;
     }
     count++;
     string++;
   }
-  
+
   return count;
 }
 
-/** Tests to see if a room is dark. Rules (unless overridden by ROOM_DARK):
+/** Tests to see if a room is dark. Rules (unless overridden by ROOM_DARK or ROOM_MAGIC_DARKNESS):
  * Inside and City rooms are always lit. Outside rooms are dark at sunset and
  * night.
  * @todo Make the return value a bool.
  * @param room The real room to test for. */
 int room_is_dark(room_rnum room)
 {
-  if (!VALID_ROOM_RNUM(room)) {
+  if (!VALID_ROOM_RNUM(room))
+  {
     log("room_is_dark: Invalid room rnum %d. (0-%d)", room, top_of_world);
     return (FALSE);
   }
@@ -896,6 +952,9 @@ int room_is_dark(room_rnum room)
   if (ROOM_FLAGGED(room, ROOM_DARK))
     return (TRUE);
 
+  if (ROOM_FLAGGED(room, ROOM_MAGICAL_DARKNESS))  /* Darkness Spell */
+    return (TRUE);
+
   if (SECT(room) == SECT_INSIDE || SECT(room) == SECT_CITY)
     return (FALSE);
 
@@ -903,6 +962,35 @@ int room_is_dark(room_rnum room)
     return (TRUE);
 
   return (FALSE);
+}
+/** Tests to see if a room is magically dark. 
+ * Rules:  Only ROOM_MAGIC_DARKNESS is magically dark.
+ * @todo Make the return value a bool.
+ * @param room The real room to test for. */
+int room_is_magically_dark(room_rnum room)
+{
+  if (!VALID_ROOM_RNUM(room))
+  {
+    log("room_is_magically_dark: Invalid room rnum %d. (0-%d)", room, top_of_world);
+    return (FALSE);
+  }
+  if (world[room].light)
+    return (FALSE);
+
+  if (ROOM_FLAGGED(room, ROOM_DARK))
+    return (FALSE);
+
+  if (ROOM_FLAGGED(room, ROOM_MAGICAL_DARKNESS))  /* Darkness Spell */
+    return (TRUE);
+
+  if (SECT(room) == SECT_INSIDE || SECT(room) == SECT_CITY)
+    return (FALSE);
+
+  if (weather_info.sunlight == SUN_SET || weather_info.sunlight == SUN_DARK)
+    return (FALSE);
+
+  return (FALSE);
+
 }
 
 /** Calculates the Levenshtein distance between two strings. Currently used
@@ -920,7 +1008,8 @@ int levenshtein_distance(const char *s1, const char *s2)
 
   CREATE(d, int *, s1_len + 1);
 
-  for (i = 0; i <= s1_len; i++) {
+  for (i = 0; i <= s1_len; i++)
+  {
     CREATE(d[i], int, s2_len + 1);
     d[i][0] = i;
   }
@@ -930,7 +1019,7 @@ int levenshtein_distance(const char *s1, const char *s2)
   for (i = 1; i <= s1_len; i++)
     for (j = 1; j <= s2_len; j++)
       d[i][j] = MIN(d[i - 1][j] + 1, MIN(d[i][j - 1] + 1,
-      d[i - 1][j - 1] + ((s1[i - 1] == s2[j - 1]) ? 0 : 1)));
+                                         d[i - 1][j - 1] + ((s1[i - 1] == s2[j - 1]) ? 0 : 1)));
 
   i = d[s1_len][s2_len];
 
@@ -954,14 +1043,16 @@ void char_from_furniture(struct char_data *ch)
   if (!SITTING(ch))
     return;
 
-  if (!(furniture = SITTING(ch))){
+  if (!(furniture = SITTING(ch)))
+  {
     log("SYSERR: No furniture for char in char_from_furniture.");
     SITTING(ch) = NULL;
     NEXT_SITTING(ch) = NULL;
     return;
   }
 
-  if (!(tempch = OBJ_SAT_IN_BY(furniture))){
+  if (!(tempch = OBJ_SAT_IN_BY(furniture)))
+  {
     log("SYSERR: Char from furniture, but no furniture!");
     SITTING(ch) = NULL;
     NEXT_SITTING(ch) = NULL;
@@ -969,15 +1060,23 @@ void char_from_furniture(struct char_data *ch)
     return;
   }
 
-  if (tempch == ch){
-    if (!NEXT_SITTING(ch)) {
+  if (tempch == ch)
+  {
+    if (!NEXT_SITTING(ch))
+    {
       OBJ_SAT_IN_BY(furniture) = NULL;
-    } else {
+    }
+    else
+    {
       OBJ_SAT_IN_BY(furniture) = NEXT_SITTING(ch);
     }
-  } else {
-    for (tempch = OBJ_SAT_IN_BY(furniture); tempch; tempch = NEXT_SITTING(tempch)) {
-      if (NEXT_SITTING(tempch) == ch) {
+  }
+  else
+  {
+    for (tempch = OBJ_SAT_IN_BY(furniture); tempch; tempch = NEXT_SITTING(tempch))
+    {
+      if (NEXT_SITTING(tempch) == ch)
+      {
         NEXT_SITTING(tempch) = NEXT_SITTING(ch);
       }
     }
@@ -986,15 +1085,14 @@ void char_from_furniture(struct char_data *ch)
   SITTING(ch) = NULL;
   NEXT_SITTING(ch) = NULL;
 
-
-  if (GET_OBJ_VAL(furniture, 1) < 1){
+  if (GET_OBJ_VAL(furniture, 1) < 1)
+  {
     OBJ_SAT_IN_BY(furniture) = NULL;
     GET_OBJ_VAL(furniture, 1) = 0;
   }
 
- return;
+  return;
 }
-
 
 /* column_list
    The list is output in a fixed format, and only the number of columns can be adjusted
@@ -1008,67 +1106,72 @@ void char_from_furniture(struct char_data *ch)
 */
 void column_list(struct char_data *ch, int num_cols, const char **list, int list_length, bool show_nums)
 {
-   size_t max_len = 0, len = 0, temp_len;
-   int num_per_col, col_width, r, c, i, offset = 0;
-   char buf[MAX_STRING_LENGTH];
+  size_t max_len = 0, len = 0, temp_len;
+  int num_per_col, col_width, r, c, i, offset = 0;
+  char buf[MAX_STRING_LENGTH];
 
-   *buf='\0';
-   /* Work out the longest list item */
-   for (i=0; i<list_length; i++)
-     if (max_len < strlen(list[i]))
-       max_len = strlen(list[i]);
+  *buf = '\0';
+  /* Work out the longest list item */
+  for (i = 0; i < list_length; i++)
+    if (max_len < strlen(list[i]))
+      max_len = strlen(list[i]);
 
-   /* auto columns case */
-   if (num_cols == 0) {
-	   num_cols = (IS_NPC(ch) ? 80 : GET_SCREEN_WIDTH(ch)) / (max_len + (show_nums ? 5 : 1));
-   }
+  /* auto columns case */
+  if (num_cols == 0)
+  {
+    num_cols = (IS_NPC(ch) ? 80 : GET_SCREEN_WIDTH(ch)) / (max_len + (show_nums ? 5 : 1));
+  }
 
-   /* Ensure that the number of columns is in the range 1-10 */
-   num_cols = MIN(MAX(num_cols,1), 10);
+  /* Ensure that the number of columns is in the range 1-10 */
+  num_cols = MIN(MAX(num_cols, 1), 10);
 
-   /* Work out the longest list item */
-   for (i=0; i<list_length; i++)
-     if (max_len < strlen(list[i]))
-       max_len = strlen(list[i]);
+  /* Work out the longest list item 
+  for (i = 0; i < list_length; i++)
+    if (max_len < strlen(list[i]))
+      max_len = strlen(list[i]);*/
 
-   /* Calculate the width of each column */
-   if (IS_NPC(ch))   col_width = 80 / num_cols;
-   else              col_width = (GET_SCREEN_WIDTH(ch)) / num_cols;
+      
 
-   if (show_nums) col_width-=4;
+  /* Calculate the width of each column */
+  if (IS_NPC(ch))
+    col_width = 80 / num_cols;
+  else
+    col_width = (GET_SCREEN_WIDTH(ch)) / num_cols;
 
-   if (col_width < 0 || (size_t)col_width < max_len)
-     log("Warning: columns too narrow for correct output to %s in simple_column_list (utils.c)", GET_NAME(ch));
+  if (show_nums)
+    col_width -= 4;
 
-   /* Calculate how many list items there should be per column */
-   num_per_col = (list_length / num_cols) + ((list_length % num_cols) ? 1 : 0);
+  if (col_width < 0 || (size_t)col_width < max_len)
+    log("Warning: columns too narrow for correct output to %s in simple_column_list (utils.c)", GET_NAME(ch));
 
-   /* Fill 'buf' with the columnised list */
-   for (r=0; r<num_per_col; r++)
-   {
-     for (c=0; c<num_cols; c++)
-     {
-       offset = (c*num_per_col)+r;
-       if (offset < list_length)
-       {
-         if (show_nums)
-           temp_len = snprintf(buf+len, sizeof(buf) - len, "%2d) %-*s", offset+1, col_width, list[(offset)]);
-         else
-           temp_len = snprintf(buf+len, sizeof(buf) - len, "%-*s", col_width, list[(offset)]);
-         len += temp_len;
-       }
-     }
-     temp_len = snprintf(buf+len, sizeof(buf) - len, "\r\n");
-     len += temp_len;
-   }
+  /* Calculate how many list items there should be per column */
+  num_per_col = (list_length / num_cols) + ((list_length % num_cols) ? 1 : 0);
 
-   if (len >= sizeof(buf))
-     snprintf((buf + MAX_STRING_LENGTH) - 22, 22, "\r\n*** OVERFLOW ***\r\n");
+  /* Fill 'buf' with the columnised list */
+  for (r = 0; r < num_per_col; r++)
+  {
+    for (c = 0; c < num_cols; c++)
+    {
+      offset = (c * num_per_col) + r;
+      if (offset < list_length)
+      {
+        if (show_nums)
+          temp_len = snprintf(buf + len, sizeof(buf) - len, "%2d) %-*s", offset + 1, col_width, list[(offset)]);
+        else
+          temp_len = snprintf(buf + len, sizeof(buf) - len, "%-*s", col_width, list[(offset)]);
+        len += temp_len;
+      }
+    }
+    temp_len = snprintf(buf + len, sizeof(buf) - len, "\r\n");
+    len += temp_len;
+  }
 
-   /* Send the list to the player */
-   page_string(ch->desc, buf, TRUE);
+  if (len >= sizeof(buf))
+    snprintf((buf + MAX_STRING_LENGTH) - 22, 22, "\r\n*** OVERFLOW ***\r\n");
+
+  /* Send the list to the player */
+  page_string(ch->desc, buf, TRUE);
 }
-
 
 /**
  * Search through a string array of flags for a particular flag.
@@ -1078,8 +1181,8 @@ void column_list(struct char_data *ch, int num_cols, const char **list, int list
  */
 int get_flag_by_name(const char *flag_list[], char *flag_name)
 {
-  int i=0;
-  for (;flag_list[i] && *flag_list[i] && strcmp(flag_list[i], "\n") != 0; i++)
+  int i = 0;
+  for (; flag_list[i] && *flag_list[i] && strcmp(flag_list[i], "\n") != 0; i++)
     if (!strcmp(flag_list[i], flag_name))
       return (i);
   return (NOFLAG);
@@ -1103,14 +1206,14 @@ int get_flag_by_name(const char *flag_list[], char *flag_name)
  * @param[in] lines_to_read The number of lines to be read from the front of
  * the file.
  */
-int file_head( FILE *file, char *buf, size_t bufsize, int lines_to_read )
+int file_head(FILE *file, char *buf, size_t bufsize, int lines_to_read)
 {
   /* Local variables */
-  int lines_read = 0;   /* The number of lines read so far. */
-  char line[READ_SIZE]; /* Retrieval buffer for file. */
-  size_t buflen;        /* Amount of previous existing data in buffer. */
-  int readstatus = 1;   /* Are we at the end of the file? */
-  int n = 0;            /* Return value from snprintf. */
+  int lines_read = 0;                            /* The number of lines read so far. */
+  char line[READ_SIZE];                          /* Retrieval buffer for file. */
+  size_t buflen;                                 /* Amount of previous existing data in buffer. */
+  int readstatus = 1;                            /* Are we at the end of the file? */
+  int n = 0;                                     /* Return value from snprintf. */
   const char *overflow = "\r\n**OVERFLOW**\r\n"; /* Appended if overflow. */
 
   /* Quick check for bad arguments. */
@@ -1120,21 +1223,21 @@ int file_head( FILE *file, char *buf, size_t bufsize, int lines_to_read )
   }
 
   /* Initialize local variables not already initialized. */
-  buflen  = strlen(buf);
+  buflen = strlen(buf);
 
   /* Read from the front of the file. */
   rewind(file);
 
-  while ( (lines_read < lines_to_read) &&
-      (readstatus > 0) && (buflen < bufsize) )
+  while ((lines_read < lines_to_read) &&
+         (readstatus > 0) && (buflen < bufsize))
   {
     /* Don't use get_line to set lines_read because get_line will return
      * the number of comments skipped during reading. */
-    readstatus = get_line( file, line );
+    readstatus = get_line(file, line);
 
     if (readstatus > 0)
     {
-      n = snprintf( buf + buflen, bufsize - buflen, "%s\r\n", line);
+      n = snprintf(buf + buflen, bufsize - buflen, "%s\r\n", line);
       buflen += n;
       lines_read++;
     }
@@ -1144,15 +1247,15 @@ int file_head( FILE *file, char *buf, size_t bufsize, int lines_to_read )
   if (buflen >= bufsize)
   {
     /* We should never see this case, but... */
-    if ( (strlen(overflow) + 1) >= bufsize )
+    if ((strlen(overflow) + 1) >= bufsize)
     {
       core_dump();
-      snprintf( buf, bufsize, "%s", overflow);
+      snprintf(buf, bufsize, "%s", overflow);
     }
     else
     {
       /* Append the overflow statement to the buffer. */
-      snprintf( buf + buflen - strlen(overflow) - 1, strlen(overflow) + 1, "%s", overflow);
+      snprintf(buf + buflen - strlen(overflow) - 1, strlen(overflow) + 1, "%s", overflow);
     }
   }
 
@@ -1180,16 +1283,16 @@ int file_head( FILE *file, char *buf, size_t bufsize, int lines_to_read )
  * @param[in] lines_to_read The number of lines to be read from the back of
  * the file.
  */
-int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
+int file_tail(FILE *file, char *buf, size_t bufsize, int lines_to_read)
 {
   /* Local variables */
-  int lines_read = 0;   /* The number of lines read so far. */
-  int total_lines = 0;  /* The total number of lines in the file. */
-  char c;               /* Used to fast forward the file. */
-  char line[READ_SIZE]; /* Retrieval buffer for file. */
-  size_t buflen;        /* Amount of previous existing data in buffer. */
-  int readstatus = 1;   /* Are we at the end of the file? */
-  int n = 0;            /* Return value from snprintf. */
+  int lines_read = 0;                            /* The number of lines read so far. */
+  int total_lines = 0;                           /* The total number of lines in the file. */
+  char c;                                        /* Used to fast forward the file. */
+  char line[READ_SIZE];                          /* Retrieval buffer for file. */
+  size_t buflen;                                 /* Amount of previous existing data in buffer. */
+  int readstatus = 1;                            /* Are we at the end of the file? */
+  int n = 0;                                     /* Return value from snprintf. */
   const char *overflow = "\r\n**OVERFLOW**\r\n"; /* Appended if overflow. */
 
   /* Quick check for bad arguments. */
@@ -1199,15 +1302,16 @@ int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
   }
 
   /* Initialize local variables not already initialized. */
-  buflen  = strlen(buf);
+  buflen = strlen(buf);
   total_lines = file_numlines(file); /* Side effect: file is rewound. */
 
   /* Fast forward to the location we should start reading from */
   while (((lines_to_read + lines_read) < total_lines))
   {
-    do {
+    do
+    {
       c = fgetc(file);
-    } while(c != '\n');
+    } while (c != '\n');
 
     lines_read++;
   }
@@ -1216,16 +1320,16 @@ int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
   lines_read = 0;
 
   /** From here on, we perform just like file_head */
-  while ( (lines_read < lines_to_read) &&
-      (readstatus > 0) && (buflen < bufsize) )
+  while ((lines_read < lines_to_read) &&
+         (readstatus > 0) && (buflen < bufsize))
   {
     /* Don't use get_line to set lines_read because get_line will return
      * the number of comments skipped during reading. */
-    readstatus = get_line( file, line );
+    readstatus = get_line(file, line);
 
     if (readstatus > 0)
     {
-      n = snprintf( buf + buflen, bufsize - buflen, "%s\r\n", line);
+      n = snprintf(buf + buflen, bufsize - buflen, "%s\r\n", line);
       buflen += n;
       lines_read++;
     }
@@ -1235,15 +1339,15 @@ int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
   if (buflen >= bufsize)
   {
     /* We should never see this case, but... */
-    if ( (strlen(overflow) + 1) >= bufsize )
+    if ((strlen(overflow) + 1) >= bufsize)
     {
       core_dump();
-      snprintf( buf, bufsize, "%s", overflow);
+      snprintf(buf, bufsize, "%s", overflow);
     }
     else
     {
       /* Append the overflow statement to the buffer. */
-      snprintf( buf + buflen - strlen(overflow) - 1, strlen(overflow) + 1, "%s", overflow);
+      snprintf(buf + buflen - strlen(overflow) - 1, strlen(overflow) + 1, "%s", overflow);
     }
   }
 
@@ -1251,7 +1355,6 @@ int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
 
   /* Return the number of lines read. */
   return lines_read;
-
 }
 
 /** Returns the byte size of a file. We assume size_t to be a large enough type
@@ -1261,7 +1364,7 @@ int file_tail( FILE *file, char *buf, size_t bufsize, int lines_to_read )
  * @post file will be rewound.
  * @param file The file to determine the size of.
  */
-size_t file_sizeof( FILE *file )
+size_t file_sizeof(FILE *file)
 {
   size_t numbytes = 0;
 
@@ -1290,7 +1393,7 @@ size_t file_sizeof( FILE *file )
  * @post file will be rewound.
  * @param file The file to determine the size of.
  */
-int file_numlines( FILE *file )
+int file_numlines(FILE *file)
 {
   int numlines = 0;
   char c;
@@ -1311,14 +1414,13 @@ int file_numlines( FILE *file )
   return numlines;
 }
 
-
 /** A string converter designed to deal with the compile sensitive IDXTYPE.
  * Relies on the friendlier strtol function.
  * @pre Assumes that NOWHERE, NOTHING, NOBODY, NOFLAG, etc are all equal.
  * @param str_to_conv A string of characters to attempt to convert to an
  * IDXTYPE number.
  */
-IDXTYPE atoidx( const char *str_to_conv )
+IDXTYPE atoidx(const char *str_to_conv)
 {
   long int result;
 
@@ -1327,13 +1429,13 @@ IDXTYPE atoidx( const char *str_to_conv )
 
   result = strtol(str_to_conv, NULL, 10);
 
-  if ( errno || (result > IDXTYPE_MAX) || (result < 0) )
+  if (errno || (result > IDXTYPE_MAX) || (result < 0))
     return NOWHERE; /* All of the NO* settings should be the same */
   else
-    return (IDXTYPE) result;
+    return (IDXTYPE)result;
 }
 
-#define isspace_ignoretabs(c) ((c)!='\t' && isspace(c))
+#define isspace_ignoretabs(c) ((c) != '\t' && isspace(c))
 
 /*
    strfrmt (String Format) function
@@ -1352,29 +1454,35 @@ char *strfrmt(char *str, int w, int h, int justify, int hpad, int vpad)
   char *rp = ret;
   char *wp;
   int wlen = 0, llen = 0, lcount = 0;
-  char last_color='n';
+  char last_color = 'n';
   bool new_line_started = FALSE;
 
   memset(line, '\0', MAX_INPUT_LENGTH);
   /* Nomalize spaces and newlines */
   /* Split into lines, including convert \\ into \r\n */
-  while(*sp) {
+  while (*sp)
+  {
     /* eat leading space */
-    while(*sp && isspace_ignoretabs(*sp)) sp++;
+    while (*sp && isspace_ignoretabs(*sp))
+      sp++;
     /* word begins */
     wp = sp;
     wlen = 0;
-    while(*sp) { /* Find the end of the word */
-      if(isspace_ignoretabs(*sp)) break;
-      if(*sp=='\\' && sp[1] && sp[1]=='\\') {
-        if(sp!=wp)
+    while (*sp)
+    { /* Find the end of the word */
+      if (isspace_ignoretabs(*sp))
+        break;
+      if (*sp == '\\' && sp[1] && sp[1] == '\\')
+      {
+        if (sp != wp)
           break; /* Finish dealing with the current word */
         sp += 2; /* Eat the marker and any trailing space */
-        while(*sp && isspace_ignoretabs(*sp)) sp++;
+        while (*sp && isspace_ignoretabs(*sp))
+          sp++;
         wp = sp;
         /* Start a new line */
-        if(hpad)
-          for(; llen < w; llen++)
+        if (hpad)
+          for (; llen < w; llen++)
             *lp++ = ' ';
         *lp++ = '\r';
         *lp++ = '\n';
@@ -1383,33 +1491,41 @@ char *strfrmt(char *str, int w, int h, int justify, int hpad, int vpad)
         llen = 0;
         lcount++;
         lp = line;
-      } else if (*sp=='`'||*sp=='$'||*sp=='#') {
-        if (sp[1] && (sp[1]==*sp))
+      }
+      else if (*sp == '`' || *sp == '$' || *sp == '#')
+      {
+        if (sp[1] && (sp[1] == *sp))
           wlen++; /* One printable char here */
-        sp += 2; /* Eat the whole code regardless */
-      } else if (*sp=='\t'&&sp[1]) {
-        char MXPcode = sp[1]=='[' ? ']' : sp[1]=='<' ? '>' : '\0';
-	
-  if (!MXPcode)
-	   last_color = sp[1];
- 
+        sp += 2;  /* Eat the whole code regardless */
+      }
+      else if (*sp == '\t' && sp[1])
+      {
+        char MXPcode = sp[1] == '[' ? ']' : sp[1] == '<' ? '>'
+                                                         : '\0';
+
+        if (!MXPcode)
+          last_color = sp[1];
+
         sp += 2; /* Eat the code */
         if (MXPcode)
         {
-           while (*sp!='\0'&&*sp!=MXPcode)
-             ++sp; /* Eat the rest of the code */
-        } 
-      } else {
+          while (*sp != '\0' && *sp != MXPcode)
+            ++sp; /* Eat the rest of the code */
+        }
+      }
+      else
+      {
         wlen++;
         sp++;
       }
     }
-    if(llen + wlen + (lp==line ? 0 : 1) > w) {
+    if (llen + wlen + (lp == line ? 0 : 1) > w)
+    {
       /* Start a new line */
-      if(hpad)
-        for(; llen < w; llen++)
+      if (hpad)
+        for (; llen < w; llen++)
           *lp++ = ' ';
-      *lp++ = '\t';  /* 'normal' color */
+      *lp++ = '\t'; /* 'normal' color */
       *lp++ = 'n';
       *lp++ = '\r'; /* New line */
       *lp++ = '\n';
@@ -1419,25 +1535,29 @@ char *strfrmt(char *str, int w, int h, int justify, int hpad, int vpad)
       llen = 0;
       lcount++;
       lp = line;
-      if (last_color != 'n') {
-        *lp++ = '\t';  /* restore previous color */
+      if (last_color != 'n')
+      {
+        *lp++ = '\t'; /* restore previous color */
         *lp++ = last_color;
         new_line_started = TRUE;
       }
     }
     /* add word to line */
-    if (lp!=line && new_line_started!=TRUE) {
+    if (lp != line && new_line_started != TRUE)
+    {
       *lp++ = ' ';
       llen++;
     }
     new_line_started = FALSE;
-    llen += wlen ;
-    for( ; wp!=sp ; *lp++ = *wp++);
+    llen += wlen;
+    for (; wp != sp; *lp++ = *wp++)
+      ;
   }
   /* Copy over the last line */
-  if(lp!=line) {
-    if(hpad)
-      for(; llen < w; llen++)
+  if (lp != line)
+  {
+    if (hpad)
+      for (; llen < w; llen++)
         *lp++ = ' ';
     *lp++ = '\r';
     *lp++ = '\n';
@@ -1446,9 +1566,12 @@ char *strfrmt(char *str, int w, int h, int justify, int hpad, int vpad)
     rp += strlen(line);
     lcount++;
   }
-  if(vpad) {
-    while(lcount < h) {
-      if(hpad) {
+  if (vpad)
+  {
+    while (lcount < h)
+    {
+      if (hpad)
+      {
         memset(rp, ' ', w);
         rp += w;
       }
@@ -1470,41 +1593,44 @@ char *strfrmt(char *str, int w, int h, int justify, int hpad, int vpad)
 */
 char *strpaste(char *str1, char *str2, char *joiner)
 {
-  static char ret[MAX_STRING_LENGTH+1];
+  static char ret[MAX_STRING_LENGTH + 1];
   char *sp1 = str1;
   char *sp2 = str2;
   char *rp = ret;
   int jlen = strlen(joiner);
 
-  while((rp - ret) < MAX_STRING_LENGTH && (*sp1 || *sp2)) {
-     /* Copy line from str1 */
-    while((rp - ret) < MAX_STRING_LENGTH && *sp1 && !ISNEWL(*sp1))
+  while ((rp - ret) < MAX_STRING_LENGTH && (*sp1 || *sp2))
+  {
+    /* Copy line from str1 */
+    while ((rp - ret) < MAX_STRING_LENGTH && *sp1 && !ISNEWL(*sp1))
       *rp++ = *sp1++;
     /* Eat the newline */
-    if(*sp1) {
-      if(sp1[1] && sp1[1]!=sp1[0] && ISNEWL(sp1[1]))
+    if (*sp1)
+    {
+      if (sp1[1] && sp1[1] != sp1[0] && ISNEWL(sp1[1]))
         sp1++;
       sp1++;
     }
 
     /* Add the joiner */
-    if((rp - ret) + jlen >= MAX_STRING_LENGTH)
+    if ((rp - ret) + jlen >= MAX_STRING_LENGTH)
       break;
     strcpy(rp, joiner);
     rp += jlen;
 
-     /* Copy line from str2 */
-    while((rp - ret) < MAX_STRING_LENGTH && *sp2 && !ISNEWL(*sp2))
+    /* Copy line from str2 */
+    while ((rp - ret) < MAX_STRING_LENGTH && *sp2 && !ISNEWL(*sp2))
       *rp++ = *sp2++;
     /* Eat the newline */
-    if(*sp2) {
-      if(sp2[1] && sp2[1]!=sp2[0] && ISNEWL(sp2[1]))
+    if (*sp2)
+    {
+      if (sp2[1] && sp2[1] != sp2[0] && ISNEWL(sp2[1]))
         sp2++;
       sp2++;
     }
 
     /* Add the newline */
-    if((rp - ret) + 2 >= MAX_STRING_LENGTH)
+    if ((rp - ret) + 2 >= MAX_STRING_LENGTH)
       break;
     *rp++ = '\r';
     *rp++ = '\n';
@@ -1518,37 +1644,39 @@ char *strpaste(char *str1, char *str2, char *joiner)
 void new_affect(struct affected_type *af)
 {
   int i;
-  af->spell     = 0;
-  af->duration  = 0;
-  af->modifier  = 0;
-  af->location  = APPLY_NONE;
-  for (i=0; i<AF_ARRAY_MAX; i++) af->bitvector[i]=0;
+  af->spell = 0;
+  af->duration = 0;
+  af->modifier = 0;
+  af->location = APPLY_NONE;
+  for (i = 0; i < AF_ARRAY_MAX; i++)
+    af->bitvector[i] = 0;
 }
 
 /* Handy function to get class ID number by name (abbreviations allowed) */
 int get_class_by_name(char *classname)
 {
-    int i;
-    for (i=0; i<NUM_CLASSES; i++)
-      if (is_abbrev(classname, pc_class_types[i])) return(i);
+  int i;
+  for (i = 0; i < NUM_CLASSES; i++)
+    if (is_abbrev(classname, pc_class_types[i]))
+      return (i);
 
-    return (-1);
+  return (-1);
 }
 
-char * convert_from_tabs(char * string)
+char *convert_from_tabs(char *string)
 {
   static char buf[MAX_STRING_LENGTH * 8];
 
   strcpy(buf, string);
   parse_tab(buf);
-  return(buf);
+  return (buf);
 }
 
 char *add_commas(long long num)
 {
-  #define DIGITS_PER_GROUP      3
-  #define BUFFER_COUNT          20
-  #define DIGITS_PER_BUFFER     32
+#define DIGITS_PER_GROUP 3
+#define BUFFER_COUNT 20
+#define DIGITS_PER_BUFFER 32
 
   int i, j, len, negative = (num < 0);
   char num_string[DIGITS_PER_BUFFER];
@@ -1558,7 +1686,8 @@ char *add_commas(long long num)
   sprintf(num_string, "%lli", num);
   len = strlen(num_string);
 
-  for (i = j = 0; num_string[i]; ++i) {
+  for (i = j = 0; num_string[i]; ++i)
+  {
     if ((len - i) % DIGITS_PER_GROUP == 0 && i && i - negative)
       comma_string[which][j++] = ',';
     comma_string[which][j++] = num_string[i];
@@ -1570,9 +1699,9 @@ char *add_commas(long long num)
 
   return comma_string[i];
 
-  #undef DIGITS_PER_GROUP
-  #undef BUFFER_COUNT
-  #undef DIGITS_PER_BUFFER
+#undef DIGITS_PER_GROUP
+#undef BUFFER_COUNT
+#undef DIGITS_PER_BUFFER
 }
 
 /**
@@ -1580,50 +1709,48 @@ char *add_commas(long long num)
  */
 void remove_from_string(char *string, const char *to_remove)
 {
-    int i, j, string_len, to_remove_len;
-    int found;
+  int i, j, string_len, to_remove_len;
+  int found;
 
-    string_len   = strlen(string);      // Length of string
-    to_remove_len = strlen(to_remove); // Length of word to remove
+  string_len = strlen(string);       // Length of string
+  to_remove_len = strlen(to_remove); // Length of word to remove
 
-
-    for(i=0; i <= string_len - to_remove_len; i++)
+  for (i = 0; i <= string_len - to_remove_len; i++)
+  {
+    /* Match word with string */
+    found = 1;
+    for (j = 0; j < to_remove_len; j++)
     {
-        /* Match word with string */
-        found = 1;
-        for(j=0; j<to_remove_len; j++)
-        {
-            if(string[i + j] != to_remove[j])
-            {
-                found = 0;
-                break;
-            }
-        }
-
-        /* If it is not a word */
-        if(string[i + j] != ' ' && string[i + j] != '\t' && string[i + j] != '\n' && string[i + j] != '\0')
-        {
-            found = 0;
-        }
-
-        /*
-         * If word is found then shift all characters to left
-         * and decrement the string length
-         */
-        if(found == 1)
-        {
-            for(j=i; j<=string_len - to_remove_len; j++)
-            {
-                string[j] = string[j + to_remove_len];
-            }
-
-            string_len = string_len - to_remove_len;
-
-            // We will match next occurrence of word from current index.
-            i--;
-        }
+      if (string[i + j] != to_remove[j])
+      {
+        found = 0;
+        break;
+      }
     }
 
+    /* If it is not a word */
+    if (string[i + j] != ' ' && string[i + j] != '\t' && string[i + j] != '\n' && string[i + j] != '\0')
+    {
+      found = 0;
+    }
+
+    /*
+     * If word is found then shift all characters to left
+     * and decrement the string length
+     */
+    if (found == 1)
+    {
+      for (j = i; j <= string_len - to_remove_len; j++)
+      {
+        string[j] = string[j + to_remove_len];
+      }
+
+      string_len = string_len - to_remove_len;
+
+      // We will match next occurrence of word from current index.
+      i--;
+    }
+  }
 }
 /* This removes all trailing whitespace from the end of a string */
 char *right_trim_whitespace(const char *string)
@@ -1632,7 +1759,8 @@ char *right_trim_whitespace(const char *string)
   if (r != NULL)
   {
     char *fr = r + strlen(string) - 1;
-    while( (isspace(*fr) || !isprint(*fr) || *fr == 0) && fr >= r) --fr;
+    while ((isspace(*fr) || !isprint(*fr) || *fr == 0) && fr >= r)
+      --fr;
     *++fr = 0;
   }
 

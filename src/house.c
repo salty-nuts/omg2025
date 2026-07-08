@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: house.c                                           Part of tbaMUD *
-*  Usage: Handling of player houses.                                      *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: house.c                                           Part of tbaMUD *
+ *  Usage: Handling of player houses.                                      *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -48,7 +48,7 @@ static int House_get_filename(room_vnum vnum, char *filename, size_t maxlen)
   if (vnum == NOWHERE)
     return (0);
 
-  snprintf(filename, maxlen, LIB_HOUSE"%d.house", vnum);
+  snprintf(filename, maxlen, LIB_HOUSE "%d.house", vnum);
   return (1);
 }
 
@@ -57,43 +57,45 @@ static int House_load(room_vnum vnum)
 {
   FILE *fl;
   char filename[MAX_STRING_LENGTH];
-	obj_save_data *loaded, *current;
+  obj_save_data *loaded, *current;
   room_rnum rnum;
 
   if ((rnum = real_room(vnum)) == NOWHERE)
     return (0);
   if (!House_get_filename(vnum, filename, sizeof(filename)))
     return (0);
-  if (!(fl = fopen(filename, "r")))	/* no file found */
+  if (!(fl = fopen(filename, "r"))) /* no file found */
     return (0);
 
-	loaded = objsave_parse_objects(fl);
+  loaded = objsave_parse_objects(fl);
 
-	for (current = loaded; current != NULL; current = current->next)
+  for (current = loaded; current != NULL; current = current->next)
     obj_to_room(current->obj, rnum);
 
-	/* now it's safe to free the obj_save_data list - all members of it
-	 * have been put in the correct lists by obj_to_room()
-	 */
-	while (loaded != NULL) {
-		current = loaded;
-		loaded = loaded->next;
-		free(current);
-	}
+  /* now it's safe to free the obj_save_data list - all members of it
+   * have been put in the correct lists by obj_to_room()
+   */
+  while (loaded != NULL)
+  {
+    current = loaded;
+    loaded = loaded->next;
+    free(current);
+  }
 
   fclose(fl);
 
   return (1);
 }
 
-/* Save all objects for a house (recursive; initial call must be followed by a 
+/* Save all objects for a house (recursive; initial call must be followed by a
  * call to House_restore_weight)  Assumes file is open already. */
 int House_save(struct obj_data *obj, FILE *fp)
 {
   struct obj_data *tmp;
   int result;
 
-  if (obj) {
+  if (obj)
+  {
     House_save(obj->contains, fp);
     House_save(obj->next_content, fp);
     result = objsave_save_obj_record(obj, fp, 0);
@@ -109,7 +111,8 @@ int House_save(struct obj_data *obj, FILE *fp)
 /* restore weight of containers after House_save has changed them for saving */
 static void House_restore_weight(struct obj_data *obj)
 {
-  if (obj) {
+  if (obj)
+  {
     House_restore_weight(obj->contains);
     House_restore_weight(obj->next_content);
     if (obj->in_obj)
@@ -128,11 +131,13 @@ void House_crashsave(room_vnum vnum)
     return;
   if (!House_get_filename(vnum, buf, sizeof(buf)))
     return;
-  if (!(fp = fopen(buf, "wb"))) {
+  if (!(fp = fopen(buf, "wb")))
+  {
     perror("SYSERR: Error saving house file");
     return;
   }
-  if (!House_save(world[rnum].contents, fp)) {
+  if (!House_save(world[rnum].contents, fp))
+  {
     fclose(fp);
     return;
   }
@@ -149,7 +154,8 @@ static void House_delete_file(room_vnum vnum)
 
   if (!House_get_filename(vnum, filename, sizeof(filename)))
     return;
-  if (!(fl = fopen(filename, "rb"))) {
+  if (!(fl = fopen(filename, "rb")))
+  {
     if (errno != ENOENT)
       log("SYSERR: Error deleting house file #%d. (1): %s", vnum, strerror(errno));
     return;
@@ -165,35 +171,37 @@ static void House_listrent(struct char_data *ch, room_vnum vnum)
   FILE *fl;
   char filename[MAX_STRING_LENGTH];
   char buf[MAX_STRING_LENGTH];
-	obj_save_data *loaded, *current;
-	int len = 0;
+  obj_save_data *loaded, *current;
+  int len = 0;
 
   if (!House_get_filename(vnum, filename, sizeof(filename)))
     return;
-  if (!(fl = fopen(filename, "rb"))) {
+  if (!(fl = fopen(filename, "rb")))
+  {
     send_to_char(ch, "No objects on file for house #%d.\r\n", vnum);
     return;
   }
   *buf = '\0';
-	len = snprintf(buf, sizeof(buf), "filename: %s\r\n", filename);
+  len = snprintf(buf, sizeof(buf), "filename: %s\r\n", filename);
 
-	loaded = objsave_parse_objects(fl);
+  loaded = objsave_parse_objects(fl);
 
-	for (current = loaded; current != NULL; current = current->next)
-	  len += snprintf(buf+len, sizeof(buf)-len, " [%5d] (%5dau) %s\r\n",
-	    GET_OBJ_VNUM(current->obj), GET_OBJ_RENT(current->obj), current->obj->short_description);
+  for (current = loaded; current != NULL; current = current->next)
+    len += snprintf(buf + len, sizeof(buf) - len, " [%5d] (%5dau) %s\r\n",
+                    GET_OBJ_VNUM(current->obj), GET_OBJ_RENT(current->obj), current->obj->short_description);
 
-	/* now it's safe to free the obj_save_data list - all members of it
-	 * have been put in the correct lists by obj_to_room()
-	 */
-	while (loaded != NULL) {
-		current = loaded;
-		loaded = loaded->next;
-		extract_obj(current->obj);
-		free(current);
-	}
+  /* now it's safe to free the obj_save_data list - all members of it
+   * have been put in the correct lists by obj_to_room()
+   */
+  while (loaded != NULL)
+  {
+    current = loaded;
+    loaded = loaded->next;
+    extract_obj(current->obj);
+    free(current);
+  }
 
-	page_string(ch->desc,buf,0);
+  page_string(ch->desc, buf, 0);
   fclose(fl);
 }
 
@@ -214,20 +222,22 @@ static void House_save_control(void)
 {
   FILE *fl;
 
-  if (!(fl = fopen(HCONTROL_FILE, "wb"))) {
+  if (!(fl = fopen(HCONTROL_FILE, "wb")))
+  {
     perror("SYSERR: Unable to open house control file.");
     return;
   }
   /* write all the house control recs in one fell swoop.  Pretty nifty, eh? */
-  if (fwrite(house_control, sizeof(struct house_control_rec), num_of_houses, fl) != (size_t)num_of_houses) {
+  if (fwrite(house_control, sizeof(struct house_control_rec), num_of_houses, fl) != (size_t)num_of_houses)
+  {
     perror("SYSERR: Unable to save house control file.");
-    return;	  
+    return;
   }
 
   fclose(fl);
 }
 
-/* Call from boot_db - will load control recs, load objs, set atrium bits. 
+/* Call from boot_db - will load control recs, load objs, set atrium bits.
  * Should do sanity checks on vnums & remove invalid records. */
 void House_boot(void)
 {
@@ -235,16 +245,18 @@ void House_boot(void)
   room_rnum real_house, real_atrium;
   FILE *fl;
 
-  memset((char *)house_control,0,sizeof(struct house_control_rec)*MAX_HOUSES);
+  memset((char *)house_control, 0, sizeof(struct house_control_rec) * MAX_HOUSES);
 
-  if (!(fl = fopen(HCONTROL_FILE, "rb"))) {
+  if (!(fl = fopen(HCONTROL_FILE, "rb")))
+  {
     if (errno == ENOENT)
       log("   No houses to load. File '%s' does not exist.", HCONTROL_FILE);
     else
       perror("SYSERR: " HCONTROL_FILE);
     return;
   }
-  while (!feof(fl) && num_of_houses < MAX_HOUSES) {
+  while (!feof(fl) && num_of_houses < MAX_HOUSES)
+  {
     if (fread(&temp_house, sizeof(struct house_control_rec), 1, fl) != 1)
       break;
 
@@ -252,22 +264,22 @@ void House_boot(void)
       break;
 
     if (get_name_by_id(temp_house.owner) == NULL)
-      continue;			/* owner no longer exists -- skip */
+      continue; /* owner no longer exists -- skip */
 
     if ((real_house = real_room(temp_house.vnum)) == NOWHERE)
-      continue;			/* this vnum doesn't exist -- skip */
+      continue; /* this vnum doesn't exist -- skip */
 
     if (find_house(temp_house.vnum) != NOWHERE)
-      continue;			/* this vnum is already a house -- skip */
+      continue; /* this vnum is already a house -- skip */
 
     if ((real_atrium = real_room(temp_house.atrium)) == NOWHERE)
-      continue;			/* house doesn't have an atrium -- skip */
+      continue; /* house doesn't have an atrium -- skip */
 
     if (temp_house.exit_num < 0 || temp_house.exit_num >= DIR_COUNT)
-      continue;			/* invalid exit num -- skip */
+      continue; /* invalid exit num -- skip */
 
     if (TOROOM(real_house, temp_house.exit_num) != real_atrium)
-      continue;			/* exit num mismatch -- skip */
+      continue; /* exit num mismatch -- skip */
 
     house_control[num_of_houses++] = temp_house;
 
@@ -283,10 +295,10 @@ void House_boot(void)
 
 /* "House Control" functions */
 static const char *HCONTROL_FORMAT =
-"Usage: hcontrol build <house vnum> <exit direction> <player name>\r\n"
-"       hcontrol destroy <house vnum>\r\n"
-"       hcontrol pay <house vnum>\r\n"
-"       hcontrol show [house vnum | .]\r\n";
+    "Usage: hcontrol build <house vnum> <exit direction> <player name>\r\n"
+    "       hcontrol destroy <house vnum>\r\n"
+    "       hcontrol pay <house vnum>\r\n"
+    "       hcontrol show [house vnum | .]\r\n";
 
 void hcontrol_list_houses(struct char_data *ch, char *arg)
 {
@@ -294,50 +306,58 @@ void hcontrol_list_houses(struct char_data *ch, char *arg)
   char *temp;
   char built_on[128], last_pay[128], own_name[MAX_NAME_LENGTH + 1];
 
-	if (arg && *arg) {
-		room_vnum toshow;
+  if (arg && *arg)
+  {
+    room_vnum toshow;
 
-		if (*arg == '.')
-			toshow = GET_ROOM_VNUM(IN_ROOM(ch));
-		else
-			toshow = atoi(arg);
+    if (*arg == '.')
+      toshow = GET_ROOM_VNUM(IN_ROOM(ch));
+    else
+      toshow = atoi(arg);
 
-	  if ((i = find_house(toshow)) == NOWHERE) {
-  	  send_to_char(ch, "Unknown house, \"%s\".\r\n", arg);
-	    return;
-	  }
-		House_listrent(ch, toshow);
-		return;
-	}
+    if ((i = find_house(toshow)) == NOWHERE)
+    {
+      send_to_char(ch, "Unknown house, \"%s\".\r\n", arg);
+      return;
+    }
+    House_listrent(ch, toshow);
+    return;
+  }
 
-  if (!num_of_houses) {
+  if (!num_of_houses)
+  {
     send_to_char(ch, "No houses have been defined.\r\n");
     return;
   }
   send_to_char(ch,
-	"Address  Atrium  Build Date       Guests  Owner        Last Paymt\r\n"
-	"-------  ------  ---------------  ------  ------------ ---------------\r\n");
+               "Address  Atrium  Build Date       Guests  Owner        Last Paymt\r\n"
+               "-------  ------  ---------------  ------  ------------ ---------------\r\n");
 
-  for (i = 0; i < num_of_houses; i++) {
+  for (i = 0; i < num_of_houses; i++)
+  {
     /* Avoid seeing <UNDEF> entries from self-deleted people. -gg 6/21/98 */
     if ((temp = get_name_by_id(house_control[i].owner)) == NULL)
       continue;
 
-    if (house_control[i].built_on) {
+    if (house_control[i].built_on)
+    {
       strftime(built_on, sizeof(built_on), "%a %b %d %Y", localtime(&(house_control[i].built_on)));
-    } else
+    }
+    else
       strcpy(built_on, "Unknown"); /* strcpy: OK */
 
-    if (house_control[i].last_payment) {
+    if (house_control[i].last_payment)
+    {
       strftime(last_pay, sizeof(last_pay), "%a %b %d %Y", localtime(&(house_control[i].last_payment)));
-    } else
-      strcpy(last_pay, "None");	/* strcpy: OK */
+    }
+    else
+      strcpy(last_pay, "None"); /* strcpy: OK */
 
     /* Now we need a copy of the owner's name to capitalize. -gg 6/21/98 */
-    strcpy(own_name, temp);	/* strcpy: OK (names guaranteed <= MAX_NAME_LENGTH+1) */
+    strcpy(own_name, temp); /* strcpy: OK (names guaranteed <= MAX_NAME_LENGTH+1) */
     send_to_char(ch, "%7d %7d  %-15s    %2d    %-12s %s\r\n",
-	    house_control[i].vnum, house_control[i].atrium, built_on,
-	    house_control[i].num_of_guests, CAP(own_name), last_pay);
+                 house_control[i].vnum, house_control[i].atrium, built_on,
+                 house_control[i].num_of_guests, CAP(own_name), last_pay);
 
     House_list_guests(ch, i, TRUE);
   }
@@ -352,38 +372,45 @@ static void hcontrol_build_house(struct char_data *ch, char *arg)
   sh_int exit_num;
   long owner;
 
-  if (num_of_houses >= MAX_HOUSES) {
+  if (num_of_houses >= MAX_HOUSES)
+  {
     send_to_char(ch, "Max houses already defined.\r\n");
     return;
   }
 
   /* first arg: house's vnum */
   arg = one_argument(arg, arg1);
-  if (!*arg1) {
+  if (!*arg1)
+  {
     send_to_char(ch, "%s", HCONTROL_FORMAT);
     return;
   }
   virt_house = atoi(arg1);
-  if ((real_house = real_room(virt_house)) == NOWHERE) {
+  if ((real_house = real_room(virt_house)) == NOWHERE)
+  {
     send_to_char(ch, "No such room exists.\r\n");
     return;
   }
-  if ((find_house(virt_house)) != NOWHERE) {
+  if ((find_house(virt_house)) != NOWHERE)
+  {
     send_to_char(ch, "House already exists.\r\n");
     return;
   }
 
   /* second arg: direction of house's exit */
   arg = one_argument(arg, arg1);
-  if (!*arg1) {
+  if (!*arg1)
+  {
     send_to_char(ch, "%s", HCONTROL_FORMAT);
     return;
   }
-  if ((exit_num = search_block(arg1, dirs, FALSE)) < 0) {
+  if ((exit_num = search_block(arg1, dirs, FALSE)) < 0)
+  {
     send_to_char(ch, "'%s' is not a valid direction.\r\n", arg1);
     return;
   }
-  if (TOROOM(real_house, exit_num) == NOWHERE) {
+  if (TOROOM(real_house, exit_num) == NOWHERE)
+  {
     send_to_char(ch, "There is no exit %s from room %d.\r\n", dirs[exit_num], virt_house);
     return;
   }
@@ -391,18 +418,21 @@ static void hcontrol_build_house(struct char_data *ch, char *arg)
   real_atrium = TOROOM(real_house, exit_num);
   virt_atrium = GET_ROOM_VNUM(real_atrium);
 
-  if (TOROOM(real_atrium, rev_dir[exit_num]) != real_house) {
+  if (TOROOM(real_atrium, rev_dir[exit_num]) != real_house)
+  {
     send_to_char(ch, "A house's exit must be a two-way door.\r\n");
     return;
   }
 
   /* third arg: player's name */
   one_argument(arg, arg1);
-  if (!*arg1) {
+  if (!*arg1)
+  {
     send_to_char(ch, "%s", HCONTROL_FORMAT);
     return;
   }
-  if ((owner = get_id_by_name(arg1)) < 0) {
+  if ((owner = get_id_by_name(arg1)) < 0)
+  {
     send_to_char(ch, "Unknown player '%s'.\r\n", arg1);
     return;
   }
@@ -432,11 +462,13 @@ static void hcontrol_destroy_house(struct char_data *ch, char *arg)
   int i, j;
   room_rnum real_atrium, real_house;
 
-  if (!*arg) {
+  if (!*arg)
+  {
     send_to_char(ch, "%s", HCONTROL_FORMAT);
     return;
   }
-  if ((i = find_house(atoi(arg))) == NOWHERE) {
+  if ((i = find_house(atoi(arg))) == NOWHERE)
+  {
     send_to_char(ch, "Unknown house.\r\n");
     return;
   }
@@ -447,7 +479,8 @@ static void hcontrol_destroy_house(struct char_data *ch, char *arg)
 
   if ((real_house = real_room(house_control[i].vnum)) == NOWHERE)
     log("SYSERR: House %d had invalid vnum %d!", atoi(arg), house_control[i].vnum);
-  else {
+  else
+  {
     REMOVE_BIT_AR(ROOM_FLAGS(real_house), ROOM_HOUSE);
     REMOVE_BIT_AR(ROOM_FLAGS(real_house), ROOM_PRIVATE);
     REMOVE_BIT_AR(ROOM_FLAGS(real_house), ROOM_HOUSE_CRASH);
@@ -462,7 +495,7 @@ static void hcontrol_destroy_house(struct char_data *ch, char *arg)
   send_to_char(ch, "House deleted.\r\n");
   House_save_control();
 
-  /* Now, reset the ROOM_ATRIUM flag on all existing houses' atriums, just in 
+  /* Now, reset the ROOM_ATRIUM flag on all existing houses' atriums, just in
    * case the house we just deleted shared an atrium with another house. -JE */
   for (i = 0; i < num_of_houses; i++)
     if ((real_atrium = real_room(house_control[i].atrium)) != NOWHERE)
@@ -477,7 +510,8 @@ static void hcontrol_pay_house(struct char_data *ch, char *arg)
     send_to_char(ch, "%s", HCONTROL_FORMAT);
   else if ((i = find_house(atoi(arg))) == NOWHERE)
     send_to_char(ch, "Unknown house.\r\n");
-  else {
+  else
+  {
     mudlog(NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(ch)), TRUE, "Payment for house %s collected by %s.", arg, GET_NAME(ch));
 
     house_control[i].last_payment = time(0);
@@ -501,10 +535,10 @@ ACMD(do_hcontrol)
     hcontrol_pay_house(ch, arg2);
   else if (is_abbrev(arg1, "show"))
     hcontrol_list_houses(ch, arg2);
-/* CONVERSION code starts here -- see comment below not in hcontrol_format. */
-	else if (!str_cmp(arg1, "asciiconvert"))
+  /* CONVERSION code starts here -- see comment below not in hcontrol_format. */
+  else if (!str_cmp(arg1, "asciiconvert"))
     hcontrol_convert_houses(ch);
-/* CONVERSION ends here -- read more below. */
+  /* CONVERSION ends here -- read more below. */
   else
     send_to_char(ch, "%s", HCONTROL_FORMAT);
 }
@@ -529,17 +563,20 @@ ACMD(do_house)
     send_to_char(ch, "No such player.\r\n");
   else if (id == GET_IDNUM(ch))
     send_to_char(ch, "It's your house!\r\n");
-  else {
+  else
+  {
     for (j = 0; j < house_control[i].num_of_guests; j++)
-      if (house_control[i].guests[j] == id) {
-	for (; j < house_control[i].num_of_guests; j++)
-	  house_control[i].guests[j] = house_control[i].guests[j + 1];
-	house_control[i].num_of_guests--;
-	House_save_control();
-	send_to_char(ch, "Guest deleted.\r\n");
-	return;
+      if (house_control[i].guests[j] == id)
+      {
+        for (; j < house_control[i].num_of_guests; j++)
+          house_control[i].guests[j] = house_control[i].guests[j + 1];
+        house_control[i].num_of_guests--;
+        House_save_control();
+        send_to_char(ch, "Guest deleted.\r\n");
+        return;
       }
-    if (house_control[i].num_of_guests == MAX_GUESTS) {
+    if (house_control[i].num_of_guests == MAX_GUESTS)
+    {
       send_to_char(ch, "You have too many guests.\r\n");
       return;
     }
@@ -560,7 +597,7 @@ void House_save_all(void)
   for (i = 0; i < num_of_houses; i++)
     if ((real_house = real_room(house_control[i].vnum)) != NOWHERE)
       if (ROOM_FLAGGED(real_house, ROOM_HOUSE_CRASH))
-	House_crashsave(house_control[i].vnum);
+        House_crashsave(house_control[i].vnum);
 }
 
 /* note: arg passed must be house vnum, so there. */
@@ -571,13 +608,14 @@ int House_can_enter(struct char_data *ch, room_vnum house)
   if (GET_LEVEL(ch) >= LVL_GRGOD || (i = find_house(house)) == NOWHERE)
     return (1);
 
-  switch (house_control[i].mode) {
+  switch (house_control[i].mode)
+  {
   case HOUSE_PRIVATE:
     if (GET_IDNUM(ch) == house_control[i].owner)
       return (1);
     for (j = 0; j < house_control[i].num_of_guests; j++)
       if (GET_IDNUM(ch) == house_control[i].guests[j])
-	return (1);
+        return (1);
   }
 
   return (0);
@@ -588,7 +626,8 @@ void House_list_guests(struct char_data *ch, int i, int quiet)
   int j, num_printed;
   char *temp;
 
-  if (house_control[i].num_of_guests == 0) {
+  if (house_control[i].num_of_guests == 0)
+  {
     if (!quiet)
       send_to_char(ch, "  Guests: None\r\n");
     return;
@@ -596,7 +635,8 @@ void House_list_guests(struct char_data *ch, int i, int quiet)
 
   send_to_char(ch, "  Guests: ");
 
-  for (num_printed = j = 0; j < house_control[i].num_of_guests; j++) {
+  for (num_printed = j = 0; j < house_control[i].num_of_guests; j++)
+  {
     /* Avoid <UNDEF>. -gg 6/21/98 */
     if ((temp = get_name_by_id(house_control[i].guests[j])) == NULL)
       continue;
@@ -626,68 +666,71 @@ static void hcontrol_convert_houses(struct char_data *ch)
 {
   int i;
 
-	if (GET_LEVEL(ch) < LVL_IMPL)
-		{
-			send_to_char(ch, "Sorry, but you are not powerful enough to do that.\r\n");
-			return;
-		}
+  if (GET_LEVEL(ch) < LVL_IMPL)
+  {
+    send_to_char(ch, "Sorry, but you are not powerful enough to do that.\r\n");
+    return;
+  }
 
-
-  if (!num_of_houses) {
+  if (!num_of_houses)
+  {
     send_to_char(ch, "No houses have been defined.\r\n");
     return;
   }
 
-	send_to_char(ch, "Converting houses:\r\n");
+  send_to_char(ch, "Converting houses:\r\n");
 
-  for (i = 0; i < num_of_houses; i++) {
-	  send_to_char(ch, "  %d", house_control[i].vnum);
+  for (i = 0; i < num_of_houses; i++)
+  {
+    send_to_char(ch, "  %d", house_control[i].vnum);
 
-	  if (!ascii_convert_house(ch, house_control[i].vnum))
-	  {
-	  	/* Let ascii_convert_house() tell about the error. */
-	  	return;
-	  }
-	  else
-	  {
-	  	send_to_char(ch, "...done\r\n");
-	  }
+    if (!ascii_convert_house(ch, house_control[i].vnum))
+    {
+      /* Let ascii_convert_house() tell about the error. */
+      return;
+    }
+    else
+    {
+      send_to_char(ch, "...done\r\n");
+    }
   }
-	send_to_char(ch, "All done.\r\n");
+  send_to_char(ch, "All done.\r\n");
 }
 
 static int ascii_convert_house(struct char_data *ch, obj_vnum vnum)
 {
-	FILE *in, *out;
-	char infile[MAX_INPUT_LENGTH], *outfile;
-	struct obj_data *tmp;
-	int i, j=0;
+  FILE *in, *out;
+  char infile[MAX_INPUT_LENGTH], *outfile;
+  struct obj_data *tmp;
+  int i, j = 0;
 
   House_get_filename(vnum, infile, sizeof(infile));
 
-	CREATE(outfile, char, strlen(infile)+7);
-	sprintf(outfile, "%s.ascii", infile);
+  CREATE(outfile, char, strlen(infile) + 7);
+  sprintf(outfile, "%s.ascii", infile);
 
-  if (!(in = fopen(infile, "r+b")))	/* no file found */
+  if (!(in = fopen(infile, "r+b"))) /* no file found */
   {
-  	send_to_char(ch, "...no object file found\r\n");
-  	free(outfile);
+    send_to_char(ch, "...no object file found\r\n");
+    free(outfile);
     return (0);
   }
 
   if (!(out = fopen(outfile, "w")))
   {
-  	send_to_char(ch, "...cannot open output file\r\n");
-		free(outfile);
-		fclose(in);
+    send_to_char(ch, "...cannot open output file\r\n");
+    free(outfile);
+    fclose(in);
     return (0);
   }
 
-  while (!feof(in)) {
+  while (!feof(in))
+  {
     struct obj_file_elem object;
     if (fread(&object, sizeof(struct obj_file_elem), 1, in) != 1)
       return (0);
-    if (ferror(in)) {
+    if (ferror(in))
+    {
       perror("SYSERR: Reading house file in House_load");
       send_to_char(ch, "...read error in house rent file.\r\n");
       free(outfile);
@@ -697,28 +740,28 @@ static int ascii_convert_house(struct char_data *ch, obj_vnum vnum)
     }
     if (!feof(in))
     {
-    	tmp = Obj_from_store(object, &i);
+      tmp = Obj_from_store(object, &i);
       if (!objsave_save_obj_record(tmp, out, i))
       {
-	      send_to_char(ch, "...write error in house rent file.\r\n");
-	      free(outfile);
-	      fclose(in);
-	      fclose(out);
-	      return (0);
+        send_to_char(ch, "...write error in house rent file.\r\n");
+        free(outfile);
+        fclose(in);
+        fclose(out);
+        return (0);
       }
       j++;
     }
   }
 
-	fprintf(out, "$~\n");
+  fprintf(out, "$~\n");
 
-	fclose(in);
-	fclose(out);
+  fclose(in);
+  fclose(out);
 
-	free(outfile);
+  free(outfile);
 
-	send_to_char(ch, "...%d items", j);
-	return 1;
+  send_to_char(ch, "...%d items", j);
+  return 1;
 }
 
 /* The circle 3.1 function for reading rent files. No longer used by the rent system. */
@@ -741,12 +784,14 @@ static struct obj_data *Obj_from_store(struct obj_file_elem object, int *locatio
   GET_OBJ_VAL(obj, 1) = object.value[1];
   GET_OBJ_VAL(obj, 2) = object.value[2];
   GET_OBJ_VAL(obj, 3) = object.value[3];
-  for(taeller = 0; taeller < EF_ARRAY_MAX; taeller++)
-    GET_OBJ_EXTRA(obj)[taeller] = object.extra_flags[taeller];
+  for (taeller = 0; taeller < EF_ARRAY_MAX; taeller++)
+    GET_OBJ_EXTRA(obj)
+    [taeller] = object.extra_flags[taeller];
   GET_OBJ_WEIGHT(obj) = object.weight;
   GET_OBJ_TIMER(obj) = object.timer;
-  for(taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
-    GET_OBJ_AFFECT(obj)[taeller] = object.bitvector[taeller];
+  for (taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
+    GET_OBJ_AFFECT(obj)
+    [taeller] = object.bitvector[taeller];
 
   for (j = 0; j < MAX_OBJ_AFFECT; j++)
     obj->affected[j] = object.affected[j];

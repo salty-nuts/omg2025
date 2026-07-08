@@ -1,14 +1,14 @@
 /**
-* @file constants.h
-* Declares the global constants defined in constants.c.
-*
-* Part of the core tbaMUD source code distribution, which is a derivative
-* of, and continuation of, CircleMUD.
-*
-* All rights reserved.  See license for complete information.
-* Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University
-* CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.
-*/
+ * @file constants.h
+ * Declares the global constants defined in constants.c.
+ *
+ * Part of the core tbaMUD source code distribution, which is a derivative
+ * of, and continuation of, CircleMUD.
+ *
+ * All rights reserved.  See license for complete information.
+ * Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University
+ * CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.
+ */
 #ifndef _CONSTANTS_H_
 #define _CONSTANTS_H_
 
@@ -64,6 +64,5 @@ extern unsigned int action_bits_count;
 extern unsigned int affected_bits_count;
 extern unsigned int extra_bits_count;
 extern unsigned int wear_bits_count;
-
 
 #endif /* _CONSTANTS_H_ */

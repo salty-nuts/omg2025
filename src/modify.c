@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: modify.c                                          Part of tbaMUD *
-*  Usage: Run-time modification of game variables.                        *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: modify.c                                          Part of tbaMUD *
+ *  Usage: Run-time modification of game variables.                        *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -71,8 +71,8 @@ void smash_tilde(char *str)
    * can't handle those, yet. - Welcor */
   char *p = str;
   for (; *p; p++)
-    if (*p == '~' && (*(p+1)=='\r' || *(p+1)=='\n' || *(p+1)=='\0'))
-      *p=' ';
+    if (*p == '~' && (*(p + 1) == '\r' || *(p + 1) == '\n' || *(p + 1) == '\0'))
+      *p = ' ';
 }
 
 /* Parse out the @ character and replace it with the '\t' to work with
@@ -80,25 +80,27 @@ void smash_tilde(char *str)
 void parse_at(char *str)
 {
   char *p = str;
-   for (; *p; p++)
-     if (*p == '@') {
-       if (*(p+1) != '@')
-         *p = '\t';
-       else
-         p++;
-	 }
+  for (; *p; p++)
+    if (*p == '@')
+    {
+      if (*(p + 1) != '@')
+        *p = '\t';
+      else
+        p++;
+    }
 }
 
 void parse_tab(char *str)
 {
   char *p = str;
-   for (; *p; p++)
-     if (*p == '\t') {
-       if (*(p+1) != '\t')
-         *p = '@';
-       else
-         p++;
-	 }
+  for (; *p; p++)
+    if (*p == '\t')
+    {
+      if (*(p + 1) != '\t')
+        *p = '@';
+      else
+        p++;
+    }
 }
 
 /* Basic API function to start writing somewhere. 'data' isn't used, but you
@@ -136,94 +138,106 @@ void string_add(struct descriptor_data *d, char *str)
    * only accept '\t' if it's by itself. - fnord */
   if ((action = (*str == '\t' && !str[1])))
     *str = '\0';
-  else
-    if ((action = improved_editor_execute(d, str)) == STRINGADD_ACTION)
-      return;
+  else if ((action = improved_editor_execute(d, str)) == STRINGADD_ACTION)
+    return;
 
   if (action != STRINGADD_OK)
-    /* Do nothing. */ ;
-  else if (!(*d->str)) {
-    if (strlen(str) + 3 > d->max_str) { /* \r\n\0 */
+    /* Do nothing. */;
+  else if (!(*d->str))
+  {
+    if (strlen(str) + 3 > d->max_str)
+    { /* \r\n\0 */
       send_to_char(d->character, "String too long - Truncated.\r\n");
-      strcpy(&str[d->max_str - 3], "\r\n");	/* strcpy: OK (size checked) */
+      strcpy(&str[d->max_str - 3], "\r\n"); /* strcpy: OK (size checked) */
       CREATE(*d->str, char, d->max_str);
-      strcpy(*d->str, str);	/* strcpy: OK (size checked) */
+      strcpy(*d->str, str); /* strcpy: OK (size checked) */
       if (!using_improved_editor)
         action = STRINGADD_SAVE;
-    } else {
-      CREATE(*d->str, char, strlen(str) + 3);
-      strcpy(*d->str, str);	/* strcpy: OK (size checked) */
     }
-  } else {
-    if (strlen(str) + strlen(*d->str) + 3 > d->max_str) { /* \r\n\0 */
+    else
+    {
+      CREATE(*d->str, char, strlen(str) + 3);
+      strcpy(*d->str, str); /* strcpy: OK (size checked) */
+    }
+  }
+  else
+  {
+    if (strlen(str) + strlen(*d->str) + 3 > d->max_str)
+    { /* \r\n\0 */
       send_to_char(d->character, "String too long.  Last line skipped.\r\n");
       if (!using_improved_editor)
         action = STRINGADD_SAVE;
       else if (action == STRINGADD_OK)
-        action = STRINGADD_ACTION;    /* No appending \r\n\0, but still let them save. */
-    } else {
+        action = STRINGADD_ACTION; /* No appending \r\n\0, but still let them save. */
+    }
+    else
+    {
       RECREATE(*d->str, char, strlen(*d->str) + strlen(str) + 3); /* \r\n\0 */
-      strcat(*d->str, str);	/* strcat: OK (size precalculated) */
+      strcat(*d->str, str);                                       /* strcat: OK (size precalculated) */
     }
   }
 
   /* Common cleanup code. */
-  switch (action) {
-    case STRINGADD_ABORT:
-      switch (STATE(d)) {
-        case CON_CEDIT:
-        case CON_TEDIT:
-        case CON_REDIT:
-        case CON_MEDIT:
-        case CON_OEDIT:
-        case CON_PLR_DESC:
-        case CON_TRIGEDIT:
-        case CON_HEDIT:
-        case CON_QEDIT:
-        case CON_IBTEDIT:
-	      free(*d->str);
-          *d->str    = d->backstr;
-          d->backstr = NULL;
-          d->str     = NULL;
-          break;
-        default:
-          log("SYSERR: string_add: Aborting write from unknown origin.");
-          break;
-      }
-      break;
-    case STRINGADD_SAVE:
-      if (d->str && *d->str && **d->str == '\0') {
-        free(*d->str);
-        *d->str = strdup("Nothing.\r\n");
-      }
-      if (d->backstr)
-        free(d->backstr);
+  switch (action)
+  {
+  case STRINGADD_ABORT:
+    switch (STATE(d))
+    {
+    case CON_CEDIT:
+    case CON_TEDIT:
+    case CON_REDIT:
+    case CON_MEDIT:
+    case CON_OEDIT:
+    case CON_PLR_DESC:
+    case CON_TRIGEDIT:
+    case CON_HEDIT:
+    case CON_QEDIT:
+    case CON_IBTEDIT:
+      free(*d->str);
+      *d->str = d->backstr;
       d->backstr = NULL;
+      d->str = NULL;
       break;
-    case STRINGADD_ACTION:
+    default:
+      log("SYSERR: string_add: Aborting write from unknown origin.");
       break;
+    }
+    break;
+  case STRINGADD_SAVE:
+    if (d->str && *d->str && **d->str == '\0')
+    {
+      free(*d->str);
+      *d->str = strdup("Nothing.\r\n");
+    }
+    if (d->backstr)
+      free(d->backstr);
+    d->backstr = NULL;
+    break;
+  case STRINGADD_ACTION:
+    break;
   }
 
   /* Ok, now final cleanup. */
-  if (action == STRINGADD_SAVE || action == STRINGADD_ABORT) {
+  if (action == STRINGADD_SAVE || action == STRINGADD_ABORT)
+  {
     int i;
-    struct {
+    struct
+    {
       int mode;
       void (*func)(struct descriptor_data *d, int action);
     } cleanup_modes[] = {
-      { CON_CEDIT  , cedit_string_cleanup },
-      { CON_MEDIT  , medit_string_cleanup },
-      { CON_OEDIT  , oedit_string_cleanup },
-      { CON_REDIT  , redit_string_cleanup },
-      { CON_TEDIT  , tedit_string_cleanup },
-      { CON_TRIGEDIT, trigedit_string_cleanup },
-      { CON_PLR_DESC , exdesc_string_cleanup },
-      { CON_PLAYING, playing_string_cleanup },
-      { CON_HEDIT, hedit_string_cleanup },
-      { CON_QEDIT  , qedit_string_cleanup },
-      { CON_IBTEDIT, ibtedit_string_cleanup },
-      { -1, NULL }
-    };
+        {CON_CEDIT, cedit_string_cleanup},
+        {CON_MEDIT, medit_string_cleanup},
+        {CON_OEDIT, oedit_string_cleanup},
+        {CON_REDIT, redit_string_cleanup},
+        {CON_TEDIT, tedit_string_cleanup},
+        {CON_TRIGEDIT, trigedit_string_cleanup},
+        {CON_PLR_DESC, exdesc_string_cleanup},
+        {CON_PLAYING, playing_string_cleanup},
+        {CON_HEDIT, hedit_string_cleanup},
+        {CON_QEDIT, qedit_string_cleanup},
+        {CON_IBTEDIT, ibtedit_string_cleanup},
+        {-1, NULL}};
 
     for (i = 0; cleanup_modes[i].func; i++)
       if (STATE(d) == cleanup_modes[i].mode)
@@ -233,61 +247,79 @@ void string_add(struct descriptor_data *d, char *str)
     d->str = NULL;
     d->mail_to = 0;
     d->max_str = 0;
-    if (d->character && !IS_NPC(d->character)) {
+    if (d->character && !IS_NPC(d->character))
+    {
       REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_BUG);
       REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_IDEA);
       REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_TYPO);
       REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_MAILING);
       REMOVE_BIT_AR(PLR_FLAGS(d->character), PLR_WRITING);
     }
-  } else if (action != STRINGADD_ACTION && strlen(*d->str) + 3 <= d->max_str) /* 3 = \r\n\0 */
-     strcat(*d->str, "\r\n");
+  }
+  else if (action != STRINGADD_ACTION && strlen(*d->str) + 3 <= d->max_str) /* 3 = \r\n\0 */
+    strcat(*d->str, "\r\n");
 }
 
 static void playing_string_cleanup(struct descriptor_data *d, int action)
 {
-  if (PLR_FLAGGED(d->character, PLR_MAILING)) {
-    if (action == STRINGADD_SAVE && *d->str) {
+  if (PLR_FLAGGED(d->character, PLR_MAILING))
+  {
+    if (action == STRINGADD_SAVE && *d->str)
+    {
       store_mail(d->mail_to, GET_IDNUM(d->character), *d->str);
       write_to_output(d, "Message sent!\r\n");
       notify_if_playing(d->character, d->mail_to);
-    } else
+    }
+    else
       write_to_output(d, "Mail aborted.\r\n");
-    
+
     free(*d->str);
     free(d->str);
   }
 
-/* We have no way of knowing which slot the post was sent to so we can only
- * give the message.   */
-  if (d->mail_to >= BOARD_MAGIC) {
+  /* We have no way of knowing which slot the post was sent to so we can only
+   * give the message.   */
+  if (d->mail_to >= BOARD_MAGIC)
+  {
     board_save_board(d->mail_to - BOARD_MAGIC);
     if (action == STRINGADD_ABORT)
       write_to_output(d, "Post not aborted, use REMOVE <post #>.\r\n");
   }
-  if (PLR_FLAGGED(d->character, PLR_IDEA)) {
-    if (action == STRINGADD_SAVE && *d->str){
+  if (PLR_FLAGGED(d->character, PLR_IDEA))
+  {
+    if (action == STRINGADD_SAVE && *d->str)
+    {
       write_to_output(d, "Idea saved!\r\n");
       save_ibt_file(SCMD_IDEA);
-    } else {
+    }
+    else
+    {
       write_to_output(d, "Idea aborted!\r\n");
       clean_ibt_list(SCMD_IDEA);
     }
   }
-  if (PLR_FLAGGED(d->character, PLR_BUG)) {
-    if (action == STRINGADD_SAVE && *d->str){
+  if (PLR_FLAGGED(d->character, PLR_BUG))
+  {
+    if (action == STRINGADD_SAVE && *d->str)
+    {
       write_to_output(d, "Bug saved!\r\n");
       save_ibt_file(SCMD_BUG);
-    } else {
+    }
+    else
+    {
       write_to_output(d, "Bug aborted!\r\n");
       clean_ibt_list(SCMD_BUG);
     }
   }
-  if (PLR_FLAGGED(d->character, PLR_TYPO)) {
-    if (action == STRINGADD_SAVE && *d->str){
+  if (PLR_FLAGGED(d->character, PLR_TYPO))
+  {
+    if (action == STRINGADD_SAVE && *d->str)
+    {
       write_to_output(d, "Typo saved!\r\n");
       save_ibt_file(SCMD_TYPO);
-    } else {
+    }
+    else
+    {
       write_to_output(d, "Typo aborted!\r\n");
       clean_ibt_list(SCMD_TYPO);
     }
@@ -313,22 +345,25 @@ ACMD(do_skillset)
 
   argument = one_argument(argument, name);
 
-  if (!*name) {			/* no arguments. print an informative text */
+  if (!*name)
+  { /* no arguments. print an informative text */
     send_to_char(ch, "Syntax: skillset <name> '<skill>' <value>\r\n"
-		"Skill being one of the following:\r\n");
-    for (qend = 0, i = 0; i <= TOP_SPELL_DEFINE; i++) {
-      if (spell_info[i].name == unused_spellname)	/* This is valid. */
-	continue;
+                     "Skill being one of the following:\r\n");
+    for (qend = 0, i = 0; i <= TOP_SPELL_DEFINE; i++)
+    {
+      if (spell_info[i].name == unused_spellname) /* This is valid. */
+        continue;
       send_to_char(ch, "%18s", spell_info[i].name);
       if (qend++ % 4 == 3)
-	send_to_char(ch, "\r\n");
+        send_to_char(ch, "\r\n");
     }
     if (qend % 4 != 0)
       send_to_char(ch, "\r\n");
     return;
   }
 
-  if (!(vict = get_char_vis(ch, name, NULL, FIND_CHAR_WORLD))) {
+  if (!(vict = get_char_vis(ch, name, NULL, FIND_CHAR_WORLD)))
+  {
     send_to_char(ch, "%s", CONFIG_NOPERSON);
     return;
   }
@@ -337,11 +372,13 @@ ACMD(do_skillset)
   pl = GET_LEVEL(vict);
 
   /* If there is no chars in argument */
-  if (!*argument) {
+  if (!*argument)
+  {
     send_to_char(ch, "Skill name expected.\r\n");
     return;
   }
-  if (*argument != '\'') {
+  if (*argument != '\'')
+  {
     send_to_char(ch, "Skill must be enclosed in: ''\r\n");
     return;
   }
@@ -350,44 +387,51 @@ ACMD(do_skillset)
   for (qend = 1; argument[qend] && argument[qend] != '\''; qend++)
     argument[qend] = LOWER(argument[qend]);
 
-  if (argument[qend] != '\'') {
+  if (argument[qend] != '\'')
+  {
     send_to_char(ch, "Skill must be enclosed in: ''\r\n");
     return;
   }
-  strcpy(helpbuf, (argument + 1));	/* strcpy: OK (MAX_INPUT_LENGTH <= MAX_STRING_LENGTH) */
+  strcpy(helpbuf, (argument + 1)); /* strcpy: OK (MAX_INPUT_LENGTH <= MAX_STRING_LENGTH) */
   helpbuf[qend - 1] = '\0';
-  if ((skill = find_skill_num(helpbuf)) <= 0) {
+  if ((skill = find_skill_num(helpbuf)) <= 0)
+  {
     send_to_char(ch, "Unrecognized skill.\r\n");
     return;
   }
-  argument += qend + 1;		/* skip to next parameter */
+  argument += qend + 1; /* skip to next parameter */
   argument = one_argument(argument, buf);
 
-  if (!*buf) {
+  if (!*buf)
+  {
     send_to_char(ch, "Learned value expected.\r\n");
     return;
   }
   value = atoi(buf);
-  if (value < 0) {
+  if (value < 0)
+  {
     send_to_char(ch, "Minimum value for learned is 0.\r\n");
     return;
   }
-  if (value > 500) {
+  if (value > 500)
+  {
     send_to_char(ch, "Max value for learned is 500.\r\n");
     return;
   }
-  if (IS_NPC(vict)) {
+  if (IS_NPC(vict))
+  {
     send_to_char(ch, "You can't set NPC skills.\r\n");
     return;
   }
-  
+
   if ((spell_info[skill].min_level[GET_CLASS(vict)] > LVL_MAX_MORTAL) && pl < LVL_IMMORT)
   {
     send_to_char(ch, "%s cannot be learned by mortals.\r\n", spell_info[skill].name);
     send_to_char(ch, "%s min-level is %d.\n\r", spell_info[skill].name, spell_info[skill].min_level[(int)GET_CLASS(vict)]);
     return;
-  } 
-  else if (spell_info[skill].min_level[(pc)] > pl) {
+  }
+  else if (spell_info[skill].min_level[(pc)] > pl)
+  {
     send_to_char(ch, "%s is a level %d %s.\r\n", GET_NAME(vict), pl, pc_class_types[pc]);
     send_to_char(ch, "The minimum level for %s is %d for %ss.\r\n", spell_info[skill].name, spell_info[skill].min_level[(pc)], pc_class_types[pc]);
   }
@@ -407,7 +451,8 @@ static char *next_page(char *str, struct char_data *ch)
 
   pw = (GET_SCREEN_WIDTH(ch) >= 40 && GET_SCREEN_WIDTH(ch) <= 250) ? GET_SCREEN_WIDTH(ch) : PAGE_WIDTH;
 
-  for (;; str++) {
+  for (;; str++)
+  {
     /* If end of string, return NULL. */
     if (*str == '\0')
       return (NULL);
@@ -417,17 +462,19 @@ static char *next_page(char *str, struct char_data *ch)
       return (str);
 
     /* Check for the beginning of an ANSI color code block. */
-    else if (*str == '\x1B')  /* Jump to the end of the ANSI code, or max 9 chars */
-      for (count=0; *str != 'm' && count < 9; count++)
+    else if (*str == '\x1B') /* Jump to the end of the ANSI code, or max 9 chars */
+      for (count = 0; *str != 'm' && count < 9; count++)
         str++;
 
-    else if (*str == '\t') {
+    else if (*str == '\t')
+    {
       if (*(str + 1) != '\t')
         str++;
     }
 
     /* Check for everything else. */
-    else {
+    else
+    {
       /* Carriage return puts us in column one. */
       if (*str == '\r')
         col = 1;
@@ -437,7 +484,8 @@ static char *next_page(char *str, struct char_data *ch)
 
       /* We need to check here and see if we are over the page width, and if
        * so, compensate by going to the begining of the next line. */
-      else if (col++ > pw) {
+      else if (col++ > pw)
+      {
         col = 1;
         line++;
       }
@@ -487,10 +535,12 @@ void page_string(struct descriptor_data *d, char *str, int keep_internal)
   d->showstr_count = count_pages(str, d->character);
   CREATE(d->showstr_vector, char *, d->showstr_count);
 
-  if (keep_internal) {
+  if (keep_internal)
+  {
     d->showstr_head = strdup(str);
     paginate_string(d->showstr_head, d);
-  } else
+  }
+  else
     paginate_string(str, d);
 
   show_string(d, actbuf);
@@ -505,11 +555,13 @@ void show_string(struct descriptor_data *d, char *input)
   any_one_arg(input, buf);
 
   /* Q is for quit. :) */
-  if (LOWER(*buf) == 'q') {
+  if (LOWER(*buf) == 'q')
+  {
     free(d->showstr_vector);
     d->showstr_vector = NULL;
     d->showstr_count = 0;
-    if (d->showstr_head) {
+    if (d->showstr_head)
+    {
       free(d->showstr_head);
       d->showstr_head = NULL;
     }
@@ -527,41 +579,45 @@ void show_string(struct descriptor_data *d, char *input)
   else if (isdigit(*buf))
     d->showstr_page = MAX(0, MIN(atoi(buf) - 1, d->showstr_count - 1));
 
-  else if (*buf) {
+  else if (*buf)
+  {
     send_to_char(d->character, "Valid commands while paging are RETURN, Q, R, B, or a numeric value.\r\n");
     return;
   }
   /* If we're displaying the last page, just send it to the character, and
    * then free up the space we used. Also send a \tn - to make color stop
    * bleeding. - Welcor */
-  if (d->showstr_page + 1 >= d->showstr_count) {
-    send_to_char(d->character, "%s\tn", d->showstr_vector[d->showstr_page]);
+  if (d->showstr_page + 1 >= d->showstr_count)
+  {
+    send_to_char(d->character, "\r\n%s\tn", d->showstr_vector[d->showstr_page]);
     free(d->showstr_vector);
     d->showstr_vector = NULL;
     d->showstr_count = 0;
-    if (d->showstr_head) {
+    if (d->showstr_head)
+    {
       free(d->showstr_head);
       d->showstr_head = NULL;
     }
   }
   /* Or if we have more to show.... */
-  else {
+  else
+  {
     diff = d->showstr_vector[d->showstr_page + 1] - d->showstr_vector[d->showstr_page];
     if (diff > MAX_STRING_LENGTH - 3) /* 3=\r\n\0 */
       diff = MAX_STRING_LENGTH - 3;
-    strncpy(buffer, d->showstr_vector[d->showstr_page], diff);	/* strncpy: OK (size truncated above) */
+    strncpy(buffer, d->showstr_vector[d->showstr_page], diff); /* strncpy: OK (size truncated above) */
     /* Fix for prompt overwriting last line in compact mode by Peter Ajamian */
-    if (buffer[diff - 2] == '\r' && buffer[diff - 1]=='\n')
+    if (buffer[diff - 2] == '\r' && buffer[diff - 1] == '\n')
       buffer[diff] = '\0';
     else if (buffer[diff - 2] == '\n' && buffer[diff - 1] == '\r')
       /* This is backwards.  Fix it. */
-      strcpy(buffer + diff - 2, "\r\n");	/* strcpy: OK (size checked) */
+      strcpy(buffer + diff - 2, "\r\n"); /* strcpy: OK (size checked) */
     else if (buffer[diff - 1] == '\r' || buffer[diff - 1] == '\n')
       /* Just one of \r\n.  Overwrite it. */
-      strcpy(buffer + diff - 1, "\r\n");	/* strcpy: OK (size checked) */
+      strcpy(buffer + diff - 1, "\r\n"); /* strcpy: OK (size checked) */
     else
       /* Tack \r\n onto the end to fix bug with prompt overwriting last line. */
-      strcpy(buffer + diff, "\r\n");	/* strcpy: OK (size checked) */
+      strcpy(buffer + diff, "\r\n"); /* strcpy: OK (size checked) */
     send_to_char(d->character, "%s", buffer);
     d->showstr_page++;
   }

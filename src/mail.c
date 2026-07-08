@@ -1,13 +1,13 @@
 /**************************************************************************
-*  File: mail.c                                            Part of tbaMUD *
-*  Usage: Internal funcs and player spec-procs of mudmail system.         *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-*  By Jeremy Elson. Rewritten by Welcor.                                  *
-**************************************************************************/
+ *  File: mail.c                                            Part of tbaMUD *
+ *  Usage: Internal funcs and player spec-procs of mudmail system.         *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ *  By Jeremy Elson. Rewritten by Welcor.                                  *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -33,7 +33,8 @@ static int mail_recip_ok(const char *name)
 {
   int player_i, ret = FALSE;
 
-  if ((player_i = get_ptable_by_name(name)) >= 0) {
+  if ((player_i = get_ptable_by_name(name)) >= 0)
+  {
     if (!IS_SET(player_table[player_i].flags, PINDEX_DELETED))
       ret = TRUE;
   }
@@ -42,8 +43,8 @@ static int mail_recip_ok(const char *name)
 
 static void free_mail_record(struct mail_t *record)
 {
-	if (record->body)
-		free(record->body);
+  if (record->body)
+    free(record->body);
   free(record);
 }
 
@@ -55,12 +56,13 @@ static struct mail_t *read_mail_record(FILE *mail_file)
   struct mail_t *record;
 
   if (!get_line(mail_file, line))
-  	return NULL;
+    return NULL;
 
-  if (sscanf(line, "### %ld %ld %ld", &recipient, &sender, (long *)&sent_time) != 3) {
-  	log("Mail system - fatal error - malformed mail header");
-  	log("Line was: %s", line);
-  	return NULL;
+  if (sscanf(line, "### %ld %ld %ld", &recipient, &sender, (long *)&sent_time) != 3)
+  {
+    log("Mail system - fatal error - malformed mail header");
+    log("Line was: %s", line);
+    return NULL;
   }
 
   CREATE(record, struct mail_t, 1);
@@ -75,12 +77,12 @@ static struct mail_t *read_mail_record(FILE *mail_file)
 
 static void write_mail_record(FILE *mail_file, struct mail_t *record)
 {
-	fprintf(mail_file, "### %ld %ld %ld\n"
-	                   "%s~\n",
-                     record->recipient,
-                     record->sender,
-                     (long)record->sent_time,
-                     record->body );
+  fprintf(mail_file, "### %ld %ld %ld\n"
+                     "%s~\n",
+          record->recipient,
+          record->sender,
+          (long)record->sent_time,
+          record->body);
 }
 
 /* int scan_file(none)
@@ -94,7 +96,8 @@ int scan_file(void)
   int count = 0;
   struct mail_t *record;
 
-  if (!(mail_file = fopen(MAIL_FILE, "r"))) {
+  if (!(mail_file = fopen(MAIL_FILE, "r")))
+  {
     log("   Mail file non-existant... creating new file.");
     touch(MAIL_FILE);
     return TRUE;
@@ -102,15 +105,16 @@ int scan_file(void)
 
   record = read_mail_record(mail_file);
 
-  while (record) {
+  while (record)
+  {
     free_mail_record(record);
     record = read_mail_record(mail_file);
     count++;
   }
 
   fclose(mail_file);
- 	log("   Mail file read -- %d messages.", count);
- 	return TRUE;
+  log("   Mail file read -- %d messages.", count);
+  return TRUE;
 }
 
 /* int has_mail(long #1)
@@ -123,18 +127,21 @@ int has_mail(long recipient)
   FILE *mail_file;
   struct mail_t *record;
 
-  if (!(mail_file = fopen(MAIL_FILE, "r"))) {
+  if (!(mail_file = fopen(MAIL_FILE, "r")))
+  {
     perror("read_delete: Mail file not accessible.");
     return FALSE;
   }
 
   record = read_mail_record(mail_file);
 
-  while (record) {
-  	if (record->recipient == recipient) {
-  		free_mail_record(record);
-  		fclose(mail_file);
-  		return TRUE;
+  while (record)
+  {
+    if (record->recipient == recipient)
+    {
+      free_mail_record(record);
+      fclose(mail_file);
+      return TRUE;
     }
     free_mail_record(record);
     record = read_mail_record(mail_file);
@@ -156,7 +163,8 @@ void store_mail(long to, long from, char *message_pointer)
   FILE *mail_file;
   struct mail_t *record;
 
-  if (!(mail_file = fopen(MAIL_FILE, "a"))) {
+  if (!(mail_file = fopen(MAIL_FILE, "a")))
+  {
     perror("store_mail: Mail file not accessible.");
     return;
   }
@@ -184,12 +192,14 @@ char *read_delete(long recipient)
   struct mail_t *record, *record_to_keep = NULL;
   char buf[MAX_STRING_LENGTH];
 
-  if (!(mail_file = fopen(MAIL_FILE, "r"))) {
+  if (!(mail_file = fopen(MAIL_FILE, "r")))
+  {
     perror("read_delete: Mail file not accessible.");
     return strdup("Mail system malfunction - please report this");
   }
 
-  if (!(new_file = fopen(MAIL_FILE_TMP, "w"))) {
+  if (!(new_file = fopen(MAIL_FILE_TMP, "w")))
+  {
     perror("read_delete: new Mail file not accessible.");
     fclose(mail_file);
     return strdup("Mail system malfunction - please report this");
@@ -197,11 +207,13 @@ char *read_delete(long recipient)
 
   record = read_mail_record(mail_file);
 
-  while (record) {
-  	if (!record_to_keep && record->recipient == recipient) {
-  		record_to_keep = record;
-  		record = read_mail_record(mail_file);
-  		continue; /* don't write and free this one just yet */
+  while (record)
+  {
+    if (!record_to_keep && record->recipient == recipient)
+    {
+      record_to_keep = record;
+      record = read_mail_record(mail_file);
+      continue; /* don't write and free this one just yet */
     }
     write_mail_record(new_file, record);
     free_mail_record(record);
@@ -209,8 +221,9 @@ char *read_delete(long recipient)
   }
 
   if (!record_to_keep)
-  	sprintf(buf, "Mail system error - please report");
-  else {
+    sprintf(buf, "Mail system error - please report");
+  else
+  {
     char timestr[25], *from, *to;
 
     strftime(timestr, sizeof(timestr), "%c", localtime(&(record_to_keep->sent_time)));
@@ -218,7 +231,7 @@ char *read_delete(long recipient)
     from = get_name_by_id(record_to_keep->sender);
     to = get_name_by_id(record_to_keep->recipient);
 
- 		snprintf(buf, sizeof(buf),
+    snprintf(buf, sizeof(buf),
              " * * * * tbaMUD Mail System * * * *\r\n"
              "Date: %s\r\n"
              "To  : %s\r\n"
@@ -229,7 +242,7 @@ char *read_delete(long recipient)
              timestr,
              to ? to : "Unknown",
              from ? from : "Unknown",
-             record_to_keep->body ? record_to_keep->body : "No message" );
+             record_to_keep->body ? record_to_keep->body : "No message");
 
     free_mail_record(record_to_keep);
   }
@@ -246,62 +259,75 @@ char *read_delete(long recipient)
 SPECIAL(postmaster)
 {
   if (!ch->desc || IS_NPC(ch))
-    return (0);			/* so mobs don't get caught here */
+    return (0); /* so mobs don't get caught here */
 
   if (!(CMD_IS("mail") || CMD_IS("check") || CMD_IS("receive")))
     return (0);
 
-  if (no_mail) {
+  if (no_mail)
+  {
     send_to_char(ch, "Sorry, the mail system is having technical difficulties.\r\n");
     return (0);
   }
 
-  if (CMD_IS("mail")) {
+  if (CMD_IS("mail"))
+  {
     postmaster_send_mail(ch, (struct char_data *)me, cmd, argument);
     return (1);
-  } else if (CMD_IS("check")) {
+  }
+  else if (CMD_IS("check"))
+  {
     postmaster_check_mail(ch, (struct char_data *)me, cmd, argument);
     return (1);
-  } else if (CMD_IS("receive")) {
+  }
+  else if (CMD_IS("receive"))
+  {
     postmaster_receive_mail(ch, (struct char_data *)me, cmd, argument);
     return (1);
-  } else
+  }
+  else
     return (0);
 }
 
 static void postmaster_send_mail(struct char_data *ch, struct char_data *mailman,
-			  int cmd, char *arg)
+                                 int cmd, char *arg)
 {
   long recipient;
   char buf[MAX_INPUT_LENGTH], **mailwrite;
 
-  if (GET_LEVEL(ch) < MIN_MAIL_LEVEL) {
+  if (GET_LEVEL(ch) < MIN_MAIL_LEVEL)
+  {
     snprintf(buf, sizeof(buf), "$n tells you, 'Sorry, you have to be level %d to send mail!'", MIN_MAIL_LEVEL);
     act(buf, FALSE, mailman, 0, ch, TO_VICT);
     return;
   }
   one_argument(arg, buf);
 
-  if (!*buf) {			/* you'll get no argument from me! */
+  if (!*buf)
+  { /* you'll get no argument from me! */
     act("$n tells you, 'You need to specify an addressee!'",
-	FALSE, mailman, 0, ch, TO_VICT);
+        FALSE, mailman, 0, ch, TO_VICT);
     return;
   }
-  if (GET_GOLD(ch) < STAMP_PRICE && GET_LEVEL(ch) < LVL_IMMORT) {
+  if (GET_GOLD(ch) < STAMP_PRICE && GET_LEVEL(ch) < LVL_IMMORT)
+  {
     snprintf(buf, sizeof(buf), "$n tells you, 'A stamp costs %d coin%s.'\r\n"
-	    "$n tells you, '...which I see you can't afford.'", STAMP_PRICE,
-            STAMP_PRICE == 1 ? "" : "s");
+                               "$n tells you, '...which I see you can't afford.'",
+             STAMP_PRICE,
+             STAMP_PRICE == 1 ? "" : "s");
     act(buf, FALSE, mailman, 0, ch, TO_VICT);
     return;
   }
-  if ((recipient = get_id_by_name(buf)) < 0 || !mail_recip_ok(buf)) {
+  if ((recipient = get_id_by_name(buf)) < 0 || !mail_recip_ok(buf))
+  {
     act("$n tells you, 'No one by that name is registered here!'",
-	FALSE, mailman, 0, ch, TO_VICT);
+        FALSE, mailman, 0, ch, TO_VICT);
     return;
   }
   act("$n starts to write some mail.", TRUE, ch, 0, 0, TO_ROOM);
 
-  if (GET_LEVEL(ch) < LVL_IMMORT) {
+  if (GET_LEVEL(ch) < LVL_IMMORT)
+  {
     snprintf(buf, sizeof(buf), "$n tells you, 'I'll take %d coins for the stamp.'", STAMP_PRICE);
     act(buf, FALSE, mailman, 0, ch, TO_VICT);
     decrease_gold(ch, STAMP_PRICE);
@@ -309,7 +335,7 @@ static void postmaster_send_mail(struct char_data *ch, struct char_data *mailman
 
   act("$n tells you, 'Write your message. (/s saves /h for help).'", FALSE, mailman, 0, ch, TO_VICT);
 
-  SET_BIT_AR(PLR_FLAGS(ch), PLR_MAILING);	/* string_write() sets writing. */
+  SET_BIT_AR(PLR_FLAGS(ch), PLR_MAILING); /* string_write() sets writing. */
 
   /* Start writing! */
   CREATE(mailwrite, char *, 1);
@@ -317,7 +343,7 @@ static void postmaster_send_mail(struct char_data *ch, struct char_data *mailman
 }
 
 static void postmaster_check_mail(struct char_data *ch, struct char_data *mailman,
-			  int cmd, char *arg)
+                                  int cmd, char *arg)
 {
   if (has_mail(GET_IDNUM(ch)))
     act("$n tells you, 'You have mail waiting.'", FALSE, mailman, 0, ch, TO_VICT);
@@ -326,26 +352,28 @@ static void postmaster_check_mail(struct char_data *ch, struct char_data *mailma
 }
 
 static void postmaster_receive_mail(struct char_data *ch, struct char_data *mailman,
-			  int cmd, char *arg)
+                                    int cmd, char *arg)
 {
   char buf[256];
   struct obj_data *obj;
   int y;
 
-  if (!has_mail(GET_IDNUM(ch))) {
+  if (!has_mail(GET_IDNUM(ch)))
+  {
     snprintf(buf, sizeof(buf), "$n tells you, 'Sorry, you don't have any mail waiting.'");
     act(buf, FALSE, mailman, 0, ch, TO_VICT);
     return;
   }
-  while (has_mail(GET_IDNUM(ch))) {
-    obj = create_obj(); 
-    obj->item_number = 1; 
+  while (has_mail(GET_IDNUM(ch)))
+  {
+    obj = create_obj();
+    obj->item_number = 1;
     obj->name = strdup("mail paper letter");
     obj->short_description = strdup("a piece of mail");
     obj->description = strdup("Someone has left a piece of mail here.");
 
     GET_OBJ_TYPE(obj) = ITEM_NOTE;
-    for(y = 0; y < TW_ARRAY_MAX; y++)
+    for (y = 0; y < TW_ARRAY_MAX; y++)
       obj->obj_flags.wear_flags[y] = 0;
     SET_BIT_AR(GET_OBJ_WEAR(obj), ITEM_WEAR_TAKE);
     GET_OBJ_WEIGHT(obj) = 1;
@@ -355,7 +383,7 @@ static void postmaster_receive_mail(struct char_data *ch, struct char_data *mail
 
     if (obj->action_description == NULL)
       obj->action_description =
-	strdup("Mail system error - please report.  Error #11.\r\n");
+          strdup("Mail system error - please report.  Error #11.\r\n");
 
     obj_to_char(obj, ch);
 
@@ -364,11 +392,11 @@ static void postmaster_receive_mail(struct char_data *ch, struct char_data *mail
   }
 }
 
-void notify_if_playing(struct char_data *from, int recipient_id) 
-{ 
-  struct descriptor_data *d; 
+void notify_if_playing(struct char_data *from, int recipient_id)
+{
+  struct descriptor_data *d;
 
-  for (d = descriptor_list; d; d = d->next) 
-    if ((IS_PLAYING(d)) && (GET_IDNUM(d->character) == recipient_id) && (has_mail(GET_IDNUM(d->character)))) 
-      send_to_char(d->character, "You have new mudmail from %s.\r\n", GET_NAME(from)); 
-} 
+  for (d = descriptor_list; d; d = d->next)
+    if ((IS_PLAYING(d)) && (GET_IDNUM(d->character) == recipient_id) && (has_mail(GET_IDNUM(d->character))))
+      send_to_char(d->character, "You have new mudmail from %s.\r\n", GET_NAME(from));
+}

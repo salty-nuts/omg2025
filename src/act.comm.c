@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: act.comm.c                                        Part of tbaMUD *
-*  Usage: Player-level communication commands.                            *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: act.comm.c                                        Part of tbaMUD *
+ *  Usage: Player-level communication commands.                            *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -22,22 +22,24 @@
 #include "act.h"
 #include "modify.h"
 
-static bool legal_communication(char * arg);
+static bool legal_communication(char *arg);
 
-static bool legal_communication(char * arg) 
+static bool legal_communication(char *arg)
 {
-  while (*arg) {
-    if (*arg == '@') {
+  while (*arg)
+  {
+    if (*arg == '@')
+    {
       arg++;
       if (*arg == '(' || *arg == ')' || *arg == '<' || *arg == '>')
-        return FALSE; 
+        return FALSE;
     }
     arg++;
   }
   return TRUE;
 }
 
-ACMD(do_say) 
+ACMD(do_say)
 {
   skip_spaces(&argument);
 
@@ -51,7 +53,7 @@ ACMD(do_say)
     if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
       parse_at(argument);
 
-    snprintf(buf, sizeof(buf), "$n\tn says, '%s%s%s'", CCCYN(ch, C_NRM),argument, CCNRM(ch, C_NRM));
+    snprintf(buf, sizeof(buf), "$n\tn says, '%s%s%s'", CCCYN(ch, C_NRM), argument, CCNRM(ch, C_NRM));
     msg = act(buf, FALSE, ch, 0, 0, TO_ROOM | DG_NO_TRIG);
 
     for (vict = world[IN_ROOM(ch)].people; vict; vict = vict->next_in_room)
@@ -62,7 +64,7 @@ ACMD(do_say)
       send_to_char(ch, "%s", CONFIG_OK);
     else
     {
-      sprintf(buf, "You say, %s'%s'%s", CCCYN(ch, C_NRM),argument,CCNRM(ch, C_NRM));
+      sprintf(buf, "You say, %s'%s'%s", CCCYN(ch, C_NRM), argument, CCNRM(ch, C_NRM));
       msg = act(buf, FALSE, ch, 0, 0, TO_CHAR | DG_NO_TRIG);
       add_history(ch, msg, HIST_SAY);
     }
@@ -76,25 +78,27 @@ ACMD(do_say)
 ACMD(do_gsay)
 {
   skip_spaces(&argument);
-  
-  if (!GROUP(ch)) {
+
+  if (!GROUP(ch))
+  {
     send_to_char(ch, "But you are not a member of a group!\r\n");
     return;
   }
   if (!*argument)
     send_to_char(ch, "Yes, but WHAT do you want to group-say?\r\n");
-  else {
-		
+  else
+  {
+
     if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
-      parse_at(argument);		
-		
+      parse_at(argument);
+
     send_to_group(ch, ch->group, "%s%s%s says, '%s'%s\r\n", CCGRN(ch, C_NRM), CCGRN(ch, C_NRM), GET_NAME(ch), argument, CCNRM(ch, C_NRM));
-	
+
     if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOREPEAT))
       send_to_char(ch, "%s", CONFIG_OK);
     else
       send_to_char(ch, "%sYou group-say, '%s'%s\r\n", CCGRN(ch, C_NRM), argument, CCNRM(ch, C_NRM));
-	}
+  }
 }
 
 static void perform_tell(struct char_data *ch, struct char_data *vict, char *arg)
@@ -107,9 +111,10 @@ static void perform_tell(struct char_data *ch, struct char_data *vict, char *arg
 
   if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOREPEAT))
     send_to_char(ch, "%s", CONFIG_OK);
-  else {
+  else
+  {
     snprintf(buf, sizeof(buf), "%sYou tell $N, '%s'%s", CCRED(ch, C_NRM), arg, CCNRM(ch, C_NRM));
-    msg = act(buf, FALSE, ch, 0, vict, TO_CHAR | TO_SLEEP);     
+    msg = act(buf, FALSE, ch, 0, vict, TO_CHAR | TO_SLEEP);
     add_history(ch, msg, HIST_TELL);
   }
 
@@ -129,7 +134,7 @@ static int is_tell_ok(struct char_data *ch, struct char_data *vict)
     send_to_char(ch, "You can't tell other people while you have notell on.\r\n");
   else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_SOUNDPROOF) && (GET_LEVEL(ch) < LVL_GOD))
     send_to_char(ch, "The walls seem to absorb your words.\r\n");
-  else if (!IS_NPC(vict) && !vict->desc)        /* linkless */
+  else if (!IS_NPC(vict) && !vict->desc) /* linkless */
     act("$E's linkless at the moment.", FALSE, ch, 0, vict, TO_CHAR | TO_SLEEP);
   else if (PLR_FLAGGED(vict, PLR_WRITING))
     act("$E's writing a message right now; try again later.", FALSE, ch, 0, vict, TO_CHAR | TO_SLEEP);
@@ -152,54 +157,16 @@ ACMD(do_tell)
 
   if (!*buf || !*buf2)
     send_to_char(ch, "Who do you wish to tell what??\r\n");
-  else if (!strcmp(buf, "m-w"))
-	{
-#ifdef CIRCLE_WINDOWS
-   /* getpid() is not portable */
-    send_to_char(ch, "Sorry, that is not available in the windows port.\r\n");
-#else /* all other configurations */
-    char word[MAX_INPUT_LENGTH], *p, *q;
-
-    if (last_webster_teller != -1L)
-		{
-      if (GET_IDNUM(ch) == last_webster_teller)
-			{
-        send_to_char(ch, "You are still waiting for a response.\r\n");
-        return;
-      }
-			else
-			{
-        send_to_char(ch, "Hold on, m-w is busy. Try again in a couple of seconds.\r\n");
-        return;
-      }
-    }
-
-    /* Only a-z and +/- allowed. */
-    for (p = buf2, q = word; *p ; p++)
-      if ((LOWER(*p) <= 'z' && LOWER(*p) >= 'a') || (*p == '+') || (*p == '-'))
-        *q++ = *p;
-
-    *q = '\0';
-
-    if (!*word)
-		{
-      send_to_char(ch, "Sorry, only letters and +/- are allowed characters.\r\n");
-      return;
-    }
-    snprintf(buf, sizeof(buf), "../bin/webster %s %d &", word, (int) getpid());
-    last_webster_teller = GET_IDNUM(ch);
-    send_to_char(ch, "You look up '%s' in Merriam-Webster.\r\n", word);
-#endif /* platform specific part */
-  }
-	else if (GET_LEVEL(ch) < LVL_IMMORT && !(vict = get_player_vis(ch, buf, NULL, FIND_CHAR_WORLD)))
+  else if (GET_LEVEL(ch) < LVL_IMMORT && !(vict = get_player_vis(ch, buf, NULL, FIND_CHAR_WORLD)))
     send_to_char(ch, "%s", CONFIG_NOPERSON);
   else if (GET_LEVEL(ch) >= LVL_IMMORT && !(vict = get_char_vis(ch, buf, NULL, FIND_CHAR_WORLD)))
     send_to_char(ch, "%s", CONFIG_NOPERSON);
-  else if (is_tell_ok(ch, vict)) {
+  else if (is_tell_ok(ch, vict))
+  {
     if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
       parse_at(buf2);
     perform_tell(ch, vict, buf2);
-	}
+  }
 }
 
 ACMD(do_reply)
@@ -215,23 +182,25 @@ ACMD(do_reply)
     send_to_char(ch, "You have nobody to reply to!\r\n");
   else if (!*argument)
     send_to_char(ch, "What is your reply?\r\n");
-  else {
+  else
+  {
     /* Make sure the person you're replying to is still playing by searching
      * for them.  Note, now last tell is stored as player IDnum instead of
      * a pointer, which is much better because it's safer, plus will still
-     * work if someone logs out and back in again. A descriptor list based 
-     * search would be faster although we could not find link dead people.  
+     * work if someone logs out and back in again. A descriptor list based
+     * search would be faster although we could not find link dead people.
      * Not that they can hear tells anyway. :) -gg 2/24/98 */
     while (tch && (IS_NPC(tch) || GET_IDNUM(tch) != GET_LAST_TELL(ch)))
       tch = tch->next;
 
     if (!tch)
       send_to_char(ch, "That player is no longer here.\r\n");
-    else if (is_tell_ok(ch, tch)) {
+    else if (is_tell_ok(ch, tch))
+    {
       if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
         parse_at(argument);
       perform_tell(ch, tch, argument);
-		}
+    }
   }
 }
 
@@ -241,7 +210,8 @@ ACMD(do_spec_comm)
   struct char_data *vict;
   const char *action_sing, *action_plur, *action_others;
 
-  switch (subcmd) {
+  switch (subcmd)
+  {
   case SCMD_WHISPER:
     action_sing = "whisper to";
     action_plur = "whispers to";
@@ -269,7 +239,8 @@ ACMD(do_spec_comm)
     send_to_char(ch, "%s", CONFIG_NOPERSON);
   else if (vict == ch)
     send_to_char(ch, "You can't get your mouth close enough to your ear...\r\n");
-  else {
+  else
+  {
     char buf1[MAX_STRING_LENGTH];
 
     if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
@@ -278,7 +249,7 @@ ACMD(do_spec_comm)
     snprintf(buf1, sizeof(buf1), "$n %s you, '%s'", action_plur, buf2);
     act(buf1, FALSE, ch, 0, vict, TO_VICT);
 
-    if ((!IS_NPC(ch)) && (PRF_FLAGGED(ch, PRF_NOREPEAT))) 
+    if ((!IS_NPC(ch)) && (PRF_FLAGGED(ch, PRF_NOREPEAT)))
       send_to_char(ch, "%s", CONFIG_OK);
     else
       send_to_char(ch, "You %s %s, '%s'\r\n", action_sing, GET_NAME(vict), buf2);
@@ -300,40 +271,51 @@ ACMD(do_write)
   if (!ch->desc)
     return;
 
-  if (!*papername) {
+  if (!*papername)
+  {
     /* Nothing was delivered. */
     send_to_char(ch, "Write?  With what?  ON what?  What are you trying to do?!?\r\n");
     return;
   }
-  if (*penname) {
+  if (*penname)
+  {
     /* Nothing was delivered. */
-    if (!(paper = get_obj_in_list_vis(ch, papername, NULL, ch->carrying))) {
+    if (!(paper = get_obj_in_list_vis(ch, papername, NULL, ch->carrying)))
+    {
       send_to_char(ch, "You have no %s.\r\n", papername);
       return;
     }
-    if (!(pen = get_obj_in_list_vis(ch, penname, NULL, ch->carrying))) {
+    if (!(pen = get_obj_in_list_vis(ch, penname, NULL, ch->carrying)))
+    {
       send_to_char(ch, "You have no %s.\r\n", penname);
       return;
     }
-  } else { /* There was one arg.. let's see what we can find. */
-    if (!(paper = get_obj_in_list_vis(ch, papername, NULL, ch->carrying))) {
+  }
+  else
+  { /* There was one arg.. let's see what we can find. */
+    if (!(paper = get_obj_in_list_vis(ch, papername, NULL, ch->carrying)))
+    {
       send_to_char(ch, "There is no %s in your inventory.\r\n", papername);
       return;
     }
-    if (GET_OBJ_TYPE(paper) == ITEM_PEN) { /* Oops, a pen. */
+    if (GET_OBJ_TYPE(paper) == ITEM_PEN)
+    { /* Oops, a pen. */
       pen = paper;
       paper = NULL;
-    } else if (GET_OBJ_TYPE(paper) != ITEM_NOTE) {
+    }
+    else if (GET_OBJ_TYPE(paper) != ITEM_NOTE)
+    {
       send_to_char(ch, "That thing has nothing to do with writing.\r\n");
       return;
     }
 
     /* One object was found.. now for the other one. */
-    if (!GET_EQ(ch, WEAR_HOLD)) {
+    if (!GET_EQ(ch, WEAR_HOLD))
+    {
       send_to_char(ch, "You can't write with %s %s alone.\r\n", AN(papername), papername);
       return;
     }
-    if (!CAN_SEE_OBJ(ch, GET_EQ(ch, WEAR_HOLD))) 
+    if (!CAN_SEE_OBJ(ch, GET_EQ(ch, WEAR_HOLD)))
     {
       send_to_char(ch, "The stuff in your hand is invisible!  Yeech!!\r\n");
       return;
@@ -349,11 +331,13 @@ ACMD(do_write)
     act("$p is no good for writing with.", FALSE, ch, pen, 0, TO_CHAR);
   else if (GET_OBJ_TYPE(paper) != ITEM_NOTE)
     act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
-  else {
+  else
+  {
     char *backstr = NULL;
 
     /* Something on it, display it as that's in input buffer. */
-    if (paper->action_description) {
+    if (paper->action_description)
+    {
       backstr = strdup(paper->action_description);
       send_to_char(ch, "There's something written on it already:\r\n");
       send_to_char(ch, "%s", paper->action_description);
@@ -378,26 +362,32 @@ ACMD(do_page)
     send_to_char(ch, "Monsters can't page.. go away.\r\n");
   else if (!*arg)
     send_to_char(ch, "Whom do you wish to page?\r\n");
-  else {
+  else
+  {
     char buf[MAX_STRING_LENGTH];
 
     snprintf(buf, sizeof(buf), "\007\007*$n* %s", buf2);
-    if (!str_cmp(arg, "all")) {
-      if (GET_LEVEL(ch) > LVL_GOD) {
-	for (d = descriptor_list; d; d = d->next)
-	  if (STATE(d) == CON_PLAYING && d->character)
-	    act(buf, FALSE, ch, 0, d->character, TO_VICT);
-      } else
-	send_to_char(ch, "You will never be godly enough to do that!\r\n");
+    if (!str_cmp(arg, "all"))
+    {
+      if (GET_LEVEL(ch) > LVL_GOD)
+      {
+        for (d = descriptor_list; d; d = d->next)
+          if (STATE(d) == CON_PLAYING && d->character)
+            act(buf, FALSE, ch, 0, d->character, TO_VICT);
+      }
+      else
+        send_to_char(ch, "You will never be godly enough to do that!\r\n");
       return;
     }
-    if ((vict = get_char_vis(ch, arg, NULL, FIND_CHAR_WORLD))) {
+    if ((vict = get_char_vis(ch, arg, NULL, FIND_CHAR_WORLD)))
+    {
       act(buf, FALSE, ch, 0, vict, TO_VICT);
       if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOREPEAT))
-	send_to_char(ch, "%s", CONFIG_OK);
+        send_to_char(ch, "%s", CONFIG_OK);
       else
-	act(buf, FALSE, ch, 0, vict, TO_CHAR);
-    } else
+        act(buf, FALSE, ch, 0, vict, TO_CHAR);
+    }
+    else
       send_to_char(ch, "There is no such person in the game!\r\n");
   }
 }
@@ -412,21 +402,20 @@ ACMD(do_gen_comm)
 
   /* Array of flags which must _not_ be set in order for comm to be heard. */
   int channels[] = {
-    0,
-    PRF_NOSHOUT,
-    PRF_NOGOSS,
-    PRF_NOAUCT,
-    PRF_NOGRATZ,
-    PRF_NOGOSS,
-    0
-  };
+      0,
+      PRF_NOSHOUT,
+      PRF_NOGOSS,
+      PRF_NOAUCT,
+      PRF_NOGRATZ,
+      PRF_NOGOSS,
+      0};
 
   int hist_type[] = {
-    HIST_HOLLER,
-    HIST_SHOUT,
-    HIST_GOSSIP,
-    HIST_AUCTION,
-    HIST_GRATS,
+      HIST_HOLLER,
+      HIST_SHOUT,
+      HIST_GOSSIP,
+      HIST_AUCTION,
+      HIST_GRATS,
   };
 
   /* com_msgs: [0] Message if you can't perform the action because of noshout
@@ -434,48 +423,49 @@ ACMD(do_gen_comm)
    *           [2] message if you're not on the channel
    *           [3] a color string. */
   const char *com_msgs[][4] = {
-    {"You cannot holler!!\r\n",
-      "holler",
-      "",
-      KYEL},
+      {"You cannot holler!!\r\n",
+       "holler",
+       "",
+       KYEL},
 
-    {"You cannot shout!!\r\n",
-      "shout",
-      "Turn off your noshout flag first!\r\n",
-      KYEL},
+      {"You cannot shout!!\r\n",
+       "shout",
+       "Turn off your noshout flag first!\r\n",
+       KYEL},
 
-    {"You cannot gossip!!\r\n",
-      "gossip",
-      "You aren't even on the channel!\r\n",
-      KYEL},
+      {"You cannot gossip!!\r\n",
+       "gossip",
+       "You aren't even on the channel!\r\n",
+       KYEL},
 
-    {"You cannot auction!!\r\n",
-      "auction",
-      "You aren't even on the channel!\r\n",
-      KMAG},
+      {"You cannot auction!!\r\n",
+       "auction",
+       "You aren't even on the channel!\r\n",
+       KMAG},
 
-    {"You cannot congratulate!\r\n",
-      "congrat",
-      "You aren't even on the channel!\r\n",
-      KGRN},
+      {"You cannot congratulate!\r\n",
+       "congrat",
+       "You aren't even on the channel!\r\n",
+       KGRN},
 
-    {"You cannot gossip your emotions!\r\n",
-      "gossip",
-      "You aren't even on the channel!\r\n",
-      KYEL}
-  };
+      {"You cannot gossip your emotions!\r\n",
+       "gossip",
+       "You aren't even on the channel!\r\n",
+       KYEL}};
 
-  if (PLR_FLAGGED(ch, PLR_NOSHOUT)) {
+  if (PLR_FLAGGED(ch, PLR_NOSHOUT))
+  {
     send_to_char(ch, "%s", com_msgs[subcmd][0]);
     return;
   }
-  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_SOUNDPROOF) && (GET_LEVEL(ch) < LVL_GOD)) {
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_SOUNDPROOF) && (GET_LEVEL(ch) < LVL_GOD))
+  {
     send_to_char(ch, "The walls seem to absorb your words.\r\n");
     return;
   }
 
-
-  if (subcmd == SCMD_GEMOTE) {
+  if (subcmd == SCMD_GEMOTE)
+  {
     if (!*argument)
       send_to_char(ch, "Gemote? Yes? Gemote what?\r\n");
     else
@@ -484,12 +474,14 @@ ACMD(do_gen_comm)
   }
 
   /* Level_can_shout defined in config.c. */
-  if (GET_LEVEL(ch) < CONFIG_LEVEL_CAN_SHOUT) {
+  if (GET_LEVEL(ch) < CONFIG_LEVEL_CAN_SHOUT)
+  {
     send_to_char(ch, "You must be at least level %d before you can %s.\r\n", CONFIG_LEVEL_CAN_SHOUT, com_msgs[subcmd][1]);
     return;
   }
   /* Make sure the char is on the channel. */
-  if (!IS_NPC(ch) && PRF_FLAGGED(ch, channels[subcmd])) {
+  if (!IS_NPC(ch) && PRF_FLAGGED(ch, channels[subcmd]))
+  {
     send_to_char(ch, "%s", com_msgs[subcmd][2]);
     return;
   }
@@ -498,15 +490,19 @@ ACMD(do_gen_comm)
   skip_spaces(&argument);
 
   /* Make sure that there is something there to say! */
-  if (!*argument) {
+  if (!*argument)
+  {
     send_to_char(ch, "Yes, %s, fine, %s we must, but WHAT???\r\n", com_msgs[subcmd][1], com_msgs[subcmd][1]);
     return;
   }
-  if (subcmd == SCMD_HOLLER) {
-    if (GET_MOVE(ch) < CONFIG_HOLLER_MOVE_COST) {
+  if (subcmd == SCMD_HOLLER)
+  {
+    if (GET_MOVE(ch) < CONFIG_HOLLER_MOVE_COST)
+    {
       send_to_char(ch, "You're too exhausted to holler.\r\n");
       return;
-    } else
+    }
+    else
       GET_MOVE(ch) -= CONFIG_HOLLER_MOVE_COST;
   }
   /* Set up the color on code. */
@@ -515,12 +511,13 @@ ACMD(do_gen_comm)
   /* First, set up strings to be given to the communicator. */
   if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOREPEAT))
     send_to_char(ch, "%s", CONFIG_OK);
-  else {
-		if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
+  else
+  {
+    if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
       parse_at(argument);
 
     snprintf(buf1, sizeof(buf1), "%sYou %s, '%s%s'%s", COLOR_LEV(ch) >= C_CMP ? color_on : "",
-        com_msgs[subcmd][1], argument, COLOR_LEV(ch) >= C_CMP ? color_on : "", CCNRM(ch, C_CMP));
+             com_msgs[subcmd][1], argument, COLOR_LEV(ch) >= C_CMP ? color_on : "", CCNRM(ch, C_CMP));
 
     msg = act(buf1, FALSE, ch, 0, 0, TO_CHAR | TO_SLEEP);
     add_history(ch, msg, hist_type[subcmd]);
@@ -529,8 +526,9 @@ ACMD(do_gen_comm)
     snprintf(buf1, sizeof(buf1), "$n %ss, '%s'", com_msgs[subcmd][1], argument);
 
   /* Now send all the strings out. */
-  for (i = descriptor_list; i; i = i->next) {
-    if (STATE(i) != CON_PLAYING || i == ch->desc || !i->character )
+  for (i = descriptor_list; i; i = i->next)
+  {
+    if (STATE(i) != CON_PLAYING || i == ch->desc || !i->character)
       continue;
     if (!IS_NPC(ch) && (PRF_FLAGGED(i->character, channels[subcmd]) || PLR_FLAGGED(i->character, PLR_WRITING)))
       continue;
@@ -539,10 +537,10 @@ ACMD(do_gen_comm)
       continue;
 
     if (subcmd == SCMD_SHOUT && ((world[IN_ROOM(ch)].zone != world[IN_ROOM(i->character)].zone) ||
-         !AWAKE(i->character)))
+                                 !AWAKE(i->character)))
       continue;
 
-    snprintf(buf2, sizeof(buf2), "%s%s%s", (COLOR_LEV(i->character) >= C_NRM) ? color_on : "", buf1, KNRM); 
+    snprintf(buf2, sizeof(buf2), "%s%s%s", (COLOR_LEV(i->character) >= C_NRM) ? color_on : "", buf1, KNRM);
     msg = act(buf2, FALSE, ch, 0, i->character, TO_VICT | TO_SLEEP);
     add_history(i->character, msg, hist_type[subcmd]);
   }
@@ -550,7 +548,8 @@ ACMD(do_gen_comm)
 
 ACMD(do_qcomm)
 {
-  if (!PRF_FLAGGED(ch, PRF_QUEST)) {
+  if (!PRF_FLAGGED(ch, PRF_QUEST))
+  {
     send_to_char(ch, "You aren't even part of the quest!\r\n");
     return;
   }
@@ -558,24 +557,28 @@ ACMD(do_qcomm)
 
   if (!*argument)
     send_to_char(ch, "%c%s?  Yes, fine, %s we must, but WHAT??\r\n", UPPER(*CMD_NAME), CMD_NAME + 1, CMD_NAME);
-  else {
+  else
+  {
     char buf[MAX_STRING_LENGTH];
     struct descriptor_data *i;
-    
+
     if (CONFIG_SPECIAL_IN_COMM && legal_communication(argument))
       parse_at(argument);
 
     if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOREPEAT))
       send_to_char(ch, "%s", CONFIG_OK);
-    else if (subcmd == SCMD_QSAY) {
+    else if (subcmd == SCMD_QSAY)
+    {
       snprintf(buf, sizeof(buf), "You quest-say, '%s'", argument);
       act(buf, FALSE, ch, 0, argument, TO_CHAR);
-    } else
+    }
+    else
       act(argument, FALSE, ch, 0, argument, TO_CHAR);
 
     if (subcmd == SCMD_QSAY)
       snprintf(buf, sizeof(buf), "$n quest-says, '%s'", argument);
-    else {
+    else
+    {
       strlcpy(buf, argument, sizeof(buf));
       mudlog(CMP, MAX(LVL_BUILDER, GET_INVIS_LEV(ch)), TRUE, "(GC) %s qechoed: %s", GET_NAME(ch), argument);
     }
@@ -584,4 +587,3 @@ ACMD(do_qcomm)
         act(buf, 0, ch, 0, i->character, TO_VICT | TO_SLEEP);
   }
 }
-

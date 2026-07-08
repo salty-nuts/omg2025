@@ -1,15 +1,15 @@
 /**
-* @file class.h
-* Header file for class specific functions and variables.
-* 
-* Part of the core tbaMUD source code distribution, which is a derivative
-* of, and continuation of, CircleMUD.
-*                                                                        
-* All rights reserved.  See license for complete information.                                                                
-* Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University 
-* CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               
-*
-*/
+ * @file class.h
+ * Header file for class specific functions and variables.
+ *
+ * Part of the core tbaMUD source code distribution, which is a derivative
+ * of, and continuation of, CircleMUD.
+ *
+ * All rights reserved.  See license for complete information.
+ * Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University
+ * CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.
+ *
+ */
 #ifndef _CLASS_H_
 #define _CLASS_H_
 
@@ -23,11 +23,10 @@ int parse_race(char arg);
 int parse_reroll(char arg);
 void roll_real_abils(struct char_data *ch);
 void add_race_abils(struct char_data *ch);
-int saving_throws(struct char_data *ch,  int type, int level);
+int saving_throws(struct char_data *ch, int type, int level);
 int thaco(int class_num, int level);
 const char *title_female(int chclass, int level);
 const char *title_male(int chclass, int level);
-
 
 /* Global variables */
 

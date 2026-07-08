@@ -66,6 +66,98 @@ int valid_mortal_tele_dest(struct char_data *ch, room_rnum dest, bool dim_lock)
   // passed all tests!
   return TRUE;
 }
+ASPELL(spell_fear)
+{
+  int i, attempt, loss;
+  struct char_data *was_fighting;
+  const char *to_char = NULL, *to_room = NULL, *to_vict = NULL;
+
+  to_char = "You call upon the spirits of the ancestors to incite fear into your foes!";
+  to_room = "You are horrified as spirits crawl out of the floor and mindlessly advance toward $N!";
+  to_vict = "$n summons evil spirits of the cave floor - they begin advancing toward you!";
+  if (to_char != NULL)
+    act(to_char, FALSE, ch, 0, 0, TO_CHAR);
+  if (to_room != NULL)
+    act(to_room, FALSE, ch, 0, victim, TO_BRIEF);
+  if (to_vict != NULL)
+    act(to_vict, FALSE, ch, 0, victim, TO_VICT);
+  if (ch == victim)
+    return;
+
+  /*   if (!FIGHTING(victim))
+      return; */
+
+  if (victim_savingthrow(victim, ch, SAVING_SPELL, SPELL_FEAR, 0))
+  {
+    send_to_char(victim, "You resist the urge to flee from the evil spirits!\r\n");
+    if (IS_NPC(victim))
+      send_to_char(ch, "%s resists the urge to flee!\r\n", GET_SHORT(victim));
+    else
+      act("$N resists the urge to flee from the evil spirits!", FALSE, ch, NULL, victim, TO_BRIEF);
+    return;
+  }
+  else
+  {
+    for (i = 0; i < 6; i++)
+    {
+      attempt = rand_number(0, DIR_COUNT - 1); /* Select a random direction */
+      if (CAN_GO(victim, attempt) &&
+          !ROOM_FLAGGED(EXIT(victim, attempt)->to_room, ROOM_DEATH))
+      {
+        act("$n turns wild with panic, and attempts to flee!", TRUE, victim, 0, 0, TO_ROOM);
+        was_fighting = FIGHTING(victim);
+
+        if (FIGHTING(victim))
+        {
+          if (do_simple_move(victim, attempt, TRUE))
+          {
+            send_to_char(victim, "You flee from the evil spirits chasing you!\r\n");
+
+            if (was_fighting && !IS_NPC(victim))
+            {
+              loss = LMIN(GET_MAX_HIT(was_fighting) * GET_LEVEL(was_fighting), GET_EXP(victim));
+              gain_exp(victim, -loss);
+            }
+            if (FIGHTING(victim))
+              stop_fighting(victim);
+            if (was_fighting && victim == FIGHTING(was_fighting))
+              stop_fighting(was_fighting);
+          }
+          else
+          {
+            act("$n tries to flee, but can't!", TRUE, victim, 0, 0, TO_ROOM);
+          }
+        }
+        return;
+      }
+    }
+    send_to_char(ch, "PANIC!  You couldn't escape!\r\n");
+  }
+}
+ASPELL(spell_npc_disarm)
+{
+  struct obj_data *wielded;
+  int dam = 0;
+  if (ch == victim)
+    return;
+  if (victim == NULL)
+    return;
+
+  if (GET_EQ(victim, WEAR_WIELD))
+  {
+    wielded = GET_EQ(victim, WEAR_WIELD);
+    if (GET_MOB_VNUM(ch) == 2110) /* Xolotl */
+    {
+      dam = dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2)) * 543;
+      send_to_char(victim, "%s%s savagely bites your arm, resulting in a fountain of blood!%s\n\r", CCRED(victim, C_SPR), GET_SHORT(ch), CCNRM(victim, C_SPR));
+      act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_BRIEF);
+      damage(ch, victim, dam, TYPE_BITE);
+    }
+    obj_to_char(unequip_char(victim, WEAR_WIELD), victim);
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE * 2;
+  }
+  return;
+}
 ASPELL(spell_locate_char)
 {
   struct char_data *i;
@@ -100,7 +192,7 @@ ASPELL(spell_blood_mana)
 {
   int dam, mana;
   int align_loss;
-  int align_curr = GET_ALIGNMENT(ch);  
+  int align_curr = GET_ALIGNMENT(ch);
   if (IS_NPC(ch))
     return;
 
@@ -144,8 +236,15 @@ ASPELL(spell_cancellation)
   if (victim->affected)
   {
     for (af = victim->affected; af; af = af->next)
-      //      send_to_char(ch,"Trying to dispel %s\n\r",spell_info[af->spell].name);
-      affect_remove(victim, af);
+        if (GET_LEVEL(ch) > LVL_MAX_MORTAL)
+        affect_remove(victim, af);
+      else
+      {
+        if (af->spell != spell_type(victim, SPELL_PURGATORY))
+          affect_remove(victim, af);
+      }
+    send_to_char(victim, "The spells affecting you are cancelled by %s's powerful magic!\r\n", GET_NAME(ch));
+    return;
   }
   else
   {
@@ -211,13 +310,13 @@ ASPELL(spell_recall)
 
   if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL))
   {
-    send_to_char(ch, "A bright flash prevents your spell from working!");
+    send_to_char(ch, "A bright flash prevents your spell from working!\r\n");
     return;
   }
 
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_NORECALL))
   {
-    send_to_char(ch, "You cannot recall from this room!");
+    send_to_char(ch, "You cannot recall from this room!\r\n");
     return;
   }
 
@@ -240,12 +339,12 @@ ASPELL(spell_teleport)
 
   if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL))
   {
-    send_to_char(ch, "A bright flash prevents your spell from working!");
+    send_to_char(ch, "A bright flash prevents your spell from working!\r\n");
     return;
   }
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_NOTELEPORT))
   {
-    send_to_char(ch, "Your teleport spell fails in this room!");
+    send_to_char(ch, "Your teleport spell fails in this room!\r\n");
     return;
   }
 
@@ -254,7 +353,7 @@ ASPELL(spell_teleport)
     to_room = rand_number(0, top_of_world);
   } while (ROOM_FLAGGED(to_room, ROOM_PRIVATE) || ROOM_FLAGGED(to_room, ROOM_DEATH) ||
            ROOM_FLAGGED(to_room, ROOM_GODROOM) || ZONE_FLAGGED(GET_ROOM_ZONE(to_room), ZONE_CLOSED) ||
-           ROOM_FLAGGED(to_room, ROOM_NOTELEPORT) ||
+           ROOM_FLAGGED(to_room, ROOM_NOTELEPORT) || ROOM_FLAGGED(to_room, ROOM_PURGATORY) ||
            ZONE_FLAGGED(GET_ROOM_ZONE(to_room), ZONE_NOASTRAL));
 
   act("$n slowly fades out of existence and is gone.",
@@ -280,22 +379,22 @@ ASPELL(spell_summon)
     return;
   }
 
-  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL) ||
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_PURGATORY) ||
       ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(ch)), ZONE_NOASTRAL))
   {
-    send_to_char(ch, "A bright flash prevents your spell from working!");
+    send_to_char(ch, "A bright flash prevents your spell from working!\r\n");
     return;
   }
 
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_NOSUMMON))
   {
-    send_to_char(ch, "Summoning is forbidden in this room!");
+    send_to_char(ch, "Summoning is forbidden in this room!\r\n");
     return;
   }
 
   if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTELEPORT))
   {
-    send_to_char(ch, "Your summon cannot seem to reach into %s room.", HSHR(victim));
+    send_to_char(ch, "Your summon cannot seem to reach into %s room.\r\n", HSHR(victim));
     return;
   }
 
@@ -325,7 +424,7 @@ ASPELL(spell_summon)
   }
 
   if (MOB_FLAGGED(victim, MOB_NOSUMMON) ||
-      (IS_NPC(victim) && mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_SUMMON, 0)))
+      (IS_NPC(victim) && victim_savingthrow(victim, ch, SAVING_SPELL, SPELL_SUMMON, 0)))
   {
     send_to_char(ch, "%s", SUMMON_FAIL);
     return;
@@ -409,7 +508,7 @@ ASPELL(spell_locate_object)
   /*  added a global var to catch 2nd arg. */
   sprintf(name, "%s", cast_arg2);
 
-  j = GET_INT(ch) * 4; /* # items to show = character's int*/
+  j = GET_INT(ch); /* # items to show = character's int*/
 
   for (i = object_list; i && (j > 0); i = i->next)
   {
@@ -447,7 +546,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You like yourself even better!\r\n");
   else if (!IS_NPC(victim) && !PRF_FLAGGED(victim, PRF_SUMMONABLE))
     send_to_char(ch, "You fail because SUMMON protection is on!\r\n");
-  else if (AFF_FLAGGED(victim, AFF_SANCTUARY))
+  else if (AFF_FLAGGED(victim, AFF_SANCTUARY) || AFF_FLAGGED(victim, AFF_RANK_SANC))
     send_to_char(ch, "Your victim is protected by sanctuary!\r\n");
   else if (MOB_FLAGGED(victim, MOB_NOCHARM))
     send_to_char(ch, "Your victim resists!\r\n");
@@ -460,7 +559,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You fail - shouldn't be doing it anyway.\r\n");
   else if (circle_follow(victim, ch))
     send_to_char(ch, "Sorry, following in circles is not allowed.\r\n");
-  else if (mag_savingthrow(victim, ch, SAVING_PARA, SPELL_CHARM, 0))
+  else if (victim_savingthrow(victim, ch, SAVING_PARA, SPELL_CHARM, 0))
     send_to_char(ch, "Your victim resists!\r\n");
   else
   {
@@ -497,37 +596,43 @@ ASPELL(spell_group_summon)
 
   if (!valid_mortal_tele_dest(ch, IN_ROOM(ch), TRUE))
   {
-    send_to_char(ch, "A bright flash prevents your spell from working!");
+    send_to_char(ch, "A bright flash prevents your spell from working!\r\n");
     return;
   }
 
-  while ((tch = (struct char_data *)simple_list(GROUP(ch)->members)) !=
-         NULL)
+  if (GROUP(ch) && GROUP(ch)->members && GROUP(ch)->members->iSize)
   {
+    struct iterator_data Iterator;
 
-    if (ch == tch)
-      continue;
+    tch = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
+    for (; tch; tch = next_in_list(&Iterator))
+    {
 
-    if (MOB_FLAGGED(tch, MOB_NOSUMMON))
-      continue;
+      if (ch == tch)
+        continue;
 
-    if (IN_ROOM(tch) == IN_ROOM(ch))
-      continue;
+      if (MOB_FLAGGED(tch, MOB_NOSUMMON))
+        continue;
 
-    if (!valid_mortal_tele_dest(tch, IN_ROOM(tch), TRUE))
-      continue;
+      if (IN_ROOM(tch) == IN_ROOM(ch))
+        continue;
 
-    act("$n disappears suddenly.", TRUE, tch, 0, 0, TO_ROOM);
+      if (!valid_mortal_tele_dest(tch, IN_ROOM(tch), TRUE))
+        continue;
 
-    char_from_room(tch);
-    char_to_room(tch, IN_ROOM(ch));
+      act("$n disappears suddenly.", TRUE, tch, 0, 0, TO_ROOM);
 
-    act("$n arrives suddenly.", TRUE, tch, 0, 0, TO_ROOM);
-    act("$n has summoned you!", FALSE, ch, 0, tch, TO_VICT);
-    look_at_room(tch, 0);
-    entry_memory_mtrigger(tch);
-    greet_mtrigger(tch, -1);
-    greet_memory_mtrigger(tch);
+      char_from_room(tch);
+      char_to_room(tch, IN_ROOM(ch));
+
+      act("$n arrives suddenly.", TRUE, tch, 0, 0, TO_ROOM);
+      act("$n has summoned you!", FALSE, ch, 0, tch, TO_VICT);
+      look_at_room(tch, 0);
+      entry_memory_mtrigger(tch);
+      greet_mtrigger(tch, -1);
+      greet_memory_mtrigger(tch);
+    }
+    remove_iterator(&Iterator);
   }
 }
 
@@ -644,13 +749,13 @@ ASPELL(spell_enchant_weapon)
   int i;
   if (ch == NULL || obj == NULL)
     return;
-  
+
   /* Either already enchanted or not a weapon. */
   if (GET_OBJ_TYPE(obj) != ITEM_WEAPON)
   {
     send_to_char(ch, "%s is not a weapon.\r\n", GET_OBJ_SHORT(obj));
     return;
-  } 
+  }
 
   if (OBJ_FLAGGED(obj, ITEM_MAGIC))
   {
@@ -734,7 +839,6 @@ ASPELL(spell_enchant_armor)
     act("$p glows yellow.", FALSE, ch, obj, 0, TO_CHAR);
 
   SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
-
 }
 
 ASPELL(spell_clone_object)
@@ -754,7 +858,7 @@ ASPELL(spell_clone_object)
   {
     send_to_char(ch, "You cannot clone limited items.\r\n");
     return;
-  }  
+  }
   if (OBJ_FLAGGED(obj, ITEM_NORENT))
   {
     send_to_char(ch, "You cannot clone unrentable items.\r\n");
@@ -882,42 +986,48 @@ ASPELL(spell_relocate)
 
 ASPELL(spell_astral_walk)
 {
-  int target;
+  int target_room;
 
   if (!IS_NPC(victim) && ((GET_LEVEL(victim) >= LVL_IMMORT)))
   {
     send_to_char(ch, "The immortal power of %s repels your magic!\r\n", GET_NAME(victim));
     return;
   }
-  // Rooms we cannot relocate from
+  // Rooms we cannot astral walk from
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PRIVATE))
   {
     send_to_char(ch, "Something prevents you from leaving the room.\r\n");
     return;
   }
-  // Rooms we cannot relocate to
+  // Rooms we cannot astral walk to
   if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_PRIVATE) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_TUNNEL) ||
-      ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK))
+      ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK) ||
+      ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTELEPORT) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_PURGATORY))
   {
     send_to_char(ch, "Something prevents you from reaching that player!\r\n");
     return;
   }
-
+  // Zones we cannot astral walk to
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL) || ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_CLOSED))
+  {
+    send_to_char(ch, "You cannot reach that zone!\r\n");
+    return;
+  }
   if ((GET_LEVEL(ch) + 5) < GET_LEVEL(victim))
   {
     send_to_char(ch, "You failed.\r\n");
     return;
   }
-  if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_ASTRAL_WALK, 0))
+  if (victim_savingthrow(victim, ch, SAVING_SPELL, SPELL_ASTRAL_WALK, 0))
   {
     send_to_char(ch, "You fail to %s to %s.\r\n", spell_info[SPELL_ASTRAL_WALK].name, GET_SHORT(victim));
     return;
-  }    
+  }
   act("$n opens a doorway in space and steps in.", true, ch, 0, 0, TO_ROOM);
 
-  target = victim->in_room;
+  target_room = victim->in_room;
   char_from_room(ch);
-  char_to_room(ch, target);
+  char_to_room(ch, target_room);
 
   act("Suddenly, a doorway appears from nowhere. $n steps out and the doorway disappears.", true, ch, 0, 0, TO_ROOM);
   act("You open a doorway to the astral plane and step out in front of $N.", false, ch, 0, victim, TO_CHAR);
@@ -934,32 +1044,43 @@ ASPELL(spell_portal)
     send_to_char(ch, "The immortal power of %s repels your magic!\r\n", GET_NAME(victim));
     return;
   }
-  // Rooms we cannot relocate from
+  // Rooms we cannot portal from
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PRIVATE))
   {
     send_to_char(ch, "Something prevents you from leaving the room.\r\n");
     return;
   }
-  // Rooms we cannot relocate to
+  // Zones we cannot portal to
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_NOASTRAL) || ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(victim)), ZONE_CLOSED))
+  {
+    send_to_char(ch, "You cannot reach that zone!\r\n");
+    return;
+  }
+
+  // Rooms we cannot portal to
   if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_PRIVATE) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_TUNNEL) ||
-      ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK))
+      ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK) ||
+      ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTELEPORT) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_PURGATORY))
   {
     send_to_char(ch, "Something prevents you from reaching that player!\r\n");
     return;
   }
-  if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_PORTAL, 0))
+  if (victim_savingthrow(victim, ch, SAVING_SPELL, SPELL_PORTAL, 0))
   {
     send_to_char(ch, "You fail to %s to %s.\r\n", spell_info[SPELL_PORTAL].name, GET_SHORT(victim));
     return;
-  }  
+  }
 
   act("$n opens a mystical portal through spacetime.", true, ch, 0, 0, TO_ROOM);
 
   target = victim->in_room;
 
-  if (GROUP(ch))
+  if (GROUP(ch) && GROUP(ch)->members && GROUP(ch)->members->iSize)
   {
-    while ((groupie = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
+    struct iterator_data Iterator;
+
+    groupie = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
+    for (; groupie; groupie = next_in_list(&Iterator))
     {
       act("You step into the portal.", false, groupie, 0, NULL, TO_CHAR);
       char_from_room(groupie);
@@ -967,6 +1088,7 @@ ASPELL(spell_portal)
       do_look(groupie, "", 0, 0);
       act("You step out the portal and look around.", false, groupie, 0, NULL, TO_CHAR);
     }
+    remove_iterator(&Iterator);
   }
   else
   {
@@ -993,29 +1115,43 @@ ASPELL(spell_mana_transfer)
   }
   else
   {
-    send_to_char(ch, "You transfer 500 mana to %s!\r\n",GET_NAME(victim));
+    send_to_char(ch, "You transfer 500 mana to %s!\r\n", GET_NAME(victim));
     send_to_char(victim, "%s transfers some mana to you!\n\r", GET_NAME(ch));
     GET_MANA(victim) += managain;
     return;
   }
 }
-
 EVENTFUNC(event_chain_lightning)
 {
   struct char_data *ch;
   struct mud_event_data *pMudEvent;
-
+  int level;
   if (event_obj == NULL)
     return 0;
- 
+
   pMudEvent = (struct mud_event_data *)event_obj;
   ch = (struct char_data *)pMudEvent->pStruct;
 
   if (ch == NULL)
     return 0;
 
-  call_magic(ch, NULL, NULL, SPELL_CHAIN_LIGHTNING, GET_LEVEL(ch) + spells_damage(ch), CAST_SPELL);
-  return 0;
+  level = GET_LEVEL(ch);
+
+  if (!IS_NPC(ch))
+    return 0;
+  else
+    level += GET_MOB_MULT(ch);
+
+  if (!rand_number(0, level))
+  {
+    send_to_room(IN_ROOM(ch), "The chain lightning fizzles out.\r\n");
+    return 0;
+  }
+  else
+  {
+    call_magic(ch, NULL, NULL, SPELL_CHAIN_LIGHTNING, GET_LEVEL(ch) + spells_damage(ch), CAST_SPELL);
+    return 7 * PASSES_PER_SEC;
+  }
 }
 ASPELL(spell_energize)
 {
@@ -1040,4 +1176,22 @@ ASPELL(spell_energize)
   act("$n summons a storm of electricity!", FALSE, ch, 0, 0, TO_ROOM);
 
   NEW_EVENT(eCHAIN_LIGHTNING, ch, NULL, 50);
+}
+ASPELL(spell_heal_the_world)
+{
+  struct descriptor_data *j;
+
+  if (IS_NPC(ch))
+    return;
+
+  mudlog(NRM, MAX(LVL_GOD, GET_INVIS_LEV(ch)), TRUE, "%s healed the world", GET_NAME(ch));
+
+  for (j = descriptor_list; j; j = j->next)
+  {
+    if (!IS_PLAYING(j) || !(victim = j->character) || GET_LEVEL(victim) >= LVL_IMMORT)
+      continue;
+
+    cast_spell(ch, victim, NULL, SPELL_MIRACLE);
+    update_pos(victim);
+  }
 }

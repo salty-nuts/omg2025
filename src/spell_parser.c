@@ -221,6 +221,7 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
                struct obj_data *ovict, int spellnum, int level, int casttype)
 {
   int savetype;
+  bool tone = FALSE;
 
   if (spellnum < 1 || spellnum > TOP_SPELL_DEFINE)
     return (0);
@@ -233,6 +234,12 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
     return 0;
 
   send_to_char(caster, "\r\n");
+  if (AFF_FLAGGED(caster, AFF_SILENCE))
+  {
+    send_to_char(caster, "Your spell falters as silence chokes your magic, the words trapped in your throat!\r\n");
+    act("$n is silenced and cannot call upon magic!", FALSE, caster, 0, 0, TO_ROOM);
+    return (0);
+  }
   if (ROOM_FLAGGED(IN_ROOM(caster), ROOM_NOMAGIC))
   {
     send_to_char(caster, "Your magic fizzles out and dies.\r\n");
@@ -254,10 +261,10 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
 
   if (IS_BARD(caster) && GET_SKILL(caster, SKILL_TONE_MASTERY))
   {
-    if (GET_SKILL(caster, SKILL_TONE_MASTERY) + ((GET_INT(caster) + GET_WIS(caster)) / 2) > rand_number(1, 200))
+    if ((GET_SKILL(caster, SKILL_TONE_MASTERY) + GET_INT(caster) + GET_WIS(caster) ) > rand_number(1, 150))
     {
-      send_to_char(caster, "Your tone mastery amplifies the song, filling the air with power!\r\n");
       level += GET_SKILL(caster, SKILL_TONE_MASTERY);
+      tone = TRUE;
       check_improve(caster, SKILL_TONE_MASTERY, TRUE);
     }
     else
@@ -286,14 +293,20 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
     if (mag_damage(level, caster, cvict, spellnum, savetype) == -1)
       return (-1); /* Successful and target died, don't cast again. */
 
+  if (IS_SET(SINFO.routines, MAG_POINTS))
+    mag_points(level, caster, cvict, spellnum, savetype);
+
+  if (IS_SET(SINFO.routines, MAG_BARD))
+    mag_bard(level, caster, spellnum, savetype, tone);
+
+  if (IS_SET(SINFO.routines, MAG_ROOMS))
+    mag_rooms(level, caster, spellnum);
+
   if (IS_SET(SINFO.routines, MAG_AFFECTS))
     mag_affects(level, caster, cvict, spellnum, savetype);
 
   if (IS_SET(SINFO.routines, MAG_UNAFFECTS))
     mag_unaffects(level, caster, cvict, spellnum, savetype);
-
-  if (IS_SET(SINFO.routines, MAG_POINTS))
-    mag_points(level, caster, cvict, spellnum, savetype);
 
   if (IS_SET(SINFO.routines, MAG_ALTER_OBJS))
     mag_alter_objs(level, caster, ovict, spellnum, savetype);
@@ -304,9 +317,6 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
   if (IS_SET(SINFO.routines, MAG_MASSES))
     mag_masses(level, caster, spellnum, savetype);
 
-  if (IS_SET(SINFO.routines, MAG_BARD))
-    mag_bard(level, caster, spellnum, savetype);
-
   if (IS_SET(SINFO.routines, MAG_AREAS))
     mag_areas(level, caster, spellnum, savetype);
 
@@ -316,12 +326,15 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
   if (IS_SET(SINFO.routines, MAG_CREATIONS))
     mag_creations(level, caster, spellnum);
 
-  if (IS_SET(SINFO.routines, MAG_ROOMS))
-    mag_rooms(level, caster, spellnum);
-
   if (IS_SET(SINFO.routines, MAG_MANUAL))
     switch (spellnum)
     {
+    case SPELL_FEAR:
+      MANUAL_SPELL(spell_fear);
+      break;
+    case SPELL_NPC_DISARM:
+      MANUAL_SPELL(spell_npc_disarm);
+      break;
     case SPELL_CHARM:
       MANUAL_SPELL(spell_charm);
       break;
@@ -357,6 +370,9 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
       break;
     case SPELL_CANCELLATION:
       MANUAL_SPELL(spell_cancellation);
+      break;
+    case SPELL_HEAL_THE_WORLD:
+      MANUAL_SPELL(spell_heal_the_world);
       break;
     case SPELL_ASTRAL_WALK:
       MANUAL_SPELL(spell_astral_walk);
@@ -426,7 +442,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj,
     {
       GET_OBJ_VAL(obj, 2)
       --;
-      WAIT_STATE(ch, PULSE_VIOLENCE);
+      GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
       /* Level to cast spell at. */
       k = GET_OBJ_VAL(obj, 0) ? GET_OBJ_VAL(obj, 0) : DEFAULT_STAFF_LVL;
 
@@ -495,7 +511,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj,
     }
     GET_OBJ_VAL(obj, 2)
     --;
-    WAIT_STATE(ch, PULSE_VIOLENCE);
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
     if (GET_OBJ_VAL(obj, 0))
       call_magic(ch, tch, tobj, GET_OBJ_VAL(obj, 3),
                  GET_OBJ_VAL(obj, 0), CAST_WAND);
@@ -522,7 +538,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj,
     else
       act("$n recites $p.", FALSE, ch, obj, NULL, TO_ROOM);
 
-    WAIT_STATE(ch, PULSE_VIOLENCE);
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
     for (i = 1; i <= 3; i++)
       if (call_magic(ch, tch, tobj, GET_OBJ_VAL(obj, i),
                      GET_OBJ_VAL(obj, 0), CAST_SCROLL) <= 0)
@@ -543,7 +559,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj,
     else
       act("$n quaffs $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
-    WAIT_STATE(ch, PULSE_VIOLENCE);
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
     for (i = 1; i <= 3; i++)
       if (call_magic(ch, ch, NULL, GET_OBJ_VAL(obj, i),
                      GET_OBJ_VAL(obj, 0), CAST_POTION) <= 0)
@@ -616,49 +632,38 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
     send_to_char(ch, "You can't cast this spell if you're not in a group!\r\n");
     return (0);
   }
-
-  // send_to_char(ch, "spell_parser unmodified level is %d\n\r", level);
-
   if (IS_SET(SINFO.routines, MAG_DAMAGE))
   {
-    level += spells_damage(ch);
-    //    send_to_char(ch, "spell_parser: level is %d, MAG_DAMAGE\n\r", level);
+    if (!CONFIG_PK_ALLOWED && !IS_NPC(ch) && !IS_NPC(tch))
+    {   
+      send_to_char(ch, "You cannot damage players!\r\n");
+      return (0);
+    }
+    else
+      level += spells_damage(ch);
   }
   else if (IS_SET(SINFO.routines, MAG_AFFECTS))
-  {
     level += spells_affects(ch);
-    // send_to_char(ch, "spell_parser %d, MAG_AFFECTS\n\r", level);
-  }
   else if (IS_SET(SINFO.routines, MAG_POINTS))
-  {
     level += spells_healing(ch);
-    // send_to_char(ch, "spell_parser %d, MAG_POINTS\n\r", level);
-  }
   else if (IS_SET(SINFO.routines, MAG_UNAFFECTS))
-  {
     level += spells_affects(ch);
-    // send_to_char(ch, "spell_parser %d, MAG_UNAFFECTS\n\r", level);
-  }
   else if (IS_SET(SINFO.routines, MAG_GROUPS))
-  {
     level += (int)((spells_healing(ch) + spells_affects(ch)) / 2);
-    // send_to_char(ch, "spell_parser %d, level + average\n\r", level);
-  }
   else if (IS_SET(SINFO.routines, MAG_ALTER_OBJS))
-  {
     level += spells_affects(ch);
-    // send_to_char(ch, "spell_parser %d, MAG_ALTRER_OBJS\n\r", level);
-  }
   else if (IS_SET(SINFO.routines, MAG_AREAS))
-  {
     level += spells_damage(ch);
-    //    send_to_char(ch, "spell_parser %d, MAG_AREAS\n\r", level);
-  }
 
-  //  send_to_char(ch, "%s", CONFIG_OK);
+
+  if (IS_NPC(ch))
+  {
+    level += ch->mob_specials.mob_mult;
+    if (MOB_FLAGGED(ch, MOB_CASTER) || MOB_FLAGGED(ch, MOB_HEALER))
+      level += ch->mob_specials.mob_mult;
+  }
   say_spell(ch, spellnum, tch, tobj);
 
-  // send_to_char(ch, "spell_parser %d, total level\r\n", level);
   return (call_magic(ch, tch, tobj, spellnum, level, CAST_SPELL));
 }
 
@@ -673,6 +678,7 @@ ACMD(do_cast)
   char *s, *t;
   int number, mana, spellnum, i, target = 0;
   int mana_reduction = 0;
+  int wait = PULSE_CASTING;
   if (IS_NPC(ch))
     return;
 
@@ -816,28 +822,21 @@ ACMD(do_cast)
   /* You throws the dice and you takes your chances.. 101% is total failure */
   if (rand_number(0, 101) > GET_SKILL(ch, spellnum))
   {
-    int wait = PULSE_VIOLENCE;
 
-    if (IS_AFFECTED(ch, AFF_QUICKCAST))
-      wait /= 2;
-    else if (PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
+    if (IS_AFFECTED(ch, PLR_RANK_QUICKCAST) || IS_AFFECTED(ch, AFF_RANK_QUICKCAST))
       wait /= 2;
 
-    if (IS_AFFECTED(ch, AFF_HASTE))
-      wait /= 2;
-    else if (PLR_FLAGGED(ch, PLR_RANK_HASTE))
-      wait /= 2;
 
-    WAIT_STATE(ch, wait);
+    GET_WAIT_STATE(ch) = wait;
 
     if (SINFO.violent && tch && IS_NPC(tch))
-    { 
-      send_to_char(ch, "You fumble around and your %s backfires!\r\n",spell_info[spellnum].name); 
+    {
+      send_to_char(ch, "You fumble around and your %s backfires!\r\n", spell_info[spellnum].name);
       skill_message(0, ch, tch, spellnum);
       hit(tch, ch, spellnum);
     }
     else
-    {  
+    {
       if (!tch || !skill_message(0, ch, tch, spellnum))
         send_to_char(ch, "You lost your concentration!\r\n");
     }
@@ -850,23 +849,14 @@ ACMD(do_cast)
   { /* cast spell returns 1 on success; subtract mana & set waitstate */
     if (cast_spell(ch, tch, tobj, spellnum))
     {
-      int wait = PULSE_VIOLENCE;
+     if (IS_AFFECTED(ch, PLR_RANK_QUICKCAST) || IS_AFFECTED(ch, AFF_RANK_QUICKCAST))
+      wait /= 2;
 
-      if (IS_AFFECTED(ch, AFF_QUICKCAST))
-        wait /= 2;
-      else if (PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
-        wait /= 2;
+    GET_WAIT_STATE(ch) = wait;
+    check_improve(ch, spellnum, TRUE);
 
-      if (IS_AFFECTED(ch, AFF_HASTE))
-        wait /= 2;
-      else if (PLR_FLAGGED(ch, PLR_RANK_HASTE))
-        wait /= 2;
-
-      WAIT_STATE(ch, wait);
-      check_improve(ch, spellnum, TRUE);
-
-      if (mana > 0)
-        GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+    if (mana > 0)
+      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
     }
   }
 }
@@ -882,6 +872,7 @@ ACMD(do_sing)
   char *s, *t;
   int number, mana, spellnum, i, target = 0;
   int mana_reduction = 0;
+  int wait = PULSE_CASTING;
 
   if (IS_NPC(ch))
     return;
@@ -889,7 +880,7 @@ ACMD(do_sing)
   /* get: blank, spell name, target name */
   s = strtok(argument, "'");
 
-  if (GET_CLASS(ch) != CLASS_BARD)
+  if (GET_CLASS(ch) != CLASS_BARD && GET_LEVEL(ch) < LVL_IMMORT)
   {
     send_to_char(ch, "You don't know how to carry a tune.\n\r");
     return;
@@ -1045,12 +1036,12 @@ ACMD(do_sing)
   /* You throws the dice and you takes your chances.. 101% is total failure */
   if (rand_number(0, 101) > GET_SKILL(ch, spellnum))
   {
-    int wait = PULSE_VIOLENCE;
-
-    if (IS_AFFECTED(ch, AFF_QUICKCAST) || PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
+    if (IS_AFFECTED(ch, PLR_RANK_QUICKCAST) || IS_AFFECTED(ch, AFF_RANK_QUICKCAST))
+      wait /= 2;
+    if (IS_AFFECTED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
       wait /= 2;
 
-    WAIT_STATE(ch, wait);
+    GET_WAIT_STATE(ch) = wait;
 
     if (!tch || !skill_message(0, ch, tch, spellnum))
       send_to_char(ch, "You lost the tune, the song failed!\r\n");
@@ -1064,9 +1055,12 @@ ACMD(do_sing)
   { /* cast spell returns 1 on success; subtract mana & set waitstate */
     if (cast_spell(ch, tch, tobj, spellnum))
     {
-      int wait = PULSE_VIOLENCE;
+      if (IS_AFFECTED(ch, PLR_RANK_QUICKCAST) || IS_AFFECTED(ch, AFF_RANK_QUICKCAST))
+        wait /= 2;
+      if (IS_AFFECTED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
+        wait /= 2;
 
-      WAIT_STATE(ch, wait);
+      GET_WAIT_STATE(ch) = wait;
       check_improve(ch, spellnum, TRUE);
 
       if (mana > 0)
@@ -1173,41 +1167,64 @@ void mag_assign_spells(void)
   for (i = 0; i <= TOP_SPELL_DEFINE; i++)
     unused_spell(i);
   /* Do not change the loop above. */
+
+  spello(SPELL_REFRACTED_IMAGE, "refracted light", 100, 50, 10, POS_FIGHTING, TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "The refracted light surrounding you fades.");
+
+  spello(SPELL_SOULFIRE_LANCE, "soulfire lance", 100, 100, 100, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_ANGELIC_AURA, "angelic aura", 500, 100, 50, POS_FIGHTING, TAR_IGNORE, FALSE, MAG_AREAS | MAG_AFFECTS, "The angelic aura surrounding you fades.");
+
   spello(SPELL_RITUAL, "battle ritual", 100, 25, 10, POS_FIGHTING, TAR_IGNORE, FALSE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_BOLSTER_ALLIES, "battle resolve", 100, 25, 10, POS_FIGHTING, TAR_IGNORE, FALSE, MAG_AFFECTS, "Your battle resolve wanes.");
 
   spello(SPELL_ENERGIZE, "energize", 250, 100, 20, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_MANUAL,
          NULL);
-  spello(SPELL_CONSECRATION, "consecration", 200, 100, 20, POS_STANDING, TAR_IGNORE, FALSE,
+
+  spello(SPELL_CONSECRATE, "consecrate", 200, 100, 20, POS_STANDING, TAR_IGNORE, FALSE,
+         MAG_ROOMS | MAG_AFFECTS, NULL);
+
+  spello(SPELL_DESECRATE, "desecrate", 200, 100, 20, POS_STANDING, TAR_IGNORE, FALSE,
          MAG_ROOMS | MAG_AFFECTS, NULL);
 
   spello(SPELL_REND, "rend", 100, 50, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT,
          TRUE, MAG_AFFECTS, NULL);
 
   spello(SPELL_FEEBLE, "enfeeble", 100, 50, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT,
-         TRUE, MAG_AFFECTS, NULL);
+         FALSE, MAG_AFFECTS, NULL);
 
   spello(SPELL_BARD_SCORN, "bard scorn", 100, 50, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT,
          TRUE, MAG_AFFECTS, NULL);
 
-  spello(SPELL_BARD_RALLY, "rallying cry", 100, 100, 50, POS_FIGHTING, TAR_IGNORE,
+  spello(SPELL_BARD_RALLY, "rallying cry", 200, 100, 50, POS_FIGHTING, TAR_IGNORE,
          FALSE, MAG_BARD | MAG_AFFECTS, "You no longer hear the rallying cry.");
+         
+  spello(SPELL_BARD_FLY, "winged waltz", 200, 100, 50, POS_FIGHTING, TAR_IGNORE,
+         FALSE, MAG_BARD | MAG_AFFECTS, "You no longer have magical wings.");
 
   spello(SPELL_CHAIN_LIGHTNING, "chain lightning", 250, 100, 5, POS_FIGHTING, TAR_IGNORE,
          TRUE, MAG_AREAS, NULL);
 
-  /*   spello(SPELL_FIRESHIELD, "fireshield", 100, 50, 5, POS_FIGHTING, TAR_SELF_ONLY,
-           TRUE, MAG_AFFECTS, NULL);
-   */
+  spello(SPELL_FIRESHIELD, "fireshield", 100, 50, 5, POS_STANDING, TAR_CHAR_ROOM,
+         FALSE, MAG_AFFECTS, "Your fireshield burns itself out.");
+
+  spello(SPELL_MANASHIELD, "manashield", 100, 50, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_SELF_ONLY,
+         FALSE, MAG_AFFECTS, "Your mana shield flickers and disappears.");
+
+  spello(SPELL_SUPERIOR_INTELLECT, "intellect", 100, 50, 5, POS_STANDING, TAR_CHAR_ROOM | TAR_SELF_ONLY,
+         FALSE, MAG_AFFECTS, "Your superior intellect fades.");   
+         
+  
   spello(SPELL_ANIMATE_DEAD, "animate dead", 35, 10, 3, POS_STANDING,
          TAR_OBJ_ROOM, FALSE, MAG_SUMMONS,
          NULL);
 
-  spello(SPELL_BARD_FURY, "bardic fury", 500, 250, 20, POS_FIGHTING,
+  spello(SPELL_BARD_FURY, "furious fanfare", 500, 250, 20, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
-         "The bardic fury dissapates.");
+         "The furious fanfare dissapates.");
 
-  spello(SPELL_BARD_SANC, "cromlech chorus", 500, 250, 50, POS_FIGHTING,
+  spello(SPELL_BARD_SANC, "sanctuary sonata", 500, 250, 50, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "The white aura around your body fades.");
 
@@ -1227,7 +1244,7 @@ void mag_assign_spells(void)
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "You feel less inspired.");
 
-  spello(SPELL_BARD_RESISTS, "resist rock", 50, 25, 10, POS_FIGHTING,
+  spello(SPELL_BARD_RESISTS, "resistance rock", 50, 25, 10, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "You feel less ready for battle");
 
@@ -1251,19 +1268,19 @@ void mag_assign_spells(void)
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "You feel less protected.");
 
-  spello(SPELL_BARD_HARMONY, "harmony", 100, 50, 10, POS_FIGHTING,
+  spello(SPELL_BARD_SPELLS_H, "suite of seraphim", 100, 50, 10, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
-         "The harmony feeling leaves you.");
+         "The seraphic feeling leaves you.");
 
-  spello(SPELL_BARD_DISSONANCE, "dissonance", 100, 50, 10, POS_FIGHTING,
+  spello(SPELL_BARD_SPELLS_D, "dirge of devils", 100, 50, 10, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
-         "The dissonance feeling leaves you.");
+         "The devilish feeling leaves you.");
 
-  spello(SPELL_BARD_WAR_DANCE, "war dance", 500, 100, 15, POS_FIGHTING,
+  spello(SPELL_BARD_DANCE_W, "war dance", 500, 100, 15, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "The affect of the war dance is gone.");
 
-  spello(SPELL_BARD_SLOW_DANCE, "slow dance", 500, 100, 15, POS_FIGHTING,
+  spello(SPELL_BARD_DANCE_S, "slow dance", 500, 100, 15, POS_FIGHTING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS,
          "The affect of the slow dance is gone.");
 
@@ -1275,7 +1292,7 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_OBJ_INV, FALSE, MAG_AFFECTS | MAG_ALTER_OBJS,
          "You feel less righteous.");
 
-  spello(SPELL_BLINDNESS, "blindness", 35, 25, 1, POS_STANDING,
+  spello(SPELL_BLINDNESS, "blindness", 35, 25, 1, POS_FIGHTING,
          TAR_CHAR_ROOM | TAR_NOT_SELF, FALSE, MAG_AFFECTS,
          "You feel a cloak of blindness dissolve.");
 
@@ -1340,6 +1357,18 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_NOT_SELF | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS,
          "You are no longer slowed by magic.");
 
+  spello(SPELL_DIVINE_SHIELD, "divine shield", 100, 100, 100, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_SELF, FALSE, MAG_AFFECTS,
+         "Your divine shield dissipates.");
+
+  spello(SPELL_DIVINE_ARMOR, "divine armor", 100, 100, 100, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_SELF, FALSE, MAG_AFFECTS,
+         "Your divine armor dissipates.");
+
+  spello(SPELL_AURA_OF_HEALING, "aura of healing", 100, 100, 100, POS_STANDING, TAR_IGNORE, FALSE,
+         MAG_ROOMS | MAG_AFFECTS, NULL);
+
+  spello(SPELL_BLAZE_OF_INSIGHT, "blaze of insight", 100, 100, 100, POS_STANDING, TAR_IGNORE, FALSE,
+         MAG_ROOMS | MAG_AFFECTS, NULL);
+
   spello(SPELL_CURSE, "curse", 25, 10, 5, POS_FIGHTING,
          TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_NOT_SELF | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS | MAG_ALTER_OBJS,
          "You feel more optimistic.");
@@ -1352,9 +1381,19 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_NOT_SELF | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS,
          "You regain control of your limbs.");
 
-  spello(SPELL_DARKNESS, "darkness", 30, 5, 4, POS_STANDING,
+  spello(SPELL_SILENCE, "silence", 100, 50, 5, POS_FIGHTING,
+         TAR_CHAR_ROOM | TAR_NOT_SELF | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS,
+         "You regain the ability to speak!");
+
+  spello(SPELL_DARKNESS, "shroud of darkness", 30, 5, 4, POS_STANDING,
          TAR_IGNORE, FALSE, MAG_ROOMS,
          NULL);
+
+  spello(SPELL_NPC_DISARM, "npc_disarm", 0, 0, 0, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MANUAL, NULL);
+  spello(SPELL_FEAR, "fear", 50, 25, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MANUAL, NULL);
+  spello(SPELL_SHAMAN_CURSE, "shamanic curse", 50, 25, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_AFFECTS, NULL);
+  spello(SPELL_AEGIS_OF_LIGHT, "aegis of light", 100, 100, 100, POS_FIGHTING, TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_AFFECTS,
+         "As the blinding holy aura dissipates, you can see again!");
 
   spello(SPELL_DETECT_ALIGN, "detect alignment", 20, 10, 2, POS_STANDING,
          TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS,
@@ -1376,6 +1415,10 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE,
          NULL);
 
+  spello(SPELL_PURGATORY, "purgatory", 40, 25, 3, POS_FIGHTING,
+         TAR_CHAR_ROOM | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS,
+         "The oppressive spiritual burden of Purgatory lifts.");
+
   spello(SPELL_DISPEL_GOOD, "dispel good", 40, 25, 3, POS_FIGHTING,
          TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE,
          NULL);
@@ -1383,6 +1426,12 @@ void mag_assign_spells(void)
   spello(SPELL_EARTHQUAKE, "earthquake", 40, 25, 3, POS_FIGHTING,
          TAR_IGNORE, TRUE, MAG_AREAS,
          NULL);
+
+  spello(SPELL_ACID_BREATH, "acid breath", 1000, 100, 100, POS_FIGHTING, TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+  spello(SPELL_FIRE_BREATH, "fire breath", 1000, 100, 100, POS_FIGHTING, TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+  spello(SPELL_LIGHTNING_BREATH, "lightning breath", 1000, 100, 100, POS_FIGHTING, TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+
+  spello(SPELL_DIVINE_DECREE, "divine decree", 1000, 100, 100, POS_FIGHTING, TAR_IGNORE, FALSE, MAG_BARD | MAG_AREAS, "The divine decree stops ringing in your head.");
 
   spello(SPELL_ENCHANT_WEAPON, "enchant weapon", 100, 50, 10, POS_STANDING,
          TAR_OBJ_INV, FALSE, MAG_MANUAL,
@@ -1418,6 +1467,10 @@ void mag_assign_spells(void)
          TAR_IGNORE, FALSE, MAG_GROUPS,
          NULL);
 
+  spello(SPELL_GROUP_FIRESHIELD, "group fireshield", 100, 50, 5, POS_STANDING, 
+        TAR_IGNORE, FALSE, MAG_GROUPS, "Your fireshield burns itself out.");         
+
+
   spello(SPELL_FIREBALL, "fireball", 50, 35, 2, POS_FIGHTING,
          TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE,
          NULL);
@@ -1435,6 +1488,7 @@ void mag_assign_spells(void)
   spello(SPELL_STEEL_SKIN, "steel skin", 50, 25, 5, POS_FIGHTING, TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "Your skin no longer feels like steel.");
   spello(SPELL_QUICKCAST, "quickcast", 50, 25, 5, POS_FIGHTING, TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mental alacrity recedes.");
   spello(SPELL_MIRROR_IMAGE, "mirror image", 100, 50, 10, POS_STANDING, TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "No mirrors images remain.");
+
   spello(SPELL_TRUESIGHT, "truesight", 50, 25, 5, POS_FIGHTING, TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "Your truesight fades.");
 
   spello(SPELL_PASS_DOOR, "pass door", 50, 10, 2, POS_STANDING,
@@ -1444,7 +1498,7 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS,
          "You are unable to through unlocked doors any longer.");
 
-  spello(SPELL_BARD_HASTE, "hasty hymnal", 100, 50, 10, POS_STANDING,
+  spello(SPELL_BARD_HASTE, "hasty harmony", 100, 50, 10, POS_STANDING,
          TAR_IGNORE, FALSE, MAG_BARD | MAG_AFFECTS, NULL);
 
   spello(SPELL_GROUP_STEEL_SKIN, "group steel skin", 100, 50, 5, POS_STANDING,
@@ -1491,6 +1545,7 @@ void mag_assign_spells(void)
   spello(SPELL_IMPROVED_INVIS, "improved invis", 100, 50, 10, POS_STANDING,
          TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS,
          "Your improved invisibility fades.");
+
   spello(SPELL_REAPPEAR, "reappear", 50, 25, 10, POS_STANDING,
          TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS,
          NULL);
@@ -1511,9 +1566,12 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE,
          NULL);
 
-  spello(SPELL_DISRUPT, "disruption", 500, 100, 50, POS_FIGHTING,
-         TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE | MAG_AFFECTS,
+  spello(SPELL_DISRUPT, "disruption", 500, 500, 50, POS_FIGHTING,
+         TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE/*  | MAG_AFFECTS */,
          NULL);
+
+  spello(SPELL_FLAMES_OF_INSIGHT, "burning mind", 100, 100, 100, POS_FIGHTING,
+         TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE | MAG_AFFECTS, "The flames of insight extinguish.");
 
   spello(SPELL_POISON, "poison", 50, 20, 3, POS_STANDING,
          TAR_CHAR_ROOM | TAR_NOT_SELF | TAR_OBJ_INV, TRUE,
@@ -1545,7 +1603,7 @@ void mag_assign_spells(void)
          TAR_CHAR_ROOM | TAR_NOT_SELF | TAR_FIGHT_VICT, FALSE, MAG_AFFECTS,
          NULL);
 
-  spello(SPELL_CALM, "calm", 100, 50, 10, POS_STANDING,
+  spello(SPELL_CALM, "calm", 100, 50, 10, POS_FIGHTING,
          TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, FALSE, MAG_AFFECTS,
          NULL);
 
@@ -1598,24 +1656,35 @@ void mag_assign_spells(void)
   spello(SPELL_PORTAL, "portal", 500, 250, 20, POS_STANDING,
          TAR_CHAR_WORLD | TAR_NOT_SELF, FALSE, MAG_MANUAL | MAG_AFFECTS, NULL);
 
-  spello(SPELL_MIRACLE, "miracle", 500, 250, 50, POS_FIGHTING,
+  spello(SPELL_MIRACLE, "miracle", 500, 400, 5, POS_FIGHTING,
          TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS,
          NULL);
 
-  spello(SPELL_HEAL, "heal", 100, 25, 10, POS_FIGHTING,
+  spello(SPELL_HEAL, "heal", 100, 75, 5, POS_FIGHTING,
          TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS,
          NULL);
 
-  spello(SPELL_POWERHEAL, "powerheal", 250, 100, 25, POS_FIGHTING,
+  spello(SPELL_POWERHEAL, "powerheal", 250, 200, 5, POS_FIGHTING,
          TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS,
          NULL);
 
-  spello(SPELL_HAND_OF_GOD, "hand of god", 2000, 2000, 100, POS_FIGHTING,
+  spello(SPELL_HAND_OF_GOD, "hand of god", 1000, 1000, 100, POS_FIGHTING,
+         TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS,
+         NULL);
+  spello(SPELL_DIVINE_AID, "divine aid", 1000, 1000, 100, POS_FIGHTING,
+         TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS | MAG_AFFECTS,
+         "The divine armor fades away.");
+
+  spello(SPELL_RESTORE, "restore", 1000, 1000, 100, POS_FIGHTING,
          TAR_CHAR_ROOM, FALSE, MAG_POINTS | MAG_UNAFFECTS,
          NULL);
 
   spello(SPELL_CANCELLATION, "cancellation", 20, 10, 2, POS_FIGHTING,
          TAR_CHAR_ROOM, FALSE, MAG_MANUAL,
+         NULL);
+
+  spello(SPELL_HEAL_THE_WORLD, "heal the world", 10000, 10000, 0, POS_STANDING,
+         TAR_IGNORE, FALSE, MAG_MANUAL,
          NULL);
 
   spello(SPELL_MISSILE_SPRAY, "missile spray", 100, 50, 25, POS_FIGHTING,
@@ -1686,11 +1755,11 @@ void mag_assign_spells(void)
   skillo(SKILL_PARRY, "parry");
   skillo(SKILL_DODGE, "dodge");
   skillo(SKILL_EVADE, "evade");
-  skillo(SKILL_IMPROVE, "improve");
+  skillo(SKILL_PUNCH, "punch");
   skillo(SKILL_CIRCLE, "circle");
   skillo(SKILL_DOUBLE_BACKSTAB, "double backstab");
   skillo(SKILL_ENHANCED_DAMAGE, "enhanced damage");
-  skillo(SKILL_SWITCH_TARGET, "switch target");
+  skillo(SKILL_FOCUS, "focus");
   skillo(SKILL_CRITICAL_HIT, "critical hit");
   skillo(SKILL_DEFENSIVE_STANCE, "defensive stance");
   skillo(SKILL_OFFENSIVE_STANCE, "offensive stance");
@@ -1709,7 +1778,7 @@ void mag_assign_spells(void)
   skillo(SKILL_EXECUTE, "execute");
   skillo(SKILL_RAGE, "rage");
   skillo(SKILL_UNARMED_COMBAT, "unarmed combat");
-  skillo(SKILL_DIRTY_TRICKS, "dirty tricks");
+  skillo(SKILL_LUCKY_STRIKE, "lucky strike");
   skillo(SKILL_CHANT, "chant");
   skillo(SKILL_BATTLE_RYTHM, "battle rythm");
   skillo(SKILL_IMPALE, "impale");
@@ -1728,7 +1797,7 @@ void mag_assign_spells(void)
   skillo(SKILL_PALM_STRIKE, "palm strike");
   skillo(SKILL_BARD_RITUAL, "ritual");
   skillo(SKILL_BLOODBATH, "bloodbath");
-  skillo(SKILL_BLOOD_FRENZY, "blood frenzy");
+  skillo(SKILL_SPELL_PENETRATION, "spell penetration");
   skillo(SKILL_BEDSIDE_MANNER, "bedside manner");
   skillo(SKILL_GARROTTE, "garrotte");
   skillo(SKILL_DIRT_KICK, "dirt kick");
@@ -1761,4 +1830,6 @@ void mag_assign_spells(void)
   skillo(SKILL_SCORN, "scorn");
   skillo(SKILL_SHEPHERD, "shepherd");
   skillo(SKILL_TONE_MASTERY, "tone mastery");
+  skillo(SKILL_BOLSTER_ALLIES, "bolster allies");
+  skillo(SKILL_BLAST, "blast");
 }

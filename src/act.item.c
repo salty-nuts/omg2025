@@ -41,12 +41,11 @@ static void perform_drop_gold(struct char_data *ch, int amount, byte mode, room_
 /* do_put utility functions */
 static void perform_put(struct char_data *ch, struct obj_data *obj, struct obj_data *cont);
 /* do_remove utility functions */
-static void perform_remove(struct char_data *ch, int pos);
+static void perform_remove(struct char_data *ch, int pos, bool silent);
 /* do_wear utility functions */
 static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, bool all);
 static void wear_message(struct char_data *ch, struct obj_data *obj, int where);
 int free_hands(struct char_data *ch);
-
 
 int free_hands(struct char_data *ch)
 {
@@ -84,8 +83,8 @@ static void perform_put(struct char_data *ch, struct obj_data *obj, struct obj_d
     act("$p won't fit in $P.", FALSE, ch, obj, cont, TO_CHAR);
   else if (OBJ_FLAGGED(obj, ITEM_NODROP) && IN_ROOM(cont) != NOWHERE)
     act("You can't get $p out of your hand.", FALSE, ch, obj, NULL, TO_CHAR);
-  else if (OBJ_FLAGGED(obj, ITEM_DECAYING))
-    act("You can't put decaying objects in containers.", FALSE, ch, obj, NULL, TO_CHAR);
+  /*   else if (OBJ_FLAGGED(obj, ITEM_DECAYING))
+      act("You can't put decaying objects in containers.", FALSE, ch, obj, NULL, TO_CHAR); */
   else
   {
     obj_from_char(obj);
@@ -234,51 +233,11 @@ static int can_take_obj(struct char_data *ch, struct obj_data *obj)
 static void get_check_money(struct char_data *ch, struct obj_data *obj)
 {
   int value = GET_OBJ_VAL(obj, 0);
-/*   long happyval = 0;
-  char buf[MSL]; */
 
   if (GET_OBJ_TYPE(obj) != ITEM_MONEY || value <= 0)
     return;
   else
     return;
-/*
- *
- * Removing gold from the game
- * 
- *
-  extract_obj(obj);
-
-  if (IS_HAPPYHOUR && IS_HAPPYGOLD)
-  {
-    happyval = value + (long)((float)value * ((float)HAPPY_GOLD / (float)(100)));
-//    increase_gold(ch, happyval);
-
-    if (happyval == 1)
-      send_to_char(ch, "There was 1 coin.\r\n");
-    else
-      send_to_char(ch, "There were %s coins.\r\n", add_commas(happyval));
-
-    if (GROUP(ch) && (happyval > 0) && PRF_FLAGGED(ch, PRF_AUTOSPLIT))
-    {
-      sprintf(buf, "%ld", happyval);
-      do_split(ch, buf, 0, 0);
-    }
-  }
-  else
-  {
-//    increase_gold(ch, value);
-
-    if (value == 1)
-      send_to_char(ch, "There was 1 coin.\r\n");
-    else
-      send_to_char(ch, "There were %s coins.\r\n", add_commas(value));
-
-    if (GROUP(ch) && (value > 0) && PRF_FLAGGED(ch, PRF_AUTOSPLIT))
-    {
-      sprintf(buf, "%d", value);
-      do_split(ch, buf, 0, 0);
-    }
-  } */
 }
 
 static void perform_get_from_container(struct char_data *ch, struct obj_data *obj,
@@ -530,7 +489,7 @@ static void perform_drop_gold(struct char_data *ch, int amount, byte mode, room_
   {
     if (mode != SCMD_JUNK)
     {
-      WAIT_STATE(ch, PULSE_VIOLENCE); /* to prevent coin-bombing */
+      GET_WAIT_STATE(ch) = PULSE_VIOLENCE; /* to prevent coin-bombing */
       obj = create_money(amount);
       if (mode == SCMD_DONATE)
       {
@@ -811,38 +770,38 @@ static struct char_data *give_find_vict(struct char_data *ch, char *arg)
 
 static void perform_give_gold(struct char_data *ch, struct char_data *vict, long amount)
 {
-/*   char buf[MAX_STRING_LENGTH]; */
+  /*   char buf[MAX_STRING_LENGTH]; */
 
   return;
-/*
- *
- * Removing gold from the game
- * 
- *
+  /*
+   *
+   * Removing gold from the game
+   *
+   *
 
-   if (amount <= 0)
-  {
-    send_to_char(ch, "Heh heh heh ... we are jolly funny today, eh?\r\n");
-    return;
-  }
-  if ((GET_GOLD(ch) < amount) && (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD)))
-  {
-    send_to_char(ch, "You don't have that many coins!\r\n");
-    return;
-  }
-  send_to_char(ch, "%s", CONFIG_OK);
+     if (amount <= 0)
+    {
+      send_to_char(ch, "Heh heh heh ... we are jolly funny today, eh?\r\n");
+      return;
+    }
+    if ((GET_GOLD(ch) < amount) && (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD)))
+    {
+      send_to_char(ch, "You don't have that many coins!\r\n");
+      return;
+    }
+    send_to_char(ch, "%s", CONFIG_OK);
 
-  snprintf(buf, sizeof(buf), "$n gives you %ld gold coin%s.", amount, amount == 1 ? "" : "s");
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
+    snprintf(buf, sizeof(buf), "$n gives you %ld gold coin%s.", amount, amount == 1 ? "" : "s");
+    act(buf, FALSE, ch, 0, vict, TO_VICT);
 
-  snprintf(buf, sizeof(buf), "$n gives %s to $N.", money_desc(amount));
-  act(buf, TRUE, ch, 0, vict, TO_NOTVICT);
+    snprintf(buf, sizeof(buf), "$n gives %s to $N.", money_desc(amount));
+    act(buf, TRUE, ch, 0, vict, TO_NOTVICT);
 
-  if (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD))
-    decrease_gold(ch, amount);
+    if (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD))
+      decrease_gold(ch, amount);
 
-//  increase_gold(vict, amount);
-  bribe_mtrigger(vict, ch, amount); */
+  //  increase_gold(vict, amount);
+    bribe_mtrigger(vict, ch, amount); */
 }
 
 ACMD(do_give)
@@ -861,8 +820,7 @@ ACMD(do_give)
     amount = atol(arg);
     argument = one_argument(argument, arg);
 
-
-     if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
+    if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
     {
       one_argument(argument, arg);
       if ((vict = give_find_vict(ch, arg)) != NULL)
@@ -908,7 +866,7 @@ ACMD(do_give)
         return;
       }
 
-       if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
+      if (!str_cmp("coins", arg) || !str_cmp("coin", arg))
       {
         one_argument(argument, arg);
         if ((vict = give_find_vict(ch, arg)) != NULL)
@@ -1009,6 +967,9 @@ void name_from_drinkcon(struct obj_data *obj)
     return;
 
   liqname = drinknames[GET_OBJ_VAL(obj, 2)];
+
+  if (obj->name == obj_proto[GET_OBJ_RNUM(obj)].name)
+    obj->name = strdup(obj_proto[GET_OBJ_RNUM(obj)].name);
 
   remove_from_string(obj->name, liqname);
   new_name = right_trim_whitespace(obj->name);
@@ -1507,10 +1468,12 @@ static void wear_message(struct char_data *ch, struct obj_data *obj, int where)
        */
       {"$n releases $p.",
        "You release $p."},
-
+ 
       {"$n places $p on $s face.",
-       "You place $p on your face."}
+       "You place $p on your face."},
 
+      {"$n tether $p to $s belt.",
+        "You tether $p to your belt."}
   };
 
   act(wear_messages[where][0], TRUE, ch, obj, 0, TO_ROOM);
@@ -1532,7 +1495,7 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, 
       ITEM_WEAR_FEET, ITEM_WEAR_HANDS, ITEM_WEAR_ARMS, ITEM_WEAR_SHIELD,
       ITEM_WEAR_ABOUT, ITEM_WEAR_WAIST, ITEM_WEAR_WRIST, ITEM_WEAR_WRIST,
       ITEM_WEAR_WIELD, ITEM_WEAR_OFFHAND, ITEM_WEAR_TAKE, ITEM_WEAR_FLOATING,
-      ITEM_WEAR_FACE};
+      ITEM_WEAR_FACE, ITEM_WEAR_KEYRING};
 
   const char *already_wearing[] = {
       "You're already using a light.\r\n",
@@ -1555,7 +1518,8 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, 
       "You're already wielding an off-hand weapon.\r\n",
       "You're already holding something.\r\n",
       "You're already using a floaty.\r\n",
-      "You already have something on your face.\r\n"};
+      "You already have something on your face.\r\n"
+      "You are already using a keyring.\r\n"};
 
   /* first, make sure that the wear position is valid. */
   if (!CAN_WEAR(obj, wear_bitvectors[where]))
@@ -1573,7 +1537,7 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, 
     if (GET_EQ(ch, where))
     {
       swap = GET_EQ(ch, where);
-      perform_remove(ch, where);
+      perform_remove(ch, where, FALSE);
       wear_message(ch, obj, where);
       obj_from_char(obj);
       equip_char(ch, obj, where);
@@ -1602,14 +1566,13 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where, 
     }
   }
 
-
   /* See if a trigger disallows it */
   if (!wear_otrigger(obj, ch, where) || (obj->carried_by != ch))
     return;
 
-/*   wear_message(ch, obj, where);
-  obj_from_char(obj);
-  equip_char(ch, obj, where); */
+  /*   wear_message(ch, obj, where);
+    obj_from_char(obj);
+    equip_char(ch, obj, where); */
 }
 
 int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
@@ -1636,7 +1599,8 @@ int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
       "!RESERVED!",
       "!RESERVED!",
       "floating",
-      "face"
+      "face",
+      "keyring",
       "\n"};
 
   if (!arg || !*arg)
@@ -1670,7 +1634,6 @@ int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
   }
   else if ((where = search_block(arg, keywords, FALSE)) < 0)
     send_to_char(ch, "'%s'?  What part of your body is THAT?\r\n", arg);
-
 
   return (where);
 }
@@ -1773,6 +1736,36 @@ ACMD(do_release)
     }
   }
 }
+ACMD(do_tether)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *obj;
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    send_to_char(ch, "Tether what?\r\n");
+  else if (!(obj = get_obj_in_list_vis(ch, arg, NULL, ch->carrying)))
+    send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
+  else
+  {
+    if (!GET_EQ(ch, WEAR_WAIST))
+    {
+      send_to_char(ch, "You need to wear a belt before you can tether items to it!\r\n");
+      return;
+    }
+    if (!CAN_WEAR(obj, ITEM_WEAR_KEYRING))
+    {
+      send_to_char(ch, "You can't tether that to your belt.\r\n");
+      return;
+    }
+    else
+    {
+      perform_wear(ch, obj, WEAR_KEYRING, FALSE);
+    }
+  }
+}
+
 /*
 Salty
 09 NOV 2019
@@ -1781,8 +1774,11 @@ ACMD(do_claim)
 {
   char arg[MAX_INPUT_LENGTH];
   struct obj_data *obj;
-
+  bool success;
   one_argument(argument, arg);
+
+  if (IS_NPC(ch))
+    return;
 
   if (!*arg)
     send_to_char(ch, "Claim what?\r\n");
@@ -1790,17 +1786,33 @@ ACMD(do_claim)
     send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
   else
   {
-    if (!(obj->owner) || (obj->owner = "Undefined"))
-    {
-      send_to_char(ch, "You are now the owner of %s.\n\r", obj->short_description);
-      obj->owner = GET_NAME(ch);
-    }
+    success = claim_obj(obj, ch);
+    if (!success)
+      send_to_char(ch, "This item is already owned by %s!\n\r", GET_OBJ_OWNER(obj));
     else
-    {
-      send_to_char(ch, "This item is already owned by %s!\n\r", obj->owner);
-      return;
-    }
+      send_to_char(ch, "You are now the owner of %s.\r\n", GET_OBJ_SHORT(obj));
   }
+}
+bool claim_obj(struct obj_data *obj, struct char_data *ch)
+{
+  char undef[MAX_STRING_LENGTH];
+  strcpy(undef, "Undefined");
+
+  if (IS_NPC(ch))
+    return FALSE;
+
+  if (GET_OBJ_OWNER(obj) == NULL)
+  {
+    obj->owner = GET_NAME(ch);
+    return TRUE;
+  }
+  if (!strcmp(GET_OBJ_OWNER(obj), undef))
+  {
+    obj->owner = GET_NAME(ch);
+    return TRUE;
+  }
+
+  return FALSE;
 }
 
 ACMD(do_wield)
@@ -1850,7 +1862,6 @@ ACMD(do_dualwield)
   }
 }
 
-
 ACMD(do_grab)
 {
   char arg[MAX_INPUT_LENGTH];
@@ -1868,6 +1879,8 @@ ACMD(do_grab)
   {
     if (GET_OBJ_TYPE(obj) == ITEM_LIGHT)
       perform_wear(ch, obj, WEAR_LIGHT, FALSE);
+/*     else if (GET_OBJ_TYPE(obj) == ITEM_CONTAINER && OBJVAL_FLAGGED(obj, CONT_KEYRING))
+      perform_wear(ch, obj, WEAR_KEYRING, FALSE); */
     else
     {
       if (!CAN_WEAR(obj, ITEM_WEAR_HOLD) && GET_OBJ_TYPE(obj) != ITEM_WAND &&
@@ -1880,29 +1893,71 @@ ACMD(do_grab)
   }
 }
 
-static void perform_remove(struct char_data *ch, int pos)
+static void perform_remove(struct char_data *ch, int pos, bool silent)
 {
   struct obj_data *obj;
 
-  if (!(obj = GET_EQ(ch, pos)))
-    log("SYSERR: perform_remove: bad pos %d passed.", pos);
-  /*  This error occurs when perform_remove() is passed a bad 'pos'
-   *  (location) to remove an object from. */
-  else if (OBJ_FLAGGED(obj, ITEM_NODROP) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
-    act("You can't remove $p, it must be CURSED!", FALSE, ch, obj, 0, TO_CHAR);
-  else if (IS_CARRYING_N(ch) >= CAN_CARRY_N(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
-    act("$p: you can't carry that many items!", FALSE, ch, obj, 0, TO_CHAR);
+  if (silent == FALSE)
+  {
+    if (!(obj = GET_EQ(ch, pos)))
+      log("SYSERR: perform_remove: bad pos %d passed.", pos);
+    /*  This error occurs when perform_remove() is passed a bad 'pos'
+     *  (location) to remove an object from. */
+    else if (OBJ_FLAGGED(obj, ITEM_NODROP) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
+      act("You can't remove $p, it must be CURSED!", FALSE, ch, obj, 0, TO_CHAR);
+    else if (IS_CARRYING_N(ch) >= CAN_CARRY_N(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
+      act("$p: you can't carry that many items!", FALSE, ch, obj, 0, TO_CHAR);
+    else
+    {
+      if (!remove_otrigger(obj, ch))
+        return;
+
+      obj_to_char(unequip_char(ch, pos), ch);
+      act("You stop using $p.", FALSE, ch, obj, 0, TO_CHAR);
+      act("$n stops using $p.", TRUE, ch, obj, 0, TO_ROOM);
+    }
+  }
+  if (silent == TRUE)
+  {
+    if (!(obj = GET_EQ(ch, pos)))
+      log("SYSERR: perform_remove: bad pos %d passed.", pos);
+    /*  This error occurs when perform_remove() is passed a bad 'pos'
+     *  (location) to remove an object from. */
+    else if (OBJ_FLAGGED(obj, ITEM_NODROP) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
+      log("silent_remove of NO_DROP item.");
+    else if (IS_CARRYING_N(ch) >= CAN_CARRY_N(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
+      log("silent_remove with full inventory.");
+    else
+    {
+      if (!remove_otrigger(obj, ch))
+        return;
+      obj_to_char(unequip_char(ch, pos), ch);
+    }
+  }
+}
+
+ACMD(do_silent_remove)
+{
+  char arg[MAX_INPUT_LENGTH];
+  int i;
+  struct obj_data *obj;
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    return;
+  i = atoi(arg);
+  if (i < 0)
+    return;
+  if (!(obj = GET_EQ(ch, i))) /*  This error occurs when perform_remove() is passed a bad 'pos' (location) to remove an object from. */
+    log("SYSERR: perform_remove: bad pos %d passed.", i);
   else
   {
     if (!remove_otrigger(obj, ch))
       return;
-
-    obj_to_char(unequip_char(ch, pos), ch);
-    act("You stop using $p.", FALSE, ch, obj, 0, TO_CHAR);
-    act("$n stops using $p.", TRUE, ch, obj, 0, TO_ROOM);
+    obj_to_char(unequip_char(ch, i), ch);
   }
 }
-
 ACMD(do_remove)
 {
   char arg[MAX_INPUT_LENGTH];
@@ -1923,7 +1978,7 @@ ACMD(do_remove)
     for (i = 0; i < NUM_WEARS; i++)
       if (GET_EQ(ch, i))
       {
-        perform_remove(ch, i);
+        perform_remove(ch, i, FALSE);
         found = 1;
       }
     if (!found)
@@ -1940,7 +1995,7 @@ ACMD(do_remove)
         if (GET_EQ(ch, i) && CAN_SEE_OBJ(ch, GET_EQ(ch, i)) &&
             isname(arg, GET_EQ(ch, i)->name))
         {
-          perform_remove(ch, i);
+          perform_remove(ch, i, FALSE);
           found = 1;
         }
       if (!found)
@@ -1952,7 +2007,7 @@ ACMD(do_remove)
     if ((i = get_obj_pos_in_equip_vis(ch, arg, NULL, ch->equipment)) < 0)
       send_to_char(ch, "You don't seem to be using %s %s.\r\n", AN(arg), arg);
     else
-      perform_remove(ch, i);
+      perform_remove(ch, i, FALSE);
   }
 }
 

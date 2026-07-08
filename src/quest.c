@@ -300,7 +300,7 @@ void generic_complete_quest(struct char_data *ch)
   qst_rnum rnum;
   qst_vnum vnum = GET_QUEST(ch);
   struct obj_data *new_obj;
-  int happy_qp,  happy_exp;
+  int happy_qp, happy_exp;
 
   if (--GET_QUEST_COUNTER(ch) <= 0)
   {
@@ -673,7 +673,8 @@ static void quest_show(struct char_data *ch, mob_vnum qm)
 }
 
 /* static void quest_stat(struct char_data *ch, char argument[MAX_STRING_LENGTH])
- */static void quest_stat(struct char_data *ch, char argument[MAX_INPUT_LENGTH])
+ */
+static void quest_stat(struct char_data *ch, char argument[MAX_INPUT_LENGTH])
 {
   qst_rnum rnum;
   mob_rnum qmrnum;

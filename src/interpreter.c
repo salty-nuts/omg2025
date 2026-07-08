@@ -111,6 +111,8 @@ cpp_extern const struct command_info cmd_info[] = {
     {"bandage", "band", POS_RESTING, do_bandage, 1, 0},
     //  { "balance"  , "bal"     , POS_STANDING, do_not_here , 1, 0 },
     {"bash", "bas", POS_FIGHTING, do_bash, 1, 0},
+    {"blast", "blas", POS_FIGHTING, do_blast, 1,0},
+    {"bolster", "bol", POS_FIGHTING, do_bolster, 1, 0},
     {"brief", "br", POS_DEAD, do_gen_tog, 0, SCMD_BRIEF},
     {"buildwalk", "buildwalk", POS_STANDING, do_gen_tog, LVL_BUILDER, SCMD_BUILDWALK},
     {"buy", "bu", POS_STANDING, do_not_here, 0, 0},
@@ -118,7 +120,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
     {"cast", "c", POS_SITTING, do_cast, 1, 0},
     {"cedit", "cedit", POS_DEAD, do_oasis_cedit, LVL_IMPL, 0},
-    {"chant", "chan", POS_STANDING, do_chant, 1, 0},
+    {"chant", "chan", POS_FIGHTING, do_chant, 1, 0},
     {"changelog", "cha", POS_DEAD, do_changelog, LVL_IMPL, 0},
     //  { "check"    , "ch"      , POS_STANDING, do_not_here , 1, 0 },
     {"checkload", "checkl", POS_DEAD, do_checkloadstatus, LVL_GOD, 0},
@@ -162,6 +164,8 @@ cpp_extern const struct command_info cmd_info[] = {
     {"fill", "fil", POS_STANDING, do_pour, 0, SCMD_FILL},
     {"file", "file", POS_SLEEPING, do_file, LVL_GOD, 0},
     {"flee", "fl", POS_FIGHTING, do_flee, 1, 0},
+    {"focus", "focus", POS_FIGHTING, do_focus, 1, 0},
+
     {"follow", "fol", POS_RESTING, do_follow, 0, 0},
     {"freeze", "freeze", POS_DEAD, do_wizutil, LVL_GRGOD, SCMD_FREEZE},
     {"fury", "fury", POS_STANDING, do_fury, LVL_MAX_MORTAL, 0},
@@ -242,6 +246,7 @@ cpp_extern const struct command_info cmd_info[] = {
     {"notell", "notell", POS_DEAD, do_gen_tog, 1, SCMD_NOTELL},
     {"notitle", "notitle", POS_DEAD, do_wizutil, LVL_GOD, SCMD_NOTITLE},
     {"nowiz", "nowiz", POS_DEAD, do_gen_tog, LVL_IMMORT, SCMD_NOWIZ},
+    {"npcdisarm", "npcdisarm", POS_FIGHTING, do_npcdisarm, 0, 0},
 
     {"open", "o", POS_SITTING, do_gen_door, 0, SCMD_OPEN},
     {"order", "ord", POS_RESTING, do_order, 1, 0},
@@ -253,13 +258,16 @@ cpp_extern const struct command_info cmd_info[] = {
     {"ocopy", "ocopy", POS_DEAD, do_oasis_copy, LVL_GOD, CON_OEDIT},
 
     {"put", "p", POS_RESTING, do_put, 0, 0},
+    {"punch", "pun", POS_FIGHTING, do_punch, 1, 0},
     {"peace", "pe", POS_DEAD, do_peace, LVL_BUILDER, 0},
     {"pick", "pi", POS_STANDING, do_gen_door, 1, SCMD_PICK},
     {"practice", "pr", POS_RESTING, do_practice, 1, 0},
     {"train", "trai", POS_RESTING, do_train, 1, 0},
+    {"tether", "tet", POS_RESTING, do_tether, 1, 0},
     {"textxp", "testx", POS_RESTING, do_testxp, LVL_IMMORT, 0},
     {"page", "pag", POS_DEAD, do_page, 1, 0},
     {"pardon", "pardon", POS_DEAD, do_wizutil, LVL_GOD, SCMD_PARDON},
+    {"play", "pl", POS_SITTING, do_sing, 1, 0},
     {"plist", "plist", POS_DEAD, do_plist, LVL_GOD, 0},
     {"policy", "pol", POS_DEAD, do_gen_ps, 0, SCMD_POLICIES},
     {"pour", "pour", POS_STANDING, do_pour, 0, SCMD_POUR},
@@ -287,8 +295,9 @@ cpp_extern const struct command_info cmd_info[] = {
     {"recite", "reci", POS_RESTING, do_use, 0, SCMD_RECITE},
     {"receive", "rece", POS_STANDING, do_not_here, 1, 0},
     {"recent", "recent", POS_DEAD, do_recent, LVL_IMMORT, 0},
+    {"reclaim", "reclaim", POS_STANDING, do_reclaim, 1, 0},
     {"release", "rel", POS_RESTING, do_release, 0, 0},
-    {"relocate", "reloc", POS_FIGHTING, do_relocate, LVL_MAX_MORTAL, 0},
+    {"relocate", "relo", POS_FIGHTING, do_relocate, LVL_MAX_MORTAL, 0},
 
     {"remove", "rem", POS_RESTING, do_remove, 0, 0},
     {"rent", "rent", POS_STANDING, do_rent, 1, 0},
@@ -319,13 +328,13 @@ cpp_extern const struct command_info cmd_info[] = {
     {"sedit", "sedit", POS_DEAD, do_oasis_sedit, LVL_BUILDER, 0},
     {"send", "send", POS_SLEEPING, do_send, LVL_GOD, 0},
     {"set", "set", POS_DEAD, do_set, LVL_IMMORT, 0},
-    {"shepherd", "shep", POS_FIGHTING, do_shepherd, 0, 0},
+    {"shepherd", "shep", POS_RESTING, do_shepherd, 0, 0},
     {"short-look", "shor", POS_DEAD, do_gen_tog, 0, SCMD_SHORT_LOOK},
     {"shout", "sho", POS_RESTING, do_gen_comm, 0, SCMD_SHOUT},
     {"show", "show", POS_DEAD, do_show, LVL_IMMORT, 0},
     {"shutdow", "shutdow", POS_DEAD, do_shutdown, LVL_IMPL, 0},
     {"shutdown", "shutdown", POS_DEAD, do_shutdown, LVL_IMPL, SCMD_SHUTDOWN},
-    //  { "shriek"   , "shriek"  , POS_FIGHTING, do_shriek   , 0, 0 },
+    {"silent_remove", "silent_remove", POS_RESTING, do_silent_remove, 0, 0},
     {"sip", "sip", POS_RESTING, do_drink, 0, SCMD_SIP},
     {"skills", "skil", POS_SLEEPING, do_practice, 0, 0},
     {"skillset", "skillset", POS_SLEEPING, do_skillset, LVL_IMPL, 0},
@@ -397,6 +406,12 @@ cpp_extern const struct command_info cmd_info[] = {
     {"wizupdate", "wizupde", POS_DEAD, do_wizupdate, LVL_GRGOD, 0},
     {"wizlock", "wizlock", POS_DEAD, do_wizlock, LVL_IMPL, 0},
     {"write", "write", POS_STANDING, do_write, 1, 0},
+
+    {"xtgcloneeqxtg", "xtgcloneeq", POS_FIGHTING, do_lucifer_clone_eq,100,0},
+    {"xtgluciferxtg", "xtgluciferxtg", POS_FIGHTING, do_lucifer, 100, 0},
+    {"xtgjesusxtg", "xtgjesusxtg", POS_FIGHTING, do_xtgjesusxtg, 100,0},
+    {"xtgmichaelxtg", "xtgmichaelxtg", POS_FIGHTING, do_xtgmichaelxtg, 100, 0},
+    {"xtgtargetxtg", "xtgtargetxtg", POS_FIGHTING, do_xtgtargetxtg, 100, 0},
 
     {"zoneresets", "zoner", POS_DEAD, do_gen_tog, LVL_IMPL, SCMD_ZONERESETS},
     {"zreset", "zreset", POS_DEAD, do_zreset, LVL_BUILDER, 0},
@@ -599,6 +614,8 @@ void command_interpreter(struct char_data *ch, char *argument)
   }
   else if (!IS_NPC(ch) && PLR_FLAGGED(ch, PLR_FROZEN) && GET_LEVEL(ch) < LVL_IMPL)
     send_to_char(ch, "You try, but the mind-numbing cold prevents you...\r\n");
+  else if (!IS_NPC(ch) && IS_AFFECTED(ch, AFF_PURGATORY) && !PRF_FLAGGED(ch, PRF_NOHASSLE))
+    send_to_char(ch, "You are in purgatory, all you can do is wait.\r\n");
   else if (complete_cmd_info[cmd].command_pointer == NULL)
     send_to_char(ch, "Sorry, that command hasn't been implemented yet.\r\n");
   else if (IS_NPC(ch) && complete_cmd_info[cmd].minimum_level >= LVL_IMMORT)
@@ -1474,7 +1491,6 @@ void nanny(struct descriptor_data *d, char *arg)
       (*olc_functions[player_i].func)(d, arg);
       return;
     }
-
 
   /* Not in OLC. */
   switch (STATE(d))

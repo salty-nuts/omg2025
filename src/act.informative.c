@@ -89,12 +89,12 @@ char *affect_loc_name(int location)
     return "weight";
   case APPLY_CHAR_HEIGHT:
     return "height";
-  case APPLY_MANA:
-    return "mana";
-  case APPLY_HIT:
-    return "hp";
-  case APPLY_MOVE:
-    return "moves";
+  case APPLY_MAX_MANA:
+    return "max mana";
+  case APPLY_MAX_HITP:
+    return "max hitp";
+  case APPLY_MAX_MOVE:
+    return "max moves";
   case APPLY_GOLD:
     return "gold";
   case APPLY_EXP:
@@ -141,8 +141,12 @@ char *affect_loc_name(int location)
     return "resist slash";
   case APPLY_RESIST_MAGIC:
     return "resist magic";
-    /*   case APPLY_SANCTUARY:
-        return "sanctuary"; */
+  case APPLY_MANA:
+    return "current mana";
+  case APPLY_HITP:
+    return "current hp";
+  case APPLY_MOVE:
+    return "current move";
   }
 
   //        printf_debug("Affect_location_name: unknown location %d.", location);
@@ -160,9 +164,9 @@ bool PrintTemporaryAffects(char_data *ch, char *msg)
       /*
       Salty
       07 NOV 2019
-      */
+      */ 
       //        sprintf(temp, "  %-20s expires in %3d hours\r\n", spell_info[aff->spell].name, aff->duration);
-      sprintf(temp, "  %15s modifies %17s by %4d for %4d hours\r\n", spell_info[aff->spell].name, affect_loc_name(aff->location), aff->modifier, aff->duration);
+      sprintf(temp, "  %17s modifies %17s by %4d for %4d hours\r\n", spell_info[aff->spell].name, affect_loc_name(aff->location), aff->modifier, aff->duration);
       strcat(output, temp);
     }
   }
@@ -185,10 +189,10 @@ bool PrintPermanentAffects(char_data *ch, char *msg)
     affect_modify_ar(ch, aff->location, aff->modifier, aff->bitvector, false);
   if (AFF_FLAGGED(ch, AFF_IMP_PASS_DOOR))
     strcat(output, "  Improved Pass Door\r\n");
-  if (AFF_FLAGGED(ch, AFF_HARMONY))
-    strcat(output, "  Harmonic Chant\n\r");
-  if (AFF_FLAGGED(ch, AFF_DISSONANCE))
-    strcat(output, "  Dissonant Chant\n\r");
+  if (AFF_FLAGGED(ch, AFF_SUITE_OF_SERAPHIM))
+    strcat(output, "  Suite of Seraphim\n\r");
+  if (AFF_FLAGGED(ch, AFF_DIRGE_OF_DEVILS))
+    strcat(output, "  Dirge of Devils\n\r");
   if (AFF_FLAGGED(ch, AFF_WAR_DANCE))
     strcat(output, "  War Dance\n\r");
   if (AFF_FLAGGED(ch, AFF_SLOW_DANCE))
@@ -213,17 +217,17 @@ bool PrintPermanentAffects(char_data *ch, char *msg)
     strcat(output, "  Resist Good\r\n");
   if (AFF_FLAGGED(ch, AFF_REGEN))
     strcat(output, "  Regeneration\r\n");
-  if (PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
+  if (IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
     strcat(output, "  Truesight\r\n");
   if (AFF_FLAGGED(ch, AFF_PASS_DOOR))
     strcat(output, "  Pass Door\r\n");
-  if (AFF_FLAGGED(ch, AFF_QUICKCAST) || PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
+  if (AFF_FLAGGED(ch, AFF_QUICKCAST) || IS_AFFECTED(ch, AFF_RANK_QUICKCAST))
     strcat(output, "  Quickcast\r\n");
   if (AFF_FLAGGED(ch, AFF_IMPROVED_INVIS))
     strcat(output, "  Improved Invis\r\n");
   if (AFF_FLAGGED(ch, AFF_INVISIBLE))
     strcat(output, "  Invisible\r\n");
-  if (AFF_FLAGGED(ch, AFF_SANCTUARY) || PLR_FLAGGED(ch, PLR_RANK_SANC))
+  if (AFF_FLAGGED(ch, AFF_SANCTUARY) || IS_AFFECTED(ch, AFF_RANK_SANC))
     strcat(output, "  Sanctuary\r\n");
   if (AFF_FLAGGED(ch, AFF_POISON))
     strcat(output, "  Poison\r\n");
@@ -233,13 +237,13 @@ bool PrintPermanentAffects(char_data *ch, char *msg)
     strcat(output, "  Curse\r\n");
   if (AFF_FLAGGED(ch, AFF_GUARD))
     strcat(output, "  Guard\r\n");
-  if (AFF_FLAGGED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
+  if (AFF_FLAGGED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
     strcat(output, "  Haste\r\n");
   if (AFF_FLAGGED(ch, AFF_SNEAK))
     strcat(output, "  Sneak\r\n");
   if (AFF_FLAGGED(ch, AFF_HIDE))
     strcat(output, "  Hide\r\n");
-  if (AFF_FLAGGED(ch, AFF_FURY))
+  if (AFF_FLAGGED(ch, AFF_FURY) || AFF_FLAGGED(ch, AFF_RANK_FURY))
     strcat(output, "  Fury\n\r");
   if (AFF_FLAGGED(ch, AFF_RAGE))
     strcat(output, "  Rage\n\r");
@@ -336,14 +340,6 @@ static void show_obj_to_char(struct obj_data *obj, struct char_data *ch, int mod
       else
         send_to_char(ch, " ");
     }
-    /*     else
-        {
-          for (int i = 0; i < NUM_WEARS; i++)
-          {
-            if (obj == GET_EQ(ch, i))
-              send_to_char(ch, " ");
-          }
-        } */
     send_to_char(ch, "%s", obj->short_description);
     break;
   case SHOW_OBJ_ACTION:
@@ -412,10 +408,10 @@ static void show_obj_modifiers(struct obj_data *obj, struct char_data *ch)
   if (OBJ_FLAGGED(obj, ITEM_INVISIBLE))
     send_to_char(ch, "%s(%sInvis%s)%s", CBCYN(ch, C_NRM), CCGRN(ch, C_NRM), CBCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
-  if (OBJ_FLAGGED(obj, ITEM_BLESS) && (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT)))
+  if (OBJ_FLAGGED(obj, ITEM_BLESS) && (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || AFF_FLAGGED(ch, AFF_RANK_TRUESIGHT)))
     send_to_char(ch, "%s(%sBless%s)%s", CBCYN(ch, C_NRM), CBWHT(ch, C_NRM), CBCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
-  if (OBJ_FLAGGED(obj, ITEM_MAGIC) && (AFF_FLAGGED(ch, AFF_DETECT_MAGIC) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT)))
+  if (OBJ_FLAGGED(obj, ITEM_MAGIC) && (AFF_FLAGGED(ch, AFF_DETECT_MAGIC) || AFF_FLAGGED(ch, AFF_RANK_TRUESIGHT)))
     send_to_char(ch, "%s(%sMagic%s)%s", CBCYN(ch, C_NRM), CBBLU(ch, C_NRM), CBCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
   if (OBJ_FLAGGED(obj, ITEM_GLOW))
@@ -423,6 +419,10 @@ static void show_obj_modifiers(struct obj_data *obj, struct char_data *ch)
 
   if (OBJ_FLAGGED(obj, ITEM_CLONED))
     send_to_char(ch, "%s(%sClone%s)%s", CBCYN(ch, C_NRM), CBBLK(ch, C_NRM), CBCYN(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (GET_OBJ_OWNER(obj) != NULL)
+    if (strcmp(GET_OBJ_OWNER(obj), "Undefined"))
+      send_to_char(ch, "%s(%sOwned%s)%s", CBCYN(ch, C_NRM), CBMAG(ch, C_NRM), CBCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 }
 
 static void list_obj_to_char(struct obj_data *list, struct char_data *ch, int mode, int show)
@@ -619,10 +619,14 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
 
   if (IS_NPC(i) && i->player.long_descr && GET_POS(i) == GET_DEFAULT_POS(i))
   {
-    if (AFF_FLAGGED(i, AFF_INVISIBLE))
-      send_to_char(ch, "(INVIS)");
-
-    if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
+    if (AFF_FLAGGED(ch, AFF_DETECT_INVIS) || AFF_FLAGGED(ch, AFF_RANK_TRUESIGHT))
+    {
+      if (AFF_FLAGGED(i, AFF_INVISIBLE))
+        send_to_char(ch, "(INVIS) ");
+      if (AFF_FLAGGED(i, AFF_IMPROVED_INVIS))
+        send_to_char(ch, "(IMP_INVIS) ");
+    }
+    if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || AFF_FLAGGED(ch, AFF_RANK_TRUESIGHT))
     {
       if (IS_EVIL(i))
         send_to_char(ch, "(EVIL) ");
@@ -633,42 +637,51 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
     send_to_char(ch, "%s", i->player.long_descr);
     send_to_char(ch, "%s", QNRM);
 
-    if (AFF_FLAGGED(i, AFF_SPELL_SHIELD))
-      act("...$n is protected by a golden spell shield!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_OFFENSE))
-      act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_DEFENSE))
-      act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_QUICKCAST) || PLR_FLAGGED(i, PLR_RANK_QUICKCAST))
-      act("...$n can cast spells quite quickly!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_WAR_DANCE))
-      act("...$n dances the rythmic war dance!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_SLOW_DANCE))
-      act("...$n dances a romantic slow dance!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_HARMONY))
-      act("...$n intones a haromnic chant!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_DISSONANCE))
-      act("...$n intones a dissonant chant!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_SANCTUARY) || PLR_FLAGGED(i, PLR_RANK_SANC))
-      act("...$n glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_HASTE) || PLR_FLAGGED(i, PLR_RANK_HASTE))
-      act("...$n is moving quite hastily!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_FURY))
-      act("...$n is positively furious!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_RAGE))
-      act("...$n is absolutely raging!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_GUARD))
-      act("...$n is guarding $s friends!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_BLIND))
-      act("...$n is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_PARA))
-      act("...$n is paralyzed by magic!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_WITHER))
-      act("...$n is withered by magic!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_CURSE))
-      act("...$n is cursed by magic!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_SLOW))
-      act("...$n is slowed by magic!", FALSE, i, 0, ch, TO_VICT);
+      /* Buffs */
+      if (AFF_FLAGGED(i, AFF_SPELL_SHIELD))
+        act("...$n is protected by a golden spell shield!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_OFFENSE))
+        act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_DEFENSE))
+        act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+        if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
+          act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
+        act("...$n is protected by sanctuary!", FALSE, i, 0, ch, TO_VICT);        
+      if (AFF_FLAGGED(i, AFF_SLOW_DANCE))
+        act("...$n is dancing a slow dance!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_WAR_DANCE))
+        act("...$n is dancing a war dance!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SUITE_OF_SERAPHIM))
+        act("...$n is surroudned by angels!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_DIRGE_OF_DEVILS))
+        act("...$n is dancing with devils!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_RAGE))
+        act("...$n is seething with rage!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_FURY) || AFF_FLAGGED(i, AFF_RANK_FURY))
+        act("...$n is blazing with fury!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_GUARD))
+        act("...$n is guarding $s group!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_HASTE) || AFF_FLAGGED(i, AFF_RANK_HASTE))
+        act("...$n is moving with haste!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_FIRESHIELD))
+        act("...$n is shielded by fire!", FALSE, i, 0, ch, TO_VICT);          
+
+
+      /* Debuffs */
+      if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
+        act("...$n is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_AEGIS_LIGHT) && GET_LEVEL(i) < LVL_IMMORT)
+        act("...$n is blinded by holy light!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_PARA))
+        act("...$n is paralyzed by magic!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_WITHER))
+        act("...$n is withered by magic!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_CURSE))
+        act("...$n is cursed by magic!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SLOW))
+        act("...$n is slowed by magic!", FALSE, i, 0, ch, TO_VICT);
 
     return;
   }
@@ -677,7 +690,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
     send_to_char(ch, "%c%s", UPPER(*i->player.short_descr), i->player.short_descr + 1);
   else
   {
-    sprinttype(i->player.chrace, pc_race_types, race, sizeof(race));    
+    sprinttype(i->player.chrace, pc_race_types, race, sizeof(race));
     strlcpy(l_race, race, sizeof(l_race));
     for (j = 0; l_race[j]; j++)
       l_race[j] = LOWER(l_race[j]);
@@ -686,7 +699,6 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
     else
       send_to_char(ch, "%s the %s", i->player.name, l_race);
   }
-
 
   if (!IS_NPC(i))
   {
@@ -748,7 +760,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
       send_to_char(ch, " is here struggling with thin air.");
   }
 
-  if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
+  if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
   {
     if (IS_EVIL(i))
       send_to_char(ch, " (EVIL)");
@@ -759,57 +771,45 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
   send_to_char(ch, "%s", QNRM);
   if (!IS_NPC(i))
   {
-    if (GET_RANK(i) > 0)
-    {
-      if (GET_RANK(i) > 9) // Emperor
-        act("...$n wears a crown of olive branches!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 9) // King
-        act("...$n wears a magnificent golden crown!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 8) // Archduke
-        act("...$n wears an ornate gold circlet!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 7) // Prince
-        act("...$n wears a purple velvet diadem!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 6) // Duke
-        act("...$n wears a jeweled gold coronet!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 5) // Marquis
-        act("...$n wears a jeweled silver headband!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 4) // Count
-        act("...$n wears an elaborate silver coronet!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 3) // Baron
-        act("...$n wears a modest bronze coronet!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 2) // Lord
-        act("...$n wears a simple silver circlet!", FALSE, i, 0, ch, TO_VICT);
-      else if (GET_RANK(i) == 1) // Sir
-        act("...$n wears a simple steel circlet!", FALSE, i, 0, ch, TO_VICT);
-    }
+    /* Buffs */
+
     if (AFF_FLAGGED(i, AFF_OFFENSE))
       act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_DEFENSE))
       act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
     if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
       act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_QUICKCAST) || PLR_FLAGGED(i, PLR_RANK_QUICKCAST))
-      act("...$n can cast spells quite quickly!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_WAR_DANCE))
-      act("...$n dances the rythmic war dance!", FALSE, i, 0, ch, TO_VICT);
+    if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+      if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
+        act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
+      act("...$n is protected by sanctuary!", FALSE, i, 0, ch, TO_VICT);       
+    if (AFF_FLAGGED(i, AFF_MANASHIELD))
+      act("...$n is shielded by pure mana!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_SLOW_DANCE))
-      act("...$n dances a romantic slow dance!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_HARMONY))
-      act("...$n intones a haromnic chant!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_DISSONANCE))
-      act("...$n intones a dissonant chant!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_SANCTUARY) || PLR_FLAGGED(i, PLR_RANK_SANC))
-      act("...$n glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_HASTE) || PLR_FLAGGED(i, PLR_RANK_HASTE))
-      act("...$n is moving quite hastily!", FALSE, i, 0, ch, TO_VICT);
-    if (AFF_FLAGGED(i, AFF_FURY))
-      act("...$n is positively furious!", FALSE, i, 0, ch, TO_VICT);
+      act("...$n is dancing a slow dance!", FALSE, i, 0, ch, TO_VICT);  
+    if (AFF_FLAGGED(i, AFF_WAR_DANCE))
+      act("...$n is dancing a war dance!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_SUITE_OF_SERAPHIM))
+      act("...$n is surroudned by angels!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_DIRGE_OF_DEVILS))
+      act("...$n is dancing with devils!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_RAGE))
-      act("...$n is absolutely raging!", FALSE, i, 0, ch, TO_VICT);
+      act("...$n is seething with rage!", FALSE, i, 0, ch, TO_VICT);      
+    if (AFF_FLAGGED(i, AFF_FURY) || AFF_FLAGGED(i, AFF_RANK_FURY))
+      act("...$n is blazing with fury!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_GUARD))
-      act("...$n is guarding $s friends!", FALSE, i, 0, ch, TO_VICT);
+      act("...$n is guarding $s group!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_HASTE) || AFF_FLAGGED(i, AFF_RANK_HASTE))
+      act("...$n is moving with haste!", FALSE, i, 0, ch, TO_VICT);         
+    if (AFF_FLAGGED(i, AFF_FIRESHIELD))
+      act("...$n is shielded by fire!", FALSE, i, 0, ch, TO_VICT);          
+
+    /* Debuff */
     if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
-      act("...$n is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
+      act("...$n is blinded by magic!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_AEGIS_LIGHT) && GET_LEVEL(i) < LVL_IMMORT)
+      act("...$n is blinded by holy light!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_PARA))
       act("...$n is paralyzed by magic!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_WITHER))
@@ -818,6 +818,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
       act("...$n is cursed by magic!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_SLOW))
       act("...$n is slowed by magic!", FALSE, i, 0, ch, TO_VICT);
+
   }
 }
 
@@ -891,10 +892,14 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
 
   if (IS_NPC(i) && i->player.long_descr && GET_POS(i) == GET_DEFAULT_POS(i) && GET_POS(i) != POS_FIGHTING)
   {
-    if (AFF_FLAGGED(i, AFF_INVISIBLE))
-      send_to_char(ch, "(INVIS)");
-
-    if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
+    if (AFF_FLAGGED(ch, AFF_DETECT_INVIS) || IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
+    {
+      if (AFF_FLAGGED(i, AFF_INVISIBLE))
+        send_to_char(ch, "(INVIS) ");
+      if (AFF_FLAGGED(i, AFF_IMPROVED_INVIS))
+        send_to_char(ch, "(IMP_INVIS) ");
+    }
+    if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
     {
       if (IS_EVIL(i))
         send_to_char(ch, "(EVIL) ");
@@ -906,34 +911,46 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
     send_to_char(ch, "%s", QNRM);
     if (!PRF_FLAGGED(ch, PRF_SHORT_LOOK))
     {
+
+      /* Buffs */
       if (AFF_FLAGGED(i, AFF_SPELL_SHIELD))
-        act("...$n is protected by a golden spell shield!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is protected by a golden spell shield!", FALSE, i, 0, ch, TO_VICT);      
       if (AFF_FLAGGED(i, AFF_OFFENSE))
         act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_DEFENSE))
         act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_QUICKCAST) || PLR_FLAGGED(i, PLR_RANK_QUICKCAST))
-        act("...$n can cast spells quite quickly!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_WAR_DANCE))
-        act("...$n dances the rythmic war dance!", FALSE, i, 0, ch, TO_VICT);
+/*       if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
+        act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT); */
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+        if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
+          act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
+        act("...$n is protected by sanctuary!", FALSE, i, 0, ch, TO_VICT);               
       if (AFF_FLAGGED(i, AFF_SLOW_DANCE))
-        act("...$n dances a romantic slow dance!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_HARMONY))
-        act("...$n intones a haromnic chant!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_DISSONANCE))
-        act("...$n intones a dissonant chant!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_SANCTUARY) || PLR_FLAGGED(i, PLR_RANK_SANC))
-        act("...$n glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_HASTE) || PLR_FLAGGED(i, PLR_RANK_HASTE))
-        act("...$n is moving quite hastily!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_FURY))
-        act("...$n is positively furious!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is dancing a slow dance!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_WAR_DANCE))
+        act("...$n is dancing a war dance!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SUITE_OF_SERAPHIM))
+        act("...$n is surroudned by angels!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_DIRGE_OF_DEVILS))
+        act("...$n is dancing with devils!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_RAGE))
-        act("...$n is absolutely raging!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is seething with rage!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_FURY) || AFF_FLAGGED(i, AFF_RANK_FURY))
+        act("...$n is blazing with fury!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_GUARD))
-        act("...$n is guarding $s friends!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_BLIND))
+        act("...$n is guarding $s group!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_HASTE) || AFF_FLAGGED(i, AFF_RANK_HASTE))
+        act("...$n is moving with haste!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_FIRESHIELD))
+        act("...$n is shielded by fire!", FALSE, i, 0, ch, TO_VICT);          
+
+
+      /* Debuffs */
+      if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
         act("...$n is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_AEGIS_LIGHT) && GET_LEVEL(i) < LVL_IMMORT)
+        act("...$n is blinded by holy light!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_PARA))
         act("...$n is paralyzed by magic!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_WITHER))
@@ -942,6 +959,7 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
         act("...$n is cursed by magic!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_SLOW))
         act("...$n is slowed by magic!", FALSE, i, 0, ch, TO_VICT);
+
     }
 
     return;
@@ -951,7 +969,7 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
     send_to_char(ch, "%c%s", UPPER(*i->player.short_descr), i->player.short_descr + 1);
   else
   {
-    sprinttype(i->player.chrace, pc_race_types, race, sizeof(race));    
+    sprinttype(i->player.chrace, pc_race_types, race, sizeof(race));
     strlcpy(l_race, race, sizeof(l_race));
     for (j = 0; l_race[j]; j++)
       l_race[j] = LOWER(l_race[j]);
@@ -1021,69 +1039,64 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
       send_to_char(ch, " is here struggling with thin air.");
   }
 
-  if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
+  if (AFF_FLAGGED(ch, AFF_DETECT_INVIS) || IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
+  {
+    if (AFF_FLAGGED(i, AFF_INVISIBLE))
+      send_to_char(ch, "(INVIS) ");
+    if (AFF_FLAGGED(i, AFF_IMPROVED_INVIS))
+      send_to_char(ch, "(IMP_INVIS) ");
+  }
+  if (AFF_FLAGGED(ch, AFF_DETECT_ALIGN) || IS_AFFECTED(ch, AFF_RANK_TRUESIGHT))
   {
     if (IS_EVIL(i))
-      send_to_char(ch, " (EVIL)");
+      send_to_char(ch, "(EVIL) ");
     else if (IS_GOOD(i))
-      send_to_char(ch, " (GOOD)");
+      send_to_char(ch, "(GOOD) ");
   }
   send_to_char(ch, "\r\n");
   send_to_char(ch, "%s", QNRM);
   if (!PRF_FLAGGED(ch, PRF_SHORT_LOOK))
     if (!IS_NPC(i))
     {
-      if (GET_RANK(i) > 0)
-      {
-        if (GET_RANK(i) > 9) // Emperor
-          act("...$n wears a crown of olive branches!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 9) // King
-          act("...$n wears a magnificent golden crown!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 8) // Archduke
-          act("...$n wears an ornate gold circlet!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 7) // Prince
-          act("...$n wears a purple velvet diadem!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 6) // Duke
-          act("...$n wears a jeweled gold coronet!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 5) // Marquis
-          act("...$n wears a jeweled silver headband!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 4) // Count
-          act("...$n wears an elaborate silver coronet!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 3) // Baron
-          act("...$n wears a modest bronze coronet!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 2) // Lord
-          act("...$n wears a simple silver circlet!", FALSE, i, 0, ch, TO_VICT);
-        else if (GET_RANK(i) == 1) // Sir
-          act("...$n wears a simple steel circlet!", FALSE, i, 0, ch, TO_VICT);
-      }
+      /* Buffs */
       if (AFF_FLAGGED(i, AFF_OFFENSE))
         act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_DEFENSE))
         act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
       if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
         act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_QUICKCAST) || PLR_FLAGGED(i, PLR_RANK_QUICKCAST))
-        act("...$n can cast spells quite quickly!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_WAR_DANCE))
-        act("...$n dances the rythmic war dance!", FALSE, i, 0, ch, TO_VICT);
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+        if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
+          act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
+        act("...$n is protected by sanctuary!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_MANASHIELD))
+        act("...$n is shielded by pure mana!", FALSE, i, 0, ch, TO_VICT);               
       if (AFF_FLAGGED(i, AFF_SLOW_DANCE))
-        act("...$n dances a romantic slow dance!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_HARMONY))
-        act("...$n intones a haromnic chant!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_DISSONANCE))
-        act("...$n intones a dissonant chant!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_SANCTUARY) || PLR_FLAGGED(i, PLR_RANK_SANC))
-        act("...$n glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_HASTE) || PLR_FLAGGED(i, PLR_RANK_HASTE))
-        act("...$n is moving quite hastily!", FALSE, i, 0, ch, TO_VICT);
-      if (AFF_FLAGGED(i, AFF_FURY))
-        act("...$n is positively furious!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is dancing a slow dance!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_WAR_DANCE))
+        act("...$n is dancing a war dance!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_SUITE_OF_SERAPHIM))
+        act("...$n is surrounded by angels!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_DIRGE_OF_DEVILS))
+        act("...$n is dancing with devils!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_RAGE))
-        act("...$n is absolutely raging!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is seething with rage!", FALSE, i, 0, ch, TO_VICT);      
+      if (AFF_FLAGGED(i, AFF_FURY) || AFF_FLAGGED(i, AFF_RANK_FURY))
+        act("...$n is blazing with fury!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_GUARD))
-        act("...$n is guarding $s friends!", FALSE, i, 0, ch, TO_VICT);
+        act("...$n is guarding $s group!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_HASTE) || AFF_FLAGGED(i, AFF_RANK_HASTE))
+        act("...$n is moving with haste!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_FIRESHIELD))
+        act("...$n is shielded by fire!", FALSE, i, 0, ch, TO_VICT);          
+
+
+      /* Debuffs */
       if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
         act("...$n is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
+      if (AFF_FLAGGED(i, AFF_AEGIS_LIGHT) && GET_LEVEL(i) < LVL_IMMORT)
+        act("...$n is blinded by holy light!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_PARA))
         act("...$n is paralyzed by magic!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_WITHER))
@@ -1109,8 +1122,7 @@ static void list_char_to_char(struct char_data *list, struct char_data *ch)
       send_to_char(ch, "%s", CCYEL(ch, C_NRM));
       if (CAN_SEE(ch, i))
         list_one_char(i, ch);
-      else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch) &&
-               AFF_FLAGGED(i, AFF_INFRAVISION))
+      else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch) && AFF_FLAGGED(i, AFF_INFRAVISION))
         send_to_char(ch, "You see a pair of glowing red eyes looking your way.\r\n");
       send_to_char(ch, "%s", CCNRM(ch, C_NRM));
     }
@@ -1177,7 +1189,16 @@ ACMD(do_exits)
     send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
     return;
   }
-
+  if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+  {
+    send_to_char(ch, "The holy light blinds you from seeing!\r\n");
+    return;
+  }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+  {
+    send_to_char(ch, "You cannot find any exits in this morass of black.\r\n");
+    return;
+  }
   send_to_char(ch, "Obvious exits:\r\n");
 
   for (door = 0; door < DIR_COUNT; door++)
@@ -1225,9 +1246,19 @@ void look_at_room(struct char_data *ch, int ignore_brief)
     send_to_char(ch, "It is pitch black...\r\n");
     return;
   }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+  {
+    send_to_char(ch, "It is unnaturally dark...\r\n");
+    return;
+  }
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
   {
     send_to_char(ch, "You see nothing but infinite darkness...\r\n");
+    return;
+  }
+  if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+  {
+    send_to_char(ch, "You cannot see anything besides an aura of holy light!\r\n");
     return;
   }
   send_to_char(ch, "%s", CCCYN(ch, C_NRM));
@@ -1265,9 +1296,16 @@ void look_at_room(struct char_data *ch, int ignore_brief)
     do_auto_exits(ch);
 
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
-  {
-    send_to_char(ch, "A warm light bathes the room and sacred energy crackles.\r\n");
-  }
+    send_to_char(ch, "%sThis consecrated ground radiates the holiness of the Most High.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+    send_to_char(ch, "%sThis desecrated ground exudes the unholy presence of a chilling, pervasive evil.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_AURA_HEALING))
+    send_to_char(ch, "%sAn aura of healing energy pulsates charges the air and resonates from the ground.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_BLAZE_INSIGHT))
+    send_to_char(ch, "%sA holy conflagration of pure light burns with immense heat.%s\r\n", CBYEL(ch, C_NRM), CCNRM(ch, C_NRM));
 
   /* now list characters & objects */
   list_obj_to_char(world[IN_ROOM(ch)].contents, ch, SHOW_OBJ_LONG, FALSE);
@@ -1290,9 +1328,19 @@ void look_at_room_short(struct char_data *ch, int ignore_brief)
     send_to_char(ch, "It is pitch black...\r\n");
     return;
   }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))  
+  {
+    send_to_char(ch, "It is unnaturally dark...\r\n");
+    return;
+  }  
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
   {
     send_to_char(ch, "You see nothing but infinite darkness...\r\n");
+    return;
+  }
+  if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+  {
+    send_to_char(ch, "You cannot see anything besides an aura of holy light!\r\n");
     return;
   }
   send_to_char(ch, "%s", CCCYN(ch, C_NRM));
@@ -1330,9 +1378,16 @@ void look_at_room_short(struct char_data *ch, int ignore_brief)
     do_auto_exits(ch);
 
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
-  {
-    send_to_char(ch, "A warm light bathes the room and sacred energy crackles.\r\n");
-  }
+    send_to_char(ch, "%sThis consecrated ground radiates the holiness of the Most High.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+    send_to_char(ch, "%sThis desecrated ground exudes the unholy presence of a chilling, pervasive evil.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_AURA_HEALING))
+    send_to_char(ch, "%sAn aura of healing energy pulsates charges the air and resonates from the ground.%s\r\n", CBWHT(ch, C_NRM), CCNRM(ch, C_NRM));
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_BLAZE_INSIGHT))
+    send_to_char(ch, "%sA holy conflagration of pure light burns with immense heat.%s\r\n", CBYEL(ch, C_NRM), CCNRM(ch, C_NRM));
 
   /* now list characters & objects */
   list_obj_to_char(world[IN_ROOM(ch)].contents, ch, SHOW_OBJ_LONG, FALSE);
@@ -1540,6 +1595,10 @@ ACMD(do_look)
     send_to_char(ch, "You can't see anything but stars!\r\n");
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
     send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
+  else if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+    send_to_char(ch, "You cannot see anything besides an aura of holy light!\r\n");
+  else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))/*  && !PRF_FLAGGED(ch, PRF_HOLYLIGHT) */
+    send_to_char(ch, "It is unnaturally dark...\r\n");
   else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch))
   {
     send_to_char(ch, "It is pitch black...\r\n");
@@ -1602,6 +1661,10 @@ ACMD(do_look_short)
     send_to_char(ch, "You can't see anything but stars!\r\n");
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
     send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
+  else if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+    send_to_char(ch, "You cannot see anything besides an aura of holy light!\r\n");
+  else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+    send_to_char(ch, "It is unnaturally dark...\r\n");
   else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch))
   {
     send_to_char(ch, "It is pitch black...\r\n");
@@ -1663,7 +1726,18 @@ ACMD(do_examine)
     send_to_char(ch, "Examine what?\r\n");
     return;
   }
-
+  else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+  {
+    if (is_abbrev(arg, GET_NAME(ch)))
+    {
+      send_to_char(ch, "You pat yourself down:  Yup, still there.\r\n");
+      return;
+    }
+    else
+{
+      send_to_char(ch, "You cannot find anything to examine!\r\n");
+      return;}
+  }
   /* look_at_target() eats the number. */
   look_at_target(ch, strcpy(tempsave, arg)); /* strcpy: OK */
 
@@ -1723,8 +1797,7 @@ ACMD(do_score)
   send_to_char(ch, " Race:   [%s%7s%s]   Rank:    [%s%4d%s]   Hours:  [%s%4d%s]\r\n",
                grn, pc_race_types[GET_RACE(ch)], nrm,
                grn, rank_level(ch, GET_TOTAL_EXP(ch)), nrm,
-               grn, playing_time.hours, nrm
-               );
+               grn, playing_time.hours, nrm);
 
   //  send_to_char(ch, "================================================================================\r\n");
 
@@ -1804,7 +1877,7 @@ ACMD(do_score)
                  grn, CAN_CARRY_W(ch), nrm);
     send_to_char(ch, " Earned total  [%s%20s%s]\r\n", grn, add_commas(GET_TOTAL_EXP(ch)), nrm);
   }
- 
+
   /* Position */
   send_to_char(ch, "\r\n");
   switch (GET_POS(ch))
@@ -1858,7 +1931,9 @@ ACMD(do_score)
     send_to_char(ch, "You are thirsty.\r\n");
 
   if (GET_SHEPHERD(ch))
-    send_to_char(ch, "You will shepherd your group with %s.\r\n",spell_info[GET_SHEPHERD(ch)].name);
+    send_to_char(ch, "You will shepherd your group with %s.\r\n", spell_info[GET_SHEPHERD(ch)].name);
+  if (GET_BLAST(ch))
+    send_to_char(ch, "You will blast your enemies with %s.\r\n", spell_info[GET_BLAST(ch)].name);    
 
   send_to_char(ch, "================================================================================\r\n");
 
@@ -1887,7 +1962,6 @@ ACMD(do_inventory)
   send_to_char(ch, "You are carrying:\r\n");
   list_obj_to_char(ch->carrying, ch, SHOW_OBJ_SHORT, TRUE);
 }
-
 ACMD(do_equipment)
 {
   int i, found = 0;
@@ -1997,6 +2071,11 @@ ACMD(do_weather)
       "rainy",
       "lit by flashes of lightning"};
 
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+  {
+    send_to_char(ch, "It is too dark to tell anything about the weather.\r\n");
+    return;
+  }
   if (OUTSIDE(ch))
   {
     send_to_char(ch, "The sky is %s and %s.\r\n", sky_look[weather_info.sky],
@@ -2304,14 +2383,14 @@ ACMD(do_who)
         else if (GET_RANK(tch))
         {
           send_to_char(ch, "%s[%3d %s] %s %s%s%s%s",
-            (GET_LEVEL(tch) >= LVL_IMMORT ? CBYEL(ch, C_SPR) : ""),
-            GET_LEVEL(tch),
-            CLASS_ABBR(tch),
-            rank_name(tch),
-            GET_NAME(tch),
-            (*GET_TITLE(tch) ? " " : ""),
-            GET_TITLE(tch),
-            CCNRM(ch, C_SPR));          
+                       (GET_LEVEL(tch) >= LVL_IMMORT ? CBYEL(ch, C_SPR) : ""),
+                       GET_LEVEL(tch),
+                       CLASS_ABBR(tch),
+                       rank_name(tch),
+                       GET_NAME(tch),
+                       (*GET_TITLE(tch) ? " " : ""),
+                       GET_TITLE(tch),
+                       CCNRM(ch, C_SPR));
         }
         else
         {
@@ -2826,7 +2905,6 @@ ACMD(do_levels)
     if (len + nlen >= sizeof(buf))
       break;
     len += nlen;
-
   }
   page_string(ch->desc, buf, TRUE);
 }
@@ -2905,7 +2983,7 @@ ACMD(do_diagnose)
 
 ACMD(do_toggle)
 {
-  char /* buf2[4],  */arg[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
+  char /* buf2[4],  */ arg[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
   int toggle, tp, wimp_lev, result = 0, len = 0, i;
   const char *types[] = {"off", "brief", "normal", "on", "\n"};
   char wimp[6];
@@ -3793,7 +3871,16 @@ ACMD(do_scan)
     send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
     return;
   }
-
+  if (AFF_FLAGGED(ch, AFF_AEGIS_LIGHT) && GET_LEVEL(ch) < LVL_IMMORT)
+  {
+    send_to_char(ch, "You cannot see anything besides an aura of holy light!\r\n");
+    return;
+  }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_MAGICAL_DARKNESS))
+  {
+    send_to_char(ch, "You have no idea where this room ends and the next begins.\r\n");
+    return;
+  }
   for (door = 0; door < DIR_COUNT; door++)
   {
     for (range = 1; range <= maxrange; range++)

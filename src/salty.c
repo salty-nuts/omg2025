@@ -49,7 +49,21 @@ Updated: 22 JUL 2021
 #define CON_EXP(ch) (GET_REAL_CON(ch) * 1000000)
 #define LUCK_EXP(ch) (GET_REAL_LUCK(ch) * 1000000)
 #define CPOW_EXP(ch) ((long)(GET_COMBAT_POWER(ch) + 1) * (long)10000000)
+#define CPOW_LO(ch) ((long)(GET_COMBAT_POWER(ch) + 1) * (long)10000000)
+#define CPOW_HI(ch) ((long)(GET_COMBAT_POWER(ch) + 1) * (long)100000000)
 
+#define SINFO spell_info[spellnum]
+
+void assign_wait(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return;
+
+  if (IS_AFFECTED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
+  else
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE * 2;
+}
 ACMD(do_testxp)
 {
   int level;
@@ -201,6 +215,8 @@ void rank_exp(struct char_data *ch, long exp)
   {
     if (!PLR_FLAGGED(ch, PLR_RANK_TRUESIGHT))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_TRUESIGHT);
+    else
+      SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_TRUESIGHT);
   }
   if (GET_RANK(ch) >= 3) /* Fixed */
   {
@@ -239,25 +255,33 @@ void rank_exp(struct char_data *ch, long exp)
   {
     if (!PLR_FLAGGED(ch, PLR_RANK_SANC))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_SANC);
+    else
+      SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_SANC);
   }
   if (GET_RANK(ch) >= 9) /* This is good */
   {
     if (!PLR_FLAGGED(ch, PLR_RANK_HASTE))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_HASTE);
-    if (IS_WIZARD(ch) && !PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
+    else
+      SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_HASTE);
+
+    if (/* IS_WIZARD(ch) &&  */ !PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_QUICKCAST);
+    else
+      SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_QUICKCAST);
   }
   if (GET_RANK(ch) >= 10) /* This may be ok */
   {
     if (!PLR_FLAGGED(ch, PLR_RANK_FURY))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_FURY);
+
     if (!PLR_FLAGGED(ch, PLR_RANK_RELOC))
       SET_BIT_AR(PLR_FLAGS(ch), PLR_RANK_RELOC);
   }
   save_char(ch);
 }
 
-#define EXP_MAX_MORT 2074575000
+#define EXP_MAX_MORT 364750000
 
 /*
  * Here we figure out the ranks
@@ -688,30 +712,41 @@ void list_train(struct char_data *ch)
   send_to_char(ch, "You can train the following:\r\n\n\r");
 
   if (
-      (GET_REAL_STR(ch) < MAX_META_ATT + race_str(ch)) ||
-      (GET_REAL_INT(ch) < MAX_META_ATT + race_int(ch)) ||
-      (GET_REAL_WIS(ch) < MAX_META_ATT + race_wis(ch)) ||
-      (GET_REAL_DEX(ch) < MAX_META_ATT + race_dex(ch)) ||
-      (GET_REAL_CON(ch) < MAX_META_ATT + race_con(ch)) ||
-      (GET_REAL_LUCK(ch) < MAX_META_ATT + race_luck(ch)))
+      (GET_REAL_STR(ch) < MAX_META_ATT + race_str(ch) + class_str(ch)) ||
+      (GET_REAL_INT(ch) < MAX_META_ATT + race_int(ch) + class_int(ch)) ||
+      (GET_REAL_WIS(ch) < MAX_META_ATT + race_wis(ch) + class_wis(ch)) ||
+      (GET_REAL_DEX(ch) < MAX_META_ATT + race_dex(ch) + class_dex(ch)) ||
+      (GET_REAL_CON(ch) < MAX_META_ATT + race_con(ch) + class_con(ch)) ||
+      (GET_REAL_LUCK(ch) < MAX_META_ATT + race_luck(ch) + class_luck(ch)))
   {
-    if (GET_REAL_STR(ch) < MAX_META_ATT + race_str(ch))
+    if (GET_REAL_STR(ch) < MAX_META_ATT + race_str(ch) + class_str(ch))
       send_to_char(ch, "[A] Permanenly increase STR by 1:   %15s exp.\n\r", add_commas(STR_EXP(ch)));
-    if (GET_REAL_INT(ch) < MAX_META_ATT + race_int(ch))
+    if (GET_REAL_INT(ch) < MAX_META_ATT + race_int(ch) + class_int(ch))
       send_to_char(ch, "[B] Permanenly increase INT by 1:   %15s exp.\n\r", add_commas(INT_EXP(ch)));
-    if (GET_REAL_WIS(ch) < MAX_META_ATT + race_wis(ch))
+    if (GET_REAL_WIS(ch) < MAX_META_ATT + race_wis(ch) + class_wis(ch))
       send_to_char(ch, "[C] Permanenly increase WIS by 1:   %15s exp.\n\r", add_commas(WIS_EXP(ch)));
-    if (GET_REAL_DEX(ch) < MAX_META_ATT + race_dex(ch))
+    if (GET_REAL_DEX(ch) < MAX_META_ATT + race_dex(ch) + class_dex(ch))
       send_to_char(ch, "[D] Permanenly increase DEX by 1:   %15s exp.\n\r", add_commas(DEX_EXP(ch)));
-    if (GET_REAL_CON(ch) < MAX_META_ATT + race_con(ch))
+    if (GET_REAL_CON(ch) < MAX_META_ATT + race_con(ch) + class_con(ch))
       send_to_char(ch, "[E] Permanenly increase CON by 1:   %15s exp.\n\r", add_commas(CON_EXP(ch)));
-    if (GET_REAL_LUCK(ch) < MAX_META_ATT + race_luck(ch))
+    if (GET_REAL_LUCK(ch) < MAX_META_ATT + race_luck(ch) + class_luck(ch))
       send_to_char(ch, "[F] Permanenly increase LUCK by 1:  %15s exp.\n\r", add_commas(LUCK_EXP(ch)));
   }
+  /*   if (GET_COMBAT_POWER(ch) < 100)
+    {
+      send_to_char(ch, "\n\r");
+      send_to_char(ch, "[G] Increase Combat Power by 1:       %15s exp.\n\r", add_commas(CPOW_EXP(ch)));
+    }
+   */
   if (GET_COMBAT_POWER(ch) < 100)
   {
     send_to_char(ch, "\n\r");
-    send_to_char(ch, "[G] Increase Combat Power by 1:       %15s exp.\n\r", add_commas(CPOW_EXP(ch)));
+    send_to_char(ch, "[G] Increase Combat Power by 1:       %15s exp.\n\r", add_commas(CPOW_LO(ch)));
+  }
+  else if (GET_COMBAT_POWER(ch) >= 100 && GET_COMBAT_POWER(ch) < 200)
+  {
+    send_to_char(ch, "\n\r");
+    send_to_char(ch, "[G] Increase Combat Power by 1:       %15s exp.\n\r", add_commas(CPOW_HI(ch)));
   }
   if (GET_SPELLS_AFFECTS(ch) < 100)
     send_to_char(ch, "[H] Increase Affect Spells by 1:      %15s exp.\n\r", add_commas(AFF_EXP(ch)));
@@ -757,7 +792,7 @@ ACMD(do_train)
   case 'A':
   case 'a':
   {
-    if (GET_REAL_STR(ch) >= MAX_META_ATT + race_str(ch))
+    if (GET_REAL_STR(ch) >= MAX_META_ATT + race_str(ch) + class_str(ch))
     {
       send_to_char(ch, "You have completed the +STR training.\n\r");
       return;
@@ -778,7 +813,7 @@ ACMD(do_train)
   case 'B':
   case 'b':
   {
-    if (GET_REAL_INT(ch) >= MAX_META_ATT + race_int(ch))
+    if (GET_REAL_INT(ch) >= MAX_META_ATT + race_int(ch) + class_int(ch))
     {
       send_to_char(ch, "You have completed the +INT training.\n\r");
       return;
@@ -799,7 +834,7 @@ ACMD(do_train)
   case 'C':
   case 'c':
   {
-    if (GET_REAL_WIS(ch) >= MAX_META_ATT + race_wis(ch))
+    if (GET_REAL_WIS(ch) >= MAX_META_ATT + race_wis(ch) + class_wis(ch))
     {
       send_to_char(ch, "You have completed the +WIS training.\n\r");
       return;
@@ -820,7 +855,7 @@ ACMD(do_train)
   case 'D':
   case 'd':
   {
-    if (GET_REAL_DEX(ch) >= MAX_META_ATT + race_dex(ch))
+    if (GET_REAL_DEX(ch) >= MAX_META_ATT + race_dex(ch) + class_dex(ch))
     {
       send_to_char(ch, "You have completed the +DEX training.\n\r");
       return;
@@ -841,7 +876,7 @@ ACMD(do_train)
   case 'E':
   case 'e':
   {
-    if (GET_REAL_CON(ch) >= MAX_META_ATT + race_con(ch))
+    if (GET_REAL_CON(ch) >= MAX_META_ATT + race_con(ch) + class_con(ch))
     {
       send_to_char(ch, "You have completed the +CON training.\n\r");
       return;
@@ -862,7 +897,7 @@ ACMD(do_train)
   case 'F':
   case 'f':
   {
-    if (GET_REAL_LUCK(ch) >= MAX_META_ATT + race_luck(ch))
+    if (GET_REAL_LUCK(ch) >= MAX_META_ATT + race_luck(ch) + class_luck(ch))
     {
       send_to_char(ch, "You have completed the +LUCK training.\n\r");
       return;
@@ -883,23 +918,70 @@ ACMD(do_train)
   case 'g':
   case 'G':
   {
-    if (GET_COMBAT_POWER(ch) > 99)
+    /*     if (GET_COMBAT_POWER(ch) > 99)
+        {
+          send_to_char(ch, "You have completed Combat Power training.\n\r");
+          return;
+        }
+        if (GET_EXP(ch) < CPOW_EXP(ch))
+        {
+          send_to_char(ch, "You need %s more experience points to train your Combat Power.\n\r", add_commas(CPOW_EXP(ch) - GET_EXP(ch)));
+          return;
+        }
+        else
+        {
+          send_to_char(ch, "You train and increase your Combat Power by %d!\n\r", inc);
+          GET_COMBAT_POWER(ch) += inc;
+          rank_exp(ch, CPOW_EXP(ch));
+          return;
+        } */
+    if (GET_COMBAT_POWER(ch) > 199)
     {
       send_to_char(ch, "You have completed Combat Power training.\n\r");
       return;
     }
-    if (GET_EXP(ch) < CPOW_EXP(ch))
+    if (GET_COMBAT_POWER(ch) < 100)
     {
-      send_to_char(ch, "You need %s more experience points to train your Combat Power.\n\r", add_commas(CPOW_EXP(ch) - GET_EXP(ch)));
-      return;
+      if (GET_EXP(ch) < CPOW_LO(ch))
+      {
+        send_to_char(ch, "You need %s more experience points to train your Combat Power.\n\r", add_commas(CPOW_LO(ch) - GET_EXP(ch)));
+        return;
+      }
+      else
+      {
+        send_to_char(ch, "You train and increase your Combat Power by %d!\n\r", inc);
+        GET_COMBAT_POWER(ch) += inc;
+        rank_exp(ch, CPOW_LO(ch));
+        return;
+      }
     }
     else
     {
-      send_to_char(ch, "You train and increase your Combat Power by %d!\n\r", inc);
-      GET_COMBAT_POWER(ch) += inc;
-      rank_exp(ch, CPOW_EXP(ch));
-      return;
+      if (GET_EXP(ch) < CPOW_HI(ch))
+      {
+        send_to_char(ch, "You need %s more experience points to train your Combat Power.\n\r", add_commas(CPOW_HI(ch) - GET_EXP(ch)));
+        return;
+      }
+      else
+      {
+        send_to_char(ch, "You train and increase your Combat Power by %d!\n\r", inc);
+        GET_COMBAT_POWER(ch) += inc;
+        rank_exp(ch, CPOW_HI(ch));
+        return;
+      }
     }
+    /*     if (GET_EXP(ch) < CPOW_EXP(ch))
+        {
+          send_to_char(ch, "You need %s more experience points to train your Combat Power.\n\r", add_commas(CPOW_EXP(ch) - GET_EXP(ch)));
+          return;
+        }
+        else
+        {
+          send_to_char(ch, "You train and increase your Combat Power by %d!\n\r", inc);
+          GET_COMBAT_POWER(ch) += inc;
+          rank_exp(ch, CPOW_EXP(ch));
+          return;
+        } */
   }
   case 'H':
   case 'h':
@@ -969,12 +1051,12 @@ ACMD(do_train)
   {
     if (GET_HITP_REGEN(ch) > 100)
     {
-      send_to_char(ch, "You have completed increasing the potency of your Hitpoint Regeneration!.\n\r");
+      send_to_char(ch, "You have completed increasing the potency of your Hitpoint Regeneration!\n\r");
       return;
     }
     if (GET_EXP(ch) < HITP_REGEN_EXP(ch))
     {
-      send_to_char(ch, "You need %s more experience points to train your Hitpoint Regeneration.\n\r", add_commas(HITP_REGEN_EXP(ch) - GET_EXP(ch)));
+      send_to_char(ch, "You need %s more experience points to train your Hitpoint Regeneration!\n\r", add_commas(HITP_REGEN_EXP(ch) - GET_EXP(ch)));
       return;
     }
     else
@@ -990,12 +1072,12 @@ ACMD(do_train)
   {
     if (GET_MANA_REGEN(ch) > 100)
     {
-      send_to_char(ch, "You have completed increasing the potency of your Mana Regeneration!.\n\r");
+      send_to_char(ch, "You have completed increasing the potency of your Mana Regeneration!\n\r");
       return;
     }
     if (GET_EXP(ch) < MANA_REGEN_EXP(ch))
     {
-      send_to_char(ch, "You need %s more experience points to train your Mana Regeneration!.\n\r", add_commas(GET_MANA_REGEN(ch) - GET_EXP(ch)));
+      send_to_char(ch, "You need %s more experience points to train your Mana Regeneration!\n\r", add_commas(GET_MANA_REGEN(ch) - GET_EXP(ch)));
       return;
     }
     else
@@ -1011,12 +1093,12 @@ ACMD(do_train)
   {
     if (GET_MOVE_REGEN(ch) > 100)
     {
-      send_to_char(ch, "You have completed increasing the potency of your Movement Regeneration!.\n\r");
+      send_to_char(ch, "You have completed increasing the potency of your Movement Regeneration!\n\r");
       return;
     }
     if (GET_EXP(ch) < GET_MOVE_REGEN(ch))
     {
-      send_to_char(ch, "You need %s more experience points to train your Movement Regeneration!.\n\r", add_commas(GET_MOVE_REGEN(ch) - GET_EXP(ch)));
+      send_to_char(ch, "You need %s more experience points to train your Movement Regeneration!\n\r", add_commas(GET_MOVE_REGEN(ch) - GET_EXP(ch)));
       return;
     }
     else
@@ -1078,7 +1160,7 @@ ACMD(do_stalk)
     }
     // Rooms we cannot relocate to
     if (ROOM_FLAGGED(location, ROOM_PRIVATE) || ROOM_FLAGGED(location, ROOM_TUNNEL) ||
-        ROOM_FLAGGED(location, ROOM_GODROOM) || ROOM_FLAGGED(location, ROOM_NOTRACK))
+        ROOM_FLAGGED(location, ROOM_GODROOM) || ROOM_FLAGGED(location, ROOM_NOTRACK) || ROOM_FLAGGED(location, ROOM_PURGATORY))
     {
       send_to_char(ch, "Something prevents you from reaching that player!\r\n");
       return;
@@ -1107,7 +1189,6 @@ ACMD(do_stance)
     send_to_char(ch, "Types: offense / defense / none\r\n");
     return;
   }
-  /*   if (!str_cmp("offense", arg) || !str_cmp("off", arg)) */
   if (is_abbrev(arg, "offense"))
   {
     if (!GET_SKILL(ch, SKILL_OFFENSIVE_STANCE))
@@ -1128,7 +1209,6 @@ ACMD(do_stance)
     }
     save_char(ch);
   }
-  /*   else if (!str_cmp("defense", arg) || !str_cmp("def", arg)) */
   else if (is_abbrev(arg, "defense"))
   {
     if (!GET_SKILL(ch, SKILL_DEFENSIVE_STANCE))
@@ -1151,7 +1231,6 @@ ACMD(do_stance)
     save_char(ch);
   }
   else if (is_abbrev(arg, "none"))
-  /*   else if (!str_cmp("none", arg)) */
   {
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_OFFENSE);
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_DEFENSE);
@@ -1170,6 +1249,13 @@ ACMD(do_chant)
 
   if (IS_NPC(ch))
     return;
+  else
+  {
+    send_to_char(ch, "This skill is being reworked.\r\n");
+    send_to_char(ch, "harmony has been moved to the song: suite of seraphim\r\n");
+    send_to_char(ch, "dissonance has been moved to the song: dirge of devils\r\n");
+    return;
+  }
 
   if (!GET_SKILL(ch, SKILL_CHANT))
   {
@@ -1183,7 +1269,7 @@ ACMD(do_chant)
     send_to_char(ch, "Types: harmony / dissonance / none\r\n");
     return;
   }
-  if (!str_cmp("harmony", arg) || !str_cmp("har", arg))
+  if (is_abbrev(arg, "harmony"))
   {
     send_to_char(ch, "You begin chanting a harmonic chant!\n\r");
     if (GROUP(ch))
@@ -1192,30 +1278,28 @@ ACMD(do_chant)
       {
         for (af = groupie->affected; af; af = af->next)
         {
-          if (af->spell == spell_type(groupie, SPELL_BARD_DISSONANCE))
+          if (af->spell == spell_type(groupie, SPELL_BARD_SPELLS_D))
             affect_remove(groupie, af);
         }
-        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_HARMONY);
-        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DISSONANCE);
+        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SUITE_OF_SERAPHIM);
+        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DIRGE_OF_DEVILS);
         if (IS_NPC(groupie))
           continue;
         if (!IS_NPC(groupie))
         {
-          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DISSONANCE);
+          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SUITE_OF_SERAPHIM);
           act("You take up a harmonic chant.", FALSE, ch, NULL, groupie, TO_VICT);
         }
       }
-      cast_spell(ch, groupie, NULL, SPELL_BARD_HARMONY);
+      cast_spell(ch, groupie, NULL, SPELL_BARD_SPELLS_H);
     }
-    else if (AFF_FLAGGED(ch, AFF_HARMONY))
+    else if (AFF_FLAGGED(ch, AFF_SUITE_OF_SERAPHIM))
     {
       act("You are already chanting a harmonic chant!", true, ch, 0, 0, TO_CHAR);
       return;
     }
     save_char(ch);
   }
-  /*   else if (!str_cmp("dissonance", arg) || !str_cmp("dis", arg))
-   */
   else if (is_abbrev(arg, "dissonance"))
   {
     send_to_char(ch, "You begin chanting a dissonant chant!\n\r");
@@ -1225,29 +1309,28 @@ ACMD(do_chant)
       {
         for (af = groupie->affected; af; af = af->next)
         {
-          if (af->spell == spell_type(groupie, SPELL_BARD_HARMONY))
+          if (af->spell == spell_type(groupie, SPELL_BARD_SPELLS_H))
             affect_remove(groupie, af);
         }
-        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_HARMONY);
-        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DISSONANCE);
+        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SUITE_OF_SERAPHIM);
+        REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DIRGE_OF_DEVILS);
         if (IS_NPC(groupie))
           continue;
         if (ch != groupie)
         {
-          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_HARMONY);
+          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SUITE_OF_SERAPHIM);
           act("You take up a dissonant chant.", FALSE, ch, NULL, groupie, TO_VICT);
         }
       }
-      cast_spell(ch, groupie, NULL, SPELL_BARD_DISSONANCE);
+      cast_spell(ch, groupie, NULL, SPELL_BARD_SPELLS_D);
     }
-    else if (AFF_FLAGGED(ch, AFF_DISSONANCE))
+    else if (AFF_FLAGGED(ch, AFF_DIRGE_OF_DEVILS))
     {
       act("You are already chanting a dissonant chant!", true, ch, 0, 0, TO_CHAR);
       return;
     }
     save_char(ch);
   }
-  /*   else if (!str_cmp("none", arg)) */
   else if (is_abbrev(arg, "none"))
   {
     if (GROUP(ch))
@@ -1256,22 +1339,22 @@ ACMD(do_chant)
       {
         for (af = groupie->affected; af; af = af->next)
         {
-          if (af->spell == spell_type(groupie, SPELL_BARD_HARMONY))
+          if (af->spell == spell_type(groupie, SPELL_BARD_SPELLS_H))
             affect_remove(groupie, af);
-          if (af->spell == spell_type(groupie, SPELL_BARD_DISSONANCE))
+          if (af->spell == spell_type(groupie, SPELL_BARD_SPELLS_D))
             affect_remove(groupie, af);
         }
         if (IS_NPC(groupie))
           continue;
         if (!IS_NPC(groupie))
         {
-          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_HARMONY);
-          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DISSONANCE);
+          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SUITE_OF_SERAPHIM);
+          REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_DIRGE_OF_DEVILS);
         }
       }
     }
-    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_HARMONY);
-    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_DISSONANCE);
+    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_SUITE_OF_SERAPHIM);
+    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_DIRGE_OF_DEVILS);
     send_to_char(ch, "You stop chanting.\n\r");
     act("$n is no longert chanting.", true, ch, 0, 0, TO_ROOM);
     save_char(ch);
@@ -1341,15 +1424,18 @@ ACMD(do_dance)
   }
   else if (!str_cmp("none", arg))
   {
-    if (GROUP(ch))
+    if (GROUP(ch) && GROUP(ch)->members && GROUP(ch)->members->iSize)
     {
-      while ((groupie = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
+      struct iterator_data Iterator;
+
+      groupie = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
+      for (; groupie; groupie = next_in_list(&Iterator))
       {
         for (af = groupie->affected; af; af = af->next)
         {
-          if (af->spell == spell_type(groupie, SPELL_BARD_SLOW_DANCE))
+          if (af->spell == spell_type(groupie, SPELL_BARD_DANCE_S))
             affect_remove(groupie, af);
-          if (af->spell == spell_type(groupie, SPELL_BARD_WAR_DANCE))
+          if (af->spell == spell_type(groupie, SPELL_BARD_DANCE_W))
             affect_remove(groupie, af);
         }
         if (IS_NPC(groupie))
@@ -1359,6 +1445,7 @@ ACMD(do_dance)
           REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_SLOW_DANCE);
           REMOVE_BIT_AR(AFF_FLAGS(groupie), AFF_WAR_DANCE);
         }
+        remove_iterator(&Iterator);
       }
     }
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_SLOW_DANCE);
@@ -1390,6 +1477,7 @@ void circle_combat(struct char_data *ch, struct char_data *victim)
     hit(ch, victim, SKILL_CIRCLE);
     check_improve(ch, SKILL_CIRCLE, TRUE);
   }
+  assign_wait(ch);
 }
 ACMD(do_circle)
 {
@@ -1459,8 +1547,6 @@ ACMD(do_circle)
     return;
   }
   circle_combat(ch, victim);
-
-  WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
 
 ACMD(do_backstab)
@@ -1537,7 +1623,7 @@ ACMD(do_backstab)
   {
     damage(ch, victim, 0, SKILL_BACKSTAB);
     check_improve(ch, SKILL_BACKSTAB, FALSE);
-    WAIT_STATE(ch, PULSE_VIOLENCE + 2);
+    assign_wait(ch);
     return;
   }
   set_fighting(ch, victim);
@@ -1561,14 +1647,14 @@ ACMD(do_backstab)
       act("$N spasms in pain as and is STUNNED you slam your weapon in $S back.", false, ch, 0, victim, TO_CHAR);
       act("Suddenly $n stabs you in the back, AGAIN!", false, ch, 0, victim, TO_VICT);
       act("$n plunges $s weapon into the back of $N, AGAIN!", false, ch, 0, victim, TO_NOTVICT);
-      if (!AFF_FLAGGED(victim, AFF_DAZED))
+      if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
       hit(ch, victim, SKILL_BACKSTAB);
       check_improve(ch, SKILL_BACKSTAB, TRUE);
       check_improve(ch, SKILL_DOUBLE_BACKSTAB, TRUE);
     }
   }
-  WAIT_STATE(ch, PULSE_VIOLENCE + 2);
+  assign_wait(ch);
 }
 ACMD(do_assault)
 {
@@ -1638,7 +1724,7 @@ ACMD(do_assault)
     hit(ch, victim, SKILL_ASSAULT);
     check_improve(ch, SKILL_ASSAULT, TRUE);
   }
-  WAIT_STATE(ch, PULSE_VIOLENCE + 2);
+  assign_wait(ch);
 }
 
 /*
@@ -1650,16 +1736,11 @@ void check_improve(struct char_data *ch, int sn, bool success)
 {
   int need, gain, roll_s, roll_f, base;
 
-  /*
-   *
-   *
-   * MAX_SKILL
-   *
-   *
-   */
+  /* NPC doesn't have skills */
   if (IS_NPC(ch))
     return;
 
+  /* PC doesn't have level required for the skill */
   if (GET_LEVEL(ch) < spell_info[sn].min_level[GET_CLASS(ch)])
     return;
 
@@ -1667,7 +1748,7 @@ void check_improve(struct char_data *ch, int sn, bool success)
   if (GET_SKILL(ch, sn) == 0 || GET_SKILL(ch, sn) == MAX_SKILL(ch))
     return;
 
-  /* Base for spells */
+  /* Base rate of increase for spells */
   if (sn > 0 && sn <= NUM_SPELLS)
   {
     if (spell_info[sn].violent)
@@ -1675,7 +1756,7 @@ void check_improve(struct char_data *ch, int sn, bool success)
     else
       base = 3 * MAX_SKILL(ch);
   }
-  /* Base for songs */
+  /* Base rate of increase for songs */
   if (sn > ZERO_SONGS && sn <= ZERO_SONGS + NUM_SONGS)
   {
     if (spell_info[sn].routines == MAG_AFFECTS)
@@ -1686,7 +1767,7 @@ void check_improve(struct char_data *ch, int sn, bool success)
       base = 5 * MAX_SKILL(ch);
   }
 
-  /* Base for skills */
+  /* Base rate of increase for skills */
   if (sn > ZERO_SKILLS && sn <= ZERO_SKILLS + NUM_SKILLS)
     base = 5 * MAX_SKILL(ch);
   else
@@ -1697,13 +1778,18 @@ void check_improve(struct char_data *ch, int sn, bool success)
   else
     need = MAX_SKILL(ch) - GET_SKILL(ch, sn);
 
-  /* We need a random number size for successful roll */
+  /*
+    Size for successful roll
+    GET_TOTAL(ch) is GET_LEVEL(ch) + an endgame rank
+  */
   roll_s = MAX(0, base - (2 * GET_TOTAL(ch)));
 
-  /* We need a random number size for failure roll */
+  /*
+    Size for failure roll
+    GET_TOTAL(ch) is GET_LEVEL(ch) + an endgame rank
+  */
   roll_f = MAX(0, base - (3 * GET_TOTAL(ch)));
 
-  //	send_to_char(ch, "base = %d, need = %d, roll_s = %d, roll_f = %d\n\r",base, need, roll_s,roll_f);
   /* Was the skill check a success? */
   if (success)
   {
@@ -1749,17 +1835,23 @@ int spell_type(struct char_data *ch, int type)
 
 void headbutt_combat(struct char_data *ch, struct char_data *victim)
 {
-  byte percent = rand_number(1, 101);
-  int roll = 0;
-  int prob = GET_SKILL(ch, SKILL_HEADBUTT);
+  byte chance = rand_number(1, 200);
+  int roll = rand_number(1, 300);
+  int skl = GET_SKILL(ch, SKILL_HEADBUTT);
+  int stat = GET_LUCK(ch) + GET_STR(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+  int tot = 0;
 
-  if (!FIGHTING(ch) || !FIGHTING(victim) || !prob)
+  if (!FIGHTING(ch) || !FIGHTING(victim) || !skl)
     return;
 
   if (GET_POS(victim) <= POS_DEAD)
     return;
 
-  if (percent > prob)
+  if (IS_AFFECTED(ch, AFF_OFFENSE))
+    skl += GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
+
+  tot = skl + stat;
+  if (chance > skl)
   {
     act("You try to headbutt $N but miss.  How embarassing!", false, ch, 0, victim, TO_CHAR);
     act("You evade a grab and $n misses $s headbutt.", false, ch, 0, victim, TO_VICT);
@@ -1768,26 +1860,27 @@ void headbutt_combat(struct char_data *ch, struct char_data *victim)
   }
   else
   {
-    roll = rand_number(1, 20) + (GET_LUCK(ch) / 5) + (GET_STR(ch) / 5);
-    if (roll <= 10)
-      hit(ch, victim, SKILL_HEADBUTT);
-    else
+    if (tot > roll)
     {
       hit(ch, victim, SKILL_HEADBUTT);
-      if (roll > 15)
+      if (!FIGHTING(ch) || !FIGHTING(victim))
+        return;
+      roll = rand_number(1, 400);
+      if (tot > roll)
       {
+        if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
+          SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
         act("You noticed the dazed look on $N's face and grin.", false, ch, 0, victim, TO_CHAR);
         act("$n looks you square in the face and smiles...", false, ch, 0, victim, TO_VICT);
         act("$N looks dazed for a moment as $n studies $S face.", false, ch, 0, victim, TO_NOTVICT);
-
         act("You look at the spot between $N's eyes and headbutt it again!", false, ch, 0, victim, TO_CHAR);
         act("BAMM!!!! What was the license plate of that truck?!", false, ch, 0, victim, TO_VICT);
         act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", false, ch, 0, victim, TO_NOTVICT);
-        if (!AFF_FLAGGED(victim, AFF_DAZED))
-          SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
         hit(ch, victim, SKILL_HEADBUTT2);
       }
     }
+    else
+      hit(ch, victim, SKILL_HEADBUTT);
     check_improve(ch, SKILL_HEADBUTT, TRUE);
   }
 }
@@ -1834,8 +1927,13 @@ ACMD(do_headbutt)
     send_to_char(ch, "Behave yourself here please!\n\r");
     return;
   }
+  if (MOB_FLAGGED(victim, MOB_NOBASH) && AWAKE(victim))
+  {
+    send_to_char(ch, "%s is too stout, you can't risk your cranium!\n\r", GET_NAME(victim));
+    return;
+  }
+  assign_wait(ch);
   headbutt_combat(ch, victim);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
 void tumble_combat(struct char_data *ch, struct char_data *victim)
 {
@@ -1886,7 +1984,7 @@ void tumble_combat(struct char_data *ch, struct char_data *victim)
         act("Chest heaving, $n finishes $s amazing barrage with a thundering blow!", false, ch, 0, victim, TO_NOTVICT);
         hit(ch, victim, SKILL_TUMBLE);
         acro = TRUE;
-        if (!AFF_FLAGGED(victim, AFF_DAZED))
+        if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
           SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
       }
       if (acro == TRUE)
@@ -1896,7 +1994,7 @@ void tumble_combat(struct char_data *ch, struct char_data *victim)
     }
     else
     {
-      if (!AFF_FLAGGED(victim, AFF_DAZED))
+      if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     }
   }
@@ -1946,8 +2044,8 @@ ACMD(do_tumble)
     return;
   }
   send_to_char(ch, "You dive forward into a combat roll!\r\n");
+  assign_wait(ch);
   tumble_combat(ch, victim);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
 ACMD(do_taunt)
 {
@@ -2027,7 +2125,7 @@ ACMD(do_taunt)
 
     hit(tmp_ch, ch, TYPE_UNDEFINED);
     check_improve(ch, SKILL_TAUNT, TRUE);
-    WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+    assign_wait(ch);
   }
   if (player_counter <= 1)
   {
@@ -2080,14 +2178,21 @@ void check_acrobatics(struct char_data *ch, struct char_data *victim)
   if (!FIGHTING(ch) || !FIGHTING(victim) || !prob)
     return;
 
+  if (GET_POS(victim) <= POS_DEAD)
+    return;
+
   if (lrn >= num)
   {
     switch (rand_number(1, 3))
     {
     case 1:
+      dirtkick_combat(ch, victim);
+      break;
     case 2:
-    case 3:
       tumble_combat(ch, victim);
+      break;
+    case 3:
+      garrotte_combat(ch, victim);
       break;
     default:
       break;
@@ -2099,19 +2204,20 @@ void check_acrobatics(struct char_data *ch, struct char_data *victim)
   else
     check_improve(ch, SKILL_ACROBATICS, FALSE);
 }
-void check_dirty_tricks(struct char_data *ch, struct char_data *victim)
+void check_lucky_strike(struct char_data *ch, struct char_data *victim)
 {
   int num = rand_number(1, 201);
-  int lrn = GET_SKILL(ch, SKILL_DIRTY_TRICKS) + GET_LUCK(ch) + GET_DEX(ch);
-  int prob = GET_SKILL(ch, SKILL_DIRTY_TRICKS);
+  int lrn = GET_SKILL(ch, SKILL_LUCKY_STRIKE) + GET_LUCK(ch) + GET_DEX(ch);
+  int prob = GET_SKILL(ch, SKILL_LUCKY_STRIKE);
   bool proc = FALSE;
 
   if (IS_NPC(ch))
     return;
   if (!FIGHTING(ch) || !FIGHTING(victim) || !prob)
     return;
-
   if (!pierce_weapon(ch))
+    return;
+  if (GET_POS(victim) <= POS_DEAD)
     return;
 
   if (lrn >= num)
@@ -2136,15 +2242,40 @@ void check_dirty_tricks(struct char_data *ch, struct char_data *victim)
     proc = TRUE;
   }
   if (proc)
-    check_improve(ch, SKILL_DIRTY_TRICKS, TRUE);
+    check_improve(ch, SKILL_LUCKY_STRIKE, TRUE);
   else
-    check_improve(ch, SKILL_DIRTY_TRICKS, FALSE);
+    check_improve(ch, SKILL_LUCKY_STRIKE, FALSE);
 }
-
+/*
+ * As of now, fighter only hits with mainhand, dual wield weapon is just a stat stick
+ * 05 SEP 2025
+ */
+int is_fighter_unarmed(struct char_data *ch)
+{
+  bool unarmed = FALSE;
+  if (IS_NPC(ch))
+    unarmed = FALSE;
+  else if (!IS_FIGHTER(ch))
+    unarmed = FALSE;
+  else if (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND)) // wielding no weapons
+    unarmed = TRUE;
+  else if (GET_EQ(ch, WEAR_WIELD) && OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_FIST_WEAPON)) /* wielding fist weapon */
+    unarmed = TRUE;
+  else if (GET_EQ(ch, WEAR_OFFHAND) && OBJ_FLAGGED(GET_EQ(ch, WEAR_OFFHAND), ITEM_FIST_WEAPON)) /* dual wielding fist weapon */
+    unarmed = TRUE;
+  else if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND)) // wielding any weapon
+  {
+    if (!OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_FIST_WEAPON) || !OBJ_FLAGGED(GET_EQ(ch, WEAR_OFFHAND), ITEM_FIST_WEAPON)) // either weapon non-fist weapon
+      unarmed = FALSE;
+    else
+      unarmed = TRUE;
+  }
+  return unarmed;
+}
 void check_unarmed_combat(struct char_data *ch, struct char_data *victim)
 {
   int num = rand_number(1, 201);
-  int lrn = GET_SKILL(ch, SKILL_UNARMED_COMBAT) + GET_LUCK(ch);
+  int lrn = GET_SKILL(ch, SKILL_UNARMED_COMBAT) + GET_LUCK(ch) + GET_STR(ch);
   int prob = GET_SKILL(ch, SKILL_UNARMED_COMBAT);
   bool proc = FALSE;
 
@@ -2152,6 +2283,12 @@ void check_unarmed_combat(struct char_data *ch, struct char_data *victim)
     return;
   if (GET_POS(victim) <= POS_DEAD)
     return;
+  if (!IS_FIGHTER(ch))
+    return;
+
+  if (!is_fighter_unarmed(ch))
+    return;
+
   if (IS_AFFECTED(ch, AFF_RAGE))
     lrn += GET_STR(ch);
 
@@ -2222,6 +2359,8 @@ void check_sword_and_board(struct char_data *ch, struct char_data *victim)
 
   if (IS_NPC(ch) || !prob || !FIGHTING(ch) || !FIGHTING(victim))
     return;
+  if (GET_POS(victim) <= POS_DEAD)
+    return;
 
   if (IS_AFFECTED(ch, AFF_DEFENSE))
     lrn += GET_SKILL(ch, SKILL_DEFENSIVE_STANCE);
@@ -2277,7 +2416,7 @@ void shield_slam_combat(struct char_data *ch, struct char_data *victim)
     {
       hit(ch, victim, SKILL_SHIELD_SLAM);
       check_improve(ch, SKILL_SHIELD_SLAM, TRUE);
-      if (!AFF_FLAGGED(victim, AFF_DAZED))
+      if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     }
   }
@@ -2309,60 +2448,110 @@ void weapon_punch_combat(struct char_data *ch, struct char_data *victim)
     {
       hit(ch, victim, SKILL_WEAPON_PUNCH);
       check_improve(ch, SKILL_WEAPON_PUNCH, TRUE);
-      if (!AFF_FLAGGED(victim, AFF_DAZED))
+      if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     }
   }
 }
 
-void kick_combat(struct char_data *ch, struct char_data *victim)
+void punch_combat(struct char_data *ch, struct char_data *victim)
 {
-  struct affected_type af;
-  /* 101% is a complete failure */
-  int percent = rand_number(1, 101);
-  int prob = GET_SKILL(ch, SKILL_KICK);
+  byte chance = rand_number(1, 200);
+  int skl = GET_SKILL(ch, SKILL_PUNCH);
+  int stat = GET_LUCK(ch) + GET_STR(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+  int tot = 0;
 
-  /* Max of dice(50/5,50/10) or dice(10,5)*/
-  int dex_roll = dice(2 * GET_DEX(ch) / 5, 2 * GET_DEX(ch) / 10);
-
-  /* Max of dice(10,5) */
-  int luck_roll = dice(2 * GET_LUCK(ch) / 5, 2 * GET_LUCK(ch) / 10);
-  int dam, skill_lev;
-
-  if (IS_NPC(ch) || !prob || !FIGHTING(ch) || !FIGHTING(victim))
+  if (!FIGHTING(ch) || !FIGHTING(victim) || !skl)
     return;
+
   if (GET_POS(victim) <= POS_DEAD)
     return;
 
-  if (AFF_FLAGGED(ch, AFF_OFFENSE)) /* Max of 3*/
-    skill_lev = 1 + (GET_LEVEL(ch) / 25);
-  else /* Max of 1 */
-    skill_lev = 1;
+  if (IS_AFFECTED(ch, AFF_OFFENSE))
+    skl += GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
 
-  dam = dex_roll * luck_roll * skill_lev;
+  tot = skl + stat;
 
-  if (percent > prob)
+  if (chance > skl)
+  {
+    damage(ch, victim, 0, SKILL_PUNCH);
+    check_improve(ch, SKILL_PUNCH, FALSE);
+  }
+  else
+  {
+    hit(ch, victim, SKILL_PUNCH);
+    check_improve(ch, SKILL_PUNCH, TRUE);
+  }
+}
+
+ACMD(do_punch)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *victim;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_PUNCH))
+  {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+
+  if (!FIGHTING(ch))
+  {
+    send_to_char(ch, "You must be fighting to do this!\n\r");
+    return;
+  }
+  one_argument(argument, arg);
+
+  if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+  {
+    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    {
+      victim = FIGHTING(ch);
+    }
+    else
+    {
+      send_to_char(ch, "Punch  who?\r\n");
+      return;
+    }
+  }
+  if (victim == ch)
+  {
+    send_to_char(ch, "Yeah, punch ourself...\r\n");
+    return;
+  }
+  if (!CONFIG_PK_ALLOWED && !IS_NPC(victim) && !IS_NPC(ch))
+    return;
+  assign_wait(ch);
+  punch_combat(ch, victim);
+}
+
+void kick_combat(struct char_data *ch, struct char_data *victim)
+{
+  byte chance = rand_number(1, 200);
+  int skl = GET_SKILL(ch, SKILL_KICK);
+  int stat = GET_LUCK(ch) + GET_STR(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+  int tot = 0;
+
+  if (!FIGHTING(ch) || !FIGHTING(victim) || !skl)
+    return;
+
+  if (GET_POS(victim) <= POS_DEAD)
+    return;
+
+  if (IS_AFFECTED(ch, AFF_OFFENSE))
+    skl += GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
+
+  tot = skl + stat;
+
+  if (chance > skl)
   {
     damage(ch, victim, 0, SKILL_KICK);
     check_improve(ch, SKILL_KICK, FALSE);
   }
   else
   {
-    damage(ch, victim, dam, SKILL_KICK);
+    hit(ch, victim, SKILL_KICK);
     check_improve(ch, SKILL_KICK, TRUE);
-    if (!MOB_FLAGGED(victim, MOB_NOBLIND) && mag_savingthrow(victim, ch, SAVING_SPELL, SKILL_KICK, 0))
-    {
-      new_affect(&af);
-      af.spell = SPELL_BLINDNESS;
-      SET_BIT_AR(af.bitvector, AFF_BLIND);
-      af.modifier = 100;
-      af.duration = 0;
-      af.location = APPLY_AC;
-      affect_join(victim, &af, TRUE, FALSE, FALSE, FALSE);
-      act("$n kicks $N so hard, causing $N to be blinded in pain!!", FALSE, ch, NULL, victim, TO_NOTVICT);
-      act("You kick $N so hard $E is blinded by pain!", FALSE, ch, NULL, victim, TO_CHAR);
-      act("$n kicks you so hard, you can't see anything but the stars!", FALSE, ch, NULL, victim, TO_VICT | TO_SLEEP);
-    }
   }
 }
 
@@ -2403,42 +2592,69 @@ ACMD(do_kick)
   }
   if (!CONFIG_PK_ALLOWED && !IS_NPC(victim) && !IS_NPC(ch))
     return;
-
+  assign_wait(ch);
   kick_combat(ch, victim);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
 
 void bash_combat(struct char_data *ch, struct char_data *victim)
 {
   int percent = rand_number(1, 101);
-  int prob = GET_SKILL(ch, SKILL_BASH);
+  int prob = GET_SKILL(ch, SKILL_BASH) + GET_LUCK(ch);
   int level = GET_LEVEL(ch) + GET_SKILL(ch, SKILL_BASH) + GET_SKILL(ch, SKILL_SHIELD_MASTER);
-  int damdice = GET_REAL_STR(ch);
-  int numdice = (GET_LEVEL(ch) + GET_SKILL(ch, SKILL_BASH) + GET_SKILL(ch, SKILL_SHIELD_MASTER));
+  int damdice = GET_REAL_STR(ch) + spells_damage(ch);
+  int numdice = GET_SKILL(ch, SKILL_BASH) + GET_SKILL(ch, SKILL_SHIELD_MASTER);
   int spelldam = dice(numdice, damdice) + level;
-  if (IS_NPC(ch) || !prob)
+
+  if (IN_ROOM(ch) != IN_ROOM(victim))
     return;
   if (GET_POS(victim) <= POS_DEAD)
     return;
-  if (percent > prob)
+
+  if (IS_NPC(ch))
   {
-    damage(ch, victim, 0, SKILL_BASH);
-    check_improve(ch, SKILL_BASH, FALSE);
-  }
-  else
-  {
-    hit(ch, victim, SKILL_BASH);
-    if (IN_ROOM(ch) == IN_ROOM(victim))
+    mudlog(NRM, LVL_GRGOD, TRUE, "inside npc bash_combat");
+    mob_hit(ch, victim, SKILL_BASH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    level = GET_LEVEL(ch) + ch->mob_specials.mob_mult;
+    spelldam = dice(GET_LEVEL(ch) + ch->mob_specials.mob_mult, GET_LEVEL(ch)) + level;
+    if (GET_LUCK(ch) > rand_number(1, 25))
     {
-      if (rand_number(1, 20) > 15)
-        call_magic(ch, victim, NULL, SPELL_CONCUSSIVE_WAVE, spelldam, CAST_SPELL);
-      if (!AFF_FLAGGED(victim, AFF_DAZED))
+      mag_damage(spelldam, ch, victim, SPELL_CONCUSSIVE_WAVE, SAVING_PARA);
+      if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     }
-    if (!mag_savingthrow(victim, ch, SAVING_PARA, SKILL_BASH, 0))
-      WAIT_STATE(victim, PULSE_VIOLENCE);
-    check_improve(ch, SKILL_BASH, TRUE);
+    return;
+  }
+
+  if (!IS_NPC(ch))
+  {
+    if (!prob)
+      return;
+    if (GET_POS(victim) <= POS_DEAD)
+      return;
+    if (IN_ROOM(ch) != IN_ROOM(victim))
+      return;
+
+    if (percent > prob)
+    {
+      damage(ch, victim, 0, SKILL_BASH);
+      check_improve(ch, SKILL_BASH, FALSE);
+    }
+    else
+    {
+      hit(ch, victim, SKILL_BASH);
+      if (GET_LUCK(ch) > rand_number(1, 25))
+      {
+        if (MOB_FLAGGED(victim, MOB_NO_DEBUFF))
+        {
+          send_to_char(ch, "%s is immune to %s\r\n.", GET_SHORT(victim), spell_info[SPELL_CONCUSSIVE_WAVE].name);
+          return;
+        }
+        mag_damage(spelldam, ch, victim, SPELL_CONCUSSIVE_WAVE, SAVING_PARA);
+        if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
+          SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
+      }
+      check_improve(ch, SKILL_BASH, TRUE);
+    }
   }
 }
 
@@ -2449,19 +2665,9 @@ ACMD(do_bash)
 
   one_argument(argument, arg);
 
-  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_BASH))
-  {
-    send_to_char(ch, "You have no idea how.\r\n");
-    return;
-  }
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
   {
     send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
-    return;
-  }
-  if (!GET_EQ(ch, WEAR_SHIELD))
-  {
-    send_to_char(ch, "You need to wear a shield to make it a success.\r\n");
     return;
   }
   if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
@@ -2481,22 +2687,43 @@ ACMD(do_bash)
     send_to_char(ch, "Aren't we funny today...\r\n");
     return;
   }
-  if (!CONFIG_PK_ALLOWED && !IS_NPC(victim) && !IS_NPC(ch))
-    return;
-
-  if (MOB_FLAGGED(victim, MOB_NOKILL))
+  if (IS_NPC(ch))
   {
-    send_to_char(ch, "This mob is protected.\r\n");
+    send_to_char(ch, "Your shield bashes into %s with a bone-jarring impact!\r\n", GET_NAME(victim));
+    bash_combat(ch, victim);
     return;
   }
 
-  if (MOB_FLAGGED(victim, MOB_NOBASH))
+  if (!IS_NPC(ch))
   {
-    send_to_char(ch, "You cannot bash this target.\r\n");
-    return;
+    if (!GET_SKILL(ch, SKILL_BASH))
+    {
+      send_to_char(ch, "You have no idea how.\r\n");
+      return;
+    }
+    if (!GET_EQ(ch, WEAR_SHIELD))
+    {
+      send_to_char(ch, "You need to wear a shield to make it a success.\r\n");
+      return;
+    }
+    if (!CONFIG_PK_ALLOWED && !IS_NPC(victim) && !IS_NPC(ch))
+      return;
+
+    if (MOB_FLAGGED(victim, MOB_NOKILL))
+    {
+      send_to_char(ch, "This mob is protected.\r\n");
+      return;
+    }
+
+    if (MOB_FLAGGED(victim, MOB_NOBASH))
+    {
+      send_to_char(ch, "You cannot bash this target.\r\n");
+      return;
+    }
+    send_to_char(ch, "Your shield bashes into %s with a bone-jarring impact!\r\n", GET_SHORT(victim));
+    assign_wait(ch);
+    bash_combat(ch, victim);
   }
-  bash_combat(ch, victim);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
 
 void impale_combat(struct char_data *ch, struct char_data *victim)
@@ -2700,8 +2927,14 @@ void haymaker_combat(struct char_data *ch, struct char_data *victim)
     hit(ch, victim, SKILL_HAYMAKER);
 
     if (percent > 80)
-      call_magic(ch, victim, NULL, SPELL_HAYMAKER_DEBUFF, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_HAYMAKER), CAST_SPELL);
-
+    {
+      if (MOB_FLAGGED(victim, MOB_NO_DEBUFF))
+      {
+        send_to_char(ch, "%s is immune to %s\r\n.", GET_SHORT(victim), spell_info[SPELL_HAYMAKER_DEBUFF].name);
+        return;
+      }
+      mag_affects(GET_LEVEL(ch) + GET_SKILL(ch, SKILL_HAYMAKER), ch, victim, SPELL_HAYMAKER_DEBUFF, SAVING_PARA);
+    }
     return;
   }
 }
@@ -2725,7 +2958,14 @@ void clothesline_combat(struct char_data *ch, struct char_data *victim)
     check_improve(ch, SKILL_CLOTHESLINE, TRUE);
     hit(ch, victim, SKILL_CLOTHESLINE);
     if (percent > 80)
-      call_magic(ch, victim, NULL, SPELL_PALMSTRIKE_DEBUFF, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_CLOTHESLINE), CAST_SPELL);
+    {
+      if (MOB_FLAGGED(victim, MOB_NO_DEBUFF))
+      {
+        send_to_char(ch, "%s is immune to %s\r\n.", GET_SHORT(victim), spell_info[SPELL_PALMSTRIKE_DEBUFF].name);
+        return;
+      }
+      mag_affects(GET_LEVEL(ch) + GET_SKILL(ch, SKILL_CLOTHESLINE), ch, victim, SPELL_PALMSTRIKE_DEBUFF, SAVING_PARA);
+    }
     return;
   }
 }
@@ -2747,11 +2987,8 @@ void piledriver_combat(struct char_data *ch, struct char_data *victim)
   {
     check_improve(ch, SKILL_PILEDRIVER, TRUE);
     hit(ch, victim, SKILL_PILEDRIVER);
-    if (!AFF_FLAGGED(victim, AFF_DAZED))
+    if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
       SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
-    /*     if (percent > 90)
-          call_magic(ch, ch, NULL, SPELL_UNARMED_BONUS, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_PILEDRIVER), CAST_SPELL); */
-
     return;
   }
 }
@@ -2774,10 +3011,17 @@ void palm_strike_combat(struct char_data *ch, struct char_data *victim)
   {
     check_improve(ch, SKILL_PALM_STRIKE, TRUE);
     hit(ch, victim, SKILL_PALM_STRIKE);
-    if (!AFF_FLAGGED(victim, AFF_DAZED))
+    if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
       SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     if (percent > 90)
-      call_magic(ch, ch, NULL, SPELL_GAIN_ADVANTAGE, GET_LEVEL(ch) + GET_SKILL(ch, SKILL_PALM_STRIKE), CAST_SPELL);
+    {
+      if (MOB_FLAGGED(victim, MOB_NO_DEBUFF))
+      {
+        send_to_char(ch, "%s is immune to %s\r\n.", GET_SHORT(victim), spell_info[SPELL_PALMSTRIKE_DEBUFF].name);
+        return;
+      }
+      mag_affects(GET_LEVEL(ch) + GET_SKILL(ch, SKILL_CLOTHESLINE), ch, victim, SPELL_PALMSTRIKE_DEBUFF, SAVING_PARA);
+    }
     return;
   }
 }
@@ -2822,7 +3066,7 @@ void roundhouse_combat(struct char_data *ch, struct char_data *victim)
   {
     check_improve(ch, SKILL_ROUNDHOUSE, TRUE);
     hit(ch, victim, SKILL_ROUNDHOUSE);
-    if (!AFF_FLAGGED(victim, AFF_DAZED))
+    if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
       SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     return;
   }
@@ -2845,7 +3089,7 @@ void trip_combat(struct char_data *ch, struct char_data *victim)
   {
     check_improve(ch, SKILL_TRIP, TRUE);
     hit(ch, victim, SKILL_TRIP);
-    if (!AFF_FLAGGED(victim, AFF_DAZED))
+    if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
       SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     return;
   }
@@ -2854,7 +3098,7 @@ void trip_combat(struct char_data *ch, struct char_data *victim)
 void knee_combat(struct char_data *ch, struct char_data *victim)
 {
   int percent = rand_number(1, 101);
-  int prob = GET_SKILL(ch, SKILL_KICK);
+  int prob = GET_SKILL(ch, SKILL_KNEE);
 
   if (IS_NPC(ch) || !prob || !FIGHTING(ch) || !FIGHTING(victim))
     return;
@@ -2895,100 +3139,150 @@ void elbow_combat(struct char_data *ch, struct char_data *victim)
     return;
   }
 }
-
-int skill_mult(struct char_data *ch, int skillnum, int dam, int level)
+int unarmed_combat_dam(struct char_data *ch, int dam, int skillnum)
 {
-  int output;
-  switch (skillnum)
-  {
-  case SKILL_BACKSTAB:
-    output = dam * (1 + (level / 5));
-    break;
-  case SKILL_CIRCLE:
-    output = dam * (1 + (level / 10));
-    break;
-  case SKILL_ASSAULT:
-    output = dam * (1 + (level / 4));
-    break;
-  case SKILL_BASH:
-    output = dam * (1 + (level / 4));
-    break;
-  case SKILL_RAMPAGE:
-    output = dam * (1 + (level / 10));
-    break;
-  case SKILL_SHIELD_SLAM:
-    output = dam * (1 + (level / 10));
-    break;
-  case SKILL_WEAPON_PUNCH:
-    output = dam * (1 + (level / 10));
-    break;
-  case SKILL_IMPALE:
-  case SKILL_MINCE:
-  case SKILL_THRUST:
-  case SKILL_REND:
-    output = dam * (1 + (level / 25));
-    break;
-  case SKILL_TUMBLE:
-    if (IS_ROGUE(ch))
-      output = dam * (1 + (level / 50));
-    else
-      output = dam * (1 + (level / 25));
-    break;
-  default:
-    output = dam * 1;
-    break;
-  }
-  return (output);
-}
-
-int whirlwind_mult(int level)
-{
-  return (1 + (level / 10));
-}
-
-int unarmed_combat_dam(struct char_data *ch, int dam, int skill)
-{
-  int damage_mult = 1;
-  int str = str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+  int damage_mult = 0;
+  int str = GET_STR(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+  int skl = GET_SKILL(ch, skillnum);
+  int bonus = 0;
 
   if (dam < 1)
-    dam = 1;
+    dam = 0;
 
-  switch (skill)
+  if (IS_AFFECTED(ch, AFF_OFFENSE))
+    skl += GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
+  if (skillnum == SKILL_HEADBUTT2)
+    skl += GET_SKILL(ch, SKILL_HEADBUTT);
+
+  bonus += str + skl;
+
+  switch (skillnum)
   {
   case SKILL_CHOP:
   case SKILL_R_HOOK:
   case SKILL_L_HOOK:
-    damage_mult = rand_number(4, str);
+    damage_mult += bonus / 16;
     break;
   case SKILL_ELBOW:
   case SKILL_KNEE:
   case SKILL_TRIP:
   case SKILL_KICK:
-    damage_mult = rand_number(6, str);
+    damage_mult += bonus / 14;
     break;
   case SKILL_SUCKER_PUNCH:
   case SKILL_UPPERCUT:
   case SKILL_HAYMAKER:
   case SKILL_CLOTHESLINE:
-    damage_mult = rand_number(8, str);
+    damage_mult += bonus / 12;
     break;
   case SKILL_PILEDRIVER:
   case SKILL_PALM_STRIKE:
   case SKILL_ROUNDHOUSE:
   case SKILL_SPIN_KICK:
-    damage_mult = rand_number(10, str);
+    damage_mult += bonus / 10;
     break;
   case SKILL_HEADBUTT:
   case SKILL_HEADBUTT2:
-    damage_mult = rand_number(12, str);
+  case SKILL_PUNCH:
+    damage_mult += bonus / 8;
     break;
   default:
     damage_mult = 1;
     break;
   }
-
   return (dam * damage_mult);
+}
+int skill_mult(struct char_data *ch, int dam, int skillnum)
+{
+  int skl = 0;
+  int stat = GET_LUCK(ch);
+  int bonus = 0;
+  int dam_mult = 1;
+
+  if (IS_NPC(ch))
+  {
+    if (ch->mob_specials.mob_mult > 0)
+    {
+      bonus += GET_STR(ch);
+      bonus += GET_LEVEL(ch);
+      bonus += ch->mob_specials.mob_mult;
+    }
+    else
+      return 0;
+  }
+  if (dam < 1)
+    dam = 0;
+
+  /* Get the stat bonus */
+  if (IS_ROGUE(ch) || IS_BARD(ch))
+    stat += GET_DEX(ch);
+  else if (IS_KNIGHT(ch) || IS_FIGHTER(ch))
+    stat += GET_STR(ch);
+  else if (IS_WIZARD(ch))
+    stat += GET_INT(ch);
+  else if (IS_PRIEST(ch))
+    stat += GET_WIS(ch);
+
+  /* Get the skill bonus */
+  skl += GET_SKILL(ch, skillnum) + GET_COMBAT_POWER(ch);
+
+  if (IS_AFFECTED(ch, AFF_DEFENSE))
+    skl += GET_SKILL(ch, SKILL_DEFENSIVE_STANCE);
+  if (IS_AFFECTED(ch, AFF_OFFENSE))
+    skl += GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
+  if (GET_SKILL(ch, SKILL_LUCKY_STRIKE))
+    skl += GET_SKILL(ch, SKILL_LUCKY_STRIKE);
+
+  bonus = stat + skl;
+  switch (skillnum)
+  {
+  case SKILL_DISEMBOWEL:
+    dam_mult = bonus;
+    break;
+  case SKILL_BACKSTAB:
+    dam_mult = bonus / 5;
+    break;
+  case SKILL_CIRCLE:
+  case SKILL_GARROTTE:
+    dam_mult = bonus / 7;
+    break;
+  case SKILL_ASSAULT:
+    dam_mult = bonus / 10;
+    break;
+  case SKILL_BASH:
+    dam_mult = bonus / 20;
+    break;
+  case SKILL_RAMPAGE:
+    dam_mult = bonus / 10;
+    break;
+  case SKILL_SHIELD_SLAM:
+  case SKILL_WEAPON_PUNCH:
+    dam_mult = bonus / 20;
+    break;
+  case SKILL_IMPALE:
+  case SKILL_MINCE:
+  case SKILL_THRUST:
+  case SKILL_REND:
+    dam_mult = bonus / 30;
+    break;
+  case SKILL_TUMBLE:
+    if (IS_ROGUE(ch))
+      dam_mult = bonus / 30;
+    else
+      dam_mult = bonus / 10;
+    break;
+  default:
+    dam_mult = 1;
+    break;
+  }
+  /*   send_to_char(ch, "dam is %d, bonus is %d, dam_mult is %d\r\n", dam, bonus, dam_mult);*/
+
+  return (dam * dam_mult);
+}
+
+int whirlwind_mult(int level)
+{
+  return (1 + (level / 10));
 }
 
 ACMD(do_testcmd)
@@ -3030,7 +3324,7 @@ ACMD(do_testcmd)
 ACMD(do_ritual)
 {
   char arg[MAX_INPUT_LENGTH];
-  int cost = 1000;
+  int cost = 100;
   int percent = rand_number(1, 101);
   int prob = GET_SKILL(ch, SKILL_BARD_RITUAL);
 
@@ -3055,7 +3349,7 @@ ACMD(do_ritual)
   if (percent > prob)
   {
     send_to_char(ch, "You fumble about and fail the battle ritual.\r\n");
-    WAIT_STATE(ch, PULSE_VIOLENCE);
+    assign_wait(ch);
     return;
   }
 
@@ -3075,7 +3369,7 @@ ACMD(do_ritual)
    * additional data. The event will be called in "3 * PASSES_PER_SEC" or 3 seconds */
   NEW_EVENT(eRITUAL, ch, NULL, 3 * PASSES_PER_SEC);
 
-  WAIT_STATE(ch, PULSE_VIOLENCE);
+  assign_wait(ch);
 }
 
 EVENTFUNC(event_ritual)
@@ -3108,25 +3402,6 @@ EVENTFUNC(event_ritual)
     return 0;
   }
 
-  act("You continue performing the ancient skaldic battle ritual!", false, ch, 0, NULL, TO_CHAR);
-
-  for (tch = world[IN_ROOM(ch)].people; tch != NULL; tch = tch->next_in_room)
-  {
-    if (!IS_NPC(tch))
-    {
-      if (!IS_AFFECTED(tch, AFF_RITUAL))
-      {
-        new_affect(&af);
-        af.spell = SPELL_RITUAL;
-        af.location = APPLY_HITROLL;
-        af.modifier = 10;
-        af.duration = 1;
-        SET_BIT_AR(af.bitvector, AFF_RITUAL);
-        affect_to_char(tch, &af);
-      }
-    }
-  }
-
   /* The "return" of the event function is the time until the event is called
    * again. If we return 0, then the event is freed and removed from the list, but
    * any other numerical response will be the delay until the next call */
@@ -3139,6 +3414,24 @@ EVENTFUNC(event_ritual)
   }
   else
   {
+    act("You continue performing the ancient skaldic battle ritual!", false, ch, 0, NULL, TO_CHAR);
+
+    for (tch = world[IN_ROOM(ch)].people; tch != NULL; tch = tch->next_in_room)
+    {
+      if (!IS_NPC(tch))
+      {
+        if (!IS_AFFECTED(tch, AFF_RITUAL))
+        {
+          new_affect(&af);
+          af.spell = SPELL_RITUAL;
+          af.location = APPLY_HITROLL;
+          af.modifier = 10;
+          af.duration = 1;
+          SET_BIT_AR(af.bitvector, AFF_RITUAL);
+          affect_to_char(tch, &af);
+        }
+      }
+    }
     check_improve(ch, SKILL_BARD_RITUAL, TRUE);
     return 7 * PASSES_PER_SEC;
   }
@@ -3147,11 +3440,9 @@ EVENTFUNC(event_ritual)
 ACMD(do_garrotte)
 {
   char arg[MAX_INPUT_LENGTH];
-  struct char_data *vict;
-  int percent;
-  int prob = GET_SKILL(ch, SKILL_GARROTTE);
+  struct char_data *victim;
 
-  if (IS_NPC(ch) || prob)
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_GARROTTE))
   {
     send_to_char(ch, "You have no idea how.\r\n");
     return;
@@ -3159,39 +3450,69 @@ ACMD(do_garrotte)
 
   one_argument(argument, arg);
 
-  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+  if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
   {
     if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
-      vict = FIGHTING(ch);
+      victim = FIGHTING(ch);
     else
     {
       send_to_char(ch, "Garrotte who?\r\n");
       return;
     }
   }
-  if (vict == ch)
+  if (victim == ch)
   {
     send_to_char(ch, "Aren't we funny today...\r\n");
     return;
   }
-  percent = rand_number(1, 101);
-  prob = GET_SKILL(ch, SKILL_GARROTTE);
-
-  if (percent > prob)
+  if (!CONFIG_PK_ALLOWED && !IS_NPC(victim) && !IS_NPC(ch))
   {
-    act("$N moves abruptly and you miss your chance to strangle $M!", FALSE, ch, 0, vict, TO_CHAR);
-    act("$n fails to strangle $N with $s garrotte.", TRUE, ch, 0, vict, TO_NOTVICT);
-    damage(ch, vict, 0, TYPE_UNDEFINED);
+    send_to_char(ch, "Not on players!\r\n");
+    return;
   }
-  else
+  /* peaceful rooms */
+  if (ch != victim && ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
   {
-    damage(ch, vict, rand_number(1, GET_LEVEL(ch)), TYPE_UNDEFINED);
-    act("Your steel wire bites deeply into $N's throat!", FALSE, ch, 0, vict, TO_CHAR);
-    act("A shadow detaches itself from the darkness and wraps a wire around $N's throat!", TRUE, ch, 0, vict, TO_NOTVICT);
-    act("Your garrotte cuts off $N's ability to speak!", FALSE, ch, 0, vict, TO_CHAR);
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
   }
+  /* shopkeeper and MOB_NOKILL protection */
+  if (!ok_damage_shopkeeper(ch, victim) || MOB_FLAGGED(victim, MOB_NOKILL))
+  {
+    send_to_char(ch, "This mob is protected.\r\n");
+    return;
+  }
+  send_to_char(ch, "You silently maneuver behind %s, garrotte wire at the ready!\r\n", GET_SHORT(victim));
+  assign_wait(ch);
+  garrotte_combat(ch, victim);
+}
+void garrotte_combat(struct char_data *ch, struct char_data *victim)
 
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+{
+  int percent = rand_number(1, 101); /* 101% is a complete failure */
+  int prob = GET_SKILL(ch, SKILL_GARROTTE);
+
+  /*   if (!FIGHTING(ch) || !FIGHTING(victim))
+      return; */
+  if (!prob)
+  {
+    send_to_char(ch, "You don't know how to do that!\r\n");
+    return;
+  }
+  if (GET_POS(victim) <= POS_DEAD)
+    return;
+
+  // failed
+  if (AWAKE(victim) && (percent > prob))
+  {
+    damage(ch, victim, 0, SKILL_GARROTTE);
+    check_improve(ch, SKILL_GARROTTE, FALSE);
+  }
+  else // success
+  {
+    hit(ch, victim, SKILL_GARROTTE);
+    check_improve(ch, SKILL_GARROTTE, TRUE);
+  }
 }
 ACMD(do_rampage)
 {
@@ -3207,8 +3528,7 @@ ACMD(do_rampage)
     return;
   }
   rampage_combat(ch);
-  // wait period
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  assign_wait(ch);
 }
 void rampage_combat(struct char_data *ch)
 {
@@ -3263,8 +3583,7 @@ ACMD(do_spin_kick)
     return;
   }
   spinkick_combat(ch);
-  // wait period
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  assign_wait(ch);
 }
 void spinkick_combat(struct char_data *ch)
 {
@@ -3346,8 +3665,7 @@ ACMD(do_dirt_kick)
     return;
   }
   dirtkick_combat(ch, victim);
-  // wait period
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  assign_wait(ch);
 }
 
 void dirtkick_combat(struct char_data *ch, struct char_data *victim)
@@ -3366,19 +3684,20 @@ void dirtkick_combat(struct char_data *ch, struct char_data *victim)
     act("You try to kick dirt in $N's eyes, but slip and fall!", FALSE, ch, 0, victim, TO_CHAR);
     act("$n tries to kick dirt in $N's eyes, but slips and falls to the ground!", TRUE, ch, 0, victim, TO_NOTVICT);
     damage(ch, victim, 0, TYPE_UNDEFINED);
+    check_improve(ch, SKILL_DIRT_KICK, FALSE);
   }
   else
   {
     // we have a chance to hit!
     // check to see if mob can be blinded or not
-    if (MOB_FLAGGED(victim, MOB_NOBLIND))
+    if (MOB_FLAGGED(victim, MOB_NOBLIND) || MOB_FLAGGED(victim, MOB_NO_DEBUFF))
     {
       act("You kick dirt in $N's face, but nothing happens.", FALSE, ch, 0, victim, TO_CHAR);
     }
     else
     {
       // if vict is not affected by blind then apply the debuffs
-      if (!AFF_FLAGGED(victim, AFF_BLIND))
+      if (!AFF_FLAGGED(victim, AFF_BLIND) && !MOB_FLAGGED(victim, MOB_NO_DEBUFF))
       {
         new_affect(&af);
         af.spell = SKILL_DIRT_KICK;
@@ -3399,7 +3718,7 @@ void dirtkick_combat(struct char_data *ch, struct char_data *victim)
         damage(ch, victim, rand_number(1, GET_LEVEL(ch)), TYPE_UNDEFINED);
         act("$N is temporarily blinded.", TRUE, ch, 0, victim, TO_NOTVICT);
         act("You kick dirt in $N's face!", FALSE, ch, 0, victim, TO_CHAR);
-        act("You temporarily blind $N.", FALSE, ch, 0, victim, TO_CHAR);
+        act("Your dirt kick temporarily blinds $N.", FALSE, ch, 0, victim, TO_CHAR);
       }
       else
       {
@@ -3407,6 +3726,7 @@ void dirtkick_combat(struct char_data *ch, struct char_data *victim)
         act("You kick dirt in $N's eyes!", FALSE, ch, 0, victim, TO_CHAR);
         act("$n kicks dirt in $N's eyes!", TRUE, ch, 0, victim, TO_NOTVICT);
       }
+      check_improve(ch, SKILL_DIRT_KICK, TRUE);
     }
   }
 }
@@ -3469,7 +3789,7 @@ ACMD(do_rescue)
   }
   send_to_char(ch, "Banzai!  To the rescue...\r\n");
   act("You are rescued by $n, you are confused!", FALSE, ch, 0, vict, TO_VICT);
-  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_NOTBRIEF);
+  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_BRIEF);
   check_improve(ch, SKILL_RESCUE, TRUE);
   if (FIGHTING(vict) == tmp_ch)
     stop_fighting(vict);
@@ -3480,8 +3800,7 @@ ACMD(do_rescue)
 
   set_fighting(ch, tmp_ch);
   set_fighting(tmp_ch, ch);
-
-  WAIT_STATE(vict, PULSE_VIOLENCE);
+  assign_wait(ch);
 }
 ACMD(do_silent_rescue)
 {
@@ -3495,6 +3814,9 @@ ACMD(do_silent_rescue)
   one_argument(argument, arg);
 
   if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+    return;
+
+  if (IS_NPC(vict))
     return;
 
   if (vict == ch)
@@ -3517,7 +3839,7 @@ ACMD(do_silent_rescue)
   if (!tmp_ch)
     return;
 
-  percent = rand_number(1, 101); /* 101% is a complete failure */
+  percent = rand_number(1, 101);
   prob = GET_SKILL(ch, SKILL_RESCUE);
 
   if (percent > prob)
@@ -3528,7 +3850,7 @@ ACMD(do_silent_rescue)
   }
   send_to_char(ch, "Banzai!  To the rescue...\r\n");
   act("You are rescued by $n, you are confused!", FALSE, ch, 0, vict, TO_VICT);
-  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_NOTBRIEF);
+  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_BRIEF);
   check_improve(ch, SKILL_RESCUE, TRUE);
   if (FIGHTING(vict) == tmp_ch)
     stop_fighting(vict);
@@ -3539,8 +3861,14 @@ ACMD(do_silent_rescue)
 
   set_fighting(ch, tmp_ch);
   set_fighting(tmp_ch, ch);
+  set_fighting(vict, tmp_ch);
 
-  WAIT_STATE(vict, PULSE_VIOLENCE);
+  GET_FOCUSED(vict) = 0;
+
+  if (IS_AFFECTED(vict, AFF_FOCUSED))
+    REMOVE_BIT_AR(AFF_FLAGS(vict), AFF_FOCUSED);
+
+  assign_wait(ch);
 }
 double check_rogue_critical(struct char_data *ch)
 {
@@ -3550,6 +3878,8 @@ double check_rogue_critical(struct char_data *ch)
   double mult = 0.0;
 
   if (!IS_ROGUE(ch))
+    return 0;
+  if (GET_POS(ch) != POS_FIGHTING)
     return 0;
 
   if (GET_SKILL(ch, SKILL_CRITICAL_HIT) &&
@@ -3630,37 +3960,35 @@ int check_block(struct char_data *ch, struct char_data *victim)
   }
   return (FALSE);
 }
+
 void check_disembowel(struct char_data *ch, struct char_data *victim)
 {
   if (!IS_NPC(victim))
     return;
   if (!IS_ROGUE(ch))
     return;
+  if (MOB_FLAGGED(victim, MOB_NO_DISEMBOWEL))
+    return;
+  if (GET_POS(victim) < POS_STUNNED)
+    return;
+  if (GET_POS(ch) != POS_FIGHTING)
+    return;
+  if (FIGHTING(ch) != victim)
+    return;
 
   int disem_skill = GET_SKILL(ch, SKILL_DISEMBOWEL) + GET_SKILL(ch, SKILL_TWIST_OF_FATE) + GET_LUCK(ch) + GET_DEX(ch);
   int disem_chance = rand_number(1, 1000);
   long health = ((long)GET_HIT(victim) * (long)100) / (long)GET_MAX_HIT(victim);
-  int dam = 0;
 
-  /*
-    if (victim->mob_specials.mob_mult > 0)
-      disem_chance = rand_number(1,1000) * victim->mob_specials.mob_mult;
-    else
-      disem_chance = rand_number(1,1000);
-  */
-
-  if (health > 20)
+  if (health > 25)
     return;
   else
   {
     if (disem_skill > disem_chance)
     {
-      act("You jam your blade into $N's stomach!", false, ch, 0, victim, TO_CHAR);
+      act("You jam your blade into $N's stomach and disembowel $M!", false, ch, 0, victim, TO_CHAR);
       act("$n rips out $N's entrails, blood and guts everywhere!", TRUE, ch, 0, victim, TO_ROOM);
-      dam = GET_HIT(victim);
-      damage(ch, victim, dam, SKILL_DISEMBOWEL);
-      check_improve(ch, SKILL_DISEMBOWEL, TRUE);
-      return;
+      disembowel(ch, victim);
     }
     else
     {
@@ -3670,6 +3998,7 @@ void check_disembowel(struct char_data *ch, struct char_data *victim)
     }
   }
 }
+
 ACMD(do_identify)
 {
   struct obj_data *obj;
@@ -3717,7 +4046,8 @@ ACMD(do_identify)
                    GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_LUCK(victim));
     }
   }
-  if ((obj = get_obj_vis(ch, arg, NULL)) != NULL)
+  /*   if ((obj = get_obj_vis(ch, arg, NULL)) != NULL) */
+  if (((obj = get_obj_in_list_vis(ch, arg, NULL, ch->carrying)) != NULL) || ((obj = get_obj_in_equip_vis(ch, arg, NULL, ch->equipment)) != NULL))
   {
     char bitbuf[MAX_STRING_LENGTH];
 
@@ -3801,6 +4131,11 @@ ACMD(do_identify)
       }
     }
   }
+  else
+  {
+    send_to_char(ch, "You can't seem to find it.\r\n");
+    return;
+  }
 }
 
 ACMD(do_fury)
@@ -3810,14 +4145,16 @@ ACMD(do_fury)
     send_to_char(ch, "You are not powerful enough to fury.\r\n");
     return;
   }
-  if (!IS_AFFECTED(ch, AFF_FURY))
+  if (IS_AFFECTED(ch, AFF_FURY))
+    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_FURY);
+  if (!IS_AFFECTED(ch, AFF_RANK_FURY))
   {
     send_to_char(ch, "Your face turns red as you become furious!\n\r");
     act("$n becomes furious!", false, ch, 0, 0, TO_NOTVICT);
-    SET_BIT_AR(AFF_FLAGS(ch), AFF_FURY);
+    SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
     return;
   }
-  else if (IS_AFFECTED(ch, AFF_FURY))
+  if (IS_AFFECTED(ch, AFF_RANK_FURY))
   {
     if (FIGHTING(ch) != NULL)
     {
@@ -3828,7 +4165,7 @@ ACMD(do_fury)
     {
       act("You calm down.", false, ch, 0, 0, TO_CHAR);
       act("$n calms down.", false, ch, 0, 0, TO_NOTVICT);
-      REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_FURY);
+      REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
       return;
     }
   }
@@ -3860,17 +4197,20 @@ ACMD(do_relocate)
   }
   else
   {
-    if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_WORLD)))
+    if (!(victim = get_player_vis(ch, arg, NULL, FIND_CHAR_WORLD)))
       send_to_char(ch, "You can't seem to find them.\r\n");
     else if (IS_NPC(victim))
       send_to_char(ch, "You can only relocate to players.\r\n");
     else if (ch == victim)
-      send_to_char(ch, "There are no politically correct words to describe you.\r\n");
+      send_to_char(ch, "You cannot relocate to yourself.\r\n");
     else if (ROOM_FLAGGED(IN_ROOM(victim), ROOM_PRIVATE) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_TUNNEL) ||
-             ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK))
+             ROOM_FLAGGED(IN_ROOM(victim), ROOM_GODROOM) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTRACK) ||
+             ROOM_FLAGGED(IN_ROOM(victim), ROOM_PURGATORY) || ROOM_FLAGGED(IN_ROOM(victim), ROOM_NOTELEPORT))
       send_to_char(ch, "Something prevents you from reaching %s!\r\n", GET_NAME(victim));
     else if (GET_LEVEL(ch) < GET_LEVEL(victim))
       send_to_char(ch, "You are not powerful enough.\r\n");
+    else if (IN_ROOM(victim) == IN_ROOM(ch))
+      act("You are already in the same room as $N.", false, ch, 0, victim, TO_CHAR);
     else
     {
       act("$n vanises abruptly.", true, ch, 0, 0, TO_ROOM);
@@ -3878,7 +4218,7 @@ ACMD(do_relocate)
       char_from_room(ch);
       char_to_room(ch, target);
       act("$n relocates $mself to you.", true, ch, 0, victim, TO_VICT);
-      act("$n relocates to $N!", true, ch, 0, victim, TO_NOTBRIEF);
+      act("$n relocates to $N!", true, ch, 0, victim, TO_BRIEF);
       act("You relocate to $N!", false, ch, 0, victim, TO_CHAR);
       do_look(ch, "", 0, 0);
       return;
@@ -3933,7 +4273,7 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
     if (MOB_FLAGGED(victim, MOB_TANK))
       dr += 10;
 
-    if (AFF_FLAGGED(victim, AFF_SANCTUARY))
+    if (AFF_FLAGGED(victim, AFF_SANCTUARY) || AFF_FLAGGED(victim, AFF_RANK_SANC))
       dr += 10;
 
     if (AFF_FLAGGED(victim, AFF_DEFENSE) && !IS_AFFECTED(victim, AFF_WITHER))
@@ -3942,7 +4282,7 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
     if (AFF_FLAGGED(victim, AFF_OFFENSE))
       dr -= 10;
 
-    if (AFF_FLAGGED(victim, AFF_FURY))
+    if (AFF_FLAGGED(victim, AFF_FURY) || AFF_FLAGGED(victim, AFF_RANK_FURY))
       dr -= 10;
 
     if (AFF_FLAGGED(victim, AFF_RAGE))
@@ -3960,6 +4300,9 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
     if (IS_AFFECTED(ch, AFF_RITUAL) && IS_BARD(ch))
       dr -= 10;
 
+    if (AFF_FLAGGED(victim, AFF_DIVINE_SHIELD))
+      dr = 100;
+
     return dr;
   }
 
@@ -3968,7 +4311,7 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
     if (GET_LEVEL(victim) > GET_LEVEL(ch))
       dr += (GET_LEVEL(victim) - GET_LEVEL(ch));
 
-    if (AFF_FLAGGED(victim, AFF_SANCTUARY) || PLR_FLAGGED(victim, PLR_RANK_SANC))
+    if (AFF_FLAGGED(victim, AFF_SANCTUARY) || AFF_FLAGGED(victim, AFF_RANK_SANC))
       dr += 25;
 
     if (AFF_FLAGGED(victim, AFF_RESIST_EVIL))
@@ -3979,7 +4322,7 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
       if (GET_ALIGNMENT(ch) > -500)
         dr += 5;
 
-    if (AFF_FLAGGED(victim, AFF_FURY))
+    if (AFF_FLAGGED(victim, AFF_FURY) || AFF_FLAGGED(victim, AFF_RANK_FURY))
       dr -= 10;
 
     if (AFF_FLAGGED(victim, AFF_RAGE))
@@ -4014,6 +4357,9 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
     if (IS_AFFECTED(victim, AFF_RITUAL) && IS_BARD(victim))
       dr += 10;
 
+    if (IS_AFFECTED(victim, AFF_BOLSTER_ALLY) && !IS_KNIGHT(victim))
+      dr += 10;
+
     if (GET_SKILL(victim, SKILL_DAMAGE_REDUCTION) >= rand_number(1, 101))
     {
       switch (GET_CON(victim))
@@ -4031,6 +4377,31 @@ int check_damage_reduction(struct char_data *ch, struct char_data *victim)
         dr += 4;
         break;
       case 25:
+      case 26:
+      case 27:
+      case 28:
+      case 29:
+      case 30:
+      case 31:
+      case 32:
+      case 33:
+      case 34:
+      case 35:
+      case 36:
+      case 37:
+      case 38:
+      case 39:
+      case 40:
+      case 41:
+      case 42:
+      case 43:
+      case 44:
+      case 45:
+      case 46:
+      case 47:
+      case 48:
+      case 49:
+      case 50:
         dr += 5;
         break;
       default:
@@ -4119,9 +4490,8 @@ ACMD(do_scorn)
     send_to_char(ch, "Behave yourself here please!\n\r");
     return;
   }
-
+  assign_wait(ch);
   scorn_combat(ch, victim);
-  WAIT_STATE(ch, PULSE_VIOLENCE);
   return;
 }
 void scorn_combat(struct char_data *ch, struct char_data *victim)
@@ -4145,11 +4515,8 @@ void scorn_combat(struct char_data *ch, struct char_data *victim)
   else
     check_improve(ch, SKILL_SCORN, FALSE);
 
-  if (mag_savingthrow(victim, ch, SAVING_SPELL, SPELL_BARD_SCORN, (int)(level / 10)))
-  {
+  if (victim_savingthrow(victim, ch, SAVING_SPELL, SPELL_BARD_SCORN, (int)(level / 10)) || MOB_FLAGGED(victim, MOB_NO_DEBUFF))
     send_to_char(ch, "%s resists your scornful words.\r\n", GET_SHORT(victim));
-    return;
-  }
   else
   {
     send_to_char(ch, "%sAWWWW, you hurt %s's feelings.  Poor baby!%s\r\n", CBYEL(ch, C_NRM), GET_SHORT(victim), CCNRM(ch, C_NRM));
@@ -4157,7 +4524,7 @@ void scorn_combat(struct char_data *ch, struct char_data *victim)
     af.spell = SPELL_BARD_SCORN;
     af.location = APPLY_SAVING_SPELL;
     af.modifier = dice(1, 5);
-    af.duration = 0;
+    af.duration = 1;
     affect_join(victim, &af, TRUE, FALSE, TRUE, FALSE);
   }
   return;
@@ -4307,7 +4674,7 @@ void check_priest_shepherd(struct char_data *ch)
   int percent;
   int spellnum = GET_SHEPHERD(ch);
   int mana = shepherd_manacost(ch, spellnum);
-  int wait = PULSE_VIOLENCE;
+  int wait = PULSE_CASTING;
 
   if (IS_NPC(ch) || !IS_PRIEST(ch))
     return;
@@ -4318,11 +4685,14 @@ void check_priest_shepherd(struct char_data *ch)
   if (!GET_SHEPHERD(ch))
     return;
 
-  mana -= spells_healing(ch);
+/*   mana -= spells_healing(ch); */
 
-  if (GROUP(ch))
+  if (GROUP(ch) && GROUP(ch)->members && GROUP(ch)->members->iSize)
   {
-    while ((groupie = (struct char_data *)simple_list(GROUP(ch)->members)) != NULL)
+    struct iterator_data Iterator;
+
+    groupie = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
+    for (; groupie; groupie = next_in_list(&Iterator))
     {
       if (IS_NPC(groupie))
         continue;
@@ -4335,12 +4705,12 @@ void check_priest_shepherd(struct char_data *ch)
           {
             if (cast_spell(ch, groupie, NULL, spellnum))
             {
-              if (IS_AFFECTED(ch, AFF_QUICKCAST) || PLR_FLAGGED(ch, PLR_RANK_QUICKCAST))
+              if (IS_AFFECTED(ch, AFF_QUICKCAST) || AFF_FLAGGED(ch, AFF_RANK_QUICKCAST))
                 wait /= 2;
-              if (IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
+              if (IS_AFFECTED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
                 wait /= 2;
 
-              WAIT_STATE(ch, wait);
+              GET_WAIT_STATE(ch) = wait;
 
               if (mana > 0)
                 GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
@@ -4353,6 +4723,7 @@ void check_priest_shepherd(struct char_data *ch)
           check_improve(ch, SKILL_SHEPHERD, FALSE);
       }
     }
+    remove_iterator(&Iterator);
   }
 }
 void fight_sanity(struct char_data *ch, struct char_data *victim)
@@ -4484,6 +4855,14 @@ void mob_hit_tank(struct char_data *mob, struct char_data *victim, int type_atta
 
   for (int n = 0; n < 25; n++)
   {
+    /* Default if mob is not set with advanced attacks */
+    if (NPC_ATTACK_X(mob, 0) == 0)
+      x = mob->mob_specials.damnodice;
+    if (NPC_ATTACK_Y(mob, 0) == 0)
+      y = mob->mob_specials.damsizedice;
+    if (NPC_ATTACK_Z(mob, 0) == 0)
+      z = GET_DAMROLL(mob);
+
     if (num_attack > 0)
     {
       mob_hit(mob, victim, type_attack, x, y, z);
@@ -4494,76 +4873,83 @@ void mob_hit_tank(struct char_data *mob, struct char_data *victim, int type_atta
 
 void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z)
 {
-  struct char_data *tank, *tch, *next_tch;
-  int chance, i;
+  struct char_data *tch, *next_tch;
+  struct char_data *tank = NULL;
+  int i;
 
   if (!IS_NPC(mob))
     return;
   if (IS_NPC(victim))
     return;
 
-  chance = rand_number(0, 601);
   if (GET_POS(mob) != POS_FIGHTING)
     return;
   else
     tank = FIGHTING(mob);
-  for (i = 0; i < num_attack; i++)
-  {
-    for (tch = world[IN_ROOM(victim)].people; tch; tch = next_tch)
-    {
-      next_tch = tch->next_in_room;
-      if (IS_NPC(tch))
-        continue;
-      if (GET_LEVEL(tch) > LVL_IMMORT)
-        continue;
-      if (tch == mob)
-        continue;
 
-      if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
+  for (tch = world[IN_ROOM(victim)].people; tch; tch = next_tch)
+  {
+    next_tch = tch->next_in_room;
+    if (GET_POS(mob) != POS_FIGHTING)
+      continue;
+    if (IS_NPC(tch))
+      continue;
+    if (tch == mob)
+      continue;
+    if (PRF_FLAGGED(tch, PRF_NOHASSLE))
+      continue;
+    for (i = 0; i < num_attack; i++)
+    {
+      if (tank)
       {
-        if (perform_enhanced_parry(tank, tch))
-          continue;
-        else /* We fail enhanced parry */
+        if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
         {
-          mob_hit(mob, tch, type_attack, x, y, z);
-          check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
+          if (perform_enhanced_parry(tank, tch))
+            continue;
+          else /* We fail enhanced parry */
+          {
+            mob_hit(mob, tch, type_attack, x, y, z);
+            check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
+          }
+          fight_sanity(mob, tank);
         }
-        fight_sanity(mob, tank);
-      }
-      else /* Tank isnt able */
-      {
-        if (!IS_NPC(victim))
+        else /* Tank isnt able */
           mob_hit(mob, tch, type_attack, x, y, z);
       }
+      else
+        mob_hit(mob, tch, type_attack, x, y, z);
     }
   }
 }
 void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z)
 {
   struct char_data *tank, *tch, *next_tch;
-  int chance, i;
+  int i;
 
   if (!IS_NPC(mob))
     return;
 
-  chance = rand_number(0, 601);
   if (GET_POS(mob) != POS_FIGHTING)
     return;
   else
   {
     tank = FIGHTING(mob);
-    for (i = 0; i < num_attack; i++)
+    for (tch = world[IN_ROOM(victim)].people; tch; tch = next_tch)
     {
-      for (tch = world[IN_ROOM(victim)].people; tch; tch = next_tch)
+      next_tch = tch->next_in_room;
+      if (GET_POS(mob) != POS_FIGHTING)
+        continue;
+      if (IS_NPC(tch))
+        continue;
+      if (IN_ROOM(mob) != IN_ROOM(tch))
+        continue;
+      if (PRF_FLAGGED(tch, PRF_NOHASSLE))
+        continue;
+      if (tch == mob)
+        continue;
+      if (FIGHTING(tch) == mob)
       {
-        next_tch = tch->next_in_room;
-        if (IS_NPC(tch))
-          continue;
-        if (GET_LEVEL(tch) > LVL_IMMORT)
-          continue;
-        if (tch == mob)
-          continue;
-        if (FIGHTING(tch) == mob)
+        for (i = 0; i < num_attack; i++)
         {
           if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
           {
@@ -4588,12 +4974,11 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
 {
   struct char_data *groupie;
   struct char_data *tank;
-  int chance, i;
+  int i;
 
   if (!IS_NPC(mob))
     return;
 
-  chance = rand_number(0, 601);
   if (GET_POS(mob) != POS_FIGHTING)
     return;
   else
@@ -4601,31 +4986,42 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
     tank = FIGHTING(mob);
     if (GROUP(tank))
     {
-      for (i = 0; i < num_attack; i++)
+      if (GROUP(tank)->members && GROUP(tank)->members->iSize)
       {
-        while ((groupie = (struct char_data *)simple_list(GROUP(tank)->members)) != NULL)
+        struct iterator_data Iterator;
+
+        groupie = (struct char_data *)merge_iterator(&Iterator, GROUP(tank)->members);
+        for (; groupie; groupie = next_in_list(&Iterator))
         {
-          if (GET_POS(tank) != POS_FIGHTING)
-            return;
-          if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
+          if (IS_NPC(groupie))
+            continue;
+          if (IN_ROOM(mob) != IN_ROOM(groupie))
+            continue;
+          if (PRF_FLAGGED(groupie, PRF_NOHASSLE))
+            continue;
+          for (i = 0; i < num_attack; i++)
           {
-            if (perform_enhanced_parry(tank, groupie))
-              continue;
-            else /* We fail enhanced parry */
+            if (GET_POS(tank) == POS_FIGHTING && AFF_FLAGGED(tank, AFF_DEFENSE))
             {
-              mob_hit(mob, groupie, type_attack, x, y, z);
-              check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
+              if (perform_enhanced_parry(tank, groupie))
+                continue;
+              else /* We fail enhanced parry */
+              {
+                mob_hit(mob, groupie, type_attack, x, y, z);
+                check_improve(tank, SKILL_ENHANCED_PARRY, FALSE);
+              }
+              fight_sanity(mob, tank);
             }
-            fight_sanity(mob, tank);
-          }
-          else /* Tank isnt able */
-          {
-            if (!IS_NPC(groupie))
+            else /* Tank isnt able */
             {
-              mob_hit(mob, groupie, type_attack, x, y, z);
+              if (!IS_NPC(groupie))
+              {
+                mob_hit(mob, groupie, type_attack, x, y, z);
+              }
             }
           }
         }
+        remove_iterator(&Iterator);
       }
     }
   }
@@ -4681,6 +5077,7 @@ int pierce_weapon(struct char_data *ch)
     return (0);
 
   if (
+      (GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_PECK - TYPE_HIT) &&
       (GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_STING - TYPE_HIT) &&
       (GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_BITE - TYPE_HIT) &&
       (GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_PIERCE - TYPE_HIT) &&
@@ -4705,8 +5102,22 @@ int compute_thaco(struct char_data *ch, struct char_data *victim)
 
     if (GET_CLASS(ch) == CLASS_WIZARD)
       calc_thaco -= GET_INT(ch); /* Intelligence helps! */
-    if (GET_CLASS(ch) == CLASS_PRIEST)
+    else if (GET_CLASS(ch) == CLASS_PRIEST)
       calc_thaco -= GET_WIS(ch); /* So does wisdom */
+
+    if (IS_FIGHTER(ch) && GET_SKILL(ch, SKILL_UNARMED_COMBAT))
+    {
+      if (is_fighter_unarmed(ch))
+      {
+        //       mudlog(BRF, LVL_IMMORT, TRUE, "compute_thaco : is_fighter_unarmed");
+        calc_thaco -= str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
+      }
+    }
+    else
+    {
+      if (GET_EQ(ch, WEAR_WIELD))
+        calc_thaco -= GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 0);
+    }
   }
   if (IS_NPC(ch))
   {
@@ -4730,11 +5141,16 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
     return;
 
   /* Do some sanity checking, in case someone flees, etc. */
+  if (GET_POS(ch) < POS_FIGHTING)
+    return;
+
   if (IN_ROOM(ch) != IN_ROOM(victim))
   {
     if (FIGHTING(ch) && FIGHTING(ch) == victim)
+    {
       stop_fighting(ch);
-    return;
+      return;
+    }
   }
 
   /* Calculate chance of hit. Lower THAC0 is better for attacker. */
@@ -4754,13 +5170,20 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
   else
     dam = FALSE;
 
-  if ((ch != victim) && (GET_HIT(victim) > 0))
+  if ((ch != victim) && (GET_HIT(victim) > 0) && !IS_NPC(victim))
   {
     int skill;
-    int ritual = 0;
     int test, threshold;
-    if (!IS_NPC(victim))
+    if (type != SKILL_BASH && /* Types of attacks a player cannot dodge, parry, evade or deflect with mirror images */
+        type != SKILL_WEAPON_PUNCH &&
+        type != SKILL_SHIELD_SLAM &&
+        type != SKILL_PUNCH &&
+        type != SKILL_KICK &&
+        type != SKILL_SPIN_KICK &&
+        type != SKILL_HEADBUTT &&
+        type != SKILL_HEADBUTT2)
     {
+
       /* Mirror Image Spell */
       if (IS_AFFECTED(victim, AFF_MIRROR_IMAGES))
       {
@@ -4768,7 +5191,7 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
         {
           if (aff->spell == spell_type(victim, SPELL_MIRROR_IMAGE))
           {
-            skill = GET_SKILL(victim, SPELL_MIRROR_IMAGE) + spells_affects(victim) + GET_INT(victim) + GET_LUCK(victim) + aff->modifier;
+            skill = GET_SKILL(victim, SPELL_MIRROR_IMAGE) /*  + spells_affects(victim) */ + GET_INT(victim) + GET_LUCK(victim) + aff->modifier;
             threshold = rand_number(50, 1000);
             if (skill >= threshold)
             {
@@ -4826,17 +5249,6 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_SHIELD_BLOCK, TRUE);
-          if (IS_AFFECTED(victim, AFF_RITUAL) && AFF_FLAGGED(victim, AFF_DEFENSE))
-          {
-            long hexp = 0;
-            ritual = GET_EXP(ch) / 1000;
-            if (IS_HAPPYHOUR && IS_HAPPYEXP)
-            {
-              hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-              ritual = LMAX(hexp, 1);
-            }
-            gain_exp(victim, ritual);
-          }
           return;
         }
         else
@@ -4856,17 +5268,6 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_PARRY, TRUE);
-          if (IS_AFFECTED(victim, AFF_RITUAL) && AFF_FLAGGED(victim, AFF_DEFENSE))
-          {
-            long hexp = 0;
-            ritual = GET_EXP(ch) / 1000;
-            if (IS_HAPPYHOUR && IS_HAPPYEXP)
-            {
-              hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-              ritual = LMAX(hexp, 1);
-            }
-            gain_exp(victim, ritual);
-          }
           return;
         }
         else
@@ -4894,20 +5295,6 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_DODGE, TRUE);
-          if (IS_AFFECTED(victim, AFF_RITUAL))
-          {
-            long hexp = 0;
-            if (IS_BARD(ch))
-              ritual = GET_EXP(ch) / 500;
-            else
-              ritual = GET_EXP(ch) / 1000;
-            if (IS_HAPPYHOUR && IS_HAPPYEXP)
-            {
-              hexp = ritual + (long)((float)ritual * ((float)HAPPY_EXP / (float)(100)));
-              ritual = LMAX(hexp, 1);
-            }
-            gain_exp(victim, ritual);
-          }
           return;
         }
         else
@@ -4920,7 +5307,7 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
   {
     damage(ch, victim, 0, type);
   }
-  else
+  else /* dam == TRUE */
   {
     /* okay, we know the guy has been hit.  now calculate damage.
      * Start with the damage bonuses: the damroll and strength apply */
@@ -4964,21 +5351,1305 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
     {
       mult += 2.0;
       send_to_char(ch, "%sYou do extra damage because %s is DAZED!%s\r\n", CCYEL(ch, C_NRM), GET_SHORT(victim), CCNRM(ch, C_NRM));
+      send_to_char(victim, "%sYou take extra damage because you are DAZED!%s\r\n", CCYEL(victim, C_NRM), CCNRM(victim, C_NRM));
       REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
     }
-    else if (AFF_FLAGGED(ch, AFF_FURY))
+    else if (AFF_FLAGGED(ch, AFF_FURY) || AFF_FLAGGED(ch, AFF_RANK_FURY))
       mult += 0.5;
     if (IS_NPC(ch) && AFF_FLAGGED(ch, AFF_OFFENSE) && !IS_AFFECTED(ch, AFF_WITHER))
       mult += 0.25;
 
     dam = (int)(dam * mult);
-
     /* at least 1 hp damage min per hit */
     dam = MAX(1, dam);
 
-    damage(ch, victim, dam, type);
+    /* Manashield */
+    if (IS_AFFECTED(victim, AFF_MANASHIELD))
+    {
+      if (GET_MANA(victim) >= dam)
+      {
+        GET_MANA(victim) -= dam;
+        act("$n's mana shield absorbs $N's attack!", false, victim, 0, ch, TO_NOTVICT);
+        act("$n absorbs your attack with $s mana shield!", false, victim, 0, ch, TO_VICT);
+        act("You absorb $N's attack with your mana shield!", false, victim, 0, ch, TO_CHAR);
+        if (GET_POS(victim) != POS_FIGHTING)
+          set_fighting(victim, ch);
+        check_improve(victim, SKILL_EVADE, TRUE);
+        return;
+      }
+      else
+      {
+        struct affected_type *mana;
+        send_to_char(victim, "Your mana shield cannot protect you anymore.\r\n");
+        for (mana = victim->affected; mana; mana = mana->next)
+        {
+          if (mana->spell == spell_type(victim, SPELL_MANASHIELD))
+          {
+            affect_remove(victim, mana);
+            REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_MANASHIELD);
+          }
+        }
+        //        REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_MANASHIELD);
+        damage(ch, victim, dam, type);
+      }
+    }
+    else
+      damage(ch, victim, dam, type);
   }
 
   /* check if the victim has a hitprcnt trigger */
   hitprcnt_mtrigger(victim);
+}
+ACMD(do_npcdisarm)
+{
+  struct char_data *victim;
+  char buf[MAX_INPUT_LENGTH];
+  one_argument(argument, buf);
+
+  if (!IS_NPC(ch))
+    return;
+  /*   if (IS_NPC(victim))
+      return; */
+
+  if (!(victim = get_char_vis(ch, buf, NULL, FIND_CHAR_ROOM)))
+    return;
+
+  if (GET_EQ(victim, WEAR_WIELD))
+    obj_to_char(unequip_char(victim, WEAR_WIELD), victim);
+
+  if (GET_MOB_VNUM(ch) == 2110) /* Xolotl */
+  {
+    send_to_char(victim, "%s%s savagely bites your arm, resulting in a fountain of blood!%s\n\r", CCRED(victim, C_SPR), GET_SHORT(ch), CCNRM(victim, C_SPR));
+    act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_BRIEF);
+  }
+  else
+    send_to_char(victim, "NPC DISARM\r\n");
+}
+ACMD(do_focus)
+{
+  struct char_data *victim;
+  struct char_data *new_victim;
+  char buf[MAX_STRING_LENGTH];
+  one_argument(argument, buf);
+
+  if (!(new_victim = get_char_vis(ch, buf, NULL, FIND_CHAR_ROOM)))
+  {
+    send_to_char(ch, "There is nobody to focus!\r\n");
+    return;
+  }
+  victim = FIGHTING(ch);
+
+  if (IS_NPC(ch))
+  {
+    if (!FIGHTING(new_victim))
+      return;
+    if (FIGHTING(ch) != new_victim)
+    {
+      send_to_char(ch, "You switch your focus to %s!\r\n", GET_NAME(new_victim));
+      send_to_char(new_victim, "%s%s switches %s focus to you!%s\r\n", CBRED(new_victim, C_NRM), GET_SHORT(ch), HSHR(ch), CCNRM(new_victim, C_NRM));
+      act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
+      FIGHTING(new_victim) = ch;
+      FIGHTING(ch) = new_victim;
+      hit(ch, new_victim, TYPE_UNDEFINED);
+      fight_sanity(ch, new_victim);
+
+      if (!IS_AFFECTED(new_victim, AFF_FOCUSED))
+        SET_BIT_AR(AFF_FLAGS(new_victim), AFF_FOCUSED);
+      GET_FOCUSED(new_victim) = 3;
+    }
+  }
+  else
+  {
+    int skill = GET_SKILL(ch, SKILL_FOCUS) + GET_LUCK(ch) + GET_STR(ch);
+    int prob = rand_number(1, 200);
+
+    if (!IS_NPC(new_victim))
+    {
+      send_to_char(ch, "You cannot focus on players!\r\n");
+      return;
+    }
+    if (FIGHTING(ch) == victim && new_victim != FIGHTING(ch))
+    {
+      if (skill > prob)
+      {
+        send_to_char(ch, "You switch your focus to %s!\r\n", GET_SHORT(new_victim));
+        act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
+        FIGHTING(new_victim) = ch;
+        FIGHTING(ch) = new_victim;
+        hit(ch, new_victim, TYPE_UNDEFINED);
+        set_fighting(ch, new_victim);
+      }
+      else
+      {
+        send_to_char(ch, "You fail to switch your focus to %s!\r\n", GET_SHORT(new_victim));
+        act("$n fails to switch $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
+      }
+      assign_wait(ch);
+    }
+  }
+}
+ACMD(do_reclaim)
+{
+  struct obj_data *i;
+  struct char_data *taken_from = NULL;
+  char name[MAX_NAME_LENGTH];
+  char arg[MAX_STRING_LENGTH];
+  one_argument(argument, arg);
+  bool called = FALSE;
+  int pos = 0;
+
+  strcpy(name, GET_PC_NAME(ch));
+  if (IS_NPC(ch))
+    return;
+
+  if (!*arg)
+  {
+    send_to_char(ch, "Syntax:  reclaim items\r\n");
+    return;
+  }
+  if (is_abbrev(arg, "items"))
+  {
+    for (i = object_list; i; i = i->next)
+    {
+      if (i->owner == NULL)
+        continue;
+      if (strcmp(i->owner, name))
+        continue;
+      if (i->carried_by && GET_NAME(i->carried_by) == GET_NAME(ch))
+        continue;
+      if (i->carried_by && i->carried_by != ch)
+      {
+        send_to_char(ch, "With a wave of your hand %s appears in your inventory!\r\n", GET_OBJ_SHORT(i));
+        send_to_char(i->carried_by, "Suddenly, %s disappears from your inventory!\r\n", GET_OBJ_SHORT(i));
+        obj_from_char(i);
+        obj_to_char(i, ch);
+        called = TRUE;
+      }
+      if ((IN_ROOM(i) != NOWHERE) && (world[IN_ROOM(i)].contents))
+      {
+        send_to_char(ch, "With a wave of your hand %s appears in your inventory!\r\n", GET_OBJ_SHORT(i));
+        send_to_room(IN_ROOM(i), "%s disappears from the room!\r\n", GET_OBJ_SHORT(i));
+        obj_from_room(i);
+        obj_to_char(i, ch);
+        called = TRUE;
+      }
+      if (i->in_obj && GET_OBJ_OWNER(i->in_obj) != GET_NAME(ch))
+      {
+        send_to_char(ch, "With a wave of your hand %s appears in your inventory!\r\n", GET_OBJ_SHORT(i));
+        if (i->in_obj->carried_by != NULL)
+          send_to_char(i->in_obj->carried_by, "%s disappears from your %s\r\n", GET_OBJ_SHORT(i), GET_OBJ_SHORT(i->in_obj));
+        obj_from_obj(i);
+        obj_to_char(i, ch);
+        called = TRUE;
+      }
+      if (i->worn_by && i->worn_by != ch)
+      {
+        taken_from = i->worn_by;
+        pos = i->worn_on;
+        send_to_char(ch, "With a wave of your hand %s appears in your inventory!\r\n", GET_OBJ_SHORT(i));
+        send_to_char(i->worn_by, "Suddenly, %s disappears from your equipment!\r\n", GET_OBJ_SHORT(i));
+        obj_to_char(unequip_char(taken_from, pos), taken_from);
+        obj_from_char(i);
+        obj_to_char(i, ch);
+        called = TRUE;
+      }
+    }
+    if (!called)
+    {
+      send_to_char(ch, "You tried to call your items, but nothing came!\r\n");
+    }
+  }
+  else
+  {
+    send_to_char(ch, "Syntax:  reclaim items\r\n");
+    return;
+  }
+}
+
+ACMD(do_bolster)
+{
+  char arg[MAX_INPUT_LENGTH];
+  int cost = 100;
+  int percent = rand_number(1, 101);
+  int prob = GET_SKILL(ch, SKILL_BOLSTER_ALLIES);
+
+  one_argument(argument, arg);
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_BOLSTER_ALLIES))
+  {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+  {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+
+  if (GET_MANA(ch) < cost)
+  {
+    send_to_char(ch, "You don't have enough energy to bolster your allies.\r\n");
+    return;
+  }
+  if (percent > prob)
+  {
+    send_to_char(ch, "In the chaos of battle you forget to bolster your allies.\r\n");
+    assign_wait(ch);
+    return;
+  }
+
+  if (char_has_mud_event(ch, eBOLSTER))
+  {
+    send_to_char(ch, "You are bolstering your allies!\r\n");
+    return;
+  }
+
+  act("You begin bolstering your allies!", false, ch, 0, NULL, TO_CHAR);
+  act("$n begins bolstering $s allies!", FALSE, ch, 0, 0, TO_ROOM);
+
+  GET_MANA(ch) -= cost;
+
+  /* NEW_EVENT() will add a new mud event to the event list of the character.
+   * This function below adds a new event of "eRITUAL", to "ch", and passes "NULL" as
+   * additional data. The event will be called in "3 * PASSES_PER_SEC" or 3 seconds */
+  NEW_EVENT(eBOLSTER, ch, NULL, 3 * PASSES_PER_SEC);
+
+  assign_wait(ch);
+}
+
+EVENTFUNC(event_bolster)
+{
+  struct char_data *ch, *tch;
+  struct mud_event_data *pMudEvent;
+  struct affected_type af;
+  int cost = 100;
+  int percent = rand_number(1, 101);
+  int prob = 0;
+
+  if (event_obj == NULL)
+    return 0;
+
+  pMudEvent = (struct mud_event_data *)event_obj;
+  ch = (struct char_data *)pMudEvent->pStruct;
+  prob = GET_SKILL(ch, SKILL_BOLSTER_ALLIES);
+  GET_MANA(ch) -= cost;
+
+  if (GET_POS(ch) != POS_FIGHTING)
+  {
+    send_to_char(ch, "The battle is over, no need to bolster your allies!\n\r");
+    act("$n stops bolstering $s allies as combat ends.", false, ch, 0, NULL, TO_ROOM);
+    return 0;
+  }
+  if (GET_MANA(ch) < cost)
+  {
+    send_to_char(ch, "You are mentally exhausted from bolstering your allies.\n\r");
+    act("$n suddenly stops bolstering $s allies due to mental exhaustion.", false, ch, 0, NULL, TO_ROOM);
+    return 0;
+  }
+
+  /* The "return" of the event function is the time until the event is called
+   * again. If we return 0, then the event is freed and removed from the list, but
+   * any other numerical response will be the delay until the next call */
+  if (percent > prob)
+  {
+    send_to_char(ch, "In the heat of battle you forget to bolster your allies.\r\n");
+    act("Intently focused on the battle at hand, $n forgets to bolster $s allies.", false, ch, 0, NULL, TO_ROOM);
+    check_improve(ch, SKILL_BOLSTER_ALLIES, FALSE);
+    return 0;
+  }
+  else
+  {
+    act("You continue bolstering your allies!", false, ch, 0, NULL, TO_CHAR);
+
+    for (tch = world[IN_ROOM(ch)].people; tch != NULL; tch = tch->next_in_room)
+    {
+      if (!IS_NPC(tch) && tch != ch)
+      {
+        if (!IS_AFFECTED(tch, AFF_BOLSTER_ALLY))
+        {
+          new_affect(&af);
+          af.spell = SPELL_BOLSTER_ALLIES;
+          af.location = APPLY_AC;
+          af.modifier = -100;
+          af.duration = 1;
+          SET_BIT_AR(af.bitvector, AFF_BOLSTER_ALLY);
+          affect_to_char(tch, &af);
+        }
+      }
+    }
+    check_improve(ch, SKILL_BOLSTER_ALLIES, TRUE);
+    return 7 * PASSES_PER_SEC;
+  }
+}
+
+ACMD(do_xtgmichaelxtg)
+{
+  struct char_data *victim;
+  struct char_data *next_victim;
+  char arg[MAX_INPUT_LENGTH];
+
+  int level = GET_LEVEL(ch) + ch->mob_specials.mob_mult;
+  int spelldam = dice(GET_LEVEL(ch) + ch->mob_specials.mob_mult, GET_LEVEL(ch)) + level;
+
+  if (!IS_NPC(ch))
+    return;
+
+  one_argument(argument, arg);
+
+  if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+  {
+    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+      victim = FIGHTING(ch);
+    else
+      return;
+  }
+
+  if (victim == ch)
+    return;
+  if (IS_NPC(victim))
+    return;
+
+  if (IN_ROOM(ch) != IN_ROOM(victim))
+    return;
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+    return;
+
+  switch (rand_number(1, 7))
+  {
+  case 1:
+    act("$n charges $N while lowering $s shield for a powerful bash!", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_BASH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    if (GET_LUCK(ch) > rand_number(1, 100))
+    {
+      mag_damage(spelldam, ch, victim, SPELL_CONCUSSIVE_WAVE, SAVING_PARA);
+      if (!AFF_FLAGGED(victim, AFF_DAZED))
+        SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
+    }
+    break;
+
+  case 2:
+    act("$n raises the hilt of $s sword, aiming at $N's skull!", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_WEAPON_PUNCH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    break;
+
+  case 3:
+    act("$n pivots, looking for an opening to slam $s shield into into $N's chest!", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_SHIELD_SLAM, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    break;
+
+  case 4:
+    act("$n switches stances before $e thrusts a kick at $N's solar plexus! ", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_KICK, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    break;
+
+  case 5:
+    act("$n sidesteps and sends a quick punch directly at $N's temple!", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_PUNCH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    break;
+
+  case 6:
+    act("$n steps forward and quickly grabs $N's head in $s hands.", TRUE, ch, 0, victim, TO_BRIEF);
+    mob_hit(ch, victim, SKILL_HEADBUTT, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    if (rand_number(1, 400) < level + GET_LUCK(ch) + GET_STR(ch))
+    {
+      if (!AFF_FLAGGED(victim, AFF_DAZED))
+        SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
+      act("You noticed the dazed look on $N's face and grin.", false, ch, 0, victim, TO_CHAR);
+      act("$n looks you square in the face and smiles...", false, ch, 0, victim, TO_VICT);
+      act("$N looks dazed for a moment as $n studies $S face.", false, ch, 0, victim, TO_BRIEF);
+      act("You look at the spot between $N's eyes and headbutt it again!", false, ch, 0, victim, TO_CHAR);
+      act("BAMM!!!! What was the license plate of that truck?!", false, ch, 0, victim, TO_VICT);
+      act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", false, ch, 0, victim, TO_BRIEF);
+      mob_hit(ch, victim, SKILL_HEADBUTT2, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    }
+    break;
+  case 7:
+    act("$n switches stances and unleashes a powerful spin kick!", TRUE, ch, 0, NULL, TO_BRIEF);
+    for (victim = world[IN_ROOM(ch)].people; victim; victim = next_victim)
+    {
+      next_victim = victim->next_in_room;
+      if (victim == ch)
+        continue;
+      if (IS_NPC(victim))
+        continue;
+      if (!IS_NPC(victim) && GET_LEVEL(victim) >= LVL_IMMORT)
+        continue;
+      mob_hit(ch, victim, SKILL_SPIN_KICK, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    }
+    break;
+  default:
+    mudlog(NRM, LVL_GRGOD, TRUE, "inside michael combat default");
+    mob_hit(ch, victim, TYPE_SLASH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
+    break;
+  }
+}
+
+ACMD(do_xtgtargetxtg)
+{
+  struct char_data *victim;
+  struct char_data *weakest = NULL;
+  int lowest_hp = 1000000;
+  int spell_level = GET_LEVEL(ch) + GET_MOB_MULT(ch);
+
+  if (!IS_NPC(ch))
+    return;
+
+  for (victim = world[IN_ROOM(ch)].people; victim; victim = victim->next_in_room)
+  {
+    if (victim == ch)
+      continue;
+    if (IS_NPC(victim))
+      continue;
+    if (GET_FOCUSED(victim) || IS_AFFECTED(victim, AFF_FOCUSED))
+      continue;
+
+    if (GET_HIT(victim) < lowest_hp)
+    {
+      lowest_hp = GET_HIT(victim);
+      weakest = victim;
+    }
+  }
+  if (weakest == NULL)
+  {
+    call_magic(ch, ch, NULL, SPELL_DIVINE_ARMOR, spell_level, CAST_SPELL);
+    return;
+  }
+  if (FIGHTING(ch) == weakest)
+  {
+    mudlog(NRM, LVL_GRGOD, TRUE, "do_xtgtargetxtg tried to focus the current target");
+    call_magic(ch, ch, NULL, SPELL_DIVINE_ARMOR, spell_level, CAST_SPELL);
+    return;
+  }
+
+  send_to_char(ch, "You switch your focus to %s!\r\n", GET_NAME(weakest));
+  send_to_char(weakest, "%s%s switches %s focus to you!%s\r\n", CBRED(weakest, C_NRM), GET_SHORT(ch), HSHR(ch), CCNRM(weakest, C_NRM));
+  act("$n switches $s focus to $N.", FALSE, ch, NULL, weakest, TO_BRIEF);
+
+  stop_fighting(ch);
+  stop_fighting(weakest);
+  set_fighting(ch, weakest);
+  set_fighting(weakest, ch);
+
+  mob_hit(ch, weakest, TYPE_SLASH, NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+  do_xtgmichaelxtg(ch, GET_NAME(weakest), 0, 0);
+  fight_sanity(ch, weakest);
+
+  if (!IS_AFFECTED(weakest, AFF_FOCUSED))
+    SET_BIT_AR(AFF_FLAGS(weakest), AFF_FOCUSED);
+  GET_FOCUSED(weakest) = 2;
+}
+
+void check_mob_switch(struct char_data *ch)
+{
+  struct char_data *victim;
+  if (!IS_NPC(ch))
+    return;
+  if (IS_NPC(ch))
+  {
+    if (!MOB_FLAGGED(ch, MOB_SWITCHES))
+      return;
+
+    if (GET_POS(ch) != POS_FIGHTING)
+      return;
+    for (victim = world[IN_ROOM(ch)].people; victim; victim = victim->next_in_room)
+    {
+      if (victim == ch)
+        continue;
+      if (IS_NPC(victim))
+        continue;
+      if (FIGHTING(ch) == victim)
+        continue;
+      if (FIGHTING(victim) == ch && !rand_number(0, 10))
+      {
+        if (!FIGHTING(victim))
+          return;
+        if (FIGHTING(ch) != victim)
+        {
+          send_to_char(ch, "You switch your target to %s!\r\n", GET_NAME(victim));
+          send_to_char(victim, "%s%s begins attacking you instead!%s\r\n", CBRED(victim, C_NRM), GET_SHORT(ch), CCNRM(victim, C_NRM));
+          act("$n switches $s target to $N.", FALSE, ch, NULL, victim, TO_BRIEF);
+          FIGHTING(victim) = ch;
+          FIGHTING(ch) = victim;
+          mob_hit(ch, victim, TYPE_UNDEFINED, NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
+          fight_sanity(ch, victim);
+          return;
+        }
+      }
+    }
+  }
+}
+ACMD(do_xtgjesusxtg)
+{
+  struct char_data *vict, *next_v;
+  struct obj_data *blood;
+
+  blood = read_object(real_object(1507), REAL);
+  if (!IS_NPC(ch))
+    return;
+
+  act("\r\n\r\n\r\nThe Most High answeres the prayer for His grace and forgiveness for your sins and trespasses.\r\n\r\n"
+      "The brilliant light of the cathedral twists into an unnatural, suffocating darkness.\r\n"
+      "The air grows impossibly still, charged with an oppressive silence that crushes all sound.\r\n",
+      FALSE, ch, 0, 0, TO_BRIEF);
+
+  for (vict = world[IN_ROOM(ch)].people; vict; vict = next_v)
+  {
+    next_v = vict->next_in_room;
+    if (FIGHTING(vict))
+      stop_fighting(vict);
+    if (IS_NPC(vict))
+      clearMemory(vict);
+  }
+  act("All combat ceases, frozen in the heavy gloom.\r\n\r\n"
+      "The form $n begins to glow with an inner, ethereal radiance.\r\n\r\n"
+      "The darkness retreats, and $n's mortal flesh begins to dim.\r\n",
+      FALSE, ch, 0, 0, TO_BRIEF);
+
+  send_to_room(IN_ROOM(ch), "%s says, '\tcFather, into your hands, I commit my spirit.\tn'\r\n\r\n", GET_SHORT(ch));
+
+  act("The radiant essence of the Son of the Most High ascends to Heaven in a blinding flash of pure spirit.\r\n\r\n"
+      "$n crumbles to dust.\r\n\r\n",
+      FALSE, ch, blood, 0, TO_BRIEF);
+}
+
+ACMD(do_lucifer)
+{
+  struct char_data *victim;
+  struct char_data *clone = NULL;
+  struct obj_data *wielded = NULL;
+  struct obj_data *offhand = NULL;
+  struct obj_data *wear = NULL;
+  struct affected_type *victim_aff;
+  struct affected_type *clone_aff;
+  char arg[MAX_INPUT_LENGTH];
+  char clone_name[MAX_STRING_LENGTH];
+  char clone_short[MAX_STRING_LENGTH];
+  char clone_long[MAX_STRING_LENGTH];
+  char clone_descr[MAX_STRING_LENGTH];
+  int i, j, k, l, num_att, clone_vnum;
+
+  one_argument(argument, arg);
+  if (!(victim = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+    return;
+  else if (IS_NPC(victim))
+    return;
+  else
+  {
+    switch (GET_CLASS(victim))
+    {
+    case CLASS_WIZARD:
+      clone_vnum = LUCIFER_CLONE_WIZARD;
+      break;
+    case CLASS_PRIEST:
+      clone_vnum = LUCIFER_CLONE_PRIEST;
+      break;
+    case CLASS_ROGUE:
+      clone_vnum = LUCIFER_CLONE_ROGUE;
+      break;
+    case CLASS_FIGHTER:
+      clone_vnum = LUCIFER_CLONE_FIGHTER;
+      break;
+    case CLASS_KNIGHT:
+      clone_vnum = LUCIFER_CLONE_KNIGHT;
+      break;
+    case CLASS_BARD:
+      clone_vnum = LUCIFER_CLONE_BARD;
+      break;
+    default:
+      clone_vnum = LUCIFER_CLONE_DEFAULT;
+      break;
+    }
+    if (!(clone = read_mobile(clone_vnum, VIRTUAL)))
+    {
+      send_to_char(ch, "You don't quite remember how clone %s.\r\n", GET_NAME(victim));
+      return;
+    }
+
+    char_to_room(clone, IN_ROOM(ch));
+
+    strcpy(clone_name, victim->player.name);
+    strcat(clone_name, " clone");
+    clone->player.name = strdup(clone_name);
+
+    sprintf(clone_short, "A clone of %s", GET_NAME(victim));
+    clone->player.short_descr = strdup(clone_short);
+
+    sprintf(clone_long, "A perfect clone of %s.\r\n", GET_NAME(victim));
+    clone->player.long_descr = strdup(clone_long);
+
+    sprintf(clone_descr, "This is %s, you're pretty sure.  Yes, this is %s.\r\n", GET_NAME(victim), GET_NAME(victim));
+    clone->player.description = strdup(clone_descr);
+
+    GET_LEVEL(clone) = GET_LEVEL(victim);
+    GET_MOB_MULT(clone) = 5 * GET_RANK(victim);
+
+    GET_MAX_HIT(clone) = GET_MAX_HIT(victim) * 5;
+    GET_HIT(clone) = GET_MAX_HIT(victim) * 5;
+    GET_MAX_MANA(clone) = GET_MAX_MANA(victim);
+    GET_MANA(clone) = GET_MAX_MANA(victim);
+    GET_MAX_MOVE(clone) = GET_MAX_MOVE(victim);
+    GET_MOVE(clone) = GET_MAX_MOVE(victim);
+
+    GET_ALIGNMENT(clone) = GET_ALIGNMENT(victim);
+    GET_AC(clone) = GET_AC(victim);
+
+    for (j = 0; j < NUM_AFF_FLAGS; j++)
+    {
+      if (AFF_FLAGGED(victim, j))
+        SET_BIT_AR(AFF_FLAGS(clone), j);
+    }
+
+    for (victim_aff = victim->affected; victim_aff; victim_aff = victim_aff->next)
+    {
+      int duration = victim_aff->duration;
+      int modifier = victim_aff->modifier;
+      clone_aff = victim_aff;
+      clone_aff->duration = duration;
+      clone_aff->modifier = modifier;
+      affect_to_char(clone, clone_aff);
+    }
+
+    for (i = 0; i < NUM_RESISTS; i++)
+      GET_RESISTS(clone, i) = GET_RESISTS(victim, i);
+
+    if (GET_EQ(victim, WEAR_WIELD) != NULL)
+      wielded = GET_EQ(victim, WEAR_WIELD);
+
+    if (GET_EQ(victim, WEAR_OFFHAND) != NULL)
+      offhand = GET_EQ(victim, WEAR_OFFHAND);
+
+    for (l = 0; l < NUM_WEARS; l++)
+    {
+      if (GET_EQ(victim, l))
+      {
+        wear = read_object(GET_OBJ_RNUM(GET_EQ(victim, l)), REAL);
+        equip_char(clone, wear, l);
+        SET_BIT_AR(GET_OBJ_EXTRA(wear), ITEM_CLONED);
+        SET_BIT_AR(GET_OBJ_EXTRA(wear), ITEM_DECAYING);
+        GET_OBJ_TIMER(wear) = 1;
+      }
+    }
+
+    for (k = 0; k < NUM_OF_SAVING_THROWS; k++)
+      GET_SAVE(clone, k) = GET_SAVE(victim, k);
+
+    if (IS_FIGHTER(victim))
+    {
+      num_att = 7;
+      NPC_ATTACK_NUM(clone, 0) = num_att;
+      NPC_ATTACK_TYPE(clone, 0) = TYPE_CLAW;
+      NPC_ATTACK_TG(clone, 0) = 0; /* tank */
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_PARRY);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_FIGHTER);
+    }
+    if (IS_PRIEST(victim))
+    {
+      num_att = 3;
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_PARRY);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_PRIEST);
+    }
+    if (IS_BARD(victim))
+    {
+      num_att = 3;
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_DODGE);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_BARD);
+    }
+
+    if (IS_WIZARD(victim))
+    {
+      num_att = 1;
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_EVADE);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_WIZARD);
+    }
+
+    if (IS_KNIGHT(victim))
+    {
+      num_att = 2;
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_PARRY);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_DODGE);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_EVADE);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_KNIGHT);
+    }
+
+    if (IS_ROGUE(victim))
+    {
+      num_att = 3;
+      if (offhand)
+      {
+        NPC_ATTACK_NUM(clone, 1) = num_att;
+        NPC_ATTACK_TYPE(clone, 1) = GET_OBJ_VAL(offhand, 3);
+        NPC_ATTACK_TG(clone, 1) = 0; /* tank */
+        NPC_ATTACK_X(clone, 1) = GET_STR(victim);
+        NPC_ATTACK_Y(clone, 1) = GET_STR(victim) / 5;
+        NPC_ATTACK_Z(clone, 1) = GET_DAMROLL(victim) + rand_number(str_app[STRENGTH_APPLY_INDEX(victim)].todam, GET_STR(victim));
+      }
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_DODGE);
+      SET_BIT_AR(MOB_FLAGS(clone), MOB_ROGUE);
+    }
+
+    NPC_ATTACK_NUM(clone, 0) = num_att;
+    NPC_ATTACK_TYPE(clone, 0) = TYPE_HIT;
+    NPC_ATTACK_TG(clone, 0) = 0; /* tank */
+
+    if (wielded)
+    {
+      NPC_ATTACK_TYPE(clone, 0) = GET_OBJ_VAL(wielded, 3);
+      NPC_ATTACK_X(clone, 0) = GET_OBJ_VAL(wielded, 1);
+      NPC_ATTACK_Y(clone, 0) = GET_OBJ_VAL(wielded, 2);
+      NPC_ATTACK_Z(clone, 0) = GET_DAMROLL(victim) + str_app[STRENGTH_APPLY_INDEX(victim)].todam;
+    }
+    else
+    {
+      if (IS_FIGHTER(victim))
+      {
+        NPC_ATTACK_X(clone, 0) = GET_STR(victim);
+        NPC_ATTACK_Y(clone, 0) = GET_STR(victim) / 5;
+        NPC_ATTACK_Z(clone, 0) = GET_DAMROLL(victim) + rand_number(str_app[STRENGTH_APPLY_INDEX(victim)].todam, GET_STR(victim));
+      }
+      else
+      {
+        NPC_ATTACK_X(clone, 0) = GET_STR(victim) / 5;
+        NPC_ATTACK_Y(clone, 0) = GET_STR(victim) / 5;
+        NPC_ATTACK_TYPE(clone, 0) = TYPE_HIT;
+      }
+    }
+    GET_DAMROLL(clone) += str_app[STRENGTH_APPLY_INDEX(victim)].todam;
+    GET_HITROLL(clone) += str_app[STRENGTH_APPLY_INDEX(victim)].tohit;
+
+    add_follower(clone, ch);
+    SET_BIT_AR(AFF_FLAGS(clone), AFF_CHARM);
+
+    GET_STR(clone) = GET_STR(victim);
+    GET_INT(clone) = GET_INT(victim);
+    GET_WIS(clone) = GET_WIS(victim);
+    GET_DEX(clone) = GET_DEX(victim);
+    GET_CON(clone) = GET_CON(victim);
+    GET_LUCK(clone) = GET_LUCK(victim);
+    GET_SEX(clone) = GET_SEX(victim);
+  }
+}
+ACMD(do_lucifer_clone_eq)
+{
+  struct char_data *victim = NULL;
+  struct char_data *clone = NULL;
+  struct obj_data *wear = NULL;
+  char player_name[MAX_INPUT_LENGTH];
+  char clone_name[MAX_INPUT_LENGTH];
+
+  two_arguments(argument, player_name, clone_name);
+
+  int l;
+
+  if (!(victim = get_char_vis(ch, player_name, NULL, FIND_CHAR_ROOM)))
+  {
+    send_to_char(ch, "I can't find that player.\r\n");
+    return;
+  }
+  else if (!(clone = get_char_vis(ch, clone_name, NULL, FIND_CHAR_ROOM)))
+  {
+    send_to_char(ch, "I can't find that clone.\r\n");
+    return;
+  }
+  else if (IS_NPC(victim) || !IS_NPC(clone))
+  {
+    send_to_char(ch, "You can't do this\r\n");
+    return;
+  }
+  else
+  {
+    for (l = 0; l < NUM_WEARS; l++)
+    {
+      if (GET_EQ(victim, l))
+      {
+        wear = read_object(GET_OBJ_RNUM(GET_EQ(victim, l)), REAL);
+        send_to_char(ch, "%s was loaded on clone\r\n", GET_OBJ_SHORT(wear));
+        equip_char(clone, wear, l);
+        SET_BIT_AR(GET_OBJ_EXTRA(wear), ITEM_CLONED);
+      }
+    }
+  }
+}
+ACMD(do_cleave)
+{
+  struct char_data *victim;
+  char arg[MAX_INPUT_LENGTH];
+  int percent = rand_number(1, 101);
+  int prob = GET_SKILL(ch, SKILL_CLEAVE);
+
+  one_argument(argument, arg);
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_CLEAVE))
+  {
+    send_to_char(ch, "You have no idea how to cleave.\r\n");
+    return;
+  }
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+  {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+  if (!FIGHTING(ch))
+  {
+    send_to_char(ch, "You must be fighting to cleave.\r\n");
+    return;
+  }
+  if (percent > prob)
+  {
+    send_to_char(ch, "You attempt to cleave, but miss your mark.\r\n");
+    assign_wait(ch);
+    check_improve(ch, SKILL_CLEAVE, FALSE);
+    return;
+  }
+
+  victim = FIGHTING(ch);
+
+  act("You cleave into $N with a mighty blow!", false, ch, 0, victim, TO_CHAR);
+  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT);
+  act("$n cleaves into you with a mighty blow!", false, ch, 0, victim, TO_VICT);
+
+  hit(ch, victim, TYPE_UNDEFINED);
+  assign_wait(ch);
+  check_improve(ch, SKILL_CLEAVE, TRUE);
+}
+void cleave_combat(struct char_data *ch, struct char_data *victim)
+{
+  int percent = rand_number(1, 101);
+  int prob = GET_SKILL(ch, SKILL_CLEAVE);
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_CLEAVE))
+    return;
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+    return;
+  if (!FIGHTING(ch))
+    return;
+  if (percent > prob)
+  {
+    check_improve(ch, SKILL_CLEAVE, FALSE);
+    return;
+  }
+
+  act("You cleave into $N with a mighty blow!", false, ch, 0, victim, TO_CHAR);
+  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT);
+  act("$n cleaves into you with a mighty blow!", false, ch, 0, victim, TO_VICT);
+
+  hit(ch, victim, TYPE_UNDEFINED);
+}
+ACMD(do_blast)
+{
+  int spell;
+
+  if (IS_NPC(ch) || !IS_WIZARD(ch))
+    return;
+
+  skip_spaces(&argument);
+  if (!*argument)
+  {
+    send_to_char(ch, "You must choose a damage spell to blast with.\r\n");
+    return;
+  }
+  if (is_abbrev(argument, "none"))
+  {
+    GET_BLAST(ch) = 0;
+    send_to_char(ch, "You will no longer blast when fighting.\r\n");
+    save_char(ch);
+    return;
+  }
+  spell = find_skill_num(argument);
+  if (spell < 1)
+  {
+    send_to_char(ch, "That is not a valid option.\r\n");
+    return;
+  }
+  if (IS_SET(spell_info[spell].routines, MAG_DAMAGE))
+  {
+    if (!GET_SKILL(ch, spell))
+    {
+      send_to_char(ch, "You may only blast with spells you know!\r\n");
+      return;
+    }
+    else
+    {
+      send_to_char(ch, "You begin blasting with %s.\r\n", spell_info[spell].name);
+      GET_BLAST(ch) = spell;
+      save_char(ch);
+      return;
+    }
+  }
+  else
+  {
+    send_to_char(ch, "You may only blast with single target damage spells.\r\n");
+    return;
+  }
+}
+static int blast_manacost(struct char_data *ch, int spellnum)
+{
+  int mana = MAX(spell_info[spellnum].mana_max - (spell_info[spellnum].mana_change * (GET_LEVEL(ch) - spell_info[spellnum].min_level[(int)GET_CLASS(ch)])), spell_info[spellnum].mana_min);
+  return mana;
+}
+void check_wizard_blast(struct char_data *ch)
+{
+  struct char_data *victim = NULL;
+  int spellnum = GET_BLAST(ch);
+  int mana = blast_manacost(ch, spellnum)/*  - spells_damage(ch) */;
+  int level = GET_LEVEL(ch) + spells_damage(ch);
+  if (mana < 0)
+    mana = 0;
+
+  if (IS_NPC(ch) || !IS_WIZARD(ch))
+    return;
+  if (!GET_SKILL(ch, SKILL_BLAST))
+    return;
+  if (mana > GET_MANA(ch))
+    return;
+  if (!GET_BLAST(ch))
+    return;
+  if (GET_POS(ch) != POS_FIGHTING)
+    return;
+
+  victim = FIGHTING(ch);
+  if (!victim)
+  {
+    send_to_char(ch, "There is no victim!\r\n");
+    return;
+  }
+  else if (!IS_NPC(victim))
+  {
+    send_to_char(ch, "The victim is a NPC!\r\n");
+    return;
+  }
+  if (GET_POS(FIGHTING(ch)) == POS_FIGHTING && FIGHTING(ch) != NULL)
+  {
+    if (GET_SKILL(ch, SKILL_BLAST) + GET_LUCK(ch) >= rand_number(1, 100))
+    {
+      if (blast_damage(level, ch, FIGHTING(ch), spellnum, SAVING_SPELL) == -1)
+        return;
+      else
+      {
+        if (mana > 0)
+          GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+        send_to_char(ch, "\r\n");
+      }
+      check_improve(ch, SKILL_BLAST, TRUE);
+    }
+  }
+  else
+    check_improve(ch, SKILL_BLAST, FALSE);
+}
+
+int blast_damage(int level, struct char_data *ch, struct char_data *victim,
+               int spellnum, int savetype)
+{
+  const char *to_char = NULL, *to_room = NULL, *to_vict = NULL;
+  int dam = 0;
+  int wdam = 0;
+  int base = 0;
+
+  if (IS_NPC(ch))
+    return (0);
+  if (victim == NULL || ch == NULL)
+    return (0);
+  if (GET_POS(victim) == POS_DEAD)
+    return (0);
+
+
+  wdam = get_weapon_damage(ch);
+
+  switch (spellnum)
+  {
+  case SPELL_DISRUPT:
+    to_char = "You blast forth tendrils of arcane disruption!";
+    to_vict = "Tendrils of arcane magic form around $n's outstreched hand and flow towards you!";
+    base = 5;
+    break;
+  case SPELL_ELDRITCH_BLAST:
+    to_char = "You blast forth a crackling bolt of eldritch energy!";
+    to_vict = "$n points at you and unleashes a crackling bolt of eldritch energy from $s outstreched hand!";
+    base = 4;
+    break;
+  case SPELL_MAGIC_MISSILE:
+    to_char = "You blast forth a magic missile from your fingertip!";
+    to_vict = "$n shoots a magic missile from $s fingertips in your direction!";
+    base = 1;
+    break;
+  case SPELL_FIREBALL:
+    to_char = "You blast forth a gigantic fireball!";
+    to_vict = "$n weaves an incantion, flames gather and condense into a giant ball of fire directed at you!";
+    base = 2;
+    break;
+  case SPELL_ENERGY_DRAIN:
+    to_char = "You blast forth a shadowy stream of dark energies!";
+    to_vict = "$n whispers an incantation and dark energy gathers around your body!";
+    base = 3;
+    break;
+  }
+
+  if (to_char != NULL)
+    act(to_char, FALSE, ch, 0, victim, TO_CHAR);
+  if (to_room != NULL)
+    act(to_room, FALSE, ch, 0, victim, TO_BRIEF);
+  if (to_vict != NULL)
+    act(to_vict, FALSE, ch, 0, victim, TO_VICT);
+
+  if (!IS_NPC(ch) && IS_AFFECTED(ch, AFF_DIRGE_OF_DEVILS))
+    level += spells_damage(ch); // Dissonance allows double dipping on spells_damage
+
+  /* and finally, inflict the damage */
+
+  if (!IS_NPC(ch))
+  {
+    dam = wdam + level;
+    if (base > 0)
+      dam *= base;
+
+    /* 
+     * Wizards have unique spell skills:
+     * A single spell can be a critical hit spell.
+     * A single spell may be twinned and hit a second time with unique damage.
+     * A twinned spell may be tripled and hit a third time with unique damage.
+     */
+    if (IS_WIZARD(ch)) 
+    {
+      if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
+        check_critical_blast(ch, victim, spellnum, savetype, dam);
+      else
+      {
+        damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
+        check_spell_affect(ch, victim, spellnum);
+      }
+      if (GET_SKILL(ch, SKILL_SPELL_TWINNING) && IS_SET(SINFO.routines, MAG_DAMAGE) && GET_POS(victim) > POS_DEAD)
+        check_spell_twinning(ch, victim, spellnum, savetype, dam);
+      return (1);
+    }
+  }
+  return (1);
+}
+int check_spell_penetration(struct char_data *ch, struct char_data *victim, int spellnum)
+{
+  if (IS_NPC(ch)) 
+    return (0);
+  if (GET_SKILL(ch, SKILL_SPELL_PENETRATION))
+  {
+    if (rand_number(1, 200) > GET_SKILL(ch, SKILL_SPELL_PENETRATION) + GET_INT(ch) + GET_LUCK(ch))
+    {
+      check_improve(ch, SKILL_SPELL_PENETRATION, FALSE);
+      return (0);
+    }
+    else
+    {
+      check_improve(ch, SKILL_SPELL_PENETRATION, TRUE);
+      send_to_char(ch, "%sYour %s penetrates %s's magical defenses!%s\r\n", QBWHT, spell_info[spellnum].name, GET_SHORT(victim),CNRM);
+      return (1);
+    }
+  }
+  return (0);
+}
+/*
+ * Check if the blast spell is a critical hit.
+ * We create unique damage for this.
+*/
+void check_critical_blast(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
+{
+  int crit_dam = dam * 2;
+
+
+  if (IS_NPC(ch))
+    return;
+  if (GET_POS(victim) == POS_DEAD)
+    return;   
+  if (GET_SKILL(ch, SKILL_SPELL_CRITICAL) && IS_SET(SINFO.routines, MAG_DAMAGE))
+  {
+    if (rand_number(1, 201) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch)))
+    {
+      check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
+      damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+      check_spell_leech(ch, victim, spellnum, dam);
+      check_spell_affect(ch, victim, spellnum);    
+    }
+    else
+    {
+      check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
+      send_to_char(ch, "%sYour %s critically strikes %s!%s\r\n", QBWHT, spell_info[spellnum].name, GET_SHORT(victim), CNRM);
+      damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? crit_dam / 2 : crit_dam, spellnum);
+      check_spell_leech(ch, victim, spellnum, crit_dam);
+      check_spell_affect(ch, victim, spellnum);
+    }
+  }
+}
+/*
+ * Check if the spell is a critical hit.
+ * We create unique damage for this.
+*/
+void check_critical_spell(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
+{
+  int crit_dam = dam * 2;
+  if (IS_NPC(ch))
+    return;
+  if (GET_POS(victim) == POS_DEAD)
+    return;   
+  if (GET_SKILL(ch, SKILL_SPELL_CRITICAL) && (IS_SET(SINFO.routines, MAG_DAMAGE) || IS_SET(SINFO.routines, MAG_AREAS)))
+  {
+    if (rand_number(1, 201) > (GET_SKILL(ch, SKILL_SPELL_CRITICAL) + GET_INT(ch) + GET_LUCK(ch)))
+    {
+      check_improve(ch, SKILL_SPELL_CRITICAL, FALSE);
+      damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+      check_spell_leech(ch, victim, spellnum, dam);
+    }
+    else
+    {
+      check_improve(ch, SKILL_SPELL_CRITICAL, TRUE);
+      send_to_char(ch, "%sYour %s critically strikes %s!%s\r\n", QBWHT, spell_info[spellnum].name, GET_SHORT(victim),CNRM);
+      damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? crit_dam / 2 : crit_dam, spellnum);
+      check_spell_leech(ch, victim, spellnum, crit_dam);
+    }
+  }
+}
+
+
+/*
+ * Check if we are twinning the spell.
+ * We create unique damage for this.
+ * May be a critical hit.
+*/
+void check_spell_twinning(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
+{
+  if (IS_NPC(ch))
+    return;
+  if (GET_POS(victim) == POS_DEAD)
+    return;
+  if (GET_SKILL(ch, SKILL_SPELL_TWINNING) && IS_SET(SINFO.routines, MAG_DAMAGE))
+  {
+    /* Spell Twinning failure exits function */
+    if (rand_number(1, 201) > GET_SKILL(ch, SKILL_SPELL_TWINNING) + GET_INT(ch) + GET_LUCK(ch))
+    {
+      check_improve(ch, SKILL_SPELL_TWINNING, FALSE);
+      return;
+    }
+    else /* Successful Twinning */
+    {
+      check_improve(ch, SKILL_SPELL_TWINNING, TRUE);
+      if (GET_SKILL(ch, SKILL_SPELL_CRITICAL)) 
+        check_critical_blast(ch, victim, spellnum, savetype, dam);        
+      else
+      {
+        damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
+      }
+    }
+      if (GET_SKILL(ch, SKILL_SPELL_TRIPLING) && IS_SET(SINFO.routines, MAG_DAMAGE) && GET_POS(victim) > POS_DEAD)
+        check_spell_tripling(ch, victim, spellnum, savetype, dam);
+  }
+}
+/*
+ * Check if we are tripling the spell.
+ * We create unique damage for this.
+ * May be a critical hit. 
+*/
+void check_spell_tripling(struct char_data *ch, struct char_data *victim, int spellnum, int savetype, int dam)
+{
+  if (IS_NPC(ch))
+    return;
+  if (GET_POS(victim) == POS_DEAD)
+    return;
+  if (GET_SKILL(ch, SKILL_SPELL_TRIPLING) && IS_SET(SINFO.routines, MAG_DAMAGE))
+  {
+    /* Spell Tripling failure exits function */
+    if (rand_number(1, 201) > GET_SKILL(ch, SKILL_SPELL_TRIPLING) + GET_INT(ch) + GET_LUCK(ch))
+    {
+      check_improve(ch, SKILL_SPELL_TRIPLING, FALSE);
+      return;
+    }
+    else
+    {
+      check_improve(ch, SKILL_SPELL_TRIPLING, TRUE);
+      if (GET_SKILL(ch, SKILL_SPELL_CRITICAL))
+        check_critical_blast(ch, victim, spellnum, savetype, dam);
+      else
+      {
+        damage(ch, victim, victim_savingthrow(victim, ch, savetype, spellnum, 0) ? dam / 2 : dam, spellnum);
+        check_spell_leech(ch, victim, spellnum, dam);
+      }
+    }
+  }
+}
+/*
+ * Check if the damage spell drains life
+ * Character hitpoints cannot go above maximum.
+ * Draining life makes you evil.
+ * 
+ * Current spells: Nightmare, Energy Drain
+*/
+void check_spell_leech(struct char_data *ch, struct char_data *victim, int spellnum, int dam)
+{
+  int hpgain = dam;
+  int align_loss = (dam / 10);
+  int align_curr = GET_ALIGNMENT(ch);
+  if (spellnum == SPELL_NIGHTMARE || spellnum == SPELL_ENERGY_DRAIN)
+  {
+    if (!IS_NPC(ch) && align_curr > -1000)
+    {
+      align_curr -= align_loss;
+      if (align_curr <= -1000)
+        align_curr = -1000;
+      GET_ALIGNMENT(ch) = align_curr;
+    }
+    if (GET_HIT(ch) < GET_MAX_HIT(ch) && !victim_savingthrow(victim, ch, SAVING_SPELL, spellnum, 0))
+    {
+      /* We don't reduce healing because we're checking against save */
+      send_to_char(ch, "You drain %s of %s life force!\r\n",GET_SHORT(victim),HSHR(victim));
+      GET_HIT(ch) += hpgain;
+
+      if (GET_HIT(ch) > GET_MAX_HIT(ch))
+        GET_HIT(ch) = GET_MAX_HIT(ch);
+    }
+  }
+}
+void check_spell_affect(struct char_data *ch, struct char_data *victim, int spellnum)
+{
+  int level = GET_LEVEL(ch) + spells_affects(ch);
+  if (IS_SET(SINFO.routines, MAG_AFFECTS))
+    mag_affects(level, ch, victim, spellnum, SAVING_SPELL);
+  else
+    return;
+}
+
+
+int get_weapon_damage(struct char_data *ch)
+{
+  int wdam = 0;
+  if (!IS_NPC(ch))
+  {
+    if (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_INT(ch), GET_INT(ch) / 5);
+
+    else if (GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    else if (!GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 2));
+
+    else if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    wdam += GET_DAMROLL(ch) + GET_COMBAT_POWER(ch);
+    return wdam;
+  }
+  if (IS_NPC(ch))
+  {
+    if (!GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_INT(ch), GET_INT(ch) / 5);
+
+    else if (GET_EQ(ch, WEAR_WIELD) && !GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    else if (!GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_OFFHAND), 2));
+
+    else if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      wdam = dice(GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1), GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 2));
+
+    wdam += GET_DAMROLL(ch) + ch->mob_specials.mob_mult;
+    return wdam;
+  }
+  return 0;
 }

@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: graph.c                                           Part of tbaMUD *
-*  Usage: Various graph algorithms.                                       *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-************************************************************************ */
+ *  File: graph.c                                           Part of tbaMUD *
+ *  Usage: Various graph algorithms.                                       *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ ************************************************************************ */
 
 #include "conf.h"
 #include "sysdep.h"
@@ -30,7 +30,8 @@ static void bfs_dequeue(void);
 static void bfs_clear_queue(void);
 static int find_first_step(room_rnum src, room_rnum target);
 
-struct bfs_queue_struct {
+struct bfs_queue_struct
+{
   room_rnum room;
   char dir;
   struct bfs_queue_struct *next;
@@ -39,11 +40,11 @@ struct bfs_queue_struct {
 static struct bfs_queue_struct *queue_head = 0, *queue_tail = 0;
 
 /* Utility macros */
-#define MARK(room)	(SET_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
-#define UNMARK(room)	(REMOVE_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
-#define IS_MARKED(room)	(ROOM_FLAGGED(room, ROOM_BFS_MARK))
-#define TOROOM(x, y)	(world[(x)].dir_option[(y)]->to_room)
-#define IS_CLOSED(x, y)	(EXIT_FLAGGED(world[(x)].dir_option[(y)], EX_CLOSED))
+#define MARK(room) (SET_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
+#define UNMARK(room) (REMOVE_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
+#define IS_MARKED(room) (ROOM_FLAGGED(room, ROOM_BFS_MARK))
+#define TOROOM(x, y) (world[(x)].dir_option[(y)]->to_room)
+#define IS_CLOSED(x, y) (EXIT_FLAGGED(world[(x)].dir_option[(y)], EX_CLOSED))
 
 static int VALID_EDGE(room_rnum x, int y)
 {
@@ -66,10 +67,12 @@ static void bfs_enqueue(room_rnum room, int dir)
   curr->dir = dir;
   curr->next = 0;
 
-  if (queue_tail) {
+  if (queue_tail)
+  {
     queue_tail->next = curr;
     queue_tail = curr;
-  } else
+  }
+  else
     queue_head = queue_tail = curr;
 }
 
@@ -90,8 +93,8 @@ static void bfs_clear_queue(void)
     bfs_dequeue();
 }
 
-/* find_first_step: given a source room and a target room, find the first step 
- * on the shortest path from the source to the target. Intended usage: in 
+/* find_first_step: given a source room and a target room, find the first step
+ * on the shortest path from the source to the target. Intended usage: in
  * mobile_activity, give a mob a dir to go if they're tracking another mob or a
  * PC.  Or, a 'track' skill for PCs. */
 static int find_first_step(room_rnum src, room_rnum target)
@@ -99,7 +102,8 @@ static int find_first_step(room_rnum src, room_rnum target)
   int curr_dir;
   room_rnum curr_room;
 
-  if (src == NOWHERE || target == NOWHERE || src > top_of_world || target > top_of_world) {
+  if (src == NOWHERE || target == NOWHERE || src > top_of_world || target > top_of_world)
+  {
     log("SYSERR: Illegal value %d or %d passed to find_first_step. (%s)", src, target, __FILE__);
     return (BFS_ERROR);
   }
@@ -114,23 +118,29 @@ static int find_first_step(room_rnum src, room_rnum target)
 
   /* first, enqueue the first steps, saving which direction we're going. */
   for (curr_dir = 0; curr_dir < DIR_COUNT; curr_dir++)
-    if (VALID_EDGE(src, curr_dir)) {
+    if (VALID_EDGE(src, curr_dir))
+    {
       MARK(TOROOM(src, curr_dir));
       bfs_enqueue(TOROOM(src, curr_dir), curr_dir);
     }
 
   /* now, do the classic BFS. */
-  while (queue_head) {
-    if (queue_head->room == target) {
+  while (queue_head)
+  {
+    if (queue_head->room == target)
+    {
       curr_dir = queue_head->dir;
       bfs_clear_queue();
       return (curr_dir);
-    } else {
+    }
+    else
+    {
       for (curr_dir = 0; curr_dir < DIR_COUNT; curr_dir++)
-	if (VALID_EDGE(queue_head->room, curr_dir)) {
-	  MARK(TOROOM(queue_head->room, curr_dir));
-	  bfs_enqueue(TOROOM(queue_head->room, curr_dir), queue_head->dir);
-	}
+        if (VALID_EDGE(queue_head->room, curr_dir))
+        {
+          MARK(TOROOM(queue_head->room, curr_dir));
+          bfs_enqueue(TOROOM(queue_head->room, curr_dir), queue_head->dir);
+        }
       bfs_dequeue();
     }
   }
@@ -152,26 +162,29 @@ void hunt_victim(struct char_data *ch)
     if (HUNTING(ch) == tmp)
       found = TRUE;
 
-  if (!found) {
+  if (!found)
+  {
     char actbuf[MAX_INPUT_LENGTH] = "Damn!  My prey is gone!!";
 
     do_say(ch, actbuf, 0, 0);
     HUNTING(ch) = NULL;
     return;
   }
-  if ((dir = find_first_step(IN_ROOM(ch), IN_ROOM(HUNTING(ch)))) < 0) {
+  if ((dir = find_first_step(IN_ROOM(ch), IN_ROOM(HUNTING(ch)))) < 0)
+  {
     char buf[MAX_INPUT_LENGTH];
 
     snprintf(buf, sizeof(buf), "Damn!  I lost %s!", HMHR(HUNTING(ch)));
     do_say(ch, buf, 0, 0);
     HUNTING(ch) = NULL;
-  } else {
+  }
+  else
+  {
     perform_move(ch, dir, 1);
     if (IN_ROOM(ch) == IN_ROOM(HUNTING(ch)))
       hit(ch, HUNTING(ch), TYPE_UNDEFINED);
   }
 }
-
 
 /* Functions and Commands which use the above functions. */
 ACMD(do_track)
@@ -193,9 +206,9 @@ ACMD(do_track)
     return;
   }
   /* The person can't see the victim. */
-  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_WORLD)))
+  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ZONE)))
   {
-    send_to_char(ch, "No one is around by that name.\r\n");
+    send_to_char(ch, "No one is around by that name.\r\n"); 
     return;
   }
   /* We can't track the victim. */
@@ -203,56 +216,52 @@ ACMD(do_track)
   {
     send_to_char(ch, "You sense no trail.\r\n");
     return;
-  } 
-  if (world[IN_ROOM(ch)].zone != world[IN_ROOM(vict)].zone)
-  {
-    send_to_char(ch, "They are too far away to track.\r\n");
-    return;
   }
   /* 101 is a complete failure, no matter what the proficiency. */
   if (rand_number(0, 101) >= GET_SKILL(ch, SKILL_TRACK))
   {
     /* Find a random direction. :) */
     tries = 10;
-    do {
+    do
+    {
       dir = rand_number(0, DIR_COUNT - 1);
     } while (!CAN_GO(ch, dir) && --tries);
     send_to_char(ch, "You sense a trail %s from here!\r\n", dirs[dir]);
-    check_improve(ch,SKILL_TRACK,FALSE);
+    check_improve(ch, SKILL_TRACK, FALSE);
     return;
   }
-  /* They passed the skill check. */
-  TRACK: dir = find_first_step(IN_ROOM(ch), IN_ROOM(vict));
-	int roll, skill;
-	roll = rand_number(0,101);
-	skill = GET_SKILL(ch, SKILL_HUNT);
-     switch (dir)
-     {
-     case BFS_ERROR:
-       send_to_char(ch, "Hmm.. something seems to be wrong.\r\n");
-       break;
-     case BFS_ALREADY_THERE:
-       send_to_char(ch, "You're already in the same room!!\r\n");
-       break;
-     case BFS_NO_PATH:
-       send_to_char(ch, "You can't sense a trail to %s from here.\r\n", HMHR(vict));
-       break;
-     default:	/* Success! */
-			send_to_char(ch, "You sense a trail %s from here!\r\n", dirs[dir]);
-		   if (skill > roll)
-    	 {
-				 send_to_char(ch,"You are hunting down %s\n\r",GET_NAME(vict));
-      	 perform_move(ch, dir, 1);
-      	 check_improve(ch, SKILL_HUNT, TRUE);
-      	 goto TRACK;
-    	 }
-    	 else
-			 {
-      	 check_improve(ch, SKILL_HUNT, FALSE);
-				break;
-			 }
-       break;
-     }
-     check_improve(ch,SKILL_TRACK,TRUE);
-
+/* They passed the skill check. */
+TRACK:
+  dir = find_first_step(IN_ROOM(ch), IN_ROOM(vict));
+  int roll, skill;
+  roll = rand_number(0, 101);
+  skill = GET_SKILL(ch, SKILL_HUNT);
+  switch (dir)
+  {
+  case BFS_ERROR:
+    send_to_char(ch, "Hmm.. something seems to be wrong.\r\n");
+    break;
+  case BFS_ALREADY_THERE:
+    send_to_char(ch, "You're already in the same room!!\r\n");
+    break;
+  case BFS_NO_PATH:
+    send_to_char(ch, "You can't sense a trail to %s from here.\r\n", HMHR(vict));
+    break;
+  default: /* Success! */
+    send_to_char(ch, "You sense a trail %s from here!\r\n", dirs[dir]);
+    if (skill > roll)
+    {
+      send_to_char(ch, "You are hunting down %s\n\r", GET_NAME(vict));
+      perform_move(ch, dir, 1);
+      check_improve(ch, SKILL_HUNT, TRUE);
+      goto TRACK;
+    }
+    else
+    {
+      check_improve(ch, SKILL_HUNT, FALSE);
+      break;
+    }
+    break;
+  }
+  check_improve(ch, SKILL_TRACK, TRUE);
 }

@@ -50,8 +50,8 @@ void perform_assist(struct char_data *ch, struct char_data *helpee)
 
   if (!opponent)
     act("But nobody is fighting $N!", FALSE, ch, 0, helpee, TO_CHAR);
-  else if (!CAN_SEE(ch, opponent))
-    act("You can't see who is fighting $N!", FALSE, ch, 0, helpee, TO_CHAR);
+  /*   else if (!CAN_SEE(ch, opponent))
+      act("You can't see who is fighting $N!", FALSE, ch, 0, helpee, TO_CHAR); */
   /* prevent accidental pkill */
   else if (!CONFIG_PK_ALLOWED && !IS_NPC(opponent))
     send_to_char(ch, "You cannot kill other players.\r\n");
@@ -133,28 +133,9 @@ ACMD(do_hit)
         hit(ch, vict, TYPE_UNDEFINED);                                                             /* first */
       else
         hit(vict, ch, TYPE_UNDEFINED); /* or the victim is first */
-      WAIT_STATE(ch, PULSE_VIOLENCE + 2);
-    }
 
-    else if (GET_POS(ch) == POS_FIGHTING && vict != FIGHTING(ch) /* && FIGHTING(vict) == ch*/)
-    {
-      if (GET_SKILL(ch, SKILL_SWITCH_TARGET) > rand_number(1, 95))
-      {
-        send_to_char(ch, "You switch your target!\r\n");
-        act("$n switches target to $N!", FALSE, ch, 0, vict, TO_ROOM);
-        damage(ch, vict, 1, TYPE_UNDEFINED);
-        if (FIGHTING(vict) == ch)
-        {
-          FIGHTING(ch) = vict;
-        }
-      }
-      else
-      {
-        send_to_char(ch, "You failed to switch your target!\r\n");
-        act("$n misses a swing at $N!", FALSE, ch, 0, vict, TO_ROOM);
-      }
+      GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
     }
-
     else
       send_to_char(ch, "You're fighting the best you can!\r\n");
   }
@@ -306,7 +287,7 @@ ACMD(do_flee)
           act("$N tried to flee, but $n blocked $S way!", false, FIGHTING(ch), 0, ch, TO_NOTVICT);
           act("You tried to flee, but $N blocked your way!", false, ch, 0, FIGHTING(ch), TO_CHAR);
           act("$N tried to flee, and you blocked $S way!", false, FIGHTING(ch), 0, ch, TO_CHAR);
-          return;          
+          return;
         }
         if (do_simple_move(ch, attempt, TRUE))
         {
@@ -453,7 +434,10 @@ ACMD(do_whirlwind)
     else
       check_improve(ch, SKILL_WHIRLWIND, FALSE);
   }
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  if (IS_AFFECTED(ch, AFF_HASTE) || IS_AFFECTED(ch, AFF_RANK_HASTE))
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
+  else
+    GET_WAIT_STATE(ch) = PULSE_VIOLENCE * 2;
 }
 
 ACMD(do_bandage)
@@ -488,8 +472,7 @@ ACMD(do_bandage)
     return;
   }
 
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
-
+  assign_wait(ch);
   percent = rand_number(1, 101); /* 101% is a complete failure */
   prob = GET_SKILL(ch, SKILL_BANDAGE);
 

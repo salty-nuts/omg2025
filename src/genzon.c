@@ -1,9 +1,9 @@
 /**************************************************************************
-*  File: genzon.c                                          Part of tbaMUD *
-*  Usage: Generic OLC Library - Zones.                                    *
-*                                                                         *
-*  Copyright 1996 by Harvey Gilpin, 1997-2001 by George Greer.            *
-**************************************************************************/
+ *  File: genzon.c                                          Part of tbaMUD *
+ *  Usage: Generic OLC Library - Zones.                                    *
+ *                                                                         *
+ *  Copyright 1996 by Harvey Gilpin, 1997-2001 by George Greer.            *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -30,7 +30,8 @@ zone_rnum real_zone_by_thing(room_vnum vznum)
     return (NOWHERE);
 
   /* perform binary search on zone-table */
-  while (bot <= top) {
+  while (bot <= top)
+  {
     mid = (bot + top) / 2;
 
     /* Upper/lower bounds of the zone. */
@@ -57,40 +58,52 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
 #if CIRCLE_UNSIGNED_INDEX
   max_zone = 655;
-  if (vzone_num == NOWHERE) {
+  if (vzone_num == NOWHERE)
+  {
 #else
   max_zone = 327;
-  if (vzone_num < 0) {
+  if (vzone_num < 0)
+  {
 #endif
     *error = "You can't make negative zones.\r\n";
     return NOWHERE;
-   } else if (vzone_num > max_zone) {
+  }
+  else if (vzone_num > max_zone)
+  {
 #if CIRCLE_UNSIGNED_INDEX
     *error = "New zone cannot be higher than 655.\r\n";
 #else
     *error = "New zone cannot be higher than 327.\r\n";
 #endif
     return NOWHERE;
-  } else if (bottom > top) {
+  }
+  else if (bottom > top)
+  {
     *error = "Bottom room cannot be greater than top room.\r\n";
     return NOWHERE;
-  } else if (bottom <= 0) {
+  }
+  else if (bottom <= 0)
+  {
     *error = "Bottom room cannot be less then 0.\r\n";
     return NOWHERE;
-  } else if (top >= IDXTYPE_MAX) {
+  }
+  else if (top >= IDXTYPE_MAX)
+  {
     *error = "Top greater than IDXTYPE_MAX. (Commonly 65535)\r\n";
     return NOWHERE;
   }
 
   for (i = 0; i < top_of_zone_table; i++)
-    if (zone_table[i].number == vzone_num) {
+    if (zone_table[i].number == vzone_num)
+    {
       *error = "That virtual zone already exists.\r\n";
       return NOWHERE;
-     }
+    }
 
   /* Create the zone file. */
   snprintf(buf, sizeof(buf), "%s/%d.zon", ZON_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new zone file.");
     *error = "Could not write zone file.\r\n";
     return NOWHERE;
@@ -100,7 +113,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the room file. */
   snprintf(buf, sizeof(buf), "%s/%d.wld", WLD_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new world file.");
     *error = "Could not write world file.\r\n";
     return NOWHERE;
@@ -110,7 +124,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the mobile file. */
   snprintf(buf, sizeof(buf), "%s/%d.mob", MOB_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new mob file.");
     *error = "Could not write mobile file.\r\n";
     return NOWHERE;
@@ -120,7 +135,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the object file. */
   snprintf(buf, sizeof(buf), "%s/%d.obj", OBJ_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new obj file.");
     *error = "Could not write object file.\r\n";
     return NOWHERE;
@@ -130,7 +146,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the shop file. */
   snprintf(buf, sizeof(buf), "%s/%d.shp", SHP_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new shop file.");
     *error = "Could not write shop file.\r\n";
     return NOWHERE;
@@ -140,7 +157,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the quests file */
   snprintf(buf, sizeof(buf), "%s/%d.qst", QST_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new quest file");
     *error = "Could not write quest file.\r\n";
     return NOWHERE;
@@ -150,7 +168,8 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   /* Create the trigger file. */
   snprintf(buf, sizeof(buf), "%s/%d.trg", TRG_PREFIX, vzone_num);
-  if (!(fp = fopen(buf, "w"))) {
+  if (!(fp = fopen(buf, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Can't write new trigger file");
     *error = "Could not write trigger file.\r\n";
     return NOWHERE;
@@ -179,15 +198,17 @@ zone_rnum create_new_zone(zone_vnum vzone_num, room_vnum bottom, room_vnum top, 
 
   if (vzone_num > zone_table[top_of_zone_table].number)
     rznum = top_of_zone_table + 1;
-  else {
+  else
+  {
     int j, room;
-    for (i = top_of_zone_table + 1; i > 0 && vzone_num < zone_table[i - 1].number; i--) {
+    for (i = top_of_zone_table + 1; i > 0 && vzone_num < zone_table[i - 1].number; i--)
+    {
       zone_table[i] = zone_table[i - 1];
       for (j = zone_table[i].bot; j <= zone_table[i].top; j++)
         if ((room = real_room(j)) != NOWHERE)
           world[room].zone++;
     }
-rznum = i;
+    rznum = i;
   }
   zone = &zone_table[rznum];
 
@@ -203,7 +224,8 @@ rznum = i;
   zone->min_level = -1;
   zone->max_level = -1;
 
-  for (i=0; i<ZN_ARRAY_MAX; i++)  zone->zone_flags[i] = 0;
+  for (i = 0; i < ZN_ARRAY_MAX; i++)
+    zone->zone_flags[i] = 0;
 
   /* No zone commands, just terminate it with an 'S' */
   CREATE(zone->cmd, struct reset_com, 1);
@@ -223,7 +245,8 @@ void create_world_index(int znum, const char *type)
   char buf[MAX_STRING_LENGTH];
   char buf1[MAX_STRING_LENGTH];
 
-  switch (*type) {
+  switch (*type)
+  {
   case 'z':
     prefix = ZON_PREFIX;
     break;
@@ -253,10 +276,13 @@ void create_world_index(int znum, const char *type)
   snprintf(old_name, sizeof(old_name), "%s/index", prefix);
   snprintf(new_name, sizeof(new_name), "%s/newindex", prefix);
 
-  if (!(oldfile = fopen(old_name, "r"))) {
+  if (!(oldfile = fopen(old_name, "r")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Failed to open %s.", old_name);
     return;
-  } else if (!(newfile = fopen(new_name, "w"))) {
+  }
+  else if (!(newfile = fopen(new_name, "w")))
+  {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: OLC: Failed to open %s.", new_name);
     fclose(oldfile);
     return;
@@ -265,17 +291,24 @@ void create_world_index(int znum, const char *type)
   /* Index contents must be in order: search through the old file for the right
    * place, insert the new file, then copy the rest over. */
   snprintf(buf1, sizeof(buf1), "%d.%s", znum, type);
-  while (get_line(oldfile, buf)) {
-    if (*buf == '$') {
+  while (get_line(oldfile, buf))
+  {
+    if (*buf == '$')
+    {
       /* The following used to add a blank line, thanks to Brian Taylor for the fix. */
-      fprintf(newfile, "%s", (!found ? strncat(buf1, "\n$\n", sizeof(buf1)-1) : "$\n"));
+      fprintf(newfile, "%s", (!found ? strncat(buf1, "\n$\n", sizeof(buf1) - 1) : "$\n"));
       break;
-    } else if (!found) {
+    }
+    else if (!found)
+    {
       sscanf(buf, "%d", &num);
-      if (num > znum) {
-	found = TRUE;
-	fprintf(newfile, "%s\n", buf1);
-      } else if (num == znum) {
+      if (num > znum)
+      {
+        found = TRUE;
+        fprintf(newfile, "%s\n", buf1);
+      }
+      else if (num == znum)
+      {
         /* index file already had an entry for this zone. */
         fclose(oldfile);
         fclose(newfile);
@@ -299,8 +332,10 @@ void remove_room_zone_commands(zone_rnum zone, room_rnum room_num)
 
   /* Delete all entries in zone_table that relate to this room so we can add
    * all the ones we have in their place. */
-  while (zone_table[zone].cmd[subcmd].command != 'S') {
-    switch (zone_table[zone].cmd[subcmd].command) {
+  while (zone_table[zone].cmd[subcmd].command != 'S')
+  {
+    switch (zone_table[zone].cmd[subcmd].command)
+    {
     case 'M':
     case 'O':
     case 'T':
@@ -326,7 +361,7 @@ void remove_room_zone_commands(zone_rnum zone, room_rnum room_num)
  * field is also there. */
 int save_zone(zone_rnum zone_num)
 {
-  int subcmd, arg1 = -1, arg2 = -1, arg3 = -1, flag_tot=0, i;
+  int subcmd, arg1 = -1, arg2 = -1, arg3 = -1, flag_tot = 0, i;
   char fname[128], oldname[128];
   const char *comment = NULL;
   FILE *zfile;
@@ -334,21 +369,24 @@ int save_zone(zone_rnum zone_num)
   char zbuf3[MAX_STRING_LENGTH], zbuf4[MAX_STRING_LENGTH];
 
 #if CIRCLE_UNSIGNED_INDEX
-  if (zone_num == NOWHERE || zone_num > top_of_zone_table) {
+  if (zone_num == NOWHERE || zone_num > top_of_zone_table)
+  {
 #else
-  if (zone_num < 0 || zone_num > top_of_zone_table) {
+  if (zone_num < 0 || zone_num > top_of_zone_table)
+  {
 #endif
     log("SYSERR: GenOLC: save_zone: Invalid real zone number %d. (0-%d)", zone_num, top_of_zone_table);
     return FALSE;
   }
 
   snprintf(fname, sizeof(fname), "%s/%d.new", ZON_PREFIX, zone_table[zone_num].number);
-  if (!(zfile = fopen(fname, "w"))) {
+  if (!(zfile = fopen(fname, "w")))
+  {
     mudlog(BRF, LVL_BUILDER, TRUE, "SYSERR: OLC: save_zones:  Can't write zone %d.", zone_table[zone_num].number);
     return FALSE;
   }
 
-  for (i=0; i<ZN_ARRAY_MAX; i++)
+  for (i = 0; i < ZN_ARRAY_MAX; i++)
     flag_tot += zone_table[zone_num].zone_flags[(i)];
 
   /* If zone flags or levels aren't set, there is no reason to save them! */
@@ -359,17 +397,20 @@ int save_zone(zone_rnum zone_num)
                    "%s~\n"
                    "%s~\n"
                    "%d %d %d %d\n",
-           zone_table[zone_num].number,
-          (zone_table[zone_num].builders && *zone_table[zone_num].builders)
-                ? zone_table[zone_num].builders : "None.",
-          (zone_table[zone_num].name && *zone_table[zone_num].name)
-                ? convert_from_tabs(zone_table[zone_num].name) : "undefined",
-          genolc_zone_bottom(zone_num),
-          zone_table[zone_num].top,
-          zone_table[zone_num].lifespan,
-          zone_table[zone_num].reset_mode
-          );
-  } else {
+            zone_table[zone_num].number,
+            (zone_table[zone_num].builders && *zone_table[zone_num].builders)
+                ? zone_table[zone_num].builders
+                : "None.",
+            (zone_table[zone_num].name && *zone_table[zone_num].name)
+                ? convert_from_tabs(zone_table[zone_num].name)
+                : "undefined",
+            genolc_zone_bottom(zone_num),
+            zone_table[zone_num].top,
+            zone_table[zone_num].lifespan,
+            zone_table[zone_num].reset_mode);
+  }
+  else
+  {
     sprintascii(zbuf1, zone_table[zone_num].zone_flags[0]);
     sprintascii(zbuf2, zone_table[zone_num].zone_flags[1]);
     sprintascii(zbuf3, zone_table[zone_num].zone_flags[2]);
@@ -379,39 +420,42 @@ int save_zone(zone_rnum zone_num)
     fprintf(zfile, "#%d\n"
                    "%s~\n"
                    "%s~\n"
-                   "%d %d %d %d %s %s %s %s %d %d\n",       /* New tbaMUD data line */
-           zone_table[zone_num].number,
-          (zone_table[zone_num].builders && *zone_table[zone_num].builders)
-                ? zone_table[zone_num].builders : "None.",
-          (zone_table[zone_num].name && *zone_table[zone_num].name)
-                ? convert_from_tabs(zone_table[zone_num].name) : "undefined",
-          genolc_zone_bottom(zone_num),
-          zone_table[zone_num].top,
-          zone_table[zone_num].lifespan,
-          zone_table[zone_num].reset_mode,
-          zbuf1, zbuf2, zbuf3, zbuf4,
-          zone_table[zone_num].min_level,
-          zone_table[zone_num].max_level
-          );
+                   "%d %d %d %d %s %s %s %s %d %d\n", /* New tbaMUD data line */
+            zone_table[zone_num].number,
+            (zone_table[zone_num].builders && *zone_table[zone_num].builders)
+                ? zone_table[zone_num].builders
+                : "None.",
+            (zone_table[zone_num].name && *zone_table[zone_num].name)
+                ? convert_from_tabs(zone_table[zone_num].name)
+                : "undefined",
+            genolc_zone_bottom(zone_num),
+            zone_table[zone_num].top,
+            zone_table[zone_num].lifespan,
+            zone_table[zone_num].reset_mode,
+            zbuf1, zbuf2, zbuf3, zbuf4,
+            zone_table[zone_num].min_level,
+            zone_table[zone_num].max_level);
   }
 
-	/* Handy Quick Reference Chart for Zone Values.
-	 *
-	 * Field #1    Field #3   Field #4  Field #5
-	 * -------------------------------------------------
-	 * M (Mobile)  Mob-Vnum   Wld-Max   Room-Vnum
-	 * O (Object)  Obj-Vnum   Wld-Max   Room-Vnum
-	 * G (Give)    Obj-Vnum   Wld-Max   Unused
-	 * E (Equip)   Obj-Vnum   Wld-Max   EQ-Position
-	 * P (Put)     Obj-Vnum   Wld-Max   Target-Obj-Vnum
-	 * D (Door)    Room-Vnum  Door-Dir  Door-State
-	 * R (Remove)  Room-Vnum  Obj-Vnum  Unused
-         * T (Trigger) Trig-type  Trig-Vnum Room-Vnum
-         * V (var)     Trig-type  Context   Room-Vnum Varname Value
-	 * ------------------------------------------------- */
+  /* Handy Quick Reference Chart for Zone Values.
+   *
+   * Field #1    Field #3   Field #4  Field #5
+   * -------------------------------------------------
+   * M (Mobile)  Mob-Vnum   Wld-Max   Room-Vnum
+   * O (Object)  Obj-Vnum   Wld-Max   Room-Vnum
+   * G (Give)    Obj-Vnum   Wld-Max   Unused
+   * E (Equip)   Obj-Vnum   Wld-Max   EQ-Position
+   * P (Put)     Obj-Vnum   Wld-Max   Target-Obj-Vnum
+   * D (Door)    Room-Vnum  Door-Dir  Door-State
+   * R (Remove)  Room-Vnum  Obj-Vnum  Unused
+   * T (Trigger) Trig-type  Trig-Vnum Room-Vnum
+   * V (var)     Trig-type  Context   Room-Vnum Varname Value
+   * ------------------------------------------------- */
 
-  for (subcmd = 0; ZCMD(zone_num, subcmd).command != 'S'; subcmd++) {
-    switch (ZCMD(zone_num, subcmd).command) {
+  for (subcmd = 0; ZCMD(zone_num, subcmd).command != 'S'; subcmd++)
+  {
+    switch (ZCMD(zone_num, subcmd).command)
+    {
     case 'M':
       arg1 = mob_index[ZCMD(zone_num, subcmd).arg1].vnum;
       arg2 = ZCMD(zone_num, subcmd).arg2;
@@ -455,9 +499,9 @@ int save_zone(zone_rnum zone_num)
       arg3 = -1;
       break;
     case 'T':
-      arg1 = ZCMD(zone_num, subcmd).arg1; /* trigger type */
+      arg1 = ZCMD(zone_num, subcmd).arg1;                   /* trigger type */
       arg2 = trig_index[ZCMD(zone_num, subcmd).arg2]->vnum; /* trigger vnum */
-      arg3 = world[ZCMD(zone_num, subcmd).arg3].number; /* room num */
+      arg3 = world[ZCMD(zone_num, subcmd).arg3].number;     /* room num */
       comment = GET_TRIG_NAME(trig_index[real_trigger(arg2)]->proto);
       break;
     case 'V':
@@ -474,7 +518,7 @@ int save_zone(zone_rnum zone_num)
     }
     if (ZCMD(zone_num, subcmd).command != 'V')
       fprintf(zfile, "%c %d %d %d %d \t(%s)\n",
-		ZCMD(zone_num, subcmd).command, ZCMD(zone_num, subcmd).if_flag, arg1, arg2, arg3, comment);
+              ZCMD(zone_num, subcmd).command, ZCMD(zone_num, subcmd).if_flag, arg1, arg2, arg3, comment);
     else
       fprintf(zfile, "%c %d %d %d %d %s %s\n",
               ZCMD(zone_num, subcmd).command, ZCMD(zone_num, subcmd).if_flag, arg1, arg2, arg3,
@@ -516,7 +560,8 @@ void add_cmd_to_list(struct reset_com **list, struct reset_com *newcmd, int pos)
   CREATE(newlist, struct reset_com, count + 2);
 
   /* Even tighter loop to copy the old list and insert a new command. */
-  for (i = 0, l = 0; i <= count; i++) {
+  for (i = 0, l = 0; i <= count; i++)
+  {
     newlist[i] = ((i == pos) ? *newcmd : (*list)[l++]);
   }
 
@@ -541,8 +586,10 @@ static void remove_cmd_from_list(struct reset_com **list, int pos)
   CREATE(newlist, struct reset_com, count);
 
   /* Even tighter loop to copy old list and skip unwanted command. */
-  for (i = 0, l = 0; i < count; i++) {
-    if (i != pos) {
+  for (i = 0, l = 0; i < count; i++)
+  {
+    if (i != pos)
+    {
       newlist[l++] = (*list)[i];
     }
   }
@@ -586,4 +633,3 @@ void delete_zone_command(struct zone_data *zone, int pos)
   /* Ok, let's zap it. */
   remove_cmd_from_list(&zone->cmd, pos);
 }
-

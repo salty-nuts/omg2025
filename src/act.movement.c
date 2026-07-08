@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: act.movement.c                                    Part of tbaMUD *
-*  Usage: Movement commands, door handling, & sleep/rest/etc state.       *
-*                                                                         *
-*  All rights reserved.  See license complete information.                *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: act.movement.c                                    Part of tbaMUD *
+ *  Usage: Movement commands, door handling, & sleep/rest/etc state.       *
+ *                                                                         *
+ *  All rights reserved.  See license complete information.                *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -33,7 +33,7 @@ static int find_door(struct char_data *ch, const char *type, char *dir, const ch
 static int has_key(struct char_data *ch, obj_vnum key);
 static void do_doorcmd(struct char_data *ch, struct obj_data *obj, int door, int scmd);
 static int ok_pick(struct char_data *ch, obj_vnum keynum, int pickproof, int scmd);
-int is_evaporating_key(struct char_data *ch, obj_vnum key);
+int is_breakable_key(struct char_data *ch, obj_vnum key);
 
 /* simple function to determine if char can walk on water */
 static int has_boat(struct char_data *ch)
@@ -121,8 +121,8 @@ static int has_scuba(struct char_data *ch)
  * @param ch The character structure to attempt to move.
  * @param dir The defined direction (NORTH, SOUTH, etc...) to attempt to
  * move into.
- * @param need_specials_check If TRUE will cause 
- * @retval int 1 for a successful move (ch is now in a new location)		
+ * @param need_specials_check If TRUE will cause
+ * @retval int 1 for a successful move (ch is now in a new location)
  * or 0 for a failed move (ch is still in the original location). */
 int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
 {
@@ -163,23 +163,27 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   if (!leave_otrigger(&world[IN_ROOM(ch)], ch, dir) || IN_ROOM(ch) != was_in) /* prevent teleport crashes */
     return 0;
 
-  for (mob = world[IN_ROOM(ch)].people;mob;mob=mob->next_in_room)
+  for (mob = world[IN_ROOM(ch)].people; mob; mob = mob->next_in_room)
   {
     if (!IS_NPC(mob))
+      continue;
+    if (IS_NPC(ch))
+      continue;
+    if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_NOHASSLE))
       continue;
     if (!MOB_FLAGGED(mob, MOB_BLOCK))
       continue;
     if (MOB_FLAGGED(mob, MOB_BLOCK))
     {
-      send_to_char(ch, "%s steps in front of you and blocks your way!\r\n",GET_SHORT(mob));
-      act("$n steps in front of $N and blocks $S way!", TRUE, mob, 0, ch, TO_NOTBRIEF);
+      send_to_char(ch, "%s steps in front of you and blocks your way!\r\n", GET_SHORT(mob));
+      act("$n steps in front of $N and blocks $S way!", TRUE, mob, 0, ch, TO_BRIEF);
       return (0);
     }
   }
 
   if (ROOM_FLAGGED(going_to, ROOM_NOMOB) && IS_NPC(ch))
     return (0);
- 
+
   /* Charm effect: Does it override the movement? */
   if (AFF_FLAGGED(ch, AFF_CHARM) && ch->master && was_in == IN_ROOM(ch->master))
   {
@@ -229,16 +233,19 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   }
 
   /* Check zone level recommendations */
-  if ((ZONE_MINLVL(GET_ROOM_ZONE(going_to)) != -1) && ZONE_MINLVL(GET_ROOM_ZONE(going_to)) > GET_LEVEL(ch)) {
+  if ((ZONE_MINLVL(GET_ROOM_ZONE(going_to)) != -1) && ZONE_MINLVL(GET_ROOM_ZONE(going_to)) > GET_LEVEL(ch))
+  {
     send_to_char(ch, "This zone is above your recommended level.\r\n");
   }
 
   /* Check zone flag restrictions */
-  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_CLOSED)) {
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_CLOSED) && (GET_LEVEL(ch) < LVL_IMPL))
+  {
     send_to_char(ch, "A mysterious barrier forces you back! That area is off-limits.\r\n");
     return (0);
   }
-  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_NOIMMORT) && (GET_LEVEL(ch) >= LVL_IMMORT) && (GET_LEVEL(ch) < LVL_GRGOD)) {
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_NOIMMORT) && (GET_LEVEL(ch) >= LVL_IMMORT) && (GET_LEVEL(ch) < LVL_GRGOD))
+  {
     send_to_char(ch, "A mysterious barrier forces you back! That area is off-limits.\r\n");
     return (0);
   }
@@ -265,7 +272,8 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
    * move points. */
   /* move points needed is avg. move loss for src and destination sect type */
   need_movement = (movement_loss[SECT(was_in)] +
-		   movement_loss[SECT(going_to)]) / 2;
+                   movement_loss[SECT(going_to)]) /
+                  2;
 
   /* Move Point Requirement Check */
   if (GET_MOVE(ch) < need_movement && !IS_NPC(ch))
@@ -280,7 +288,6 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
 
   /*---------------------------------------------------------------------*/
   /* End checks that can prevent a character from leaving the was_in room. */
-
 
   /* Begin: the leave operation. */
   /*---------------------------------------------------------------------*/
@@ -300,14 +307,14 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   /*---------------------------------------------------------------------*/
   /* End: the leave operation. The character is now in the new room. */
 
-
   /* Begin: Post-move operations. */
   /*---------------------------------------------------------------------*/
   /* Post Move Trigger Checks: Check the new room for triggers.
    * Assumptions: The character has already truly left the was_in room. If
    * the entry trigger "prevents" movement into the room, it is the triggers
    * job to provide a message to the original was_in room. */
-  if (!entry_mtrigger(ch) || !enter_wtrigger(&world[going_to], ch, dir)) {
+  if (!entry_mtrigger(ch) || !enter_wtrigger(&world[going_to], ch, dir))
+  {
     char_from_room(ch);
     char_to_room(ch, was_in);
     return 0;
@@ -364,35 +371,37 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
   /*
    *  Salty's Confusing Zones
    *  01 FEB 2020
-   */ 
-  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(ch)), ZONE_CONFUSING)) {
-   dir = rand_number(0, DIR_COUNT - 1); /* Select a random diredction */
+   */
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(IN_ROOM(ch)), ZONE_CONFUSING))
+  {
+    dir = rand_number(0, DIR_COUNT - 1); /* Select a random diredction */
   }
 
-  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONFUSING)) {
-   dir = rand_number(0, DIR_COUNT - 1); /* Select a random diredction */
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONFUSING))
+  {
+    dir = rand_number(0, DIR_COUNT - 1); /* Select a random diredction */
   }
 
   if (!CONFIG_DIAGONAL_DIRS && IS_DIAGONAL(dir))
     send_to_char(ch, "Alas, you cannot go that way...\r\n");
   else if ((!EXIT(ch, dir) && !buildwalk(ch, dir)) || EXIT(ch, dir)->to_room == NOWHERE)
     send_to_char(ch, "Alas, you cannot go that way...\r\n");
-  else if (EXIT_FLAGGED(EXIT(ch, dir), EX_CLOSED) )
+  else if (EXIT_FLAGGED(EXIT(ch, dir), EX_CLOSED))
   {
-    if ( EXIT_FLAGGED(EXIT(ch, dir), EX_LOCKED) )
+    if (EXIT_FLAGGED(EXIT(ch, dir), EX_LOCKED))
     {
-      if ( AFF_FLAGGED(ch, AFF_IMP_PASS_DOOR) )
+      if (AFF_FLAGGED(ch, AFF_IMP_PASS_DOOR))
         pass_door = TRUE;
       else
         pass_door = FALSE;
     }
-    else if ( !EXIT_FLAGGED(EXIT(ch, dir), EX_LOCKED) )
+    else if (!EXIT_FLAGGED(EXIT(ch, dir), EX_LOCKED))
     {
-      if ( AFF_FLAGGED(ch, AFF_PASS_DOOR) || AFF_FLAGGED(ch, AFF_IMP_PASS_DOOR))
-      pass_door = TRUE;
+      if (AFF_FLAGGED(ch, AFF_PASS_DOOR) || AFF_FLAGGED(ch, AFF_IMP_PASS_DOOR))
+        pass_door = TRUE;
     }
 
-    if ( !IS_NPC(ch) && ( (GET_LEVEL(ch) >= LVL_IMMORT) && PRF_FLAGGED(ch, PRF_NOHASSLE) ) )
+    if (!IS_NPC(ch) && ((GET_LEVEL(ch) >= LVL_IMMORT) && PRF_FLAGGED(ch, PRF_NOHASSLE)))
       pass_door = TRUE;
     if (IS_NPC(ch))
       pass_door = FALSE;
@@ -425,7 +434,7 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
         }
       }
     }
-   return (1);
+    return (1);
   }
   else
   {
@@ -440,9 +449,10 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
     {
       next = k->next;
       if ((IN_ROOM(k->follower) == was_in) &&
-	  (GET_POS(k->follower) >= POS_STANDING)) {
-	act("You follow $N.\r\n", FALSE, k->follower, 0, ch, TO_CHAR);
-	perform_move(k->follower, dir, 1);
+          (GET_POS(k->follower) >= POS_STANDING))
+      {
+        act("You follow $N.\r\n", FALSE, k->follower, 0, ch, TO_CHAR);
+        perform_move(k->follower, dir, 1);
       }
     }
     return (1);
@@ -460,29 +470,41 @@ static int find_door(struct char_data *ch, const char *type, char *dir, const ch
 {
   int door;
 
-  if (*dir) {			/* a direction was specified */
-    if ((door = search_block(dir, dirs, FALSE)) == -1) { /* Partial Match */
-      if ((door = search_block(dir, autoexits, FALSE)) == -1) { /* Check 'short' dirs too */
+  if (*dir)
+  { /* a direction was specified */
+    if ((door = search_block(dir, dirs, FALSE)) == -1)
+    { /* Partial Match */
+      if ((door = search_block(dir, autoexits, FALSE)) == -1)
+      { /* Check 'short' dirs too */
         send_to_char(ch, "That's not a direction.\r\n");
         return (-1);
       }
     }
-    if (EXIT(ch, door)) {	/* Braces added according to indent. -gg */
-      if (EXIT(ch, door)->keyword) {
+    if (EXIT(ch, door))
+    { /* Braces added according to indent. -gg */
+      if (EXIT(ch, door)->keyword)
+      {
         if (is_name(type, EXIT(ch, door)->keyword))
           return (door);
-        else {
+        else
+        {
           send_to_char(ch, "I see no %s there.\r\n", type);
           return (-1);
         }
-      } else
-	return (door);
-    } else {
+      }
+      else
+        return (door);
+    }
+    else
+    {
       send_to_char(ch, "I really don't see how you can %s anything there.\r\n", cmdname);
       return (-1);
     }
-  } else {			/* try to locate the keyword */
-    if (!*type) {
+  }
+  else
+  { /* try to locate the keyword */
+    if (!*type)
+    {
       send_to_char(ch, "What is it you want to %s?\r\n", cmdname);
       return (-1);
     }
@@ -503,13 +525,13 @@ static int find_door(struct char_data *ch, const char *type, char *dir, const ch
               else if (IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED))
                 return door;
             }
-            else if ((is_abbrev(cmdname, "close")) && (!(IS_SET(EXIT(ch, door)->exit_info, EX_CLOSED))) )
+            else if ((is_abbrev(cmdname, "close")) && (!(IS_SET(EXIT(ch, door)->exit_info, EX_CLOSED))))
               return door;
-            else if ((is_abbrev(cmdname, "lock")) && (!(IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED))) )
+            else if ((is_abbrev(cmdname, "lock")) && (!(IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED))))
               return door;
-            else if ((is_abbrev(cmdname, "unlock")) && (IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED)) )
+            else if ((is_abbrev(cmdname, "unlock")) && (IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED)))
               return door;
-            else if ((is_abbrev(cmdname, "pick")) && (IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED)) )
+            else if ((is_abbrev(cmdname, "pick")) && (IS_SET(EXIT(ch, door)->exit_info, EX_LOCKED)))
               return door;
           }
         }
@@ -536,12 +558,15 @@ static int find_door(struct char_data *ch, const char *type, char *dir, const ch
 #define WIND_KEY 2101
 #define WAR_KEY 2102
 #define RIB_KEY 2104
+#define LIFE_KEY 2128
 
 /* this function checks that ch has in inventory or held an object with matching vnum as the door-key value
      note - added a check for NOTHING or -1 vnum key value so corpses can't be used to open these doors -zusuk */
 int has_key(struct char_data *ch, obj_vnum key)
 {
   struct obj_data *o = NULL;
+  struct obj_data *keyring_keys = NULL;
+
   if (!IS_NPC(ch) && GET_LEVEL(ch) >= LVL_IMMORT && PRF_FLAGGED(ch, PRF_NOHASSLE))
     return (1);
 
@@ -553,36 +578,52 @@ int has_key(struct char_data *ch, obj_vnum key)
   case WIND_KEY:
   case WAR_KEY:
   case RIB_KEY:
-    return (is_evaporating_key(ch, key));
+  case LIFE_KEY:
+    return (is_breakable_key(ch, key));
   default:
     break;
   }
 
-
   /* debug */
   /* send_to_char(ch, "key vnum: %d", key); */
 
-  /* players were using corpses to open doors */
-  if (key == NOTHING || key <= 0)
-    return (0);
+
 
   for (o = ch->carrying; o; o = o->next_content)
   {
-/*     if (GET_OBJ_VNUM(o) == MAW_KEY)
-      return (is_evaporating_key(ch, key));
-    if (GET_OBJ_)   
-    else */if (GET_OBJ_VNUM(o) == key)
+    if (GET_OBJ_VNUM(o) == key)
       return (1);
+    if (GET_OBJ_TYPE(o) == ITEM_CONTAINER && OBJVAL_FLAGGED(o, CONT_KEYRING))
+    {
+      for (keyring_keys = o->contains; keyring_keys; keyring_keys = keyring_keys->next_content)
+      {
+        if (GET_OBJ_VNUM(keyring_keys) == key)
+          return (1);
+      }
+    }
   }
-
-
+  if (GET_EQ(ch, WEAR_KEYRING))
+  {
+    o = GET_EQ(ch, WEAR_KEYRING);
+    if (GET_OBJ_TYPE(o) == ITEM_CONTAINER && OBJVAL_FLAGGED(o, CONT_KEYRING))
+    {
+      for (keyring_keys = o->contains; keyring_keys; keyring_keys = keyring_keys->next_content)
+      {
+        if (GET_OBJ_VNUM(keyring_keys) == key)
+          return (1);
+      }
+    }
+  }
+  /* players were using corpses to open doors */
+  if (key == NOTHING || key <= 0)
+    return (0);
+    
+    
   return (0);
 }
 
-
-
 /* this function will destroy the keyvnums that go through it so they can't be horded, called by has_key() */
-int is_evaporating_key(struct char_data *ch, obj_vnum key)
+int is_breakable_key(struct char_data *ch, obj_vnum key)
 {
   if (!IS_NPC(ch) && GET_LEVEL(ch) >= LVL_IMMORT && PRF_FLAGGED(ch, PRF_NOHASSLE))
     return (TRUE);
@@ -611,46 +652,34 @@ int is_evaporating_key(struct char_data *ch, obj_vnum key)
   return FALSE;
 }
 
-#define NEED_OPEN	(1 << 0)
-#define NEED_CLOSED	(1 << 1)
-#define NEED_UNLOCKED	(1 << 2)
-#define NEED_LOCKED	(1 << 3)
+#define NEED_OPEN (1 << 0)
+#define NEED_CLOSED (1 << 1)
+#define NEED_UNLOCKED (1 << 2)
+#define NEED_LOCKED (1 << 3)
 
 /* cmd_door is required external from act.movement.c */
 const char *cmd_door[] =
-{
-  "open",
-  "close",
-  "unlock",
-  "lock",
-  "pick"
-};
+    {
+        "open",
+        "close",
+        "unlock",
+        "lock",
+        "pick"};
 
 static const int flags_door[] =
-{
-  NEED_CLOSED | NEED_UNLOCKED,
-  NEED_OPEN,
-  NEED_CLOSED | NEED_LOCKED,
-  NEED_CLOSED | NEED_UNLOCKED,
-  NEED_CLOSED | NEED_LOCKED
-};
+    {
+        NEED_CLOSED | NEED_UNLOCKED,
+        NEED_OPEN,
+        NEED_CLOSED | NEED_LOCKED,
+        NEED_CLOSED | NEED_UNLOCKED,
+        NEED_CLOSED | NEED_LOCKED};
 
-#define EXITN(room, door)		(world[room].dir_option[door])
-#define OPEN_DOOR(room, obj, door)	((obj) ?\
-		(REMOVE_BIT(GET_OBJ_VAL(obj, 1), CONT_CLOSED)) :\
-		(REMOVE_BIT(EXITN(room, door)->exit_info, EX_CLOSED)))
-#define CLOSE_DOOR(room, obj, door)	((obj) ?\
-		(SET_BIT(GET_OBJ_VAL(obj, 1), CONT_CLOSED)) :\
-		(SET_BIT(EXITN(room, door)->exit_info, EX_CLOSED)))
-#define LOCK_DOOR(room, obj, door)	((obj) ?\
-		(SET_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) :\
-		(SET_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
-#define UNLOCK_DOOR(room, obj, door)	((obj) ?\
-		(REMOVE_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) :\
-		(REMOVE_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
-#define TOGGLE_LOCK(room, obj, door)	((obj) ?\
-		(TOGGLE_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) :\
-		(TOGGLE_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
+#define EXITN(room, door) (world[room].dir_option[door])
+#define OPEN_DOOR(room, obj, door) ((obj) ? (REMOVE_BIT(GET_OBJ_VAL(obj, 1), CONT_CLOSED)) : (REMOVE_BIT(EXITN(room, door)->exit_info, EX_CLOSED)))
+#define CLOSE_DOOR(room, obj, door) ((obj) ? (SET_BIT(GET_OBJ_VAL(obj, 1), CONT_CLOSED)) : (SET_BIT(EXITN(room, door)->exit_info, EX_CLOSED)))
+#define LOCK_DOOR(room, obj, door) ((obj) ? (SET_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) : (SET_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
+#define UNLOCK_DOOR(room, obj, door) ((obj) ? (REMOVE_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) : (REMOVE_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
+#define TOGGLE_LOCK(room, obj, door) ((obj) ? (TOGGLE_BIT(GET_OBJ_VAL(obj, 1), CONT_LOCKED)) : (TOGGLE_BIT(EXITN(room, door)->exit_info, EX_LOCKED)))
 
 static void do_doorcmd(struct char_data *ch, struct obj_data *obj, int door, int scmd)
 {
@@ -671,7 +700,8 @@ static void do_doorcmd(struct char_data *ch, struct obj_data *obj, int door, int
       if (back->to_room != IN_ROOM(ch))
         back = NULL;
 
-  switch (scmd) {
+  switch (scmd)
+  {
   case SCMD_OPEN:
     OPEN_DOOR(IN_ROOM(ch), obj, door);
     if (back)
@@ -712,15 +742,16 @@ static void do_doorcmd(struct char_data *ch, struct obj_data *obj, int door, int
   /* Notify the room. */
   if (len < sizeof(buf))
     snprintf(buf + len, sizeof(buf) - len, "%s%s.",
-      obj ? "" : "the ", obj ? "$p" : EXIT(ch, door)->keyword ? "$F" : "door");
+             obj ? "" : "the ", obj ? "$p" : EXIT(ch, door)->keyword ? "$F"
+                                                                     : "door");
   if (!obj || IN_ROOM(obj) != NOWHERE)
     act(buf, FALSE, ch, obj, obj ? 0 : EXIT(ch, door)->keyword, TO_ROOM);
 
   /* Notify the other room */
   if (back && (scmd == SCMD_OPEN || scmd == SCMD_CLOSE))
-      send_to_room(EXIT(ch, door)->to_room, "The %s is %s%s from the other side.\r\n",
-        back->keyword ? fname(back->keyword) : "door", cmd_door[scmd],
-        scmd == SCMD_CLOSE ? "d" : "ed");
+    send_to_room(EXIT(ch, door)->to_room, "The %s is %s%s from the other side.\r\n",
+                 back->keyword ? fname(back->keyword) : "door", cmd_door[scmd],
+                 scmd == SCMD_CLOSE ? "d" : "ed");
 }
 
 static int ok_pick(struct char_data *ch, obj_vnum keynum, int pickproof, int scmd)
@@ -740,30 +771,33 @@ static int ok_pick(struct char_data *ch, obj_vnum keynum, int pickproof, int scm
   else if (percent > skill_lvl)
   {
     send_to_char(ch, "You failed to pick the lock.\r\n");
-    check_improve(ch,SKILL_PICK_LOCK,FALSE);
+    check_improve(ch, SKILL_PICK_LOCK, FALSE);
   }
   else
   {
-    check_improve(ch,SKILL_PICK_LOCK,TRUE);
+    check_improve(ch, SKILL_PICK_LOCK, TRUE);
     return (1);
   }
 
   return (0);
 }
 
-#define DOOR_IS_OPENABLE(ch, obj, door)	((obj) ? ((GET_OBJ_TYPE(obj) == \
-    ITEM_CONTAINER) && OBJVAL_FLAGGED(obj, CONT_CLOSEABLE)) :\
-    (EXIT_FLAGGED(EXIT(ch, door), EX_ISDOOR)))
-#define DOOR_IS_OPEN(ch, obj, door) ((obj) ? (!OBJVAL_FLAGGED(obj, \
-    CONT_CLOSED)) : (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED)))
-#define DOOR_IS_UNLOCKED(ch, obj, door)	((obj) ? (!OBJVAL_FLAGGED(obj, \
-    CONT_LOCKED)) : (!EXIT_FLAGGED(EXIT(ch, door), EX_LOCKED)))
-#define DOOR_IS_PICKPROOF(ch, obj, door) ((obj) ? (OBJVAL_FLAGGED(obj, \
-    CONT_PICKPROOF)) : (EXIT_FLAGGED(EXIT(ch, door), EX_PICKPROOF)))
+#define DOOR_IS_OPENABLE(ch, obj, door) ((obj) ? ((GET_OBJ_TYPE(obj) ==                \
+                                                   ITEM_CONTAINER) &&                  \
+                                                  OBJVAL_FLAGGED(obj, CONT_CLOSEABLE)) \
+                                               : (EXIT_FLAGGED(EXIT(ch, door), EX_ISDOOR)))
+#define DOOR_IS_OPEN(ch, obj, door) ((obj) ? (!OBJVAL_FLAGGED(obj,          \
+                                                              CONT_CLOSED)) \
+                                           : (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED)))
+#define DOOR_IS_UNLOCKED(ch, obj, door) ((obj) ? (!OBJVAL_FLAGGED(obj,          \
+                                                                  CONT_LOCKED)) \
+                                               : (!EXIT_FLAGGED(EXIT(ch, door), EX_LOCKED)))
+#define DOOR_IS_PICKPROOF(ch, obj, door) ((obj) ? (OBJVAL_FLAGGED(obj,             \
+                                                                  CONT_PICKPROOF)) \
+                                                : (EXIT_FLAGGED(EXIT(ch, door), EX_PICKPROOF)))
 #define DOOR_IS_CLOSED(ch, obj, door) (!(DOOR_IS_OPEN(ch, obj, door)))
 #define DOOR_IS_LOCKED(ch, obj, door) (!(DOOR_IS_UNLOCKED(ch, obj, door)))
-#define DOOR_KEY(ch, obj, door)	((obj) ? (GET_OBJ_VAL(obj, 2)) : \
-    (EXIT(ch, door)->key))
+#define DOOR_KEY(ch, obj, door) ((obj) ? (GET_OBJ_VAL(obj, 2)) : (EXIT(ch, door)->key))
 
 ACMD(do_gen_door)
 {
@@ -774,17 +808,18 @@ ACMD(do_gen_door)
   struct char_data *victim = NULL;
 
   skip_spaces(&argument);
-  
-  if (!*argument) {
+
+  if (!*argument)
+  {
     send_to_char(ch, "%c%s what?\r\n", UPPER(*cmd_door[subcmd]), cmd_door[subcmd] + 1);
     return;
   }
   two_arguments(argument, type, dir);
-  
+
   if (!generic_find(type, FIND_OBJ_INV | FIND_OBJ_ROOM, ch, &victim, &obj))
     door = find_door(ch, type, dir, cmd_door[subcmd]);
 
-  if ((obj) && (GET_OBJ_TYPE(obj) != ITEM_CONTAINER)) 
+  if ((obj) && (GET_OBJ_TYPE(obj) != ITEM_CONTAINER))
   {
     obj = NULL;
     door = find_door(ch, type, dir, cmd_door[subcmd]);
@@ -800,23 +835,21 @@ ACMD(do_gen_door)
       send_to_char(ch, "But it's currently open!\r\n");
     else if (!(DOOR_IS_LOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_LOCKED))
       send_to_char(ch, "Oh.. it wasn't locked, after all..\r\n");
-    else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) 
-      && ((!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_AUTOKEY))) && (has_key(ch, keynum)) )
+    else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) && ((!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_AUTOKEY))) && (has_key(ch, keynum)))
     {
       send_to_char(ch, "It is locked, but you have the key.\r\n");
       do_doorcmd(ch, obj, door, SCMD_UNLOCK);
       do_doorcmd(ch, obj, door, subcmd);
     }
-    else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) 
-      && ((!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_AUTOKEY))) && (!has_key(ch, keynum)) )
+    else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) && ((!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_AUTOKEY))) && (!has_key(ch, keynum)))
     {
       send_to_char(ch, "It is locked, and you do not have the key!\r\n");
     }
     else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) &&
-      (GET_LEVEL(ch) < LVL_IMMORT ||
-	    (!IS_NPC(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE)) ||
-      (!IS_NPC(ch) && IS_AFFECTED(ch, AFF_PASS_DOOR))))
-	      send_to_char(ch, "It seems to be locked.\r\n");
+             (GET_LEVEL(ch) < LVL_IMMORT ||
+              (!IS_NPC(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE)) ||
+              (!IS_NPC(ch) && IS_AFFECTED(ch, AFF_PASS_DOOR))))
+      send_to_char(ch, "It seems to be locked.\r\n");
     else if (!has_key(ch, keynum) && (GET_LEVEL(ch) < LVL_GOD) && ((subcmd == SCMD_LOCK) || (subcmd == SCMD_UNLOCK)))
       send_to_char(ch, "You don't seem to have the proper key.\r\n");
     else if (ok_pick(ch, keynum, DOOR_IS_PICKPROOF(ch, obj, door), subcmd))
@@ -832,28 +865,33 @@ ACMD(do_enter)
 
   one_argument(argument, buf);
 
-  if (*buf) {			/* an argument was supplied, search for door
-				 * keyword */
+  if (*buf)
+  { /* an argument was supplied, search for door
+     * keyword */
     for (door = 0; door < DIR_COUNT; door++)
       if (EXIT(ch, door))
         if (EXIT(ch, door)->keyword)
-          if (!str_cmp(EXIT(ch, door)->keyword, buf)) {
+          if (!str_cmp(EXIT(ch, door)->keyword, buf))
+          {
             perform_move(ch, door, 1);
             return;
           }
     send_to_char(ch, "There is no %s here.\r\n", buf);
-  } else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))
+  }
+  else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))
     send_to_char(ch, "You are already indoors.\r\n");
-  else {
+  else
+  {
     /* try to locate an entrance */
     for (door = 0; door < DIR_COUNT; door++)
       if (EXIT(ch, door))
-	if (EXIT(ch, door)->to_room != NOWHERE)
-	  if (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED) &&
-	      ROOM_FLAGGED(EXIT(ch, door)->to_room, ROOM_INDOORS)) {
-	    perform_move(ch, door, 1);
-	    return;
-	  }
+        if (EXIT(ch, door)->to_room != NOWHERE)
+          if (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED) &&
+              ROOM_FLAGGED(EXIT(ch, door)->to_room, ROOM_INDOORS))
+          {
+            perform_move(ch, door, 1);
+            return;
+          }
     send_to_char(ch, "You can't seem to find anything to enter.\r\n");
   }
 }
@@ -864,22 +902,25 @@ ACMD(do_leave)
 
   if (OUTSIDE(ch))
     send_to_char(ch, "You are outside.. where do you want to go?\r\n");
-  else {
+  else
+  {
     for (door = 0; door < DIR_COUNT; door++)
       if (EXIT(ch, door))
-	if (EXIT(ch, door)->to_room != NOWHERE)
-	  if (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED) &&
-	    !ROOM_FLAGGED(EXIT(ch, door)->to_room, ROOM_INDOORS)) {
-	    perform_move(ch, door, 1);
-	    return;
-	  }
+        if (EXIT(ch, door)->to_room != NOWHERE)
+          if (!EXIT_FLAGGED(EXIT(ch, door), EX_CLOSED) &&
+              !ROOM_FLAGGED(EXIT(ch, door)->to_room, ROOM_INDOORS))
+          {
+            perform_move(ch, door, 1);
+            return;
+          }
     send_to_char(ch, "I see no obvious exits to the outside.\r\n");
   }
 }
 
 ACMD(do_stand)
 {
-  switch (GET_POS(ch)) {
+  switch (GET_POS(ch))
+  {
   case POS_STANDING:
     send_to_char(ch, "You are already standing.\r\n");
     break;
@@ -907,7 +948,7 @@ ACMD(do_stand)
   default:
     send_to_char(ch, "You stop floating around, and put your feet on the ground.\r\n");
     act("$n stops floating around, and puts $s feet on the ground.",
-	TRUE, ch, 0, 0, TO_ROOM);
+        TRUE, ch, 0, 0, TO_ROOM);
     GET_POS(ch) = POS_STANDING;
     break;
   }
@@ -927,28 +968,40 @@ ACMD(do_sit)
   else
     found = 1;
 
-  switch (GET_POS(ch)) {
+  switch (GET_POS(ch))
+  {
   case POS_STANDING:
-    if (found == 0) {
+    if (found == 0)
+    {
       send_to_char(ch, "You sit down.\r\n");
       act("$n sits down.", FALSE, ch, 0, 0, TO_ROOM);
       GET_POS(ch) = POS_SITTING;
-    } else {
-      if (GET_OBJ_TYPE(furniture) != ITEM_FURNITURE) {
+    }
+    else
+    {
+      if (GET_OBJ_TYPE(furniture) != ITEM_FURNITURE)
+      {
         send_to_char(ch, "You can't sit on that!\r\n");
         return;
-      } else if (GET_OBJ_VAL(furniture, 1) > GET_OBJ_VAL(furniture, 0)) {
+      }
+      else if (GET_OBJ_VAL(furniture, 1) > GET_OBJ_VAL(furniture, 0))
+      {
         /* Val 1 is current number sitting, 0 is max in sitting. */
         act("$p looks like it's all full.", TRUE, ch, furniture, 0, TO_CHAR);
         log("SYSERR: Furniture %d holding too many people.", GET_OBJ_VNUM(furniture));
         return;
-      } else if (GET_OBJ_VAL(furniture, 1) == GET_OBJ_VAL(furniture, 0)) {
+      }
+      else if (GET_OBJ_VAL(furniture, 1) == GET_OBJ_VAL(furniture, 0))
+      {
         act("There is no where left to sit upon $p.", TRUE, ch, furniture, 0, TO_CHAR);
         return;
-      } else {
+      }
+      else
+      {
         if (OBJ_SAT_IN_BY(furniture) == NULL)
           OBJ_SAT_IN_BY(furniture) = ch;
-        for (tempch = OBJ_SAT_IN_BY(furniture); tempch != ch ; tempch = NEXT_SITTING(tempch)) {
+        for (tempch = OBJ_SAT_IN_BY(furniture); tempch != ch; tempch = NEXT_SITTING(tempch))
+        {
           if (NEXT_SITTING(tempch))
             continue;
           NEXT_SITTING(tempch) = ch;
@@ -986,7 +1039,8 @@ ACMD(do_sit)
 
 ACMD(do_rest)
 {
-  switch (GET_POS(ch)) {
+  switch (GET_POS(ch))
+  {
   case POS_STANDING:
     send_to_char(ch, "You sit down and rest your tired bones.\r\n");
     act("$n sits down and rests.", TRUE, ch, 0, 0, TO_ROOM);
@@ -1016,7 +1070,8 @@ ACMD(do_rest)
 
 ACMD(do_sleep)
 {
-  switch (GET_POS(ch)) {
+  switch (GET_POS(ch))
+  {
   case POS_STANDING:
   case POS_SITTING:
   case POS_RESTING:
@@ -1033,7 +1088,7 @@ ACMD(do_sleep)
   default:
     send_to_char(ch, "You stop floating around, and lie down to sleep.\r\n");
     act("$n stops floating around, and lie down to sleep.",
-	TRUE, ch, 0, 0, TO_ROOM);
+        TRUE, ch, 0, 0, TO_ROOM);
     GET_POS(ch) = POS_SLEEPING;
     break;
   }
@@ -1046,7 +1101,8 @@ ACMD(do_wake)
   int self = 0;
 
   one_argument(argument, arg);
-  if (*arg) {
+  if (*arg)
+  {
     if (GET_POS(ch) == POS_SLEEPING)
       send_to_char(ch, "Maybe you should wake yourself up first.\r\n");
     else if ((vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)) == NULL)
@@ -1059,7 +1115,8 @@ ACMD(do_wake)
       act("You can't wake $M up!", FALSE, ch, 0, vict, TO_CHAR);
     else if (GET_POS(vict) < POS_SLEEPING)
       act("$E's in pretty bad shape!", FALSE, ch, 0, vict, TO_CHAR);
-    else {
+    else
+    {
       act("You wake $M up.", FALSE, ch, 0, vict, TO_CHAR);
       act("You are awakened by $n.", FALSE, ch, 0, vict, TO_VICT | TO_SLEEP);
       GET_POS(vict) = POS_SITTING;
@@ -1071,7 +1128,8 @@ ACMD(do_wake)
     send_to_char(ch, "You can't wake up!\r\n");
   else if (GET_POS(ch) > POS_SLEEPING)
     send_to_char(ch, "You are already awake...\r\n");
-  else {
+  else
+  {
     send_to_char(ch, "You awaken, and sit up.\r\n");
     act("$n awakens.", TRUE, ch, 0, 0, TO_ROOM);
     GET_POS(ch) = POS_SITTING;
@@ -1085,36 +1143,52 @@ ACMD(do_follow)
 
   one_argument(argument, buf);
 
-  if (*buf) {
-    if (!(leader = get_char_vis(ch, buf, NULL, FIND_CHAR_WORLD))) {
+  if (*buf)
+  {
+    if (!(leader = get_char_vis(ch, buf, NULL, FIND_CHAR_WORLD)))
+    {
       send_to_char(ch, "%s", CONFIG_NOPERSON);
       return;
     }
-  } else {
-    if (ch->master != (char_data*)  NULL) {
-      send_to_char(ch, "You are following %s.\r\n", 
-         GET_NAME(ch->master));
-    } else {
+  }
+  else
+  {
+    if (ch->master != (char_data *)NULL)
+    {
+      send_to_char(ch, "You are following %s.\r\n",
+                   GET_NAME(ch->master));
+    }
+    else
+    {
       send_to_char(ch, "Whom do you wish to follow?\r\n");
     }
     return;
   }
 
-  if (ch->master == leader) {
+  if (ch->master == leader)
+  {
     act("You are already following $M.", FALSE, ch, 0, leader, TO_CHAR);
     return;
   }
-  if (AFF_FLAGGED(ch, AFF_CHARM) && (ch->master)) {
+  if (AFF_FLAGGED(ch, AFF_CHARM) && (ch->master))
+  {
     act("But you only feel like following $N!", FALSE, ch, 0, ch->master, TO_CHAR);
-  } else {			/* Not Charmed follow person */
-    if (leader == ch) {
-      if (!ch->master) {
+  }
+  else
+  { /* Not Charmed follow person */
+    if (leader == ch)
+    {
+      if (!ch->master)
+      {
         send_to_char(ch, "You are already following yourself.\r\n");
         return;
       }
       stop_follower(ch);
-    } else {
-      if (circle_follow(ch, leader)) {
+    }
+    else
+    {
+      if (circle_follow(ch, leader))
+      {
         send_to_char(ch, "Sorry, but following in loops is not allowed.\r\n");
         return;
       }
@@ -1128,14 +1202,20 @@ ACMD(do_follow)
 
 ACMD(do_unfollow)
 {
-  if (ch->master) {
-    if (AFF_FLAGGED(ch, AFF_CHARM)) { 
-       send_to_char(ch, "You feel compelled to follow %s.\r\n",
-         GET_NAME(ch->master));
-    } else {
+  if (ch->master)
+  {
+    if (AFF_FLAGGED(ch, AFF_CHARM))
+    {
+      send_to_char(ch, "You feel compelled to follow %s.\r\n",
+                   GET_NAME(ch->master));
+    }
+    else
+    {
       stop_follower(ch);
     }
-  } else {
+  }
+  else
+  {
     send_to_char(ch, "You are not following anyone.\r\n");
   }
   return;

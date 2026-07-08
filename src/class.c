@@ -244,7 +244,7 @@ int saving_throws(struct char_data *ch, int type, int level)
   }
   else
   {
-    result = 110;
+    result = 100;
     result -= level;
     return result;
   }
@@ -284,6 +284,127 @@ int thaco(int class_num, int level)
   }
   return mod;
 }
+int class_str(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (0);
+  else if (IS_PRIEST(ch))
+    return (0);
+  else if (IS_ROGUE(ch))
+    return (0);
+  else if (IS_FIGHTER(ch))
+    return (5);
+  else if (IS_KNIGHT(ch))
+    return (0);
+  else if (IS_BARD(ch))
+    return (0);
+  else
+    return (0);
+}
+int class_int(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (10);
+  else if (IS_PRIEST(ch))
+    return (0);
+  else if (IS_ROGUE(ch))
+    return (0);
+  else if (IS_FIGHTER(ch))
+    return (0);
+  else if (IS_KNIGHT(ch))
+    return (0);
+  else if (IS_BARD(ch))
+    return (0);
+  else
+    return (0);
+}
+int class_wis(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (0);
+  else if (IS_PRIEST(ch))
+    return (5);
+  else if (IS_ROGUE(ch))
+    return (0);
+  else if (IS_FIGHTER(ch))
+    return (0);
+  else if (IS_KNIGHT(ch))
+    return (0);
+  else if (IS_BARD(ch))
+    return (5);
+  else
+    return (0);
+}
+int class_dex(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (0);
+  else if (IS_PRIEST(ch))
+    return (0);
+  else if (IS_ROGUE(ch))
+    return (5);
+  else if (IS_FIGHTER(ch))
+    return (0);
+  else if (IS_KNIGHT(ch))
+    return (5);
+  else if (IS_BARD(ch))
+    return (0);
+  else
+    return (0);
+}
+int class_con(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (0);
+  else if (IS_PRIEST(ch))
+    return (5);
+  else if (IS_ROGUE(ch))
+    return (0);
+  else if (IS_FIGHTER(ch))
+    return (0);
+  else if (IS_KNIGHT(ch))
+    return (5);
+  else if (IS_BARD(ch))
+    return (0);
+  else
+    return (0);
+}
+int class_luck(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return (0);
+
+  if (IS_WIZARD(ch))
+    return (0);
+  else if (IS_PRIEST(ch))
+    return (0);
+  else if (IS_ROGUE(ch))
+    return (5);
+  else if (IS_FIGHTER(ch))
+    return (5);
+  else if (IS_KNIGHT(ch))
+    return (0);
+  else if (IS_BARD(ch))
+    return (5);
+  else
+    return (0);
+}
+
 int race_str(struct char_data *ch)
 {
   if (IS_NPC(ch))
@@ -836,6 +957,9 @@ int invalid_class(struct char_data *ch, struct obj_data *obj)
   if (OBJ_FLAGGED(obj, ITEM_ANTI_BARD) && IS_BARD(ch))
     return TRUE;
 
+  if (OBJ_FLAGGED(obj, ITEM_ANTI_MORTAL) && IS_MORTAL(ch))
+    return TRUE;
+
   return FALSE;
 }
 
@@ -868,7 +992,6 @@ void init_wizard(void)
   spell_level(SPELL_INVISIBLE, CLASS_WIZARD, 5);
   spell_level(SPELL_MAGE_ARMOR, CLASS_WIZARD, 5);
   spell_level(SPELL_STRENGTH, CLASS_WIZARD, 10);
-  spell_level(SPELL_TRUESIGHT, CLASS_WIZARD, 10);
   spell_level(SPELL_FLY, CLASS_WIZARD, 20);
   spell_level(SPELL_GROUP_PASS_DOOR, CLASS_WIZARD, 20);
   spell_level(SPELL_PASS_DOOR, CLASS_WIZARD, 20);
@@ -879,6 +1002,10 @@ void init_wizard(void)
   spell_level(SPELL_MIRROR_IMAGE, CLASS_WIZARD, 50);
   spell_level(SPELL_HASTE, CLASS_WIZARD, 50);
   spell_level(SPELL_QUICKCAST, CLASS_WIZARD, 50);
+  spell_level(SPELL_FIRESHIELD, CLASS_WIZARD, 20);
+  spell_level(SPELL_GROUP_FIRESHIELD, CLASS_WIZARD, 100);
+  spell_level(SPELL_MANASHIELD, CLASS_WIZARD, 10);
+  spell_level(SPELL_SUPERIOR_INTELLECT, CLASS_WIZARD, 10);
 
   /* WIZARD DEBUFFS */
   spell_level(SPELL_BLINDNESS, CLASS_WIZARD, 5);
@@ -886,6 +1013,7 @@ void init_wizard(void)
   spell_level(SPELL_PARALYZE, CLASS_WIZARD, 25);
   spell_level(SPELL_SLOW, CLASS_WIZARD, 50);
   spell_level(SPELL_WITHER, CLASS_WIZARD, 75);
+  spell_level(SPELL_SILENCE, CLASS_WIZARD, 100);
   spell_level(SPELL_BETRAYAL, CLASS_WIZARD, 100);
 
   /* WIZARD SKILLS */
@@ -893,7 +1021,8 @@ void init_wizard(void)
   spell_level(SKILL_SPELL_TWINNING, CLASS_WIZARD, 75);
   spell_level(SKILL_SPELL_TRIPLING, CLASS_WIZARD, 100);
   spell_level(SKILL_SPELL_CRITICAL, CLASS_WIZARD, 50);
-  /*   spell_level(SKILL_GATEWAY, CLASS_WIZARD, 50); */
+  spell_level(SKILL_SPELL_PENETRATION, CLASS_WIZARD, 100);
+  spell_level(SKILL_BLAST, CLASS_WIZARD, 100);
 
   /* WIZARD DAMAGE */
   spell_level(SPELL_MAGIC_MISSILE, CLASS_WIZARD, 1);
@@ -910,6 +1039,7 @@ void init_priest(void)
 {
   /* PRIEST DEBUFFS */
   spell_level(SPELL_CALM, CLASS_PRIEST, 30);
+  spell_level(SPELL_FEEBLE, CLASS_PRIEST, 100);
 
   /* PRIEST BUFFS */
   spell_level(SPELL_BLESS, CLASS_PRIEST, 1);
@@ -933,7 +1063,8 @@ void init_priest(void)
   spell_level(SPELL_REGENERATION, CLASS_PRIEST, 20);
   spell_level(SPELL_POWERHEAL, CLASS_PRIEST, 25);
   spell_level(SPELL_MIRACLE, CLASS_PRIEST, 30);
-  spell_level(SPELL_HAND_OF_GOD, CLASS_PRIEST, 50);
+  spell_level(SPELL_HAND_OF_GOD, CLASS_PRIEST, 100);
+  spell_level(SPELL_HEAL_THE_WORLD, CLASS_PRIEST, 100);
   spell_level(SPELL_CURE_PARA, CLASS_PRIEST, 50);
   spell_level(SPELL_CURE_SLOW, CLASS_PRIEST, 50);
   spell_level(SPELL_CURE_WITHER, CLASS_PRIEST, 50);
@@ -947,7 +1078,8 @@ void init_priest(void)
   spell_level(SPELL_CANCELLATION, CLASS_PRIEST, 25);
   spell_level(SPELL_GROUP_SUMMON, CLASS_PRIEST, 50);
   spell_level(SPELL_RELOCATION, CLASS_PRIEST, 50);
-  spell_level(SPELL_CONSECRATION, CLASS_PRIEST, 100);
+  spell_level(SPELL_CONSECRATE, CLASS_PRIEST, 100);
+  spell_level(SPELL_DESECRATE, CLASS_PRIEST, 100);
   spell_level(SPELL_GROUP_CANCEL, CLASS_PRIEST, 100);
 
   /* PRIEST SKILLS */
@@ -955,7 +1087,7 @@ void init_priest(void)
   spell_level(SKILL_SECOND_ATTACK, CLASS_PRIEST, 10);
   spell_level(SKILL_BEDSIDE_MANNER, CLASS_PRIEST, 50);
   spell_level(SKILL_THIRD_ATTACK, CLASS_PRIEST, 100);
-  spell_level(SKILL_SHEPHERD, CLASS_PRIEST, 100);
+  spell_level(SKILL_SHEPHERD, CLASS_PRIEST, 75);
 }
 void init_rogue(void)
 {
@@ -973,13 +1105,14 @@ void init_rogue(void)
   spell_level(SKILL_BACKSTAB, CLASS_ROGUE, 1);
   spell_level(SKILL_TUMBLE, CLASS_ROGUE, 10);
   spell_level(SKILL_CIRCLE, CLASS_ROGUE, 20);
+  spell_level(SKILL_GARROTTE, CLASS_ROGUE, 50);
 
   // ROGUE OFFENSE PASSIVE
   spell_level(SKILL_SECOND_ATTACK, CLASS_ROGUE, 5);
   spell_level(SKILL_DUAL_WIELD, CLASS_ROGUE, 25);
   spell_level(SKILL_CRITICAL_HIT, CLASS_ROGUE, 25);
   spell_level(SKILL_ACROBATICS, CLASS_ROGUE, 25);
-  spell_level(SKILL_DIRTY_TRICKS, CLASS_ROGUE, 25);
+  spell_level(SKILL_LUCKY_STRIKE, CLASS_ROGUE, 25);
   spell_level(SKILL_IMPALE, CLASS_ROGUE, 30);
   spell_level(SKILL_REND, CLASS_ROGUE, 30);
   spell_level(SKILL_MINCE, CLASS_ROGUE, 30);
@@ -995,6 +1128,7 @@ void init_fighter(void)
 {
   /* FIGHTER OFFENSE */
   spell_level(SKILL_KICK, CLASS_FIGHTER, 1);
+  spell_level(SKILL_PUNCH, CLASS_FIGHTER, 1);
   spell_level(SKILL_SECOND_ATTACK, CLASS_FIGHTER, 1);
   spell_level(SKILL_HEADBUTT, CLASS_FIGHTER, 1);
   spell_level(SKILL_THIRD_ATTACK, CLASS_FIGHTER, 1);
@@ -1020,7 +1154,7 @@ void init_fighter(void)
 
   /* FIGHTER UTILITY */
   spell_level(SKILL_HEALTH_RECOVERY, CLASS_FIGHTER, 1);
-  spell_level(SKILL_SWITCH_TARGET, CLASS_FIGHTER, 15);
+  spell_level(SKILL_FOCUS, CLASS_FIGHTER, 15);
   spell_level(SKILL_ENHANCED_DAMAGE, CLASS_FIGHTER, 20);
   spell_level(SKILL_OFFENSIVE_STANCE, CLASS_FIGHTER, 5);
   spell_level(SKILL_RAGE, CLASS_FIGHTER, 15);
@@ -1045,11 +1179,12 @@ void init_knight(void)
   spell_level(SKILL_SHIELD_BLOCK, CLASS_KNIGHT, 25);
 
   /* KNIGHT UTILITY */
-  spell_level(SKILL_SWITCH_TARGET, CLASS_KNIGHT, 1);
+  spell_level(SKILL_FOCUS, CLASS_KNIGHT, 1);
   spell_level(SKILL_RESCUE, CLASS_KNIGHT, 1);
   spell_level(SKILL_HEALTH_RECOVERY, CLASS_KNIGHT, 1);
   spell_level(SKILL_TAUNT, CLASS_KNIGHT, 25);
   spell_level(SKILL_GUARD, CLASS_KNIGHT, 20);
+  spell_level(SKILL_BOLSTER_ALLIES, CLASS_KNIGHT, 100);
 }
 void init_bard(void)
 {
@@ -1062,6 +1197,9 @@ void init_bard(void)
   spell_level(SPELL_BARD_HASTE, CLASS_BARD, 50);
   spell_level(SPELL_BARD_FURY, CLASS_BARD, 60);
   spell_level(SPELL_BARD_RALLY, CLASS_BARD, 50);
+  spell_level(SPELL_BARD_FLY, CLASS_BARD, 20);
+  spell_level(SPELL_BARD_SPELLS_H, CLASS_BARD, 10);
+  spell_level(SPELL_BARD_SPELLS_D, CLASS_BARD, 10);
 
   /* BARD HEAL */
   spell_level(SPELL_BARD_HEAL, CLASS_BARD, 5);
@@ -1072,9 +1210,8 @@ void init_bard(void)
   spell_level(SPELL_BARD_FEAST, CLASS_BARD, 10);
   spell_level(SPELL_BARD_RECALL, CLASS_BARD, 15);
 
-
   /* BARD SKILL */
-  
+
   spell_level(SKILL_WAR_DANCE, CLASS_BARD, 30);
   spell_level(SKILL_SLOW_DANCE, CLASS_BARD, 30);
   spell_level(SKILL_BARD_RITUAL, CLASS_BARD, 75);
@@ -1089,8 +1226,6 @@ void init_bard(void)
   spell_level(SKILL_CHANT, CLASS_BARD, 75);
   spell_level(SKILL_SCORN, CLASS_BARD, 10);
   spell_level(SKILL_TONE_MASTERY, CLASS_BARD, 50);
-
-
 
   /* BARD DAMAGE */
   spell_level(SPELL_BARD_STORM, CLASS_BARD, 30);
@@ -1129,194 +1264,201 @@ int level_exp(int level)
 
   /* Exp required for normal mortals is below */
 
-  
-/*    switch (level)
-    {
-        case 0:
-            return 0;
-        case 1:
-            return 1000;
-        case 2:
-            return 10000;
-        case 3:
-            return 15000;
-        case 4:
-            return 20000;
-        case 5:
-            return 30000;
-        case 6:
-            return 50000;
-        case 7:
-            return 75000;
-        case 8:
-            return 100000;
-        case 9:
-            return 133333;
-        case 10:
-            return 166666;
-        case 11:
-            return 200000;
-        case 12:
-            return 233333;
-        case 13:
-            return 266666;
-        case 14:
-            return 300000;
-        case 15:
-            return 366666;
-        case 16:
-            return 433333;
-        case 17:
-            return 500000;
-        case 18:
-            return 566666;
-        case 19:
-            return 633333;
-        case 20:
-            return 700000;
-        case 21:
-            return 800000;
-        case 22:
-            return 900000;
-        case 23:
-            return 1000000;
-        case 24:
-            return 1200000;
-        case 25:
-            return 1400000;
-        case 26:
-            return 1600000;
-        case 27:
-            return 1800000;
-        case 28:
-            return 2000000;
-        case 29:
-            return 2400000;
-        case 30:
-            return 2800000;
-        case 31:
-            return 3200000;
-        case 32:
-            return 3600000;
-        case 33:
-            return 4000000;
-        case 34:
-            return 4500000;
-        case 35:
-            return 5000000;
-        case 36:
-            return 5500000;
-        case 37:
-            return 6000000;
-        case 38:
-            return 6500000;
-        case 39:
-            return 7000000;
-        case 40:
-            return 7750000;
-        case 41:
-            return 8500000;
-        case 42:
-            return 9250000;
-        case 43:
-            return 10000000;
-        case 44:
-            return 11000000;
-        case 45:
-            return 12000000;
-        case 46:
-            return 13000000;
-        case 47:
-            return 14000000;
-        case 48:
-            return 15000000;
-        case 49:
-            return 17500000;
-        case 50:
-            return 20000000;
-        case 51:
-            return 22500000;
-        case 52:
-            return 25000000;
-        case 53:
-            return 27500000;
-        case 54:
-            return 30000000;
-        case 55:
-            return 35000000;
-        case 56:
-            return 37500000;
-        case 57:
-            return 40000000;
-        case 58:
-            return 45000000;
-        case 59:
-            return 50000000;
-    
-        case 60:
-        case 61:
-        case 62:
-        case 63:
-        case 64:
-        case 65:
-        case 66:
-        case 67:
-        case 68:
-        case 69:
-            return 60000000;
-    
-        case 70:
-        case 71:
-        case 72:
-        case 73:
-        case 74:
-        case 75:
-        case 76:
-        case 77:
-        case 78:
-        case 79:
-            return 70000000;
-    
-        case 80:
-        case 81:
-        case 82:
-        case 83:
-        case 84:
-        case 85:
-        case 86:
-        case 87:
-        case 88:
-        case 89:
-            return 80000000;
-    
-        case 90:
-        case 91:
-        case 92:
-        case 93:
-        case 94:
-        case 95:
-        case 96:
-        case 97:
-        case 98:
-        case 99:
-            return 90000000;
-        case 100:
-            return 100000000;
-    } */
-    if (level < 10)
-      tnl = 10000 * level;
-    else if (level < 20)
-      tnl = 25000 * level;
-    else if (level < 30)
-      tnl = 50000 * level;
-    else if (level < 40)
-      tnl = 100000 * level;
-    else if (level < 50)
-      tnl = 250000 * level;
-    else
-      tnl = 500000 * level;
+  /*    switch (level)
+      {
+          case 0:
+              return 0;
+          case 1:
+              return 1000;
+          case 2:
+              return 10000;
+          case 3:
+              return 15000;
+          case 4:
+              return 20000;
+          case 5:
+              return 30000;
+          case 6:
+              return 50000;
+          case 7:
+              return 75000;
+          case 8:
+              return 100000;
+          case 9:
+              return 133333;
+          case 10:
+              return 166666;
+          case 11:
+              return 200000;
+          case 12:
+              return 233333;
+          case 13:
+              return 266666;
+          case 14:
+              return 300000;
+          case 15:
+              return 366666;
+          case 16:
+              return 433333;
+          case 17:
+              return 500000;
+          case 18:
+              return 566666;
+          case 19:
+              return 633333;
+          case 20:
+              return 700000;
+          case 21:
+              return 800000;
+          case 22:
+              return 900000;
+          case 23:
+              return 1000000;
+          case 24:
+              return 1200000;
+          case 25:
+              return 1400000;
+          case 26:
+              return 1600000;
+          case 27:
+              return 1800000;
+          case 28:
+              return 2000000;
+          case 29:
+              return 2400000;
+          case 30:
+              return 2800000;
+          case 31:
+              return 3200000;
+          case 32:
+              return 3600000;
+          case 33:
+              return 4000000;
+          case 34:
+              return 4500000;
+          case 35:
+              return 5000000;
+          case 36:
+              return 5500000;
+          case 37:
+              return 6000000;
+          case 38:
+              return 6500000;
+          case 39:
+              return 7000000;
+          case 40:
+              return 7750000;
+          case 41:
+              return 8500000;
+          case 42:
+              return 9250000;
+          case 43:
+              return 10000000;
+          case 44:
+              return 11000000;
+          case 45:
+              return 12000000;
+          case 46:
+              return 13000000;
+          case 47:
+              return 14000000;
+          case 48:
+              return 15000000;
+          case 49:
+              return 17500000;
+          case 50:
+              return 20000000;
+          case 51:
+              return 22500000;
+          case 52:
+              return 25000000;
+          case 53:
+              return 27500000;
+          case 54:
+              return 30000000;
+          case 55:
+              return 35000000;
+          case 56:
+              return 37500000;
+          case 57:
+              return 40000000;
+          case 58:
+              return 45000000;
+          case 59:
+              return 50000000;
 
-    return tnl;
+          case 60:
+          case 61:
+          case 62:
+          case 63:
+          case 64:
+          case 65:
+          case 66:
+          case 67:
+          case 68:
+          case 69:
+              return 60000000;
+
+          case 70:
+          case 71:
+          case 72:
+          case 73:
+          case 74:
+          case 75:
+          case 76:
+          case 77:
+          case 78:
+          case 79:
+              return 70000000;
+
+          case 80:
+          case 81:
+          case 82:
+          case 83:
+          case 84:
+          case 85:
+          case 86:
+          case 87:
+          case 88:
+          case 89:
+              return 80000000;
+
+          case 90:
+          case 91:
+          case 92:
+          case 93:
+          case 94:
+          case 95:
+          case 96:
+          case 97:
+          case 98:
+          case 99:
+              return 90000000;
+          case 100:
+              return 100000000;
+      } */
+  if (level < 10)
+    tnl = 10000 * level;
+  else if (level < 20)
+    tnl = 20000 * level;
+  else if (level < 30)
+    tnl = 30000 * level;
+  else if (level < 40)
+    tnl = 40000 * level;
+  else if (level < 50)
+    tnl = 50000 * level;
+  else if (level < 60)
+    tnl = 60000 * level;
+  else if (level < 70)
+    tnl = 70000 * level;
+  else if (level < 80)
+    tnl = 80000 * level;
+  else if (level < 90)
+    tnl = 90000 * level;
+  else
+    tnl = 100000 * level;
+
+  return tnl;
 
   /* This statement should never be reached if the exp tables in this function
    * are set up properly.  If you see exp of 123456 then the tables above are

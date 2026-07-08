@@ -1,12 +1,12 @@
 /**************************************************************************
-*  File: limits.c                                          Part of tbaMUD *
-*  Usage: Limits & gain funcs for HMV, exp, hunger/thirst, idle time.     *
-*                                                                         *
-*  All rights reserved.  See license for complete information.            *
-*                                                                         *
-*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
-*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
-**************************************************************************/
+ *  File: limits.c                                          Part of tbaMUD *
+ *  Usage: Limits & gain funcs for HMV, exp, hunger/thirst, idle time.     *
+ *                                                                         *
+ *  All rights reserved.  See license for complete information.            *
+ *                                                                         *
+ *  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+ *  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+ **************************************************************************/
 
 #include "conf.h"
 #include "sysdep.h"
@@ -28,6 +28,18 @@
 /* local file scope function prototypes */
 static void check_idling(struct char_data *ch);
 
+int rank_resists(struct char_data *ch)
+{
+  int gain = 0;
+  if (IS_NPC(ch))
+    return gain;
+  else
+  {
+    if (PLR_FLAGGED(ch, PLR_RANK_RESIST))
+      gain = 10;
+  }
+  return gain;
+}
 int spells_damage(struct char_data *ch)
 {
   int gain = (int)(GET_LEVEL(ch) / 10);
@@ -37,9 +49,9 @@ int spells_damage(struct char_data *ch)
   {
     gain += GET_SPELLS_DAMAGE(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
-      gain  += 50;
+      gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch)/10);
+    gain += (int)(GET_COMBAT_POWER(ch) / 10);
   }
   return gain;
 }
@@ -52,9 +64,9 @@ int spells_healing(struct char_data *ch)
   {
     gain += GET_SPELLS_HEALING(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
-      gain  += 50;
+      gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch)/10);
+    gain += (int)(GET_COMBAT_POWER(ch) / 10);
   }
   return gain;
 }
@@ -68,9 +80,9 @@ int spells_affects(struct char_data *ch)
   {
     gain += GET_SPELLS_AFFECTS(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
-      gain  += 50;
+      gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch)/10);
+    gain += (int)(GET_COMBAT_POWER(ch) / 10);
   }
   return gain;
 }
@@ -82,12 +94,12 @@ int mana_gain(struct char_data *ch)
   if (IS_NPC(ch))
   {
     /* Neat and fast */
-    gain = GET_LEVEL(ch);
+    gain = GET_LEVEL(ch) * ch->mob_specials.mob_mult;
   }
   else
   {
-/*     if (GET_MANA(ch) >= GET_MAX_MANA(ch))
-      return (0); */
+    /*     if (GET_MANA(ch) >= GET_MAX_MANA(ch))
+          return (0); */
 
     gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MANA_REGEN(ch);
@@ -98,11 +110,11 @@ int mana_gain(struct char_data *ch)
     switch (GET_CLASS(ch))
     {
     case CLASS_WIZARD:
-      gain += (int_app[GET_INT(ch)].mana_gain );
+      gain += (int_app[GET_INT(ch)].mana_gain);
       break;
 
     case CLASS_PRIEST:
-      gain += (wis_app[GET_WIS(ch)].mana_gain );
+      gain += (wis_app[GET_WIS(ch)].mana_gain);
       break;
 
     case CLASS_ROGUE:
@@ -127,21 +139,25 @@ int mana_gain(struct char_data *ch)
       gain += 2 * GET_SKILL(ch, SKILL_MAGIC_RECOVERY);
     }
 
-    // Houses and clubs give double regen
-    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+    // Houses and clubs give double regen, consecrate/desecrate give triple
+    if (IS_GOOD(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+      gain *= 3;
+    else if (IS_EVIL(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+      gain *= 3;
+    else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE))
       gain *= 2;
 
     /* Position calculations    */
     switch (GET_POS(ch))
     {
     case POS_FIGHTING:
-      gain /= 2;
+      gain /= 4;
       break;
     case POS_SLEEPING:
       gain *= 3;
       break;
     case POS_RESTING:
-      gain *= 2; 
+      gain *= 2;
       break;
     case POS_SITTING:
       gain += (gain / 2);
@@ -168,7 +184,20 @@ int hit_gain(struct char_data *ch)
   if (IS_NPC(ch))
   {
     /* Neat and fast */
-    gain = GET_LEVEL(ch);
+    gain = con_app[GET_CON(ch)].hitp;
+    gain *= (GET_LEVEL(ch) * ch->mob_specials.mob_mult);
+    if (IS_GOOD(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+      gain *= 5;
+    else if (IS_EVIL(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+      gain *= 5;
+
+    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_AURA_HEALING))
+    {
+      gain = GET_MAX_HIT(ch) / 2;
+    }
+
+    if (AFF_FLAGGED(ch, AFF_POISON))
+      gain /= 4;
   }
   else
   {
@@ -183,18 +212,14 @@ int hit_gain(struct char_data *ch)
     {
     case CLASS_WIZARD:
     case CLASS_PRIEST:
+    case CLASS_ROGUE:
+    case CLASS_FIGHTER:
+    case CLASS_KNIGHT:
     case CLASS_BARD:
       gain += con_app[GET_CON(ch)].hitp;
       break;
-
-    case CLASS_FIGHTER:
-      gain += (con_app[GET_CON(ch)].hitp);
-      break;
-    case CLASS_KNIGHT:
-      gain += (con_app[GET_CON(ch)].hitp);
-      break;
-    case CLASS_ROGUE:
-      gain += (con_app[GET_CON(ch)].hitp);
+    default:
+      gain += 0;
       break;
     }
 
@@ -204,9 +229,18 @@ int hit_gain(struct char_data *ch)
       gain += 2 * GET_SKILL(ch, SKILL_HEALTH_RECOVERY);
     }
 
-    // Houses and clubs give double regen
-    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+    // Houses and clubs give double regen, consecrate/desecrate give triple
+    if (IS_GOOD(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+      gain *= 3;
+    else if (IS_EVIL(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+      gain *= 3;
+    else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE))
       gain *= 2;
+
+    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_AURA_HEALING))
+    {
+      gain *= 10;
+    }
 
     /* Position calculations    */
     switch (GET_POS(ch))
@@ -218,7 +252,7 @@ int hit_gain(struct char_data *ch)
       gain *= 3;
       break;
     case POS_RESTING:
-      gain *= 2; 
+      gain *= 2;
       break;
     case POS_SITTING:
       gain += (gain / 2);
@@ -230,9 +264,10 @@ int hit_gain(struct char_data *ch)
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;
+
+    if (AFF_FLAGGED(ch, AFF_POISON))
+      gain /= 4;
   }
-  if (AFF_FLAGGED(ch, AFF_POISON))
-    gain /= 4;
 
   return (gain);
 }
@@ -245,23 +280,27 @@ int move_gain(struct char_data *ch)
   if (IS_NPC(ch))
   {
     /* Neat and fast */
-    gain = GET_LEVEL(ch);
+    gain = GET_LEVEL(ch) * ch->mob_specials.mob_mult;
   }
   else
   {
-/*     if (GET_MOVE(ch) >= GET_MAX_MOVE(ch))
-      return (0); */
+    /*     if (GET_MOVE(ch) >= GET_MAX_MOVE(ch))
+          return (0); */
 
     gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MOVE_REGEN(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
       gain += 100;
-      
+
     /* Class/Level calculations */
     /* Skill/Spell calculations */
 
-    // Houses and clubs give double regen
-    if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+    // Houses and clubs give double regen, consecrate/desecrate give triple
+    if (IS_GOOD(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_CONSECRATE))
+      gain *= 3;
+    else if (IS_EVIL(ch) && ROOM_FLAGGED(IN_ROOM(ch), ROOM_DESECRATE))
+      gain *= 3;
+    else if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_REGEN) || ROOM_FLAGGED(IN_ROOM(ch), ROOM_HOUSE))
       gain *= 2;
 
     /* Position calculations    */
@@ -274,7 +313,7 @@ int move_gain(struct char_data *ch)
       gain *= 3;
       break;
     case POS_RESTING:
-      gain *= 2; 
+      gain *= 2;
       break;
     case POS_SITTING:
       gain += (gain / 2);
@@ -361,7 +400,6 @@ void gain_exp(struct char_data *ch, long gain)
     GET_EXP(ch) += gain;
     //    send_to_char(ch,"The actual gain is %ld!\n\r",gain);
 
-
     while (GET_LEVEL(ch) < LVL_MAX_MORTAL && GET_EXP(ch) >= level_exp(GET_LEVEL(ch) + 1))
     {
       GET_LEVEL(ch) += 1;
@@ -403,7 +441,6 @@ void gain_exp_regardless(struct char_data *ch, long gain)
 
   if ((IS_HAPPYHOUR) && (IS_HAPPYEXP))
     gain += (long)((float)gain * ((float)HAPPY_EXP / (float)(100)));
-
 
   GET_EXP(ch) += gain;
   if (GET_EXP(ch) < 0)
@@ -499,9 +536,9 @@ static void check_idling(struct char_data *ch)
       {
         STATE(ch->desc) = CON_DISCONNECT;
         /*
-	 * For the 'if (d->character)' test in close_socket().
-	 * -gg 3/1/98 (Happy anniversary.)
-	 */
+         * For the 'if (d->character)' test in close_socket().
+         * -gg 3/1/98 (Happy anniversary.)
+         */
         ch->desc->character = NULL;
         ch->desc = NULL;
       }
@@ -520,7 +557,7 @@ static void check_idling(struct char_data *ch)
 void point_update(void)
 {
   struct char_data *i, *next_char;
-  struct obj_data *j, *next_thing, *jj, *next_thing2, *decay, *decay_next;
+  struct obj_data *j, *next_thing, *jj, *next_thing2, *decay, *decay_next, *container;
   int skill;
 
   /* characters */
@@ -533,16 +570,43 @@ void point_update(void)
       gain_condition(i, DRUNK, -1);
       gain_condition(i, THIRST, -1);
     }
-    /*  
-       * Salty Prompt
-       * 01 FEB 2020
-       * 
+    /*
+     * Salty Prompt
+     * 01 FEB 2020
+     */
+    if (IS_NPC(i))
+    {
+      if (hit_gain(i) || mana_gain(i) || move_gain(i))
+        if (ROOM_FLAGGED(IN_ROOM(i), ROOM_AURA_HEALING))
+          send_to_room(IN_ROOM(i), "The healing aura greatly increases %s's regeneration!\r\n", GET_SHORT(i));
+    }
     if (!IS_NPC(i))
     {
-
       if (hit_gain(i) || mana_gain(i) || move_gain(i))
         send_to_char(i, "TICK!\n\r");
-    }*/
+
+      if (ROOM_FLAGGED(IN_ROOM(i), ROOM_AURA_HEALING))
+        send_to_char(i, "Your regeneration is greatly increased by the healing aura!\r\n");
+
+      if (GET_FOCUSED(i) > 0)
+        GET_FOCUSED(i)
+        --;
+
+      else
+      {
+        if (IS_AFFECTED(i, AFF_FOCUSED))
+          REMOVE_BIT_AR(AFF_FLAGS(i), AFF_FOCUSED);
+      }
+
+      if (GET_PURGATORY(i) > 0)
+        GET_PURGATORY(i)
+        --;
+      else
+      {
+        if (IS_AFFECTED(i, AFF_PURGATORY))
+          REMOVE_BIT_AR(AFF_FLAGS(i), AFF_PURGATORY);
+      }
+    }
     if (GET_POS(i) >= POS_STUNNED)
     {
       if (!IS_NPC(i) && GET_SKILL(i, SKILL_HEALTH_RECOVERY) > 0)
@@ -565,9 +629,11 @@ void point_update(void)
       GET_HIT(i) = MIN(GET_HIT(i) + hit_gain(i), GET_MAX_HIT(i));
       GET_MANA(i) = MIN(GET_MANA(i) + mana_gain(i), GET_MAX_MANA(i));
       GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
+
       if (AFF_FLAGGED(i, AFF_POISON))
         if (damage(i, i, 2, SPELL_POISON) == -1)
           continue; /* Oops, they died. -gg 6/24/98 */
+
       if (GET_POS(i) <= POS_STUNNED)
       {
         update_pos(i);
@@ -601,8 +667,9 @@ void point_update(void)
     /* If this is a corpse */
     if (IS_CORPSE(j))
     {
-      if (GET_OBJ_TIMER(j) > 0) // timer count down 
-        GET_OBJ_TIMER(j)--;
+      if (GET_OBJ_TIMER(j) > 0) // timer count down
+        GET_OBJ_TIMER(j)
+        --;
 
       if (!GET_OBJ_TIMER(j))
       {
@@ -611,10 +678,8 @@ void point_update(void)
           act("$p decays in your hands.", FALSE, j->carried_by, j, 0, TO_CHAR);
         else if ((IN_ROOM(j) != NOWHERE) && (world[IN_ROOM(j)].people))
         {
-          act("A quivering horde of maggots consumes $p.",
-              TRUE, world[IN_ROOM(j)].people, j, 0, TO_ROOM);
-          act("A quivering horde of maggots consumes $p.",
-              TRUE, world[IN_ROOM(j)].people, j, 0, TO_CHAR);
+          act("A quivering horde of maggots consumes $p.", TRUE, world[IN_ROOM(j)].people, j, 0, TO_ROOM);
+          act("A quivering horde of maggots consumes $p.", TRUE, world[IN_ROOM(j)].people, j, 0, TO_CHAR);
         }
         for (jj = j->contains; jj; jj = next_thing2)
         {
@@ -635,7 +700,7 @@ void point_update(void)
     }
     /* If the timer is set, count it down and at 0, try the trigger
      * note to .rej hand-patchers: make this last in your point-update() */
-    else 
+    else
     {
       if (!GET_OBJ_TIMER(j) && SCRIPT_CHECK(j, OTRIG_TIMER))
         timer_otrigger(j);
@@ -656,19 +721,32 @@ void point_update(void)
             extract_obj(decay);
             continue;
           }
+          if (OBJ_FLAGGED(decay, ITEM_DECAYING) && !GET_OBJ_TIMER(decay) && decay->in_obj)
+          {
+            container = decay->in_obj;
+            act("$p decays into dust inside $P.", FALSE, container->carried_by, decay, container, TO_CHAR);
+            extract_obj(decay);
+            continue;
+          }
+          if (OBJ_FLAGGED(decay, ITEM_DECAYING) && (IN_ROOM(decay) != NOWHERE) && (world[IN_ROOM(decay)].people))
+          {
+            act("$p decays into dust.", FALSE, world[IN_ROOM(decay)].people, decay, 0, TO_ROOM);
+            act("$p decays into dust.", FALSE, world[IN_ROOM(decay)].people, decay, 0, TO_CHAR);
+            extract_obj(decay);
+            continue;
+          }
         }
       }
     }
-}
+  }
   /* Take 1 from the happy-hour tick counter, and end happy-hour if zero */
   if (HAPPY_TIME > 1)
     HAPPY_TIME--;
   else if (HAPPY_TIME == 1) /* Last tick - set everything back to zero */
   {
-    HAPPY_QP = 1000;
-    HAPPY_EXP = 1000;
-    HAPPY_GOLD = 1000;
-    HAPPY_TIME = 1000;
+    HAPPY_EQ = 0;
+    HAPPY_EXP = 0;
+    HAPPY_TIME = 0;
     game_info("Happy hour has ended!");
   }
 }
@@ -679,78 +757,78 @@ long increase_gold(struct char_data *ch, long amt)
   /*
    * Removing gold from the game
    *
-   * 
-  */
+   *
+   */
   return (long)(0);
-/*   long curr_gold;
+  /*   long curr_gold;
 
-  curr_gold = GET_GOLD(ch);
+    curr_gold = GET_GOLD(ch);
 
-  if (amt < 0)
-  {
-    GET_GOLD(ch) = LMAX(0, curr_gold + amt);
-    if (GET_GOLD(ch) > curr_gold)
-      GET_GOLD(ch) = 0;
-  }
-  else
-  {
-    GET_GOLD(ch) = LMAX(curr_gold, curr_gold + amt);
-  }
+    if (amt < 0)
+    {
+      GET_GOLD(ch) = LMAX(0, curr_gold + amt);
+      if (GET_GOLD(ch) > curr_gold)
+        GET_GOLD(ch) = 0;
+    }
+    else
+    {
+      GET_GOLD(ch) = LMAX(curr_gold, curr_gold + amt);
+    }
 
 
-  return (GET_GOLD(ch)); */
+    return (GET_GOLD(ch)); */
 }
 
 long decrease_gold(struct char_data *ch, long deduction)
 {
   return (long)(0);
-/*
- * Removing gold from the game
- *
- * 
-   long amt;
-  amt = (deduction * -1);
-  increase_gold(ch, amt);
-  return (GET_GOLD(ch)); */
+  /*
+   * Removing gold from the game
+   *
+   *
+     long amt;
+    amt = (deduction * -1);
+    increase_gold(ch, amt);
+    return (GET_GOLD(ch)); */
 }
 
 long increase_bank(struct char_data *ch, long amt)
 {
   return (long)(0);
-/*
- * Removing gold from the game
- *
- * 
-   long curr_bank;
+  /*
+   * Removing gold from the game
+   *
+   *
+     long curr_bank;
 
-  if (IS_NPC(ch))
-    return 0;
+    if (IS_NPC(ch))
+      return 0;
 
-  curr_bank = GET_BANK_GOLD(ch);
+    curr_bank = GET_BANK_GOLD(ch);
 
-  if (amt < 0)
-  {
-    GET_BANK_GOLD(ch) = LMAX(0, curr_bank + amt);
-    if (GET_BANK_GOLD(ch) > curr_bank)
-      GET_BANK_GOLD(ch) = 0;
-  }
-  else
-  {
-    GET_BANK_GOLD(ch) = LMAX(curr_bank, curr_bank + amt);
+    if (amt < 0)
+    {
+      GET_BANK_GOLD(ch) = LMAX(0, curr_bank + amt);
+      if (GET_BANK_GOLD(ch) > curr_bank)
+        GET_BANK_GOLD(ch) = 0;
+    }
+    else
+    {
+      GET_BANK_GOLD(ch) = LMAX(curr_bank, curr_bank + amt);
 
-  }
-  return (GET_BANK_GOLD(ch)); */
+    }
+    return (GET_BANK_GOLD(ch)); */
 }
 
 long decrease_bank(struct char_data *ch, long deduction)
 {
   return (long)(0);
-/*
- * Removing gold from the game
- *
- *
-  long amt;
-  amt = (deduction * -1);
-  increase_bank(ch, amt);
-  return (GET_BANK_GOLD(ch)); */
+  /*
+   * Removing gold from the game
+   *
+   *
+    long amt;
+    amt = (deduction * -1);
+    increase_bank(ch, amt);
+    return (GET_BANK_GOLD(ch)); */
 }

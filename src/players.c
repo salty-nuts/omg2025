@@ -325,13 +325,13 @@ int load_char(const char *name, struct char_data *ch)
 
     for (i = 0; i < AF_ARRAY_MAX; i++)
       AFF_FLAGS(ch)
-      [i] = PFDEF_AFFFLAGS;
+    [i] = PFDEF_AFFFLAGS;
     for (i = 0; i < PM_ARRAY_MAX; i++)
       PLR_FLAGS(ch)
-      [i] = PFDEF_PLRFLAGS;
+    [i] = PFDEF_PLRFLAGS;
     for (i = 0; i < PR_ARRAY_MAX; i++)
       PRF_FLAGS(ch)
-      [i] = PFDEF_PREFFLAGS;
+    [i] = PFDEF_PREFFLAGS;
 
     while (get_line(fl, line))
     {
@@ -357,7 +357,7 @@ int load_char(const char *name, struct char_data *ch)
           }
           else
             PLR_FLAGS(ch)
-            [0] = asciiflag_conv(line);
+          [0] = asciiflag_conv(line);
         }
         else if (!strcmp(tag, "Aff "))
         {
@@ -374,7 +374,7 @@ int load_char(const char *name, struct char_data *ch)
           }
           else
             AFF_FLAGS(ch)
-            [0] = asciiflag_conv(line);
+          [0] = asciiflag_conv(line);
         }
         if (!strcmp(tag, "Affs"))
           load_affects(fl, ch);
@@ -389,6 +389,8 @@ int load_char(const char *name, struct char_data *ch)
           GET_BAD_PWS(ch) = atoi(line);
         else if (!strcmp(tag, "Bank"))
           GET_BANK_GOLD(ch) = atol(line);
+        else if (!strcmp(tag, "Blas"))
+          GET_BLAST(ch) = atoi(line);          
         else if (!strcmp(tag, "Brth"))
           ch->player.time.birth = atol(line);
         break;
@@ -423,6 +425,8 @@ int load_char(const char *name, struct char_data *ch)
       case 'F':
         if (!strcmp(tag, "Frez"))
           GET_FREEZE_LEV(ch) = atoi(line);
+        if (!strcmp(tag, "Fcus"))
+          GET_FOCUSED(ch) = atoi(line);
         break;
 
       case 'G':
@@ -524,8 +528,10 @@ int load_char(const char *name, struct char_data *ch)
           }
           else
             PRF_FLAGS(ch)
-            [0] = asciiflag_conv(f1);
+          [0] = asciiflag_conv(f1);
         }
+        else if (!strcmp(tag, "Purg"))
+          GET_PURGATORY(ch) = atoi(line);
         break;
 
       case 'Q':
@@ -565,7 +571,7 @@ int load_char(const char *name, struct char_data *ch)
         else if (!strcmp(tag, "RES5"))
           GET_RESISTS(ch, RESIST_MAGIC) = atoi(line);
         else if (!strcmp(tag, "Race"))
-          GET_RACE(ch) = atoi(line);          
+          GET_RACE(ch) = atoi(line);
         break;
 
       case 'S':
@@ -914,6 +920,13 @@ void save_char(struct char_data *ch)
     fprintf(fl, "SAff: %d\n", GET_SPELLS_AFFECTS(ch));
   if (GET_SHEPHERD(ch) != PFDEF_SHEPHERD)
     fprintf(fl, "Shep: %d\n", GET_SHEPHERD(ch));
+  if (GET_FOCUSED(ch) != PFDEF_FOCUSED)
+    fprintf(fl, "Fcus: %d\n", GET_FOCUSED(ch));
+  if (GET_PURGATORY(ch) != PFDEF_PURGATORY)
+    fprintf(fl, "Purg: %d\n", GET_PURGATORY(ch));
+  if (GET_BLAST(ch) != PFDEF_BLAST)
+    fprintf(fl, "Blas: %d\n", GET_BLAST(ch));
+      
   if (SCRIPT(ch))
   {
     for (t = TRIGGERS(SCRIPT(ch)); t; t = t->next)
@@ -1121,8 +1134,8 @@ static void load_affects(FILE *fl, struct char_data *ch)
         af.bitvector[3] = num8;
       }
       else if (n_vars == 5)
-      {                                        /* Old 32-bit conversion version */
-        if (num5 > 0 && num5 <= NUM_AFF_FLAGS) /* Ignore invalid values */
+      {                                       /* Old 32-bit conversion version */
+        if (num5 > 0 && num5 < NUM_AFF_FLAGS) /* Ignore invalid values */
           SET_BIT_AR(af.bitvector, num5);
       }
       else
