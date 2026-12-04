@@ -1991,7 +1991,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   if (to_vict != NULL)
     act(to_vict, FALSE, victim, 0, ch, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
+    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
 }
 
 /* This function is used to provide services to mag_groups.  This function is
@@ -2368,7 +2368,7 @@ static const char *mag_summon_fail_msgs[] = {
 /* Defines for Mag_Summons */
 #define MOB_CLONE 1299 /**< vnum for the clone mob. */
 #define OBJ_CLONE 1213 /**< vnum for clone material. */
-#define MOB_ZOMBIE 11  /**< vnum for the zombie mob. */
+#define MOB_ZOMBIE 1299  /**< vnum for the zombie mob. */
 #define MOB_JUJU_ZOMBIE 1299
 void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
                  int spellnum, int savetype)
@@ -2415,6 +2415,200 @@ void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
     pfail = 10; /* 10% failure, should vary in the future. */
     break;
 
+  case SPELL_SUMMON_REAPER:
+  case SPELL_SUMMON_GOLEM:
+  case SPELL_SUMMON_WRAITH:
+  {
+    int power, mastery, num_att, atk_x, atk_y, atk_z, hp;
+    char sbuf[256], lbuf[256], dbuf[512];
+
+    if (AFF_FLAGGED(ch, AFF_CHARM))
+    {
+      send_to_char(ch, "You are too giddy to command the dead!\r\n");
+      return;
+    }
+
+    /* Replace any previously summoned undead pet cleanly */
+    dismiss_necromancer_pets(ch, FALSE);
+
+    if (!(mob = read_mobile(MOB_ZOMBIE, VIRTUAL)))
+    {
+      send_to_char(ch, "You fail to draw a servant from the realm of the dead.\r\n");
+      return;
+    }
+
+    char_to_room(mob, IN_ROOM(ch));
+    IS_CARRYING_W(mob) = 0;
+    IS_CARRYING_N(mob) = 0;
+    GET_EXP(mob) = 0;
+    GET_GOLD(mob) = 0;
+    GET_CLASS(mob) = NPC_CLASS_UNDEAD;
+    GET_ALIGNMENT(mob) = -1000;
+    GET_LEVEL(mob) = GET_LEVEL(ch);
+
+    /* Strip aggressive/wimpy/scavenger flags and mark as a summoned undead pet */
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_AGGRESSIVE);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_AGGR_EVIL);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_AGGR_GOOD);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_AGGR_NEUTRAL);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_SCAVENGER);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_WIMPY);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_MEMORY);
+    REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_NOSUMMON);
+    SET_BIT_AR(MOB_FLAGS(mob), MOB_SUMMONED);
+    SET_BIT_AR(MOB_FLAGS(mob), MOB_NOCHARM);
+    SET_BIT_AR(MOB_FLAGS(mob), MOB_NOSLEEP);
+    SET_BIT_AR(MOB_FLAGS(mob), MOB_NO_DAZE);
+    SET_BIT_AR(AFF_FLAGS(mob), AFF_CHARM);
+    SET_BIT_AR(AFF_FLAGS(mob), AFF_INFRAVISION);
+    SET_BIT_AR(AFF_FLAGS(mob), AFF_DETECT_INVIS);
+    SET_BIT_AR(AFF_FLAGS(mob), AFF_SENSE_LIFE);
+
+    mastery = IS_NPC(ch) ? 50 : GET_SKILL(ch, SKILL_UNDEAD_MASTERY);
+    if (!IS_NPC(ch) && mastery > 0)
+      check_improve(ch, SKILL_UNDEAD_MASTERY, TRUE);
+
+    power = GET_LEVEL(ch) + (IS_NPC(ch) ? 0 : GET_RANK(ch)) +
+            spells_damage(ch) + (spells_affects(ch) / 2);
+    power = MAX(5, power);
+
+    GET_MOB_MULT(mob) = MIN(200, MAX(1, (IS_NPC(ch) ? 1 : GET_RANK(ch)) + (GET_LEVEL(ch) / 20)));
+
+    /* Base combat attributes scaled to keep pet accurate and resilient */
+    mob->real_abils.str = MIN(100, 18 + GET_LEVEL(ch) / 3 + mastery / 10);
+    mob->real_abils.dex = MIN(100, 16 + GET_LEVEL(ch) / 3 + mastery / 10);
+    mob->real_abils.con = MIN(100, 18 + GET_LEVEL(ch) / 3 + mastery / 10);
+    mob->real_abils.intel = MIN(100, 14 + GET_LEVEL(ch) / 4);
+    mob->real_abils.wis = MIN(100, 14 + GET_LEVEL(ch) / 4);
+    mob->real_abils.luck = MIN(100, 18 + GET_LEVEL(ch) / 3 + mastery / 8);
+    mob->aff_abils = mob->real_abils;
+
+    for (i = 0; i < MAX_ATTACKS; i++)
+    {
+      NPC_ATTACK_TYPE(mob, i) = 0;
+      NPC_ATTACK_NUM(mob, i) = 0;
+      NPC_ATTACK_X(mob, i) = 0;
+      NPC_ATTACK_Y(mob, i) = 0;
+      NPC_ATTACK_Z(mob, i) = 0;
+      NPC_ATTACK_TG(mob, i) = 0;
+    }
+
+    if (spellnum == SPELL_SUMMON_REAPER)
+    {
+      /* Melee DPS Pet: high attack count, hard physical slashes, self-leech */
+      mob->mob_specials.pet_role = NECRO_PET_REAPER;
+      hp = MAX(200, (GET_MAX_HIT(ch) * 12 / 10) + power * 20);
+      GET_AC(mob) = MAX(-400, 20 - power * 2);
+      GET_HITROLL(mob) = 10 + power / 2;
+      GET_DAMROLL(mob) = 5 + power / 2;
+
+      num_att = 2 + (GET_LEVEL(ch) / 20) + (mastery >= 50 ? 1 : 0) + (mastery >= 90 ? 1 : 0);
+      atk_x = MIN(30, MAX(2, 2 + power / 25));
+      atk_y = MIN(40, MAX(6, 8 + GET_LEVEL(ch) / 5));
+      atk_z = MIN(30000, (power * (100 + mastery / 2)) / 100);
+
+      NPC_ATTACK_TYPE(mob, 0) = TYPE_SLASH - TYPE_HIT;
+      NPC_ATTACK_NUM(mob, 0) = num_att;
+      NPC_ATTACK_X(mob, 0) = atk_x;
+      NPC_ATTACK_Y(mob, 0) = atk_y;
+      NPC_ATTACK_Z(mob, 0) = atk_z;
+      NPC_ATTACK_TG(mob, 0) = 0;
+      SET_BIT_AR(MOB_FLAGS(mob), MOB_DODGE);
+
+      snprintf(sbuf, sizeof(sbuf), "a dread reaper");
+      snprintf(lbuf, sizeof(lbuf), "A dread reaper bound to %s hovers silently, scythe gleaming.\r\n", GET_NAME(ch));
+      snprintf(dbuf, sizeof(dbuf), "Swathed in tattered grave-shrouds, this relentless undead reaper serves %s.\r\n", GET_NAME(ch));
+      mob->player.name = strdup("reaper dread undead pet");
+      mob->player.short_descr = strdup(sbuf);
+      mob->player.long_descr = strdup(lbuf);
+      mob->player.description = strdup(dbuf);
+
+      act("Dark mists coil around you as $N rises, scythe in hand!", FALSE, ch, 0, mob, TO_CHAR);
+      act("Dark mists coil around $n as $N rises from the shadows!", FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+    }
+    else if (spellnum == SPELL_SUMMON_GOLEM)
+    {
+      /* Tank / Protector Pet: huge HP, defenses, auto-rescues master */
+      mob->mob_specials.pet_role = NECRO_PET_GOLEM;
+      hp = MAX(400, (GET_MAX_HIT(ch) * 3) + power * 50);
+      GET_AC(mob) = MAX(-600, -20 - power * 3);
+      GET_HITROLL(mob) = 10 + power / 2;
+      GET_DAMROLL(mob) = 4 + power / 3;
+
+      num_att = 2 + (GET_LEVEL(ch) / 35) + (mastery >= 75 ? 1 : 0);
+      atk_x = MIN(25, MAX(2, 2 + power / 30));
+      atk_y = MIN(35, MAX(6, 7 + GET_LEVEL(ch) / 6));
+      atk_z = MIN(30000, (power * (75 + mastery / 3)) / 100);
+
+      NPC_ATTACK_TYPE(mob, 0) = TYPE_CRUSH - TYPE_HIT;
+      NPC_ATTACK_NUM(mob, 0) = num_att;
+      NPC_ATTACK_X(mob, 0) = atk_x;
+      NPC_ATTACK_Y(mob, 0) = atk_y;
+      NPC_ATTACK_Z(mob, 0) = atk_z;
+      NPC_ATTACK_TG(mob, 0) = 0;
+      SET_BIT_AR(MOB_FLAGS(mob), MOB_PARRY);
+      SET_BIT_AR(MOB_FLAGS(mob), MOB_DODGE);
+      for (i = 0; i < NUM_RESISTS; i++)
+        GET_RESISTS(mob, i) = MIN(50, 15 + mastery / 4);
+
+      snprintf(sbuf, sizeof(sbuf), "a bone golem");
+      snprintf(lbuf, sizeof(lbuf), "A towering bone golem stands vigil over %s.\r\n", GET_NAME(ch));
+      snprintf(dbuf, sizeof(dbuf), "Fused from ossified ribs and iron-hard skulls, this hulking golem shields %s.\r\n", GET_NAME(ch));
+      mob->player.name = strdup("golem bone undead pet");
+      mob->player.short_descr = strdup(sbuf);
+      mob->player.long_descr = strdup(lbuf);
+      mob->player.description = strdup(dbuf);
+
+      act("Bones erupt from the earth and knit together into $N!", FALSE, ch, 0, mob, TO_CHAR);
+      act("Bones erupt from the earth before $n, knitting together into $N!", FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+    }
+    else /* SPELL_SUMMON_WRAITH */
+    {
+      /* Magic / Drain Pet: ethereal strikes + shadow magic bolt each combat round */
+      mob->mob_specials.pet_role = NECRO_PET_WRAITH;
+      hp = MAX(180, GET_MAX_HIT(ch) + power * 18);
+      GET_AC(mob) = MAX(-450, 10 - power * 2);
+      GET_HITROLL(mob) = 12 + power / 2;
+      GET_DAMROLL(mob) = 4 + power / 3;
+
+      num_att = 2 + (GET_LEVEL(ch) / 25) + (mastery >= 60 ? 1 : 0);
+      atk_x = MIN(25, MAX(2, 2 + power / 30));
+      atk_y = MIN(35, MAX(5, 6 + GET_LEVEL(ch) / 6));
+      atk_z = MIN(30000, (power * (80 + mastery / 2)) / 100);
+
+      NPC_ATTACK_TYPE(mob, 0) = TYPE_CLAW - TYPE_HIT;
+      NPC_ATTACK_NUM(mob, 0) = num_att;
+      NPC_ATTACK_X(mob, 0) = atk_x;
+      NPC_ATTACK_Y(mob, 0) = atk_y;
+      NPC_ATTACK_Z(mob, 0) = atk_z;
+      NPC_ATTACK_TG(mob, 0) = 0;
+      SET_BIT_AR(MOB_FLAGS(mob), MOB_EVADE);
+      SET_BIT_AR(AFF_FLAGS(mob), AFF_FLYING);
+
+      snprintf(sbuf, sizeof(sbuf), "a shadow wraith");
+      snprintf(lbuf, sizeof(lbuf), "A chilling shadow wraith floats beside %s.\r\n", GET_NAME(ch));
+      snprintf(dbuf, sizeof(dbuf), "A spectral horror woven from grave-cold shadow, channeling dark magic for %s.\r\n", GET_NAME(ch));
+      mob->player.name = strdup("wraith shadow undead pet");
+      mob->player.short_descr = strdup(sbuf);
+      mob->player.long_descr = strdup(lbuf);
+      mob->player.description = strdup(dbuf);
+
+      act("The air freezes as $N coalesces from shadow to serve you!", FALSE, ch, 0, mob, TO_CHAR);
+      act("The air freezes as $N coalesces from shadow beside $n!", FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+    }
+
+    GET_MAX_HIT(mob) = hp;
+    GET_HIT(mob) = hp;
+    mob->mob_specials.damnodice = atk_x;
+    mob->mob_specials.damsizedice = atk_y;
+
+    load_mtrigger(mob);
+    add_follower(mob, ch);
+    if (GROUP(ch))
+      join_group(mob, GROUP(ch));
+    return;
+  }
+
   default:
     return;
   }
@@ -2452,7 +2646,7 @@ void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
       mob->player.short_descr = strdup(GET_NAME(ch));
       mob->player.long_descr = strdup(desc);
     }
-    act(mag_summon_msgs[msg], FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
+    act(mag_summon_msgs[msg], FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
     load_mtrigger(mob);
     add_follower(mob, ch);
 
@@ -2765,7 +2959,7 @@ void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
   if (to_vict != NULL)
     act(to_vict, FALSE, victim, 0, ch, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
+    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
 }
 
 void mag_alter_objs(int level, struct char_data *ch, struct obj_data *obj,
@@ -2873,7 +3067,7 @@ void mag_creations(int level, struct char_data *ch, int spellnum)
     return;
   }
   obj_to_char(tobj, ch);
-  act("$n creates $p.", FALSE, ch, tobj, 0, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
+  act("$n creates $p.", FALSE, ch, tobj, 0, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
   act("You create $p.", FALSE, ch, tobj, 0, TO_CHAR);
   load_otrigger(tobj);
 }

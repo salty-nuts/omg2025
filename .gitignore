@@ -22,5 +22,7 @@ lib/plrobjs/*/*.objs.bak
 lib/plrback/
 lib/etc/time
 lib/etc/last
+lib/etc/whitelist
+lib/etc/autobans
 lib/core
 lib/backtrace.*

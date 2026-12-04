@@ -644,7 +644,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
         act("...$n is in an offensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_DEFENSE))
         act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
-      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i) || IS_NECROMANCER(i))
         if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
           act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
@@ -779,7 +779,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
       act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
     if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
       act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT);
-    if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+    if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i) || IS_NECROMANCER(i))
       if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
         act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
@@ -921,7 +921,7 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
         act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
 /*       if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
         act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT); */
-      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i) || IS_NECROMANCER(i))
         if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
           act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))
@@ -1065,7 +1065,7 @@ static void list_one_char_short(struct char_data *i, struct char_data *ch)
         act("...$n is in a defensive fighting stance!", FALSE, i, 0, ch, TO_VICT);
       if (GET_SKILL(i, SKILL_TWIST_OF_FATE) == 100 && !IS_NPC(i))
         act("...$n is twisting the threads of fate!", FALSE, i, 0, ch, TO_VICT);
-      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i))
+      if (IS_PRIEST(i) || IS_WIZARD(i) || IS_BARD(i) || IS_NECROMANCER(i))
         if (AFF_FLAGGED(i, AFF_QUICKCAST) || AFF_FLAGGED(i, AFF_RANK_QUICKCAST))
           act("...$n is capable of casting quickly!", FALSE, i, 0, ch, TO_VICT);
       if (AFF_FLAGGED(i, AFF_SANCTUARY) || IS_AFFECTED(i, AFF_RANK_SANC))

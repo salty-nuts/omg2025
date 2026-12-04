@@ -1783,6 +1783,23 @@ void leave_group(struct char_data *ch)
   remove_from_list(ch, group->members);
   ch->group = NULL;
 
+  /* Summoned pets leave the group along with their master */
+  if (!IS_NPC(ch) && ch->followers)
+  {
+    struct follow_type *f, *next_f;
+    for (f = ch->followers; f; f = next_f)
+    {
+      struct char_data *pet = f->follower;
+      next_f = f->next;
+      if (pet && IS_NPC(pet) && MOB_FLAGGED(pet, MOB_SUMMONED) && GROUP(pet) == group)
+      {
+        send_to_group(NULL, group, "%s has left the group.\r\n", GET_NAME(pet));
+        remove_from_list(pet, group->members);
+        pet->group = NULL;
+      }
+    }
+  }
+
   if (group->members->iSize)
   {
     for (tch = (struct char_data *)merge_iterator(&Iterator, group->members);
@@ -1798,7 +1815,19 @@ void leave_group(struct char_data *ch)
 
   if (GROUP_LEADER(group) == ch && group->members->iSize)
   {
-    group->leader = (struct char_data *)random_from_list(group->members);
+    struct char_data *new_leader = NULL;
+    for (tch = (struct char_data *)merge_iterator(&Iterator, group->members);
+         tch; tch = next_in_list(&Iterator))
+    {
+      if (!IS_NPC(tch))
+      {
+        new_leader = tch;
+        break;
+      }
+    }
+    remove_iterator(&Iterator);
+
+    group->leader = new_leader ? new_leader : (struct char_data *)random_from_list(group->members);
     send_to_group(NULL, group, "%s has assumed leadership of the group.\r\n", GET_NAME(GROUP_LEADER(group)));
   }
   else if (group->members->iSize == 0)
@@ -1821,4 +1850,21 @@ void join_group(struct char_data *ch, struct group_data *group)
     send_to_group(NULL, group, "%s becomes leader of the group.\r\n", GET_NAME(ch));
   else
     send_to_group(NULL, group, "%s joins the group.\r\n", GET_NAME(ch));
+
+  /* Summoned pets automatically join their master's group */
+  if (!IS_NPC(ch) && ch->followers)
+  {
+    struct follow_type *f, *next_f;
+    for (f = ch->followers; f; f = next_f)
+    {
+      struct char_data *pet = f->follower;
+      next_f = f->next;
+      if (pet && IS_NPC(pet) && MOB_FLAGGED(pet, MOB_SUMMONED) && GROUP(pet) != group)
+      {
+        if (GROUP(pet))
+          leave_group(pet);
+        join_group(pet, group);
+      }
+    }
+  }
 }

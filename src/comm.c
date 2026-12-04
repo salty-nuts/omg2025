@@ -453,7 +453,16 @@ void copyover_recover()
     memset((char *)d, 0, sizeof(struct descriptor_data));
     init_descriptor(d, desc); /* set up various stuff */
 
-    strcpy(d->host, host);
+    strlcpy(d->host, host, sizeof(d->host));
+    {
+      struct sockaddr_in peer;
+      socklen_t peerlen = sizeof(peer);
+      if (getpeername(desc, (struct sockaddr *)&peer, &peerlen) == 0)
+        strlcpy(d->ip, inet_ntoa(peer.sin_addr), sizeof(d->ip));
+      else
+        strlcpy(d->ip, host, sizeof(d->ip));
+    }
+    whitelist_record_login(d->ip, name);
     d->next = descriptor_list;
     descriptor_list = d;
 
@@ -1661,6 +1670,8 @@ static int new_descriptor(socket_t s)
   struct sockaddr_in peer;
   struct hostent *from;
 
+  char peer_ip[46];
+
   /* accept the new connection */
   i = sizeof(peer);
   if ((desc = accept(s, (struct sockaddr *)&peer, &i)) == INVALID_SOCKET)
@@ -1668,6 +1679,34 @@ static int new_descriptor(socket_t s)
     perror("SYSERR: accept");
     return (-1);
   }
+
+  /* Extract numeric peer IP before allocating any descriptor resources */
+  strlcpy(peer_ip, inet_ntoa(peer.sin_addr), sizeof(peer_ip));
+
+  /* Gate non-whitelisted IPs: drop scanner auto-bans and cap pre-login concurrency */
+  if (!is_whitelisted(peer_ip))
+  {
+    struct descriptor_data *d_chk;
+    int prelogin_from_ip = 0;
+
+    if (scanner_is_banned(peer_ip))
+    {
+      CLOSE_SOCKET(desc);
+      return (0);
+    }
+
+    for (d_chk = descriptor_list; d_chk; d_chk = d_chk->next)
+    {
+      if (!IS_PLAYING(d_chk) && !strcmp(d_chk->ip, peer_ip))
+        prelogin_from_ip++;
+    }
+    if (prelogin_from_ip >= MAX_UNKNOWN_PRELOGIN_PER_IP)
+    {
+      CLOSE_SOCKET(desc);
+      return (0);
+    }
+  }
+
   /* keep it from blocking */
   nonblock(desc);
 
@@ -1690,17 +1729,8 @@ static int new_descriptor(socket_t s)
   }
   /* create a new descriptor */
   CREATE(newd, struct descriptor_data, 1);
+  strlcpy(newd->ip, peer_ip, sizeof(newd->ip));
 
-  /*
-   *
-   * Salty first attempt at whitelist
-   *
-    if (!strcmp(newd->host, "192.168.1.179"))
-    {
-      close_socket(newd);
-      return (0);
-    }
-  */
   /* find the sitename */
   if (CONFIG_NS_IS_SLOW ||
       !(from = gethostbyaddr((char *)&peer.sin_addr,
@@ -1712,8 +1742,7 @@ static int new_descriptor(socket_t s)
       perror("SYSERR: gethostbyaddr");
 
     /* find the numeric site address */
-    strncpy(newd->host, (char *)inet_ntoa(peer.sin_addr), HOST_LENGTH); /* strncpy: OK (n->host:HOST_LENGTH+1) */
-    *(newd->host + HOST_LENGTH) = '\0';
+    strlcpy(newd->host, peer_ip, sizeof(newd->host));
   }
   else
   {
@@ -2072,7 +2101,21 @@ static int process_input(struct descriptor_data *t)
     /* Read # of "bytes_read" from socket, and if we have something, mark the sizeof data
      * in the read_buf array as NULL */
     if ((bytes_read = perform_socket_read(t->descriptor, read_buf, space_left)) > 0)
+    {
       read_buf[bytes_read] = '\0';
+
+      /* Drop raw non-MUD probes (TLS/RDP/binary junk) from non-whitelisted IPs before login */
+      if ((STATE(t) == CON_GET_PROTOCOL || STATE(t) == CON_GET_NAME) && !is_whitelisted(t->ip))
+      {
+        const char *probe = scanner_check_raw_probe(read_buf, bytes_read);
+        if (probe)
+        {
+          scanner_ban_ip(t->ip, SCAN_BAN_PROBE, probe);
+          t->scanner_dropped = TRUE;
+          return (-1);
+        }
+      }
+    }
 
     /* Since we have recieved atleast 1 byte of data from the socket, lets run it through
      * ProtocolInput() and rip out anything that is Out Of Band */
@@ -2333,12 +2376,21 @@ void close_socket(struct descriptor_data *d)
     }
     else
     {
-      mudlog(CMP, LVL_IMMORT, TRUE, "Losing player: %s.", GET_NAME(d->character) ? GET_NAME(d->character) : "<null>");
+      if (!d->scanner_dropped)
+        mudlog(CMP, LVL_IMMORT, TRUE, "Losing player: %s.", GET_NAME(d->character) ? GET_NAME(d->character) : "<null>");
       free_char(d->character);
     }
   }
   else
-    mudlog(CMP, LVL_IMMORT, TRUE, "Losing descriptor without char. The host was %s", d->host);
+  {
+    if (!d->scanner_dropped)
+    {
+      if (!is_whitelisted(d->ip))
+        scanner_record_strike(d->ip, "EMPTY_CONN", 5);
+      else
+        mudlog(CMP, LVL_IMMORT, TRUE, "Losing descriptor without char. The host was %s", d->host);
+    }
+  }
 
   //    mudlog(CMP, LVL_IMMORT, TRUE, "Losing descriptor without char.");
 
@@ -2368,7 +2420,8 @@ void close_socket(struct descriptor_data *d)
   if (d->events->iSize > 0)
   {
     struct event *pEvent;
-    mudlog(CMP, LVL_GRGOD, TRUE, "close socket");
+    if (!d->scanner_dropped && (d->character || is_whitelisted(d->ip)))
+      mudlog(CMP, LVL_GRGOD, TRUE, "close socket");
     while ((pEvent = simple_list(d->events)) != NULL)
       event_cancel(pEvent);
   }
@@ -2404,10 +2457,30 @@ static void check_idle_passwords(void)
 
   for (d = descriptor_list; d; d = next_d)
   {
+    int max_tics;
+
     next_d = d->next;
-    if (STATE(d) != CON_PASSWORD && STATE(d) != CON_GET_NAME)
+    switch (STATE(d))
+    {
+    case CON_GET_PROTOCOL:
+    case CON_GET_NAME:
+    case CON_PASSWORD:
+      max_tics = 1; /* ~15-30 seconds */
+      break;
+    case CON_NAME_CNFRM:
+    case CON_NEWPASSWD:
+    case CON_CNFPASSWD:
+    case CON_QSEX:
+    case CON_QCLASS:
+    case CON_RACE:
+    case CON_REROLL:
+      max_tics = 12; /* ~3 minutes for character creation */
+      break;
+    default:
       continue;
-    if (!d->idle_tics)
+    }
+
+    if (d->idle_tics < max_tics)
     {
       d->idle_tics++;
       continue;

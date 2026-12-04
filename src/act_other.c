@@ -377,7 +377,7 @@ static void print_group(struct char_data *ch)
                  GET_MANA(k), GET_MAX_MANA(k),
                  GET_MOVE(k), GET_MAX_MOVE(k),
                  CCNRM(ch, C_NRM), IN_ROOM(ch) == IN_ROOM(k) ? "" : " (Not Here)",
-                 k->desc ? "" : " (Linkless)"
+                 IS_NPC(k) ? " (Pet)" : (k->desc ? "" : " (Linkless)")
                 );
 }
 
@@ -445,7 +445,12 @@ ACMD(do_group)
   else if (is_abbrev(buf, "join"))
   {
     skip_spaces(&argument);
-    if (!(vict = get_char_vis(ch, argument, NULL, FIND_CHAR_WORLD)))
+    vict = get_char_vis(ch, argument, NULL, FIND_CHAR_WORLD);
+    if (!vict && IS_NPC(ch) && AFF_FLAGGED(ch, AFF_CHARM) && ch->master &&
+        isname(argument, ch->master->player.name))
+      vict = ch->master;
+
+    if (!vict)
     {
       send_to_char(ch, "Join who?\r\n");
       return;
@@ -465,12 +470,14 @@ ACMD(do_group)
       act("$E$u is not part of a group!", FALSE, ch, 0, vict, TO_CHAR);
       return;
     }
-    else if (!IS_SET(GROUP_FLAGS(GROUP(vict)), GROUP_OPEN))
+    else if (!IS_SET(GROUP_FLAGS(GROUP(vict)), GROUP_OPEN) &&
+             !(IS_NPC(ch) && AFF_FLAGGED(ch, AFF_CHARM) && ch->master == vict))
     {
       send_to_char(ch, "That group isn't accepting members.\r\n");
       return;
     }
-    do_follow(ch, argument, 0, 0);
+    if (!AFF_FLAGGED(ch, AFF_CHARM) || ch->master != vict)
+      do_follow(ch, argument, 0, 0);
     join_group(ch, GROUP(vict));
   }
   else if (is_abbrev(buf, "kick"))

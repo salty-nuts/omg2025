@@ -452,6 +452,18 @@ int call_magic(struct char_data *caster, struct char_data *cvict,
     case SPELL_CLONE_OBJECT:
       MANUAL_SPELL(spell_clone_object);
       break;
+    case SPELL_MEND_UNDEAD:
+      MANUAL_SPELL(spell_mend_undead);
+      break;
+    case SPELL_UNHOLY_FRENZY:
+      MANUAL_SPELL(spell_unholy_frenzy);
+      break;
+    case SPELL_DARK_PACT:
+      MANUAL_SPELL(spell_dark_pact);
+      break;
+    case SPELL_CORPSE_EXPLOSION:
+      MANUAL_SPELL(spell_corpse_explosion);
+      break;
     }
 
   return (1);
@@ -1267,7 +1279,28 @@ void mag_assign_spells(void)
          FALSE, MAG_AFFECTS, "Your mana shield flickers and disappears.");
 
   spello(SPELL_SUPERIOR_INTELLECT, "intellect", 100, 50, 5, POS_STANDING, TAR_CHAR_ROOM | TAR_SELF_ONLY,
-         FALSE, MAG_AFFECTS, "Your superior intellect fades.");   
+         FALSE, MAG_AFFECTS, "Your superior intellect fades.");
+
+  spello(SPELL_SUMMON_REAPER, "summon reaper", 60, 30, 3, POS_STANDING,
+         TAR_IGNORE, FALSE, MAG_SUMMONS, NULL);
+
+  spello(SPELL_SUMMON_GOLEM, "summon golem", 70, 35, 3, POS_STANDING,
+         TAR_IGNORE, FALSE, MAG_SUMMONS, NULL);
+
+  spello(SPELL_SUMMON_WRAITH, "summon wraith", 80, 40, 3, POS_STANDING,
+         TAR_IGNORE, FALSE, MAG_SUMMONS, NULL);
+
+  spello(SPELL_MEND_UNDEAD, "mend undead", 50, 20, 2, POS_FIGHTING,
+         TAR_IGNORE, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_UNHOLY_FRENZY, "unholy frenzy", 80, 40, 3, POS_FIGHTING,
+         TAR_IGNORE, FALSE, MAG_MANUAL, "The unholy frenzy fades from your body.");
+
+  spello(SPELL_DARK_PACT, "dark pact", 10, 5, 1, POS_FIGHTING,
+         TAR_IGNORE, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_CORPSE_EXPLOSION, "corpse explosion", 90, 45, 3, POS_FIGHTING,
+         TAR_OBJ_ROOM, TRUE, MAG_MANUAL, NULL);
          
   
   spello(SPELL_ANIMATE_DEAD, "animate dead", 35, 10, 3, POS_STANDING,
@@ -1886,4 +1919,5 @@ void mag_assign_spells(void)
   skillo(SKILL_TONE_MASTERY, "tone mastery");
   skillo(SKILL_BOLSTER_ALLIES, "bolster allies");
   skillo(SKILL_BLAST, "blast");
+  skillo(SKILL_UNDEAD_MASTERY, "undead mastery");
 }

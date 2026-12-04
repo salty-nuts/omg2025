@@ -22,6 +22,7 @@
 #include "handler.h"
 #include "interpreter.h"
 #include "class.h"
+#include "fight.h"
 
 /** Aportable random number function.
  * @param from The lower bounds of the random number.
@@ -594,9 +595,12 @@ void stop_follower(struct char_data *ch)
 
   if (AFF_FLAGGED(ch, AFF_CHARM))
   {
-    act("You realize that $N is a jerk!", FALSE, ch, 0, ch->master, TO_CHAR);
-    act("$n realizes that $N is a jerk!", FALSE, ch, 0, ch->master, TO_NOTVICT);
-    act("$n hates your guts!", FALSE, ch, 0, ch->master, TO_VICT);
+    if (!IS_NPC(ch) || !MOB_FLAGGED(ch, MOB_SUMMONED))
+    {
+      act("You realize that $N is a jerk!", FALSE, ch, 0, ch->master, TO_CHAR);
+      act("$n realizes that $N is a jerk!", FALSE, ch, 0, ch->master, TO_NOTVICT);
+      act("$n hates your guts!", FALSE, ch, 0, ch->master, TO_VICT);
+    }
     if (affected_by_spell(ch, SPELL_CHARM))
       affect_from_char(ch, SPELL_CHARM);
   }
@@ -659,8 +663,19 @@ void die_follower(struct char_data *ch)
 
   for (k = ch->followers; k; k = j)
   {
+    struct char_data *fol = k->follower;
+    bool was_summoned = (fol && IS_NPC(fol) && MOB_FLAGGED(fol, MOB_SUMMONED));
     j = k->next;
-    stop_follower(k->follower);
+    stop_follower(fol);
+    if (was_summoned)
+    {
+      if (IN_ROOM(fol) != NOWHERE)
+        act("$n dissolves into a swirling cloud of bone dust and shadow.",
+            FALSE, fol, 0, 0, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+      if (FIGHTING(fol))
+        stop_fighting(fol);
+      extract_char(fol);
+    }
   }
 }
 

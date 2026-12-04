@@ -345,7 +345,7 @@ ACMD(do_relocate)
       char_from_room(ch);
       char_to_room(ch, target);
       act("$n relocates $mself to you.", true, ch, 0, victim, TO_VICT);
-      act("$n relocates to $N!", true, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
+      act("$n relocates to $N!", true, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_AFFECTS_OTHER));
       act("You relocate to $N!", false, ch, 0, victim, TO_CHAR);
       do_look(ch, "", 0, 0);
       return;
@@ -366,10 +366,13 @@ ACMD(do_recall)
     return;
   }
 
+  room_rnum from_room = IN_ROOM(ch);
+
   act("$n disappears.", TRUE, ch, 0, 0, TO_ROOM);
   char_from_room(ch);
   char_to_room(ch, r_mortal_start_room);
   act("$n appears in the middle of the room.", TRUE, ch, 0, 0, TO_ROOM);
+  move_necromancer_pets(ch, from_room, r_mortal_start_room);
   look_at_room(ch, 0);
   entry_memory_mtrigger(ch);
   greet_mtrigger(ch, -1);

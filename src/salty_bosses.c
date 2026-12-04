@@ -209,8 +209,9 @@ ACMD(do_lucifer)
     [CLASS_PRIEST]  = LUCIFER_CLONE_PRIEST,
     [CLASS_ROGUE]   = LUCIFER_CLONE_ROGUE,
     [CLASS_FIGHTER] = LUCIFER_CLONE_FIGHTER,
-    [CLASS_KNIGHT]  = LUCIFER_CLONE_KNIGHT,
-    [CLASS_BARD]    = LUCIFER_CLONE_BARD
+    [CLASS_KNIGHT]      = LUCIFER_CLONE_KNIGHT,
+    [CLASS_BARD]        = LUCIFER_CLONE_BARD,
+    [CLASS_NECROMANCER] = LUCIFER_CLONE_WIZARD
   };
   struct char_data *victim;
   struct char_data *clone = NULL;
@@ -319,6 +320,12 @@ ACMD(do_lucifer)
     num_att = 1;
     SET_BIT_AR(MOB_FLAGS(clone), MOB_EVADE);
     SET_BIT_AR(MOB_FLAGS(clone), MOB_WIZARD);
+  }
+  else if (IS_NECROMANCER(victim))
+  {
+    num_att = 1;
+    SET_BIT_AR(MOB_FLAGS(clone), MOB_EVADE);
+    SET_BIT_AR(MOB_FLAGS(clone), MOB_NECROMANCER);
   }
   else if (IS_KNIGHT(victim))
   {

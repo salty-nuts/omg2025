@@ -224,6 +224,13 @@ static void make_corpse(struct char_data *ch)
   //  struct obj_data *money;
   int i, x, y;
 
+  /* Summoned undead pets dissolve to dust without leaving a corpse */
+  if (IS_NPC(ch) && MOB_FLAGGED(ch, MOB_SUMMONED))
+  {
+    act("$n crumbles into bone dust and fading shadow.", FALSE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+    return;
+  }
+
   corpse = create_obj();
 
   corpse->item_number = NOTHING;
@@ -468,7 +475,7 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     k = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
     for (; k; k = next_in_list(&Iterator))
     {
-      if (IN_ROOM(ch) == IN_ROOM(k))
+      if (!IS_NPC(k) && IN_ROOM(ch) == IN_ROOM(k))
         tot_members++;
     }
     remove_iterator(&Iterator);
@@ -492,7 +499,7 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     k = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
     for (; k; k = next_in_list(&Iterator))
     {
-      if (IN_ROOM(k) == IN_ROOM(ch))
+      if (!IS_NPC(k) && IN_ROOM(k) == IN_ROOM(ch))
         perform_group_gain(k, base, victim);
     }
     remove_iterator(&Iterator);
@@ -505,6 +512,8 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     i = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
     for (; i; i = next_in_list(&Iterator))
     {
+      if (IS_NPC(i))
+        continue;
       if (IN_ROOM(i) == IN_ROOM(ch) || (world[IN_ROOM(i)].zone == world[IN_ROOM(ch)].zone))
         autoquest_trigger_check(i, ch, NULL, AQ_MOB_KILL);
       if (i->group->leader && PRF_FLAGGED(i, PRF_AUTOLOOT))
@@ -1209,15 +1218,21 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
     /* Cant determine GET_GOLD on corpse, so do now and store */
     if (IS_NPC(victim))
     {
+      struct char_data *killer = ch;
+      bool was_summoned = MOB_FLAGGED(victim, MOB_SUMMONED);
+
+      if (IS_NPC(ch) && AFF_FLAGGED(ch, AFF_CHARM) && ch->master && !IS_NPC(ch->master))
+        killer = ch->master;
+
       stop_fighting(ch);
       stop_fighting(victim);
-      die(victim, ch);
-      if (ch != victim && IS_NPC(victim))
+      die(victim, killer);
+      if (!was_summoned && killer != victim && IS_NPC(victim))
       {
-        if (GROUP(ch))
-          group_gain(ch, victim);
+        if (GROUP(killer))
+          group_gain(killer, victim);
         else
-          solo_gain(ch, victim);
+          solo_gain(killer, victim);
       }
     }
 
@@ -1278,7 +1293,10 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   else if (IS_NPC(ch))
   {
     wielded = GET_EQ(ch, WEAR_WIELD);
-    w_type = type;
+    if (type == TYPE_UNDEFINED)
+      w_type = (NPC_ATTACK_TYPE(ch, 0) > 0 ? NPC_ATTACK_TYPE(ch, 0) : ch->mob_specials.attack_type) + TYPE_HIT;
+    else
+      w_type = type;
   }
   /* Calculate chance of hit. Lower THAC0 is better for attacker. */
   calc_thaco = compute_thaco(ch, victim);
@@ -1751,11 +1769,14 @@ void perform_violence(void)
     {
       vict = FIGHTING(ch);
     }
-    if (IS_NPC(ch) && IS_NPC(vict))
+    /* Allow charmed/summoned pets to fight enemy NPCs, while stopping wild NPC-vs-NPC fights */
+    if (IS_NPC(ch) && IS_NPC(vict) &&
+        !AFF_FLAGGED(ch, AFF_CHARM) && !AFF_FLAGGED(vict, AFF_CHARM) &&
+        !MOB_FLAGGED(ch, MOB_SUMMONED) && !MOB_FLAGGED(vict, MOB_SUMMONED))
     {
       stop_fighting(ch);
       stop_fighting(vict);
-      return;
+      continue;
     }
 
     if (IS_NPC(ch))
@@ -1833,6 +1854,9 @@ void perform_violence(void)
             break;
           }
         }
+
+        if (MOB_FLAGGED(ch, MOB_SUMMONED) && FIGHTING(ch))
+          necromancer_pet_combat_round(ch, FIGHTING(ch));
       }
 
       if (GET_POS(ch) < POS_FIGHTING)
@@ -2056,6 +2080,20 @@ void perform_violence(void)
           remove_iterator(&Iterator);
         }
       } /* end of if GROUP(ch) */
+
+      /* Auto-assist with any summoned Necromancer pet in the room */
+      if (FIGHTING(ch))
+      {
+        struct char_data *pet = find_necromancer_pet(ch);
+        if (pet && pet != FIGHTING(ch) && GET_POS(pet) == POS_STANDING && !FIGHTING(pet))
+        {
+          act("$n lunges into battle to assist $N!", FALSE, pet, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_COMBAT_OTHER));
+          act("$n lunges into battle to assist you!", FALSE, pet, 0, ch, TO_VICT);
+          set_fighting(pet, FIGHTING(ch));
+          if (pet->mob_specials.pet_role == NECRO_PET_GOLEM)
+            necromancer_pet_combat_round(pet, FIGHTING(ch));
+        }
+      }
 
       if (GET_FOCUSED(ch) > 0 && !IS_NPC(ch))
         GET_FOCUSED(ch)

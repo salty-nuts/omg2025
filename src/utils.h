@@ -1006,6 +1006,10 @@ void char_from_furniture(struct char_data *ch);
 #define IS_BARD(ch) (!IS_NPC(ch) && \
                      (GET_CLASS(ch) == CLASS_BARD))
 
+/** 1 if ch is necromancer class, 0 if not. */
+#define IS_NECROMANCER(ch) (!IS_NPC(ch) && \
+                            (GET_CLASS(ch) == CLASS_NECROMANCER))
+
 /** 1 if ch is a mortal, 0 if not */
 #define IS_MORTAL(ch) (!IS_NPC(ch) && GET_LEVEL(ch) < LVL_IMMORT)
 

@@ -1448,7 +1448,7 @@ int skill_mult(struct char_data *ch, int dam, int skillnum)
     stat += GET_DEX(ch);
   else if (IS_KNIGHT(ch) || IS_FIGHTER(ch))
     stat += GET_STR(ch);
-  else if (IS_WIZARD(ch))
+  else if (IS_WIZARD(ch) || IS_NECROMANCER(ch))
     stat += GET_INT(ch);
   else if (IS_PRIEST(ch))
     stat += GET_WIS(ch);
@@ -2701,7 +2701,8 @@ ACMD(do_order)
 
   if (!*name || !*message)
     send_to_char(ch, "Order who to do what?\r\n");
-  else if (!(vict = get_char_vis(ch, name, NULL, FIND_CHAR_ROOM)) && !is_abbrev(name, "followers"))
+  else if (!(vict = get_char_vis(ch, name, NULL, FIND_CHAR_ROOM)) &&
+           !is_abbrev(name, "followers") && str_cmp(name, "all"))
     send_to_char(ch, "That person isn't here.\r\n");
   else if (ch == vict)
     send_to_char(ch, "You obviously suffer from skitzofrenia.\r\n");

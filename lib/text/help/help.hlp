@@ -12547,30 +12547,29 @@ Spell Name         Level    Spell Name         Level
 Word of Recall         1    Reappear               5
 Identify               5    Locate Object         10
 Locate Character      10    Mana Transfer         30
-Astral Walk           30    Charm                 50
-Blood Mana            90    Enchant Weapon       100
-Enchant Armor        100    Portal                50
-Clone Object         100    Armor                  1
-Invisible              5    Mage Armor             5
-Strength              10    Truesight             10
+Astral Walk           30    Blood Mana            90
+Enchant Weapon       100    Enchant Armor        100
+Portal                50    Clone Object         100
+Armor                  1    Invisible              5
+Mage Armor             5    Strength              10
 Fly                   20    Group Pass Door       20
 Pass Door             20    Improved Invis        21
 Imp Pass Door         30    Stone Skin            40
 Steel Skin            40    Mirror Image          50
 Haste                 50    Quickcast             50
-Blindness              5    Curse                 10
-Paralyze              25    Slow                  50
-Wither                75    Betrayal             100
+Fireshield            20    Group Fireshield     100
+Manashield            10    Intellect             10
 
-Magic Missile          1    Energy Drain          10
-Fireball              20    Fireblast             20
-Missile Spray         30    Eldritch Blast        30
-Nova                  50    Disrupt               50
+Magic Missile          1    Fireball              20
+Fireblast             20    Missile Spray         30
+Eldritch Blast        30    Nova                  50
+Disrupt               50
 
 Skill Name         Level    Skill Name         Level
 ------------------ -----    ------------------ -----
-Magic Recovery         1    Spell Twinning        75
-Spell Tripling       100    Spell Critical        50
+Magic Recovery         1    Spell Critical        50
+Blast Twinning        75    Blast Tripling       100
+Spell Penetration    100    Blast                100
 
 #0
 RANK RANKS
@@ -12989,8 +12988,8 @@ individually show or hide categories of combat, magic, and room messages:
                     (circle, backstab, headbutt, tumble, etc.), defenses,
                     boss telegraphs/focus switches, rescues/taunts/blocks
   Combat (Own)    : Your own misses, own/opponent defenses, proc spam
-  Magic & Music   : Others' spells/effects, heals, bard songs/dances,
-                    and spellcasting syllable lines
+  Magic & Music   : Others' damage spells, others' buffs/debuffs/summons,
+                    others' heals, bard songs/dances, and spell syllables
   World & Room    : Room descriptions (same as BRIEF), arrivals/departures,
                     others' item actions, and others' emotes/socials
 
@@ -12998,6 +12997,210 @@ Built-in presets let you quickly switch between Show All (A), Combat Brief
 (C), and Minimal/Quiet (M). Your settings are saved to your player file.
 
 See also: BRIEF, PREFEDIT, TOGGLE
+
+#0
+WHITELIST AUTOBAN SCANNERS
+
+Usage:  whitelist
+        whitelist add <ip> [note]
+        whitelist del <ip>
+        whitelist bans
+        whitelist unban <ip>
+        whitelist clearbans
+
+Manages the auto-whitelisted player IP list and scanner auto-ban table.
+
+Any IP that completes a valid login (or new character creation) is
+automatically whitelisted and saved to lib/etc/whitelist, granting
+unlimited concurrent multibox connections with zero rate limits.
+
+Unknown (non-whitelisted) IPs are capped to 2 concurrent pre-login sockets
+and monitored for port scanners:
+  - Hard protocol probes (HTTP, TLS, SSH, SMTP, RDP, binary junk) receive
+    a persistent 30-day auto-ban (saved in lib/etc/autobans).
+  - Soft strikes (3 bad passwords, repeated invalid names, or empty
+    connect-and-drop floods) receive a 30-minute temporary auto-ban.
+
+Manual BAN entries always take precedence over the whitelist.
+
+See also: BAN, UNBAN, WIZLOCK
+
+#104
+NECROMANCER
+
+A dark caster specializing in crippling debuffs, life-draining magic,
+and commanding powerful summoned undead servants. Necromancers weaken
+even the toughest bosses while their role-specialized pets tank, shred
+foes in melee, or unleash shadow bolts.
+
+(Key Stats: +Int, +Wis, +Con.)
+
+See: NECROMANCER-ABILITIES
+
+#0
+NECROMANCER-ABILITIES
+
+Spell Name         Level    Spell Name         Level
+------------------ -----    ------------------ -----
+Summon Reaper          1    Mend Undead            5
+Summon Golem          10    Summon Wraith         20
+Unholy Frenzy         30    Dark Pact             40
+Corpse Explosion      60
+
+Blindness              5    Curse                 10
+Energy Drain          10    Paralyze              25
+Charm                 50    Slow                  50
+Wither                75    Silence              100
+Betrayal             100
+
+Word of Recall         1    Armor                  1
+Identify               5    Invisible              5
+Locate Character      10    Fly                   20
+Stone Skin            40    Quickcast             50
+Desecrate            100
+
+Skill Name         Level    Skill Name         Level
+------------------ -----    ------------------ -----
+Magic Recovery         1    Undead Mastery        25
+Spell Penetration     75
+
+See: SUMMON-REAPER, SUMMON-GOLEM, SUMMON-WRAITH, MEND-UNDEAD,
+     UNHOLY-FRENZY, DARK-PACT, CORPSE-EXPLOSION, UNDEAD-MASTERY
+
+#0
+SUMMON-REAPER "SUMMON REAPER" REAPER
+
+Usage:  cast 'summon reaper'
+
+Class:  Necromancer (Level 1)
+
+Summons a Dread Reaper — a high-DPS melee undead servant that scales
+continuously with your level, rank, spellpower, and Undead Mastery.
+Reapers strike rapidly with slashing attacks and periodically proc a
+necrotic cleave that heals themselves.
+
+No corpse is required. Casting any summon spell dismisses your previous
+summoned pet. Your pet automatically assists you in combat and awards
+full experience and loot credit to you and your group.
+
+See also: SUMMON-GOLEM, SUMMON-WRAITH, MEND-UNDEAD, UNHOLY-FRENZY, UNDEAD-MASTERY
+
+#0
+SUMMON-GOLEM "SUMMON GOLEM" GOLEM
+
+Usage:  cast 'summon golem'
+
+Class:  Necromancer (Level 10)
+
+Summons a Bone Golem — a heavily armored, high-HP tank servant that
+scales continuously with your level, rank, spellpower, and Undead
+Mastery. Bone Golems possess Parry, Dodge, and damage resistances, and
+automatically rescue their Necromancer master when attacked.
+
+No corpse is required. Casting any summon spell dismisses your previous
+summoned pet.
+
+See also: SUMMON-REAPER, SUMMON-WRAITH, MEND-UNDEAD, UNHOLY-FRENZY, UNDEAD-MASTERY
+
+#0
+SUMMON-WRAITH "SUMMON WRAITH" WRAITH
+
+Usage:  cast 'summon wraith'
+
+Class:  Necromancer (Level 20)
+
+Summons a Shadow Wraith — a spectral magic-damage undead servant that
+scales continuously with your level, rank, spellpower, and Undead
+Mastery. Each combat round, the wraith hurls a shadow bolt dealing
+magic damage (bypassing physical armor and resistances) while siphoning
+a portion of that damage back to heal its master.
+
+No corpse is required. Casting any summon spell dismisses your previous
+summoned pet.
+
+See also: SUMMON-REAPER, SUMMON-GOLEM, MEND-UNDEAD, UNHOLY-FRENZY, UNDEAD-MASTERY
+
+#0
+MEND-UNDEAD "MEND UNDEAD"
+
+Usage:  cast 'mend undead'
+
+Class:  Necromancer (Level 5)
+
+Channels dark necromantic energy into your summoned undead servant in
+the room, restoring a large amount of its hit points (scaling with your
+level, rank, and spellpower) and cleansing poison, blindness, paralysis,
+slow, and wither from it.
+
+See also: SUMMON-REAPER, SUMMON-GOLEM, SUMMON-WRAITH, DARK-PACT
+
+#0
+UNHOLY-FRENZY "UNHOLY FRENZY"
+
+Usage:  cast 'unholy frenzy'
+
+Class:  Necromancer (Level 30)
+
+Empowers your summoned undead servant in the room with violet
+necromantic flames, granting it Haste, Fury, Sanctuary, and bonus
+hitroll and damroll scaling with your level and affect spellpower.
+
+See also: SUMMON-REAPER, SUMMON-GOLEM, SUMMON-WRAITH, MEND-UNDEAD
+
+#0
+DARK-PACT "DARK PACT"
+
+Usage:  cast 'dark pact'
+
+Class:  Necromancer (Level 40)
+
+Siphons 25% of your summoned undead servant's maximum hit points to
+restore a substantial portion of your own mana. Requires your servant
+to have enough health remaining to survive the pact.
+
+See also: MEND-UNDEAD, BLOOD-MANA
+
+#0
+CORPSE-EXPLOSION "CORPSE EXPLOSION"
+
+Usage:  cast 'corpse explosion' corpse
+
+Class:  Necromancer (Level 60)
+
+Detonates a corpse on the ground in a violent blast of necrotic energy,
+dealing heavy area-of-effect shadow damage to all enemy mobs in the
+room. Any items inside the corpse are safely dropped onto the floor
+before detonation.
+
+See also: NECROMANCER, NECROMANCER-ABILITIES
+
+#0
+UNDEAD-MASTERY "UNDEAD MASTERY"
+
+Class:  Necromancer (Level 25, Passive)
+
+Passive mastery over necromantic summoning. As Undead Mastery improves,
+your summoned Reaper, Bone Golem, and Shadow Wraith gain additional
+attacks per round, stronger hit/damage scaling, higher resistances, and
+stronger special combat procs.
+
+See also: SUMMON-REAPER, SUMMON-GOLEM, SUMMON-WRAITH
+
+#0
+BECKON
+
+Usage:  beckon
+        beckon dismiss
+
+Calls your summoned undead servant from anywhere in the world directly
+to your side (useful if you get separated by a no-mob room, flee, or
+teleport). Use 'beckon dismiss' to release your current servant cleanly.
+
+Note: Your pet also automatically travels with you on word of recall,
+group recall, recall refrain, summon, group summon, portal, teleport,
+relocation, and astral walk.
+
+See also: NECROMANCER, SUMMON-REAPER, SUMMON-GOLEM, SUMMON-WRAITH
 
 #0
 $~

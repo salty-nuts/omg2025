@@ -24,6 +24,8 @@
 #include "house.h"
 #include "screen.h"
 #include "mud_event.h"
+#include "shop.h"
+#include "salty.h"
 
 /* this function takes a real number for a room and returns:
    FALSE - mortals shouldn't be able to teleport to this destination
@@ -78,7 +80,7 @@ ASPELL(spell_fear)
   if (to_char != NULL)
     act(to_char, FALSE, ch, 0, 0, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
+    act(to_room, FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_AFFECTS_OTHER));
   if (to_vict != NULL)
     act(to_vict, FALSE, ch, 0, victim, TO_VICT);
   if (ch == victim)
@@ -93,7 +95,7 @@ ASPELL(spell_fear)
     if (IS_NPC(victim))
       send_to_char(ch, "%s resists the urge to flee!\r\n", GET_SHORT(victim));
     else
-      act("$N resists the urge to flee from the evil spirits!", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
+      act("$N resists the urge to flee from the evil spirits!", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_AFFECTS_OTHER));
     return;
   }
   else
@@ -320,10 +322,13 @@ ASPELL(spell_recall)
     return;
   }
 
+  room_rnum from_room = IN_ROOM(victim);
+
   act("$n disappears.", TRUE, victim, 0, 0, TO_ROOM);
   char_from_room(victim);
   char_to_room(victim, r_mortal_start_room);
   act("$n appears in the middle of the room.", TRUE, victim, 0, 0, TO_ROOM);
+  move_necromancer_pets(victim, from_room, r_mortal_start_room);
   look_at_room(victim, 0);
   entry_memory_mtrigger(victim);
   greet_mtrigger(victim, -1);
@@ -356,11 +361,14 @@ ASPELL(spell_teleport)
            ROOM_FLAGGED(to_room, ROOM_NOTELEPORT) || ROOM_FLAGGED(to_room, ROOM_PURGATORY) ||
            ZONE_FLAGGED(GET_ROOM_ZONE(to_room), ZONE_NOASTRAL));
 
+  room_rnum from_room = IN_ROOM(victim);
+
   act("$n slowly fades out of existence and is gone.",
       FALSE, victim, 0, 0, TO_ROOM);
   char_from_room(victim);
   char_to_room(victim, to_room);
   act("$n slowly fades into existence.", FALSE, victim, 0, 0, TO_ROOM);
+  move_necromancer_pets(victim, from_room, to_room);
   look_at_room(victim, 0);
   entry_memory_mtrigger(victim);
   greet_mtrigger(victim, -1);
@@ -371,6 +379,9 @@ ASPELL(spell_teleport)
 ASPELL(spell_summon)
 {
   if (ch == NULL || victim == NULL)
+    return;
+
+  if (IN_ROOM(victim) == IN_ROOM(ch))
     return;
 
   if (GET_LEVEL(victim) > GET_LEVEL(ch))
@@ -430,6 +441,8 @@ ASPELL(spell_summon)
     return;
   }
 
+  room_rnum from_room = IN_ROOM(victim);
+
   act("$n disappears suddenly.", TRUE, victim, 0, 0, TO_ROOM);
 
   char_from_room(victim);
@@ -437,6 +450,7 @@ ASPELL(spell_summon)
 
   act("$n arrives suddenly.", TRUE, victim, 0, 0, TO_ROOM);
   act("$n has summoned you!", FALSE, ch, 0, victim, TO_VICT);
+  move_necromancer_pets(victim, from_room, IN_ROOM(ch));
   look_at_room(victim, 0);
   entry_memory_mtrigger(victim);
   greet_mtrigger(victim, -1);
@@ -976,6 +990,8 @@ ASPELL(spell_relocate)
     return;
   }
 
+  room_rnum from_room = IN_ROOM(ch);
+
   act("$n disappears suddenly.", true, ch, 0, 0, TO_ROOM);
 
   target = victim->in_room;
@@ -984,6 +1000,7 @@ ASPELL(spell_relocate)
 
   act("$n relocates to here.", true, ch, 0, 0, TO_ROOM);
   act("You relocate to $N!", false, ch, 0, victim, TO_CHAR);
+  move_necromancer_pets(ch, from_room, target);
   do_look(ch, "", 0, 0);
 }
 
@@ -1026,6 +1043,8 @@ ASPELL(spell_astral_walk)
     send_to_char(ch, "You fail to %s to %s.\r\n", spell_info[SPELL_ASTRAL_WALK].name, GET_SHORT(victim));
     return;
   }
+  room_rnum from_room = IN_ROOM(ch);
+
   act("$n opens a doorway in space and steps in.", true, ch, 0, 0, TO_ROOM);
 
   target_room = victim->in_room;
@@ -1034,6 +1053,7 @@ ASPELL(spell_astral_walk)
 
   act("Suddenly, a doorway appears from nowhere. $n steps out and the doorway disappears.", true, ch, 0, 0, TO_ROOM);
   act("You open a doorway to the astral plane and step out in front of $N.", false, ch, 0, victim, TO_CHAR);
+  move_necromancer_pets(ch, from_room, target_room);
   do_look(ch, "", 0, 0);
 }
 
@@ -1085,9 +1105,11 @@ ASPELL(spell_portal)
     groupie = (struct char_data *)merge_iterator(&Iterator, GROUP(ch)->members);
     for (; groupie; groupie = next_in_list(&Iterator))
     {
+      room_rnum from_room = IN_ROOM(groupie);
       act("You step into the portal.", false, groupie, 0, NULL, TO_CHAR);
       char_from_room(groupie);
       char_to_room(groupie, target);
+      move_necromancer_pets(groupie, from_room, target);
       do_look(groupie, "", 0, 0);
       act("You step out the portal and look around.", false, groupie, 0, NULL, TO_CHAR);
     }
@@ -1095,9 +1117,11 @@ ASPELL(spell_portal)
   }
   else
   {
+    room_rnum from_room = IN_ROOM(ch);
     act("You step into the portal.", false, ch, 0, NULL, TO_CHAR);
     char_from_room(ch);
     char_to_room(ch, target);
+    move_necromancer_pets(ch, from_room, target);
     do_look(ch, "", 0, 0);
     act("You step out the portal and look around.", false, ch, 0, NULL, TO_CHAR);
   }
@@ -1196,5 +1220,413 @@ ASPELL(spell_heal_the_world)
 
     cast_spell(ch, victim, NULL, SPELL_MIRACLE);
     update_pos(victim);
+  }
+}
+
+/* =========================================================================
+ * Necromancer Pet Helpers & Dark Spells
+ * ========================================================================= */
+
+struct char_data *find_necromancer_pet(struct char_data *ch)
+{
+  struct follow_type *f;
+
+  if (!ch)
+    return NULL;
+
+  for (f = ch->followers; f; f = f->next)
+  {
+    struct char_data *pet = f->follower;
+    if (pet && IS_NPC(pet) && MOB_FLAGGED(pet, MOB_SUMMONED) &&
+        IN_ROOM(pet) == IN_ROOM(ch))
+      return pet;
+  }
+  return NULL;
+}
+
+void dismiss_necromancer_pets(struct char_data *ch, bool silent)
+{
+  struct follow_type *f, *next_f;
+
+  if (!ch)
+    return;
+
+  for (f = ch->followers; f; f = next_f)
+  {
+    struct char_data *pet = f->follower;
+    next_f = f->next;
+
+    if (!pet || !IS_NPC(pet) || !MOB_FLAGGED(pet, MOB_SUMMONED))
+      continue;
+
+    if (!silent && IN_ROOM(pet) != NOWHERE)
+      act("$n dissolves into a swirling cloud of bone dust and shadow.",
+          FALSE, pet, 0, 0, TO_ROOM | ACT_CAT(BRIEF_AFFECTS_OTHER));
+
+    if (FIGHTING(pet))
+      stop_fighting(pet);
+
+    stop_follower(pet);
+    extract_char(pet);
+  }
+}
+
+void move_necromancer_pets(struct char_data *ch, room_rnum from_room, room_rnum to_room)
+{
+  struct follow_type *f, *next_f;
+
+  if (!ch || from_room == NOWHERE || to_room == NOWHERE || from_room == to_room)
+    return;
+
+  for (f = ch->followers; f; f = next_f)
+  {
+    struct char_data *pet = f->follower;
+    next_f = f->next;
+
+    if (!pet || !IS_NPC(pet) || !MOB_FLAGGED(pet, MOB_SUMMONED))
+      continue;
+    if (IN_ROOM(pet) != from_room)
+      continue;
+
+    if (FIGHTING(pet))
+      stop_fighting(pet);
+
+    act("$n vanishes in a swirl of dark mist to follow $N.",
+        TRUE, pet, 0, ch, TO_ROOM | ACT_CAT(BRIEF_MOVEMENT));
+    char_from_room(pet);
+    char_to_room(pet, to_room);
+    act("$n materializes beside $N.",
+        TRUE, pet, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_MOVEMENT));
+    act("$n materializes beside you.",
+        TRUE, pet, 0, ch, TO_VICT | ACT_CAT(BRIEF_MOVEMENT));
+  }
+}
+
+void necromancer_pet_combat_round(struct char_data *pet, struct char_data *vict)
+{
+  struct char_data *master;
+  int power, mastery, dam;
+
+  if (!pet || !IS_NPC(pet) || !MOB_FLAGGED(pet, MOB_SUMMONED))
+    return;
+  if (!vict || GET_POS(vict) <= POS_DEAD || IN_ROOM(pet) != IN_ROOM(vict))
+    return;
+
+  master = pet->master;
+  if (!master || IS_NPC(master))
+    return;
+
+  mastery = GET_SKILL(master, SKILL_UNDEAD_MASTERY);
+  power = GET_LEVEL(master) + GET_RANK(master) + spells_damage(master) + (spells_affects(master) / 2);
+  power = MAX(10, power);
+
+  switch (pet->mob_specials.pet_role)
+  {
+  case NECRO_PET_GOLEM:
+    /* Bone Golem automatically guards/rescues its Necromancer master */
+    if (IN_ROOM(master) == IN_ROOM(pet) && FIGHTING(vict) == master)
+    {
+      act("$n steps in front of $N, absorbing the assault!",
+          FALSE, pet, 0, master, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
+      act("$n steps in front of you, intercepting the attack!",
+          FALSE, pet, 0, master, TO_VICT);
+      if (FIGHTING(master) == vict)
+        stop_fighting(master);
+      stop_fighting(vict);
+      set_fighting(vict, pet);
+      if (!FIGHTING(pet))
+        set_fighting(pet, vict);
+      if (mastery > 0)
+        check_improve(master, SKILL_UNDEAD_MASTERY, TRUE);
+    }
+    break;
+
+  case NECRO_PET_REAPER:
+    /* Dread Reaper procs a necrotic scythe cleave that leeches HP for itself */
+    if (rand_number(1, 100) <= 30 + (mastery / 3))
+    {
+      dam = (power * (150 + mastery)) / 100 + dice(3, MAX(6, GET_LEVEL(master) / 4));
+      act("$n sweeps $s ghostly scythe across $N in a necrotic cleave!",
+          FALSE, pet, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
+      if (damage(pet, vict, dam, TYPE_SLASH) > 0)
+      {
+        int leech = MAX(1, dam / 4);
+        GET_HIT(pet) = MIN(GET_MAX_HIT(pet), GET_HIT(pet) + leech);
+      }
+      if (mastery > 0)
+        check_improve(master, SKILL_UNDEAD_MASTERY, TRUE);
+    }
+    break;
+
+  case NECRO_PET_WRAITH:
+    /* Shadow Wraith unleashes a magic bolt every round, bypassing physical resists */
+    dam = (power * (180 + mastery)) / 100 + dice(4, MAX(6, GET_LEVEL(master) / 4));
+    if (AFF_FLAGGED(pet, AFF_FURY))
+      dam = (dam * 125) / 100;
+    act("$n hurls a lance of grave-cold shadow at $N!",
+        FALSE, pet, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
+    if (damage(pet, vict, dam, SPELL_ENERGY_DRAIN) > 0 && IN_ROOM(master) == IN_ROOM(pet))
+    {
+      int leech = MAX(1, dam / 7);
+      if (GET_HIT(master) < GET_MAX_HIT(master))
+        GET_HIT(master) = MIN(GET_MAX_HIT(master), GET_HIT(master) + leech);
+    }
+    if (mastery > 0)
+      check_improve(master, SKILL_UNDEAD_MASTERY, TRUE);
+    break;
+
+  default:
+    break;
+  }
+}
+
+ASPELL(spell_mend_undead)
+{
+  struct char_data *pet;
+  int heal, power;
+
+  if (!ch)
+    return;
+
+  pet = find_necromancer_pet(ch);
+  if (!pet)
+  {
+    send_to_char(ch, "You have no summoned undead servant here to mend.\r\n");
+    return;
+  }
+
+  power = GET_LEVEL(ch) + (IS_NPC(ch) ? 0 : GET_RANK(ch)) +
+          spells_damage(ch) + spells_affects(ch);
+  heal = MAX(GET_MAX_HIT(pet) / 3, power * 15 + dice(10, MAX(10, level)));
+  GET_HIT(pet) = MIN(GET_MAX_HIT(pet), GET_HIT(pet) + heal);
+
+  /* Cleanse debilitating conditions from the undead servant */
+  if (affected_by_spell(pet, SPELL_POISON))
+    affect_from_char(pet, SPELL_POISON);
+  if (affected_by_spell(pet, SPELL_BLINDNESS))
+    affect_from_char(pet, SPELL_BLINDNESS);
+  if (affected_by_spell(pet, SPELL_PARALYZE))
+    affect_from_char(pet, SPELL_PARALYZE);
+  if (affected_by_spell(pet, SPELL_SLOW))
+    affect_from_char(pet, SPELL_SLOW);
+  if (affected_by_spell(pet, SPELL_WITHER))
+    affect_from_char(pet, SPELL_WITHER);
+  REMOVE_BIT_AR(AFF_FLAGS(pet), AFF_POISON);
+  REMOVE_BIT_AR(AFF_FLAGS(pet), AFF_BLIND);
+  REMOVE_BIT_AR(AFF_FLAGS(pet), AFF_PARA);
+  REMOVE_BIT_AR(AFF_FLAGS(pet), AFF_SLOW);
+  REMOVE_BIT_AR(AFF_FLAGS(pet), AFF_WITHER);
+
+  send_to_char(ch, "Dark tendrils knit %s's wounds together (+%d HP, %d/%d).\r\n",
+               GET_SHORT(pet), heal, GET_HIT(pet), GET_MAX_HIT(pet));
+  act("Dark energy flows from $n into $N, mending its shattered form!",
+      FALSE, ch, 0, pet, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
+}
+
+ASPELL(spell_unholy_frenzy)
+{
+  struct char_data *pet;
+  struct affected_type af[2];
+  int i, bonus, dur;
+
+  if (!ch)
+    return;
+
+  pet = find_necromancer_pet(ch);
+  if (!pet)
+  {
+    send_to_char(ch, "You have no summoned undead servant here to empower.\r\n");
+    return;
+  }
+
+  affect_from_char(pet, SPELL_UNHOLY_FRENZY);
+
+  bonus = MAX(5, (GET_LEVEL(ch) + spells_affects(ch)) / 4);
+  dur = MAX(10, 10 + GET_LEVEL(ch) / 5);
+
+  for (i = 0; i < 2; i++)
+  {
+    new_affect(&af[i]);
+    af[i].spell = SPELL_UNHOLY_FRENZY;
+    af[i].duration = dur;
+  }
+
+  af[0].location = APPLY_DAMROLL;
+  af[0].modifier = bonus;
+  SET_BIT_AR(af[0].bitvector, AFF_HASTE);
+  SET_BIT_AR(af[0].bitvector, AFF_FURY);
+
+  af[1].location = APPLY_HITROLL;
+  af[1].modifier = bonus;
+  SET_BIT_AR(af[1].bitvector, AFF_SANCTUARY);
+
+  for (i = 0; i < 2; i++)
+    affect_to_char(pet, &af[i]);
+
+  act("$N erupts in violet necromantic flames, surging with unholy fury!",
+      FALSE, ch, 0, pet, TO_CHAR);
+  act("$N erupts in violet necromantic flames at $n's command!",
+      FALSE, ch, 0, pet, TO_NOTVICT | ACT_CAT(BRIEF_AFFECTS_OTHER));
+}
+
+ASPELL(spell_dark_pact)
+{
+  struct char_data *pet;
+  int hp_cost, mana_gain;
+
+  if (!ch)
+    return;
+
+  pet = find_necromancer_pet(ch);
+  if (!pet)
+  {
+    send_to_char(ch, "You have no summoned undead servant here to siphon.\r\n");
+    return;
+  }
+
+  hp_cost = MAX(1, GET_MAX_HIT(pet) / 4);
+  if (GET_HIT(pet) <= hp_cost + (GET_MAX_HIT(pet) / 10))
+  {
+    send_to_char(ch, "%s is too weakened to endure a dark pact right now.\r\n", GET_SHORT(pet));
+    return;
+  }
+
+  GET_HIT(pet) -= hp_cost;
+  mana_gain = MAX(100, (GET_MAX_MANA(ch) / 3) + spells_affects(ch) * 3);
+  GET_MANA(ch) = MIN(GET_MAX_MANA(ch), GET_MANA(ch) + mana_gain);
+
+  send_to_char(ch, "You siphon dark essence from %s (-%d pet HP), restoring %d mana!\r\n",
+               GET_SHORT(pet), hp_cost, mana_gain);
+  act("Shadowy wisps tear from $N and pour into $n!",
+      FALSE, ch, 0, pet, TO_NOTVICT | ACT_CAT(BRIEF_AFFECTS_OTHER));
+}
+
+ASPELL(spell_corpse_explosion)
+{
+  struct char_data *tch, *next_tch;
+  struct obj_data *item, *next_item;
+  int dam, power, hits = 0;
+
+  if (!ch || !obj)
+    return;
+
+  if (!IS_CORPSE(obj))
+  {
+    send_to_char(ch, "You can only detonate a corpse!\r\n");
+    return;
+  }
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+  {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+
+  /* Never destroy items inside the corpse; drop them safely onto the room floor */
+  for (item = obj->contains; item; item = next_item)
+  {
+    next_item = item->next_content;
+    obj_from_obj(item);
+    obj_to_room(item, IN_ROOM(ch));
+  }
+
+  power = GET_LEVEL(ch) + (IS_NPC(ch) ? 0 : GET_RANK(ch)) +
+          spells_damage(ch) + spells_affects(ch);
+  dam = MAX(50, power * 8 + dice(10, MAX(10, GET_LEVEL(ch))));
+
+  act("You channel dark energy into $p, detonating it in a shower of bone and shadow!",
+      FALSE, ch, obj, 0, TO_CHAR);
+  act("$n detonates $p in a violent blast of necrotic energy!",
+      FALSE, ch, obj, 0, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
+
+  extract_obj(obj);
+
+  for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch)
+  {
+    next_tch = tch->next_in_room;
+    if (tch == ch || !IS_NPC(tch))
+      continue;
+    if (AFF_FLAGGED(tch, AFF_CHARM) || MOB_FLAGGED(tch, MOB_NOKILL))
+      continue;
+    if (!ok_damage_shopkeeper(ch, tch))
+      continue;
+
+    damage(ch, tch, victim_savingthrow(tch, ch, SAVING_SPELL, SPELL_CORPSE_EXPLOSION, 0) ? (dam * 3) / 4 : dam,
+           SPELL_CORPSE_EXPLOSION);
+    hits++;
+  }
+
+  if (!hits)
+    send_to_char(ch, "The necrotic blast dissipates without hitting any foes.\r\n");
+}
+
+ACMD(do_beckon)
+{
+  struct follow_type *f, *next_f;
+  char arg[MAX_INPUT_LENGTH];
+  int moved = 0, already_here = 0;
+
+  if (IS_NPC(ch))
+    return;
+
+  one_argument(argument, arg);
+
+  if (*arg && is_abbrev(arg, "dismiss"))
+  {
+    bool had_pet = FALSE;
+    for (f = ch->followers; f; f = f->next)
+      if (f->follower && IS_NPC(f->follower) && MOB_FLAGGED(f->follower, MOB_SUMMONED))
+        had_pet = TRUE;
+
+    if (!had_pet)
+    {
+      send_to_char(ch, "You have no summoned servant to dismiss.\r\n");
+      return;
+    }
+    dismiss_necromancer_pets(ch, FALSE);
+    send_to_char(ch, "You release your summoned servant back to the grave.\r\n");
+    return;
+  }
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_NOMOB))
+  {
+    send_to_char(ch, "Your servant cannot enter this room.\r\n");
+    return;
+  }
+
+  for (f = ch->followers; f; f = next_f)
+  {
+    struct char_data *pet = f->follower;
+    next_f = f->next;
+
+    if (!pet || !IS_NPC(pet) || !MOB_FLAGGED(pet, MOB_SUMMONED))
+      continue;
+
+    if (IN_ROOM(pet) == IN_ROOM(ch))
+    {
+      already_here++;
+      continue;
+    }
+
+    if (FIGHTING(pet))
+      stop_fighting(pet);
+
+    act("$n vanishes in a swirl of dark mist to answer $N's call.",
+        TRUE, pet, 0, ch, TO_ROOM | ACT_CAT(BRIEF_MOVEMENT));
+    char_from_room(pet);
+    char_to_room(pet, IN_ROOM(ch));
+    act("$n steps out of the shadows beside $N.",
+        TRUE, pet, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_MOVEMENT));
+    act("You beckon into the shadows, and $n steps forth beside you.",
+        FALSE, pet, 0, ch, TO_VICT);
+    moved++;
+  }
+
+  if (!moved)
+  {
+    if (already_here)
+      send_to_char(ch, "Your summoned servant is already right beside you.\r\n");
+    else
+      send_to_char(ch, "You have no summoned servant to beckon.\r\n");
   }
 }

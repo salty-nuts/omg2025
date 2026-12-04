@@ -166,7 +166,8 @@
 #define CLASS_FIGHTER 3      /**< PC Class Warrior */
 #define CLASS_KNIGHT 4
 #define CLASS_BARD 5
-#define NUM_CLASSES 6
+#define CLASS_NECROMANCER 6
+#define NUM_CLASSES 7
 
 /* PC races */
 #define RACE_UNDEFINED (-1)
@@ -285,7 +286,9 @@
 #define MOB_FIGHTER 37
 #define MOB_KNIGHT 38
 #define MOB_BARD 39
-#define NUM_MOB_FLAGS 40
+#define MOB_NECROMANCER 40
+#define MOB_SUMMONED 41
+#define NUM_MOB_FLAGS 42
 
 /* Preference flags: used by char_data.player_specials.pref */
 #define PRF_BRIEF 0       /**< Room descs won't normally be shown */
@@ -342,7 +345,7 @@
 #define BRIEF_OWN_MISS 4       /**< Hide your own weapon and skill misses */
 #define BRIEF_OWN_DEFENSE 5    /**< Hide own/opponent dodges, parries, blocks, shields */
 #define BRIEF_OWN_PROCS 6      /**< Hide combat proc, barrage, and passive flavor spam */
-#define BRIEF_SPELLS_OTHER 7   /**< Hide others' spellcasting and spell effects */
+#define BRIEF_SPELLS_OTHER 7   /**< Hide others' damage spells (mag_damage / mag_areas) */
 #define BRIEF_HEALS_OTHER 8    /**< Hide others' healing prayers and heals */
 #define BRIEF_SONGS 9          /**< Hide bard songs, dances, and proclamations */
 #define BRIEF_OWN_SYLLABLES 10 /**< Hide spellcasting syllable utterances */
@@ -350,7 +353,8 @@
 #define BRIEF_ITEMS 12         /**< Hide others' get/drop/wear/remove/give/loot */
 #define BRIEF_SOCIALS 13       /**< Hide room emotes and socials from others */
 #define BRIEF_SKILLS_OTHER 14  /**< Hide others' active combat skills (circle, backstab, etc.) */
-#define NUM_BRIEF_FLAGS 15
+#define BRIEF_AFFECTS_OTHER 15 /**< Hide others' buffs, debuffs, summons, and utility affects */
+#define NUM_BRIEF_FLAGS 16
 
 /* Infonet levels */
 #define INFONET_IMP 0
@@ -577,9 +581,10 @@
 #define ITEM_DECAYING 22     // Item decays with timer
 #define ITEM_NEWBIE 23       // Newbie Items
 #define ITEM_CLONED 24       // Cloned items via clone obj spell
+#define ITEM_ANTI_NECROMANCER 25 /* Not usable by necromancers */
 
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS 25
+#define NUM_ITEM_FLAGS 26
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE 0           /**< No effect			*/
@@ -1203,6 +1208,11 @@ struct player_special_data
 
 /** Special data used by NPCs, not PCs */
 #define MAX_ATTACKS 5
+#define NECRO_PET_NONE 0
+#define NECRO_PET_REAPER 1 /* Melee DPS undead pet */
+#define NECRO_PET_GOLEM 2  /* Tank / Protector undead pet */
+#define NECRO_PET_WRAITH 3 /* Magic / Drain undead pet */
+
 struct mob_special_data
 {
   memory_rec *memory;               /**< List of PCs to remember */
@@ -1212,6 +1222,7 @@ struct mob_special_data
   int damsizedice;                  /**< The size of each die rolled for damage. */
   byte attack_num;                  /* The number of our xdy+z attacks we are making*/
   byte mob_mult;                    /* medit.c mob multiplier */
+  byte pet_role;                    /* NECRO_PET_* role for summoned undead pets */
   sh_int type_attacks[MAX_ATTACKS]; /* definable NPC attack types */
   sh_int num_attacks[MAX_ATTACKS];  /* number of definable attack types */
   sh_int x_attacks[MAX_ATTACKS];
@@ -1310,8 +1321,11 @@ struct descriptor_data
 {
   socket_t descriptor;               /**< file descriptor for socket */
   char host[HOST_LENGTH + 1];        /**< hostname */
+  char ip[46];                       /**< numeric peer IP address */
   byte bad_pws;                      /**< number of bad pw attemps this login */
-  byte idle_tics;                    /**< tics idle at password prompt		*/
+  byte bad_names;                    /**< number of invalid names this login */
+  byte idle_tics;                    /**< tics idle at login/password prompt */
+  bool scanner_dropped;              /**< TRUE if dropped by scanner guard */
   int connected;                     /**< mode of 'connectedness'		*/
   int desc_num;                      /**< unique num assigned to desc		*/
   time_t login_time;                 /**< when the person connected		*/

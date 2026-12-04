@@ -104,7 +104,7 @@ void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_atta
   struct char_data *tch, *next_tch;
   struct char_data *tank;
 
-  if (!IS_NPC(mob) || IS_NPC(victim) || GET_POS(mob) != POS_FIGHTING)
+  if (!IS_NPC(mob) || (IS_NPC(victim) && !AFF_FLAGGED(victim, AFF_CHARM)) || GET_POS(mob) != POS_FIGHTING)
     return;
 
   tank = FIGHTING(mob);
@@ -114,7 +114,7 @@ void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_atta
     next_tch = tch->next_in_room;
     if (GET_POS(mob) != POS_FIGHTING)
       break;
-    if (IS_NPC(tch) || tch == mob || PRF_FLAGGED(tch, PRF_NOHASSLE))
+    if ((IS_NPC(tch) && !AFF_FLAGGED(tch, AFF_CHARM)) || tch == mob || PRF_FLAGGED(tch, PRF_NOHASSLE))
       continue;
 
     mob_strike_target(mob, tank, tch, type_attack, num_attack, x, y, z);
@@ -135,7 +135,7 @@ void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type
     next_tch = tch->next_in_room;
     if (GET_POS(mob) != POS_FIGHTING)
       break;
-    if (IS_NPC(tch) || tch == mob || IN_ROOM(mob) != IN_ROOM(tch) || PRF_FLAGGED(tch, PRF_NOHASSLE))
+    if ((IS_NPC(tch) && !AFF_FLAGGED(tch, AFF_CHARM)) || tch == mob || IN_ROOM(mob) != IN_ROOM(tch) || PRF_FLAGGED(tch, PRF_NOHASSLE))
       continue;
 
     if (FIGHTING(tch) == mob)
@@ -161,7 +161,7 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
   {
     if (GET_POS(mob) != POS_FIGHTING)
       break;
-    if (IS_NPC(groupie) || IN_ROOM(mob) != IN_ROOM(groupie) || PRF_FLAGGED(groupie, PRF_NOHASSLE))
+    if ((IS_NPC(groupie) && !AFF_FLAGGED(groupie, AFF_CHARM)) || IN_ROOM(mob) != IN_ROOM(groupie) || PRF_FLAGGED(groupie, PRF_NOHASSLE))
       continue;
 
     mob_strike_target(mob, tank, groupie, type_attack, num_attack, x, y, z);
@@ -221,7 +221,7 @@ int compute_thaco(struct char_data *ch, struct char_data *victim)
     calc_thaco -= str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
     calc_thaco -= (GET_HITROLL(ch) + (combat_power(ch) / 10)); /* Don't add more here or else NPC armor has to get below -1000 at endgame */
 
-    if (GET_CLASS(ch) == CLASS_WIZARD)
+    if (GET_CLASS(ch) == CLASS_WIZARD || GET_CLASS(ch) == CLASS_NECROMANCER)
       calc_thaco -= GET_INT(ch); /* Intelligence helps! */
     else if (GET_CLASS(ch) == CLASS_PRIEST)
       calc_thaco -= GET_WIS(ch); /* So does wisdom */

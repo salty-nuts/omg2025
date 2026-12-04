@@ -134,6 +134,8 @@
 #define MAIL_FILE LIB_ETC "plrmail"         /* for the mudmail system	*/
 #define MAIL_FILE_TMP LIB_ETC "plrmail_tmp" /* for the mudmail system	*/
 #define BAN_FILE LIB_ETC "badsites"         /* for the siteban system	*/
+#define WHITELIST_FILE LIB_ETC "whitelist"  /* auto-whitelisted player IPs */
+#define AUTOBAN_FILE LIB_ETC "autobans"     /* persistent scanner autobans */
 #define HCONTROL_FILE LIB_ETC "hcontrol"    /* for the house system	*/
 #define TIME_FILE LIB_ETC "time"            /* for calendar system	*/
 #define CHANGE_LOG_FILE "../changelog"      /* for the changelog         */

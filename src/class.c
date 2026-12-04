@@ -33,6 +33,7 @@ const char *class_abbrevs[] = {
     "Fi",
     "Kn",
     "Ba",
+    "Ne",
     "\n"};
 
 const char *pc_class_types[] = {
@@ -42,6 +43,7 @@ const char *pc_class_types[] = {
     "Fighter",
     "Knight",
     "Bard",
+    "Necromancer",
     "\n"};
 
 const char *pc_race_types[] = {
@@ -63,6 +65,7 @@ const char *class_menu =
     " (B)ard\r\n"
     " (F)ighter\r\n"
     " (K)night\r\n"
+    " (N)ecromancer\r\n"
     " (P)riest\r\n"
     " (R)ogue\r\n"
     " (W)izard\r\n";
@@ -120,6 +123,8 @@ int parse_class(char arg)
     return CLASS_KNIGHT;
   case 'b':
     return CLASS_BARD;
+  case 'n':
+    return CLASS_NECROMANCER;
   default:
     return CLASS_UNDEFINED;
   }
@@ -189,11 +194,11 @@ bitvector_t find_class_bitvector(const char *arg)
 #define SKILL 1
 
 int prac_params[4][NUM_CLASSES] = {
-    /* 	Wi    Pr  Ro  Fi  Kn Ba			*/
-    {70, 70, 70, 70, 70, 70},                   /* learned level */
-    {15, 15, 10, 10, 10, 10},                   /* max per practice */
-    {1, 1, 1, 1, 1, 1},                         /* min per practice */
-    {SPELL, SPELL, SKILL, SKILL, SKILL, SKILL}, /* prac name */
+    /* 	Wi    Pr  Ro  Fi  Kn Ba Ne			*/
+    {70, 70, 70, 70, 70, 70, 70},                          /* learned level */
+    {15, 15, 10, 10, 10, 10, 15},                          /* max per practice */
+    {1, 1, 1, 1, 1, 1, 1},                                 /* min per practice */
+    {SPELL, SPELL, SKILL, SKILL, SKILL, SKILL, SPELL},     /* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -279,6 +284,8 @@ int thaco(int class_num, int level)
     return (mod - 2);
   case CLASS_BARD:
     return mod;
+  case CLASS_NECROMANCER:
+    return mod;
   default:
     log("SYSERR: Unknown class in thac0 chart.");
   }
@@ -321,6 +328,8 @@ int class_int(struct char_data *ch)
     return (0);
   else if (IS_BARD(ch))
     return (0);
+  else if (IS_NECROMANCER(ch))
+    return (5);
   else
     return (0);
 }
@@ -340,6 +349,8 @@ int class_wis(struct char_data *ch)
   else if (IS_KNIGHT(ch))
     return (0);
   else if (IS_BARD(ch))
+    return (5);
+  else if (IS_NECROMANCER(ch))
     return (5);
   else
     return (0);
@@ -754,6 +765,14 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.intel = table[4];
     ch->real_abils.str = table[5];
     break;
+  case CLASS_NECROMANCER:
+    ch->real_abils.intel = table[0];
+    ch->real_abils.wis = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.luck = table[4];
+    ch->real_abils.str = table[5];
+    break;
   default:
     ch->real_abils.str = table[0];
     ch->real_abils.dex = table[1];
@@ -817,6 +836,12 @@ void do_start(struct char_data *ch)
   {
     GET_MAX_HIT(ch) = 1500;
     GET_MAX_MANA(ch) = 100;
+    GET_MAX_MOVE(ch) = 100;
+  }
+  else if (GET_CLASS(ch) == CLASS_NECROMANCER)
+  {
+    GET_MAX_HIT(ch) = 500;
+    GET_MAX_MANA(ch) = 1250;
     GET_MAX_MOVE(ch) = 100;
   }
   GET_HIT(ch) = GET_MAX_HIT(ch);
@@ -891,6 +916,11 @@ void advance_level(struct char_data *ch)
     add_hp = dice(3, con_app[GET_CON(ch)].hitp);
     break;
 
+  case CLASS_NECROMANCER:
+    add_mana = dice(3, int_app[GET_INT(ch)].mana_gain);
+    add_hp = dice(2, con_app[GET_CON(ch)].hitp);
+    break;
+
   default:
     add_mana = int_app[GET_INT(ch)].mana_gain;
     add_hp = con_app[GET_CON(ch)].hitp;
@@ -957,6 +987,9 @@ int invalid_class(struct char_data *ch, struct obj_data *obj)
   if (OBJ_FLAGGED(obj, ITEM_ANTI_BARD) && IS_BARD(ch))
     return TRUE;
 
+  if (OBJ_FLAGGED(obj, ITEM_ANTI_NECROMANCER) && IS_NECROMANCER(ch))
+    return TRUE;
+
   if (OBJ_FLAGGED(obj, ITEM_ANTI_MORTAL) && IS_MORTAL(ch))
     return TRUE;
 
@@ -980,7 +1013,6 @@ void init_wizard(void)
   spell_level(SPELL_LOCATE_CHARACTER, CLASS_WIZARD, 10);
   spell_level(SPELL_MANA_TRANSFER, CLASS_WIZARD, 30);
   spell_level(SPELL_ASTRAL_WALK, CLASS_WIZARD, 30);
-  spell_level(SPELL_CHARM, CLASS_WIZARD, 50);
   spell_level(SPELL_BLOOD_MANA, CLASS_WIZARD, 90);
   spell_level(SPELL_ENCHANT_WEAPON, CLASS_WIZARD, 100);
   spell_level(SPELL_ENCHANT_ARMOR, CLASS_WIZARD, 100);
@@ -1007,15 +1039,6 @@ void init_wizard(void)
   spell_level(SPELL_MANASHIELD, CLASS_WIZARD, 10);
   spell_level(SPELL_SUPERIOR_INTELLECT, CLASS_WIZARD, 10);
 
-  /* WIZARD DEBUFFS */
-  spell_level(SPELL_BLINDNESS, CLASS_WIZARD, 5);
-  spell_level(SPELL_CURSE, CLASS_WIZARD, 10);
-  spell_level(SPELL_PARALYZE, CLASS_WIZARD, 25);
-  spell_level(SPELL_SLOW, CLASS_WIZARD, 50);
-  spell_level(SPELL_WITHER, CLASS_WIZARD, 75);
-  spell_level(SPELL_SILENCE, CLASS_WIZARD, 100);
-  spell_level(SPELL_BETRAYAL, CLASS_WIZARD, 100);
-
   /* WIZARD SKILLS */
   spell_level(SKILL_MAGIC_RECOVERY, CLASS_WIZARD, 1);
   spell_level(SKILL_BLAST_TWINNING, CLASS_WIZARD, 75);
@@ -1026,7 +1049,6 @@ void init_wizard(void)
 
   /* WIZARD DAMAGE */
   spell_level(SPELL_MAGIC_MISSILE, CLASS_WIZARD, 1);
-  spell_level(SPELL_ENERGY_DRAIN, CLASS_WIZARD, 10);
   spell_level(SPELL_FIREBALL, CLASS_WIZARD, 20);
   spell_level(SPELL_FIREBLAST, CLASS_WIZARD, 20);
   spell_level(SPELL_MISSILE_SPRAY, CLASS_WIZARD, 30);
@@ -1231,6 +1253,46 @@ void init_bard(void)
   /* BARD DAMAGE */
   spell_level(SPELL_BARD_STORM, CLASS_BARD, 30);
 }
+void init_necromancer(void)
+{
+  /* NECROMANCER SUMMONS & PET COMMANDS (zero-obsolescence role pets) */
+  spell_level(SPELL_SUMMON_REAPER, CLASS_NECROMANCER, 1);
+  spell_level(SPELL_MEND_UNDEAD, CLASS_NECROMANCER, 5);
+  spell_level(SPELL_SUMMON_GOLEM, CLASS_NECROMANCER, 10);
+  spell_level(SPELL_SUMMON_WRAITH, CLASS_NECROMANCER, 20);
+  spell_level(SPELL_UNHOLY_FRENZY, CLASS_NECROMANCER, 30);
+  spell_level(SPELL_DARK_PACT, CLASS_NECROMANCER, 40);
+  spell_level(SPELL_CORPSE_EXPLOSION, CLASS_NECROMANCER, 60);
+
+  /* NECROMANCER DEBUFFS (moved from Wizard) */
+  spell_level(SPELL_BLINDNESS, CLASS_NECROMANCER, 5);
+  spell_level(SPELL_CURSE, CLASS_NECROMANCER, 10);
+  spell_level(SPELL_PARALYZE, CLASS_NECROMANCER, 25);
+  spell_level(SPELL_SLOW, CLASS_NECROMANCER, 50);
+  spell_level(SPELL_WITHER, CLASS_NECROMANCER, 75);
+  spell_level(SPELL_SILENCE, CLASS_NECROMANCER, 100);
+  spell_level(SPELL_BETRAYAL, CLASS_NECROMANCER, 100);
+
+  /* NECROMANCER DAMAGE & CONTROL */
+  spell_level(SPELL_ENERGY_DRAIN, CLASS_NECROMANCER, 10);
+  spell_level(SPELL_CHARM, CLASS_NECROMANCER, 50);
+
+  /* NECROMANCER UTILITY & SURVIVAL */
+  spell_level(SPELL_WORD_OF_RECALL, CLASS_NECROMANCER, 1);
+  spell_level(SPELL_ARMOR, CLASS_NECROMANCER, 1);
+  spell_level(SPELL_IDENTIFY, CLASS_NECROMANCER, 5);
+  spell_level(SPELL_INVISIBLE, CLASS_NECROMANCER, 5);
+  spell_level(SPELL_LOCATE_CHARACTER, CLASS_NECROMANCER, 10);
+  spell_level(SPELL_FLY, CLASS_NECROMANCER, 20);
+  spell_level(SPELL_STONE_SKIN, CLASS_NECROMANCER, 40);
+  spell_level(SPELL_QUICKCAST, CLASS_NECROMANCER, 50);
+  spell_level(SPELL_DESECRATE, CLASS_NECROMANCER, 100);
+
+  /* NECROMANCER SKILLS */
+  spell_level(SKILL_MAGIC_RECOVERY, CLASS_NECROMANCER, 1);
+  spell_level(SKILL_UNDEAD_MASTERY, CLASS_NECROMANCER, 25);
+  spell_level(SKILL_SPELL_PENETRATION, CLASS_NECROMANCER, 75);
+}
 void init_spell_levels(void)
 {
   init_wizard();
@@ -1239,6 +1301,7 @@ void init_spell_levels(void)
   init_fighter();
   init_knight();
   init_bard();
+  init_necromancer();
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -1561,6 +1624,18 @@ const char *title_male(int chclass, int level)
     default:
       return "the Bard";
     }
+  case CLASS_NECROMANCER:
+    switch (level)
+    {
+    case LVL_IMMORT:
+      return "the Immortal Lich";
+    case LVL_GOD:
+      return "the Lord of Undeath";
+    case LVL_GRGOD:
+      return "the God of the Grave";
+    default:
+      return "the Necromancer";
+    }
   }
 
   /* Default title for classes which do not have titles defined */
@@ -1643,6 +1718,18 @@ const char *title_female(int chclass, int level)
     {
     default:
       return "the Bard";
+    }
+  case CLASS_NECROMANCER:
+    switch (level)
+    {
+    case LVL_IMMORT:
+      return "the Immortal Lich";
+    case LVL_GOD:
+      return "the Lady of Undeath";
+    case LVL_GRGOD:
+      return "the Goddess of the Grave";
+    default:
+      return "the Necromancer";
     }
   }
 

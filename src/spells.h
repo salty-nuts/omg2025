@@ -168,10 +168,17 @@
 #define SPELL_GROUP_FIRESHIELD 126
 #define SPELL_MANASHIELD 127
 #define SPELL_SUPERIOR_INTELLECT 128
+#define SPELL_SUMMON_REAPER 129
+#define SPELL_SUMMON_GOLEM 130
+#define SPELL_SUMMON_WRAITH 131
+#define SPELL_MEND_UNDEAD 132
+#define SPELL_UNHOLY_FRENZY 133
+#define SPELL_DARK_PACT 134
+#define SPELL_CORPSE_EXPLOSION 135
 
 
 /** Total Number of defined spells */
-#define NUM_SPELLS 128
+#define NUM_SPELLS 135
 
 #define SPELL_NPC_DISARM 200
 #define SPELL_FEAR 201
@@ -326,11 +333,12 @@
 #define SKILL_BOLSTER_ALLIES 494
 #define SKILL_CLEAVE 495
 #define SKILL_BLAST 496
+#define SKILL_UNDEAD_MASTERY 497
 
 /*
 #define SKILL_TRANCE                476  // bard
 */
-#define NUM_SKILLS 96
+#define NUM_SKILLS 97
 
 /* New skills may be added here up to MAX_SKILLS (600) */
 
@@ -483,6 +491,17 @@ ASPELL(spell_energize);
 ASPELL(spell_astral_walk);
 ASPELL(spell_portal);
 ASPELL(spell_clone_object);
+ASPELL(spell_mend_undead);
+ASPELL(spell_unholy_frenzy);
+ASPELL(spell_dark_pact);
+ASPELL(spell_corpse_explosion);
+
+/* Necromancer pet helpers */
+struct char_data *find_necromancer_pet(struct char_data *ch);
+void dismiss_necromancer_pets(struct char_data *ch, bool silent);
+void move_necromancer_pets(struct char_data *ch, room_rnum from_room, room_rnum to_room);
+void necromancer_pet_combat_round(struct char_data *pet, struct char_data *vict);
+ACMD(do_beckon);
 ASPELL(spell_fear);
 /* basic magic calling functions */
 
@@ -540,6 +559,7 @@ void init_rogue(void);
 void init_fighter(void);
 void init_knight(void);
 void init_bard(void);
+void init_necromancer(void);
 
 const char *skill_name(int num);
 

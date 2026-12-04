@@ -369,30 +369,32 @@ static void prefedit_disp_brief_menu(struct descriptor_data *d)
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_PROCS)));
 
   send_to_char(ch, "%sMagic & Music:%s\r\n", wht, nrm);
-  send_to_char(ch, "  %s 9%s) Others' Spells/Effects     : %s",
+  send_to_char(ch, "  %s 9%s) Others' Damage Spells      : %s",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SPELLS_OTHER)));
-  send_to_char(ch, "   %s10%s) Others' Heals             : %s\r\n",
+  send_to_char(ch, "   %s10%s) Others' Buffs & Debuffs   : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_AFFECTS_OTHER)));
+  send_to_char(ch, "  %s11%s) Others' Heals              : %s",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_HEALS_OTHER)));
-  send_to_char(ch, "  %s11%s) Bard Songs & Dances        : %s",
+  send_to_char(ch, "   %s12%s) Bard Songs & Dances       : %s\r\n",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SONGS)));
-  send_to_char(ch, "   %s12%s) Spell Syllables           : %s\r\n\r\n",
+  send_to_char(ch, "  %s13%s) Spell Syllables            : %s\r\n\r\n",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_SYLLABLES)));
 
   send_to_char(ch, "%sWorld & Room:%s\r\n", wht, nrm);
-  send_to_char(ch, "  %s13%s) Room Descriptions (brief)  : %s",
+  send_to_char(ch, "  %s14%s) Room Descriptions (brief)  : %s",
                yel, nrm, brief_state_tag(ch, PREFEDIT_FLAGGED(PRF_BRIEF)));
-  send_to_char(ch, "   %s14%s) Arrivals & Departures     : %s\r\n",
+  send_to_char(ch, "   %s15%s) Arrivals & Departures     : %s\r\n",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_MOVEMENT)));
-  send_to_char(ch, "  %s15%s) Others' Item Actions       : %s",
+  send_to_char(ch, "  %s16%s) Others' Item Actions       : %s",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_ITEMS)));
-  send_to_char(ch, "   %s16%s) Others' Emotes/Socials    : %s\r\n\r\n",
+  send_to_char(ch, "   %s17%s) Others' Emotes/Socials    : %s\r\n\r\n",
                yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SOCIALS)));
 
   send_to_char(ch,
                "%sPresets:%s\r\n"
                "  %sA%s) Show All   %sC%s) Combat Brief   %sM%s) Minimal (Quiet)\r\n"
                "  %sQ%s) %s\r\n\r\n"
-               "Enter choice (1-16, A/C/M, Q) : ",
+               "Enter choice (1-17, A/C/M, Q) : ",
                wht, nrm,
                yel, nrm, yel, nrm, yel, nrm,
                yel, nrm, OLC_PREFS(d)->started_in_brief ? "Quit" : "Back to Preferences Menu");
@@ -1021,7 +1023,7 @@ void prefedit_parse(struct descriptor_data *d, char *arg)
 
     default:
     {
-      static const int brief_menu_flags[16] = {
+      static const int brief_menu_flags[17] = {
           BRIEF_COMBAT_OTHER,  /* 1 */
           BRIEF_SKILLS_OTHER,  /* 2 */
           BRIEF_DEFENSE_OTHER, /* 3 */
@@ -1031,21 +1033,22 @@ void prefedit_parse(struct descriptor_data *d, char *arg)
           BRIEF_OWN_DEFENSE,   /* 7 */
           BRIEF_OWN_PROCS,     /* 8 */
           BRIEF_SPELLS_OTHER,  /* 9 */
-          BRIEF_HEALS_OTHER,   /* 10 */
-          BRIEF_SONGS,         /* 11 */
-          BRIEF_OWN_SYLLABLES, /* 12 */
-          -1,                  /* 13: PRF_BRIEF */
-          BRIEF_MOVEMENT,      /* 14 */
-          BRIEF_ITEMS,         /* 15 */
-          BRIEF_SOCIALS        /* 16 */
+          BRIEF_AFFECTS_OTHER, /* 10 */
+          BRIEF_HEALS_OTHER,   /* 11 */
+          BRIEF_SONGS,         /* 12 */
+          BRIEF_OWN_SYLLABLES, /* 13 */
+          -1,                  /* 14: PRF_BRIEF */
+          BRIEF_MOVEMENT,      /* 15 */
+          BRIEF_ITEMS,         /* 16 */
+          BRIEF_SOCIALS        /* 17 */
       };
       number = atoi(arg);
-      if (number == 13)
+      if (number == 14)
       {
         TOGGLE_BIT_AR(PREFEDIT_GET_FLAGS, PRF_BRIEF);
         OLC_VAL(d) = 1;
       }
-      else if (number >= 1 && number <= 16)
+      else if (number >= 1 && number <= 17)
       {
         TOGGLE_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, brief_menu_flags[number - 1]);
         OLC_VAL(d) = 1;

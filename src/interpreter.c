@@ -111,6 +111,7 @@ cpp_extern const struct command_info cmd_info[] = {
     {"bandage", "band", POS_RESTING, do_bandage, 1, 0},
     //  { "balance"  , "bal"     , POS_STANDING, do_not_here , 1, 0 },
     {"bash", "bas", POS_FIGHTING, do_bash, 1, 0},
+    {"beckon", "beck", POS_RESTING, do_beckon, 1, 0},
     {"blast", "blas", POS_FIGHTING, do_blast, 1,0},
     {"bolster", "bol", POS_FIGHTING, do_bolster, 1, 0},
     {"brief", "br", POS_DEAD, do_gen_tog, 0, SCMD_BRIEF},
@@ -397,6 +398,7 @@ cpp_extern const struct command_info cmd_info[] = {
     {"where", "where", POS_RESTING, do_where, 1, 0},
     {"whirlwind", "whirl", POS_FIGHTING, do_whirlwind, 0, 0},
     {"whisper", "whisper", POS_RESTING, do_spec_comm, 0, SCMD_WHISPER},
+    {"whitelist", "whitel", POS_DEAD, do_whitelist, LVL_GRGOD, 0},
     {"wield", "wie", POS_RESTING, do_wield, 0, 0},
     //  { "withdraw" , "withdraw", POS_STANDING, do_not_here , 1, 0 },
     {"wiznet", "wiz", POS_DEAD, do_wiznet, LVL_IMMORT, 0},
@@ -1493,12 +1495,36 @@ void nanny(struct descriptor_data *d, char *arg)
     }
 
   /* Not in OLC. */
+  d->idle_tics = 0;
+
   switch (STATE(d))
   {
   case CON_GET_PROTOCOL:
+    if (*arg && !is_whitelisted(d->ip))
+    {
+      const char *probe = scanner_check_text_probe(arg);
+      if (probe)
+      {
+        scanner_ban_ip(d->ip, SCAN_BAN_PROBE, probe);
+        d->scanner_dropped = TRUE;
+        STATE(d) = CON_CLOSE;
+        return;
+      }
+    }
     write_to_output(d, "Collecting Protocol Information... Please Wait.\r\n");
     return;
   case CON_GET_NAME: /* wait for input of name */
+    if (*arg && !is_whitelisted(d->ip))
+    {
+      const char *probe = scanner_check_text_probe(arg);
+      if (probe)
+      {
+        scanner_ban_ip(d->ip, SCAN_BAN_PROBE, probe);
+        d->scanner_dropped = TRUE;
+        STATE(d) = CON_CLOSE;
+        return;
+      }
+    }
     if (d->character == NULL)
     {
       CREATE(d->character, struct char_data, 1);
@@ -1520,6 +1546,14 @@ void nanny(struct descriptor_data *d, char *arg)
           strlen(tmp_name) > MAX_NAME_LENGTH || !valid_name(tmp_name) ||
           fill_word(strcpy(buf, tmp_name)) || reserved_word(buf))
       { /* strcpy: OK (mutual MAX_INPUT_LENGTH) */
+        if (!is_whitelisted(d->ip) && ++(d->bad_names) >= 3)
+        {
+          write_to_output(d, "Too many invalid names... disconnecting.\r\n");
+          scanner_record_strike(d->ip, "BAD_NAMES", 2);
+          d->scanner_dropped = TRUE;
+          STATE(d) = CON_CLOSE;
+          return;
+        }
         write_to_output(d, "Invalid name, please try another.\r\nName: ");
         return;
       }
@@ -1653,6 +1687,8 @@ void nanny(struct descriptor_data *d, char *arg)
         if (++(d->bad_pws) >= CONFIG_MAX_BAD_PWS)
         { // 3 strikes and you're out.
           write_to_output(d, "Wrong password... disconnecting.\r\n");
+          if (!is_whitelisted(d->ip))
+            scanner_ban_ip(d->ip, SCAN_BAN_SOFT, "BAD_PW");
           STATE(d) = CON_CLOSE;
         }
         else
@@ -1684,6 +1720,9 @@ void nanny(struct descriptor_data *d, char *arg)
         mudlog(NRM, LVL_GOD, TRUE, "Request for login denied for %s [%s] (wizlock)", GET_NAME(d->character), d->host);
         return;
       }
+      /* Verified login: auto-whitelist this IP for unlimited multiboxing */
+      whitelist_record_login(d->ip, GET_NAME(d->character));
+
       /* check and make sure no other copies of this player are logged in */
       if (perform_dupe_check(d))
         return;
@@ -1877,6 +1916,7 @@ void nanny(struct descriptor_data *d, char *arg)
       /* make sure the last log is updated correctly. */
       GET_PREF(d->character) = rand_number(1, 128000);
       GET_HOST(d->character) = strdup(d->host);
+      whitelist_record_login(d->ip, GET_NAME(d->character));
 
       mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
 

@@ -837,8 +837,10 @@ void boot_db(void)
     log("    Mail boot failed -- Mail system disabled");
     no_mail = 1;
   }
-  log("Reading banned site and invalid-name list.");
+  log("Reading banned site, whitelist, autoban, and invalid-name lists.");
   load_banned();
+  load_whitelist();
+  load_autobans();
   read_invalid_list();
 
   log("Loading Ideas.");

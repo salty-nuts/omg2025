@@ -247,7 +247,9 @@ const char *action_bits[] = {
     "ROGUE",
     "FIGHTER",
     "KNIGHT",
-    "BARD"
+    "BARD",
+    "NECROMANCER",
+    "SUMMONED",
     "\n"};
 
 /** PC Preference flags.
@@ -549,6 +551,7 @@ const char *extra_bits[] = {
     "DECAYING",
     "NEWBIE",
     "CLONED",
+    "ANTI_NECROMANCER",
     "\n"};
 
 /** Describes the apply types.

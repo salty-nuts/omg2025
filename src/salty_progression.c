@@ -231,8 +231,9 @@ long meta_hitp_exp(struct char_data *ch)
     [CLASS_PRIEST]  = 1250,
     [CLASS_ROGUE]   = 1000,
     [CLASS_FIGHTER] = 875,
-    [CLASS_KNIGHT]  = 500,
-    [CLASS_BARD]    = 1250
+    [CLASS_KNIGHT]      = 500,
+    [CLASS_BARD]        = 1250,
+    [CLASS_NECROMANCER] = 1250
   };
   int cls = GET_CLASS(ch);
   int mult = (cls >= 0 && cls < NUM_CLASSES) ? hitp_mult[cls] : 1000;
@@ -247,8 +248,9 @@ long meta_mana_exp(struct char_data *ch)
     [CLASS_PRIEST]  = 625,
     [CLASS_ROGUE]   = 1000,
     [CLASS_FIGHTER] = 1000,
-    [CLASS_KNIGHT]  = 1000,
-    [CLASS_BARD]    = 750
+    [CLASS_KNIGHT]      = 1000,
+    [CLASS_BARD]        = 750,
+    [CLASS_NECROMANCER] = 550
   };
   int cls = GET_CLASS(ch);
   int mult = (cls >= 0 && cls < NUM_CLASSES) ? mana_mult[cls] : 1000;

@@ -127,6 +127,7 @@ int mana_gain(struct char_data *ch)
     switch (GET_CLASS(ch))
     {
     case CLASS_WIZARD:
+    case CLASS_NECROMANCER:
       gain += (int_app[GET_INT(ch)].mana_gain);
       break;
 
@@ -234,6 +235,7 @@ int hit_gain(struct char_data *ch)
     case CLASS_FIGHTER:
     case CLASS_KNIGHT:
     case CLASS_BARD:
+    case CLASS_NECROMANCER:
       gain += con_app[GET_CON(ch)].hitp;
       break;
     default:
