@@ -2376,6 +2376,9 @@ void stop_rally_cry(struct char_data *ch)
 }
 void check_rallying_cry(struct char_data *ch, struct char_data *victim, int rc_num_attack, int rc_dw_num_att, int rc_sh_num_att, int rc_unarmed_num_att)
 {
+  if (!ch || !FIGHTING(ch))
+    return;
+
   if (!IS_BARD(ch))
   {
     send_to_char(ch, "Your courage is boosted by a rallying cry!\r\n");
@@ -2388,25 +2391,33 @@ void check_rallying_cry(struct char_data *ch, struct char_data *victim, int rc_n
     {
       if (rc_num_attack > 0)
       {
+        if (!FIGHTING(ch))
+          break;
         hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
         rc_num_attack--;
       }
       if (rc_dw_num_att > 0)
       {
+        if (!FIGHTING(ch))
+          break;
         hit(ch, FIGHTING(ch), SKILL_DUAL_WIELD);
         rc_dw_num_att--;
       }
       if (rc_sh_num_att > 0)
       {
+        if (!FIGHTING(ch))
+          break;
         hit(ch, FIGHTING(ch), SKILL_SHIELD_MASTER);
         rc_sh_num_att--;
       }
       if (rc_unarmed_num_att > 0)
       {
-        hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
+        if (!FIGHTING(ch))
+          break;
+        hit(ch, FIGHTING(ch), SKILL_UNARMED_COMBAT);
         rc_unarmed_num_att--;
       }
-    } while (rc_num_attack > 0 || rc_dw_num_att > 0 || rc_sh_num_att > 0 || rc_unarmed_num_att > 0);
+    } while (FIGHTING(ch) && (rc_num_attack > 0 || rc_dw_num_att > 0 || rc_sh_num_att > 0 || rc_unarmed_num_att > 0));
   }
   stop_rally_cry(ch);
   return;

@@ -292,39 +292,37 @@ static void trigedit_disp_types(struct descriptor_data *d)
  suggests the licensor endorses you or your use.
  *****************************************************************************************/
 
-// Change a string for another without memory bugs
-static char *str_replace(const char *string, const char *substr, const char *replacement)
+// Change a string for another without memory bugs (takes ownership of string)
+static char *str_replace(char *string, const char *substr, const char *replacement)
 {
-  char *tok = NULL;
-  char *newstr = NULL;
-  char *oldstr = NULL;
-  char *head = NULL;
+  char *tok, *newstr, *oldstr, *head;
+  size_t sublen, repllen;
 
-  // if either substr or replacement is NULL, duplicate string a let caller handle it
-  if (substr == NULL || replacement == NULL)
-  {
-    return strdup(string);
-  }
+  if (string == NULL || substr == NULL || replacement == NULL || !*substr)
+    return string;
 
-  newstr = strdup(string);
+  if (!strstr(string, substr))
+    return string;
+
+  sublen = strlen(substr);
+  repllen = strlen(replacement);
+  newstr = string;
   head = newstr;
   while ((tok = strstr(head, substr)))
   {
-    oldstr = newstr;
-    newstr = malloc(strlen(oldstr) - strlen(substr) + strlen(replacement) + 1);
-    // Failed to alloc mem, free old string and return NULL
-    if (newstr == NULL)
-    {
-      free(oldstr);
-      return NULL;
-    }
-    memcpy(newstr, oldstr, tok - oldstr);
-    memcpy(newstr + (tok - oldstr), replacement, strlen(replacement));
-    memcpy(newstr + (tok - oldstr) + strlen(replacement), tok + strlen(substr), strlen(oldstr) - strlen(substr) - (tok - oldstr));
-    memset(newstr + strlen(oldstr) - strlen(substr) + strlen(replacement), 0, 1);
+    size_t prefix = (size_t)(tok - newstr);
+    size_t tail = strlen(tok + sublen);
 
-    // move back head right after the last replacement
-    head = newstr + (tok - oldstr) + strlen(replacement);
+    oldstr = newstr;
+    newstr = malloc(prefix + repllen + tail + 1);
+    if (newstr == NULL)
+      return oldstr;
+
+    memcpy(newstr, oldstr, prefix);
+    memcpy(newstr + prefix, replacement, repllen);
+    memcpy(newstr + prefix + repllen, tok + sublen, tail + 1);
+
+    head = newstr + prefix + repllen;
     free(oldstr);
   }
 
@@ -393,7 +391,7 @@ static const char *syntax_color_replacement[SYNTAX_TERMS][2] =
 };
 
 // Here you can include more commands usually used in your triggers
-#define COMMAND_TERMS 36
+#define COMMAND_TERMS 35
 static const char *command_color_replacement[COMMAND_TERMS][2] =
     {
         // Mob specific commands (25)
@@ -445,10 +443,15 @@ static void script_syntax_highlighting(struct descriptor_data *d, char *string)
 
   // Parse script text line by line
   newlist = strdup(string);
+  if (newlist == NULL)
+    return;
   for (curtok = strtok(newlist, "\r\n"); curtok; curtok = strtok(NULL, "\r\n"))
   {
     char *line = strdup(curtok);
     bool comment = FALSE;
+
+    if (line == NULL)
+      continue;
 
     // Find if is a comment
     for (i = 0; i <= strlen(line); i++)
@@ -503,8 +506,10 @@ static void script_syntax_highlighting(struct descriptor_data *d, char *string)
 
     strncat(buffer, line, sizeof(buffer) - strlen(buffer) - 1);
     strncat(buffer, "\tn\r\n", sizeof(buffer) - strlen(buffer) - 1);
+    free(line);
   }
 
+  free(newlist);
   page_string(d, buffer, TRUE);
 }
 /****************************************************************************************/
@@ -949,6 +954,7 @@ static void trigedit_create_index(int znum, char *type)
   else if (!(newfile = fopen(new_name, "w")))
   {
     mudlog(BRF, LVL_IMPL, TRUE, "SYSERR: DG_OLC: Failed to open %s", new_name);
+    fclose(oldfile);
     return;
   }
 

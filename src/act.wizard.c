@@ -2310,14 +2310,15 @@ void clean_llog_entries(void)
   fseek(ofp, (recs - MAX_LAST_ENTRIES) * (sizeof(struct last_entry)), SEEK_CUR);
 
   /* copy the rest */
-  while (!feof(ofp))
-  {
-    if (fread(&mlast, sizeof(struct last_entry), 1, ofp) != 1)
-    {
-      log("clean_llog_entries: read error or unexpected end of file.");
-      return;
-    }
+  while (fread(&mlast, sizeof(struct last_entry), 1, ofp) == 1)
     fwrite(&mlast, sizeof(struct last_entry), 1, nfp);
+
+  if (ferror(ofp))
+  {
+    log("clean_llog_entries: read error.");
+    fclose(ofp);
+    fclose(nfp);
+    return;
   }
   fclose(ofp);
   fclose(nfp);
@@ -2336,7 +2337,8 @@ static void list_llog_entries(struct char_data *ch)
   if (!(fp = fopen(LAST_FILE, "r")))
   {
     log("llist_log_entries: could not open last log file %s.", LAST_FILE);
-    send_to_char(ch, "Error! - no last log");
+    send_to_char(ch, "Error! - no last log\r\n");
+    return;
   }
   send_to_char(ch, "Last log\r\n");
 
@@ -5385,6 +5387,7 @@ ACMD(do_changelog)
   {
     mudlog(BRF, LVL_IMPL, TRUE,
            "SYSERR: Error opening new changelog file (%s)", CHANGE_LOG_FILE);
+    fclose(fl);
     return;
   }
 

@@ -221,7 +221,6 @@ void stop_fighting(struct char_data *ch)
 static void make_corpse(struct char_data *ch)
 {
   char name[MAX_NAME_LENGTH + 64];
-  char corp[MAX_NAME_LENGTH + 64];
   char buf2[MAX_NAME_LENGTH + 64];
   struct obj_data *corpse, *o;
   //  struct obj_data *money;
@@ -231,14 +230,13 @@ static void make_corpse(struct char_data *ch)
 
   corpse->item_number = NOTHING;
   IN_ROOM(corpse) = NOWHERE;
-  corpse->name = strdup("corpse");
   if (!IS_NPC(ch))
   {
-    snprintf(name, sizeof(name), "%s", GET_NAME(ch));
-    snprintf(corp, sizeof(corp), " corpse");
-    strcat(name, corp);
+    snprintf(name, sizeof(name), "%s corpse", GET_NAME(ch));
     corpse->name = strdup(name);
   }
+  else
+    corpse->name = strdup("corpse");
   snprintf(buf2, sizeof(buf2), "The corpse of %s is lying here.", GET_NAME(ch));
   corpse->description = strdup(buf2);
 
@@ -1923,45 +1921,53 @@ void perform_violence(void)
       {
         if (num_attack > 0)
         {
+          if (!FIGHTING(ch))
+            break;
           hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
           num_attack--;
         }
         if (dw_num_att > 0)
         {
+          if (!FIGHTING(ch))
+            break;
           hit(ch, FIGHTING(ch), SKILL_DUAL_WIELD);
           dw_num_att--;
         }
         if (sh_num_att > 0)
         {
+          if (!FIGHTING(ch))
+            break;
           hit(ch, FIGHTING(ch), SKILL_SHIELD_MASTER);
           sh_num_att--;
         }
         if (unarmed_num_att > 0)
         {
+          if (!FIGHTING(ch))
+            break;
           hit(ch, FIGHTING(ch), SKILL_UNARMED_COMBAT);
           unarmed_num_att--;
         }
-      } while (num_attack > 0 || dw_num_att > 0 || sh_num_att > 0 || unarmed_num_att > 0);
+      } while (FIGHTING(ch) && (num_attack > 0 || dw_num_att > 0 || sh_num_att > 0 || unarmed_num_att > 0));
 
-      if (GET_SKILL(ch, SKILL_SWORD_AND_BOARD))
-        check_sword_and_board(ch, vict);
+      if (FIGHTING(ch) && GET_SKILL(ch, SKILL_SWORD_AND_BOARD))
+        check_sword_and_board(ch, FIGHTING(ch));
 
-      if (GET_SKILL(ch, SKILL_WAR_DANCE))
-        wardance_combat(ch, vict);
+      if (FIGHTING(ch) && GET_SKILL(ch, SKILL_WAR_DANCE))
+        wardance_combat(ch, FIGHTING(ch));
 
-      if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+      if (FIGHTING(ch) && GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
       {
         if (GET_SKILL(ch, SKILL_LUCKY_STRIKE) >= rand_number(1, 101))
-          check_lucky_strike(ch, vict);
+          check_lucky_strike(ch, FIGHTING(ch));
       }
-      if (GET_SKILL(ch, SKILL_ACROBATICS) >= rand_number(1, 101))
-        check_acrobatics(ch, vict);
+      if (FIGHTING(ch) && GET_SKILL(ch, SKILL_ACROBATICS) >= rand_number(1, 101))
+        check_acrobatics(ch, FIGHTING(ch));
 
-      if (IS_FIGHTER(ch) && GET_SKILL(ch, SKILL_UNARMED_COMBAT) > rand_number(1,101))
-        check_unarmed_combat(ch, vict);
-        
-      if (IS_AFFECTED(ch, AFF_RALLY) && !IS_NPC(ch))
-        check_rallying_cry(ch, vict, rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att);
+      if (FIGHTING(ch) && IS_FIGHTER(ch) && GET_SKILL(ch, SKILL_UNARMED_COMBAT) > rand_number(1, 101))
+        check_unarmed_combat(ch, FIGHTING(ch));
+
+      if (FIGHTING(ch) && IS_AFFECTED(ch, AFF_RALLY) && !IS_NPC(ch))
+        check_rallying_cry(ch, FIGHTING(ch), rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att);
 
       if (GROUP(ch))
       {

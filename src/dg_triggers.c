@@ -258,7 +258,7 @@ void entry_memory_mtrigger(char_data *ch)
 {
   trig_data *t;
   char_data *actor;
-  struct script_memory *mem;
+  struct script_memory *mem, *next_mem;
   char buf[MAX_INPUT_LENGTH];
 
   if (!SCRIPT_MEM(ch) || AFF_FLAGGED(ch, AFF_CHARM))
@@ -269,8 +269,9 @@ void entry_memory_mtrigger(char_data *ch)
   {
     if (actor != ch && SCRIPT_MEM(ch))
     {
-      for (mem = SCRIPT_MEM(ch); mem && SCRIPT_MEM(ch); mem = mem->next)
+      for (mem = SCRIPT_MEM(ch); mem && SCRIPT_MEM(ch); mem = next_mem)
       {
+        next_mem = mem->next;
         if (char_script_id(actor) == mem->id)
         {
           struct script_memory *prev;
@@ -447,11 +448,16 @@ void act_mtrigger(const char_data *ch, char *str, char_data *actor,
         if (str)
         {
           /* we're guaranteed to have a string ending with \r\n\0 */
-          char *nstr = strdup(str), *fstr = nstr, *p = strchr(nstr, '\r');
-          skip_spaces(&nstr);
-          *p = '\0';
-          add_var(&GET_TRIG_VARS(t), "arg", nstr, 0);
-          free(fstr);
+          char *nstr = strdup(str), *fstr = nstr;
+          if (nstr)
+          {
+            char *p = strchr(nstr, '\r');
+            skip_spaces(&nstr);
+            if (p)
+              *p = '\0';
+            add_var(&GET_TRIG_VARS(t), "arg", nstr, 0);
+            free(fstr);
+          }
         }
         script_driver(&ch, t, MOB_TRIGGER, TRIG_NEW);
         break;

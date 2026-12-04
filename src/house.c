@@ -231,6 +231,7 @@ static void House_save_control(void)
   if (fwrite(house_control, sizeof(struct house_control_rec), num_of_houses, fl) != (size_t)num_of_houses)
   {
     perror("SYSERR: Unable to save house control file.");
+    fclose(fl);
     return;
   }
 
@@ -724,33 +725,30 @@ static int ascii_convert_house(struct char_data *ch, obj_vnum vnum)
     return (0);
   }
 
-  while (!feof(in))
+  for (;;)
   {
     struct obj_file_elem object;
     if (fread(&object, sizeof(struct obj_file_elem), 1, in) != 1)
-      return (0);
-    if (ferror(in))
+      break;
+    tmp = Obj_from_store(object, &i);
+    if (!objsave_save_obj_record(tmp, out, i))
     {
-      perror("SYSERR: Reading house file in House_load");
-      send_to_char(ch, "...read error in house rent file.\r\n");
+      send_to_char(ch, "...write error in house rent file.\r\n");
       free(outfile);
       fclose(in);
       fclose(out);
       return (0);
     }
-    if (!feof(in))
-    {
-      tmp = Obj_from_store(object, &i);
-      if (!objsave_save_obj_record(tmp, out, i))
-      {
-        send_to_char(ch, "...write error in house rent file.\r\n");
-        free(outfile);
-        fclose(in);
-        fclose(out);
-        return (0);
-      }
-      j++;
-    }
+    j++;
+  }
+  if (ferror(in))
+  {
+    perror("SYSERR: Reading house file in House_load");
+    send_to_char(ch, "...read error in house rent file.\r\n");
+    free(outfile);
+    fclose(in);
+    fclose(out);
+    return (0);
   }
 
   fprintf(out, "$~\n");

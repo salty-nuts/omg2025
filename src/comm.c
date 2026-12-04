@@ -1828,11 +1828,12 @@ static int process_output(struct descriptor_data *t)
      * is effectively unsigned here anyway. */
     if ((unsigned int)result < strlen(osb))
     {
-      size_t savetextlen = strlen(osb + result);
+      size_t savetextlen = strlcpy(t->output, osb + result, SMALL_BUFSIZE);
+      if (savetextlen >= SMALL_BUFSIZE)
+        savetextlen = SMALL_BUFSIZE - 1;
 
-      strcat(t->output, osb + result);
-      t->bufptr -= savetextlen;
-      t->bufspace += savetextlen;
+      t->bufptr = savetextlen;
+      t->bufspace = SMALL_BUFSIZE - 1 - savetextlen;
     }
   }
   else

@@ -1060,6 +1060,8 @@ void MSDPSend(descriptor_t *apDescriptor, variable_t aMSDP)
    if (aMSDP > eMSDP_NONE && aMSDP < eMSDP_MAX)
    {
       protocol_t *pProtocol = apDescriptor ? apDescriptor->pProtocol : NULL;
+      if (pProtocol == NULL)
+         return;
 
       if (VariableNameTable[aMSDP].bString)
       {
@@ -1122,6 +1124,8 @@ void MSDPSendPair(descriptor_t *apDescriptor, const char *apVariable, const char
    if (apVariable != NULL && apValue != NULL)
    {
       protocol_t *pProtocol = apDescriptor ? apDescriptor->pProtocol : NULL;
+      if (pProtocol == NULL)
+         return;
 
       /* Should really be replaced with a dynamic buffer */
       int RequiredBuffer = strlen(apVariable) + strlen(apValue) + 12;
@@ -1169,6 +1173,8 @@ void MSDPSendList(descriptor_t *apDescriptor, const char *apVariable, const char
    if (apVariable != NULL && apValue != NULL)
    {
       protocol_t *pProtocol = apDescriptor ? apDescriptor->pProtocol : NULL;
+      if (pProtocol == NULL)
+         return;
 
       /* Should really be replaced with a dynamic buffer */
       int RequiredBuffer = strlen(apVariable) + strlen(apValue) + 12;

@@ -843,8 +843,8 @@ ASPELL(spell_enchant_armor)
 
 ASPELL(spell_clone_object)
 {
-  char name[MAX_NAME_LENGTH + 64];
-  char clone[MAX_NAME_LENGTH + 64];
+  char name[MAX_INPUT_LENGTH];
+  obj_rnum rnum;
 
   if (ch == NULL || obj == NULL)
     return;
@@ -875,13 +875,16 @@ ASPELL(spell_clone_object)
       GET_OBJ_TYPE(obj) == ITEM_WORN)
   {
 
-    obj = read_object(real_object(GET_OBJ_VNUM(obj)), REAL);
+    rnum = real_object(GET_OBJ_VNUM(obj));
+    if (rnum == NOTHING || (obj = read_object(rnum, REAL)) == NULL)
+    {
+      send_to_char(ch, "You fail to duplicate that item.\r\n");
+      return;
+    }
     obj_to_char(obj, ch);
 
     SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_CLONED);
-    snprintf(name, sizeof(name), "%s", GET_OBJ_NAME(obj));
-    snprintf(clone, sizeof(clone), " clone");
-    strcat(name, clone);
+    snprintf(name, sizeof(name), "%s clone", GET_OBJ_NAME(obj));
     GET_OBJ_NAME(obj) = strdup(name);
 
     act("$n makes a strange magical gesture.", TRUE, ch, 0, 0, TO_ROOM);
