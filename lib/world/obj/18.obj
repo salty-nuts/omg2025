@@ -30,16 +30,16 @@ Prototype Plasma Rifle~
 a Prototype Plasma Rifle~
 John Connor's Prototype Plasma Rifle crackles with raw power.~
 ~
-5 abgop 0 0 0 ano 0 0 0 0 0 0 0
-0 20 4 12
+5 abgmn 0 0 0 ano 0 0 0 0 0 0 0
+10 35 2 12
 10 0 0 0 0 10
 A
-18 5
+18 7
 A
-19 5
+19 7
 #1802
-battered leather jacket~
-a Battered Leather Jacket~
+battered leather motorcycle jacket~
+a Battered Leather Motorcycle Jacket~
 A worn leather jacket lies here.~
 ~
 9 bgmnr 0 0 0 ad 0 0 0 0 0 0 0
@@ -67,7 +67,7 @@ A
 A
 17 -10
 #1803
-key~
+password key~
 a password key~
 A key with a password written on it is lying here.~
 ~
@@ -83,20 +83,20 @@ An electronic key card is hidden here~
 0 0 0 0
 1 10 0 0 0 100
 #1805
-battle rifle~
-a battle rifle~
-A wicked looking rifle is lying here.~
+combat tested battle rifle~
+a Combat Tested Battle Rifle~
+A well used and combat worn battle rifle lies here.~
 ~
-5 gmn 0 0 0 ano 0 0 0 0 0 0 0
-0 14 4 12
-10 1000 0 0 0 100
+5 bgmn 0 0 0 an 0 0 0 0 0 0 0
+10 20 4 12
+10 1000 0 0 0 25
 A
 18 5
 A
-19 5
+19 10
 #1806
 Resistance Uniform Trousers~
-Uniform Trousers of the Resistance~
+the Uniform Trousers of the Resistance~
 Faded and worn, these uniform trousers of the resistance tell a story of struggle and unwavering resolve.~
 ~
 9 bgmn 0 0 0 af 0 0 0 0 0 0 0
@@ -157,7 +157,7 @@ A worn leather cord suspends a weathered metal pendant etched with the Resistanc
 ~
 11 bgi 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 0 0 0
+0 0 0 0 0 25
 E
 Resistance Insignia Necklace~
    The Resistance insignia necklace whispers of a long and brutal struggle.  A
@@ -182,7 +182,7 @@ A length of scavenged rebar, a testament to Kyle Reese's resourcefulness lies he
 ~
 5 bgmnpqr 0 0 0 an 0 0 0 0 0 0 0
 10 16 4 14
-25 0 0 0 0 0
+25 0 0 0 0 15
 E
 sharpened rebar shiv~
    This weapon is a brutal testament to Kyle Reese's ingenuity and the harsh
@@ -200,4 +200,26 @@ A
 19 10
 A
 17 10
+#1810
+tactical recon drone tech-com resistance~
+a Tech-Com Tactical Recon Drone~
+A compact, tactical recon drone, lies here. ~
+~
+12 bgmnr 0 0 0 aq 0 0 0 defgl 0 0 0
+0 0 0 0
+0 0 0 0 0 10
+E
+tactical recon drone tech-com resistance~
+   The Tactical Recon Drone is a compact, aerodynamic unit, crafted from
+reinforced, dark-gray alloys, designed for silent infiltration and real time
+data relay.  It hovers with barely a whisper, powered by miniature, high density
+energy cells.  Multiple optical sensors constantly scan the environment, feeding
+vital tactical information to its wielder.
+~
+A
+18 10
+A
+19 10
+A
+24 -5
 $~

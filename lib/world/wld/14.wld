@@ -1,6 +1,6 @@
 #1400
 A grassy plane~
-You are in an unfinished room.
+The tall green grass sways gently in the breeze, untouched by the boots of soldiers. The calm of the natural world contrasts sharply with the nearby sounds of battle.
 ~
 14 0 0 0 0 0
 D1
@@ -9,8 +9,14 @@ D1
 0 0 1406
 S
 #1402
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind, Right Flank~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -23,8 +29,13 @@ D2
 0 0 1403
 S
 #1403
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes, Right Flank~
+   You stand at the right flank of the forming the unyielding Saxon Shield Wall.  
+The air is thick with the scent of leather, sweat, and impending conflict, and 
+the press of heavily armored Huscarls is immense, forcing you shoulder-to-shoulder 
+with the elite of Harold's army.  The horizon is a chaotic blur of enemy banners, 
+but here, the focus is absolute: the tightly interlocked shields and the forest 
+of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -41,8 +52,14 @@ D2
 0 0 1404
 S
 #1404
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears, Right Flank~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder on the right flank.
+The air here is less rigid than the front line, filled with nervous murmurs, the 
+shifting of feet, and the rhythmic clack of weapons.  The ground is littered with 
+discarded gear and supply sacks, offering minimal footing. Before you is a dense, 
+undulating forest of spears and the occasional battle-axe, held ready to fill any 
+gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -59,8 +76,8 @@ D2
 0 0 1405
 S
 #1405
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -77,8 +94,8 @@ D2
 0 0 1406
 S
 #1406
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -99,8 +116,8 @@ D3
 0 0 1400
 S
 #1407
-An unfinished room~
-You are in an unfinished room.
+The First Rank, Left Flank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -117,8 +134,8 @@ D2
 0 0 1408
 S
 #1408
-An unfinished room~
-You are in an unfinished room.
+The Second Rank, Left Flank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -135,7 +152,7 @@ D2
 0 0 1409
 S
 #1409
-The Thunderhead~
+The Thunderhead, Left Flank~
 The smell of leather, sweat, and horseflesh hangs heavy in the air, a potent mix
 that speaks of power and purpose.  This is the storm before the calm, a swirling
 vortex of pent-up energy waiting to be unleashed.  In the Thunderhead, the very
@@ -179,8 +196,14 @@ D1
 0 0 1419
 S
 #1411
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -197,8 +220,13 @@ D3
 0 0 1402
 S
 #1412
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -219,8 +247,14 @@ D3
 0 0 1403
 S
 #1413
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -241,8 +275,8 @@ D3
 0 0 1404
 S
 #1414
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -263,8 +297,8 @@ D3
 0 0 1405
 S
 #1415
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -285,8 +319,8 @@ D3
 0 0 1406
 S
 #1416
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -307,8 +341,8 @@ D3
 0 0 1407
 S
 #1417
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -381,8 +415,14 @@ D3
 0 0 1410
 S
 #1420
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -399,8 +439,13 @@ D3
 0 0 1411
 S
 #1421
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -421,8 +466,14 @@ D3
 0 0 1412
 S
 #1422
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -443,8 +494,8 @@ D3
 0 0 1413
 S
 #1423
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -465,8 +516,8 @@ D3
 0 0 1414
 S
 #1424
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -487,8 +538,8 @@ D3
 0 0 1415
 S
 #1425
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -509,8 +560,8 @@ D3
 0 0 1416
 S
 #1426
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -583,8 +634,14 @@ D3
 0 0 1419
 S
 #1429
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -601,8 +658,13 @@ D3
 0 0 1420
 S
 #1430
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -623,8 +685,14 @@ D3
 0 0 1421
 S
 #1431
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -645,8 +713,8 @@ D3
 0 0 1422
 S
 #1432
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -667,8 +735,8 @@ D3
 0 0 1423
 S
 #1433
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -689,8 +757,8 @@ D3
 0 0 1424
 S
 #1434
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -711,8 +779,8 @@ D3
 0 0 1425
 S
 #1435
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -806,7 +874,7 @@ D2
 S
 #1439
 Before King Harold's Tent~
-You are in an unfinished room.
+You stand before a large, weathered canvas tent belonging to King Harold. Elite huscarls stand guard here, their eyes scanning the horizon for any Norman approach.
 ~
 14 0 0 0 0 0
 D0
@@ -823,8 +891,14 @@ D2
 0 0 1440
 S
 #1440
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D0
@@ -845,8 +919,13 @@ D3
 0 0 1429
 S
 #1441
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -867,8 +946,14 @@ D3
 0 0 1430
 S
 #1442
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -889,8 +974,8 @@ D3
 0 0 1431
 S
 #1443
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -911,8 +996,8 @@ D3
 0 0 1432
 S
 #1444
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -933,8 +1018,8 @@ D3
 0 0 1433
 S
 #1445
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -955,8 +1040,8 @@ D3
 0 0 1434
 S
 #1446
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -1032,9 +1117,9 @@ D3
 S
 #1449
 Before Duke William's Tent~
-You are in an unfinished room.
+You stand before the grand pavilion of Duke William. The air here is charged with martial authority and the promise of conquest, guarded heavily by Norman knights.
 ~
-14 0 0 0 0 0
+14 4 0 0 0 0
 D0
 ~
 ~
@@ -1089,7 +1174,7 @@ D3
 S
 #1452
 Before King Harold's Tent~
-You are in an unfinished room.
+You stand before a large, weathered canvas tent belonging to King Harold. Elite huscarls stand guard here, their eyes scanning the horizon for any Norman approach.
 ~
 14 0 0 0 0 0
 D0
@@ -1106,8 +1191,14 @@ D3
 0 0 1439
 S
 #1453
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D0
@@ -1128,8 +1219,13 @@ D3
 0 0 1440
 S
 #1454
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -1150,8 +1246,14 @@ D3
 0 0 1441
 S
 #1455
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -1172,8 +1274,8 @@ D3
 0 0 1442
 S
 #1456
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1194,8 +1296,8 @@ D3
 0 0 1443
 S
 #1457
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -1216,8 +1318,8 @@ D3
 0 0 1444
 S
 #1458
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1238,8 +1340,8 @@ D3
 0 0 1445
 S
 #1459
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -1315,9 +1417,9 @@ D3
 S
 #1462
 Before Duke William's Tent~
-You are in an unfinished room.
+You stand before the grand pavilion of Duke William. The air here is charged with martial authority and the promise of conquest, guarded heavily by Norman knights.
 ~
-14 0 0 0 0 0
+14 4 0 0 0 0
 D0
 ~
 ~
@@ -1333,7 +1435,7 @@ D3
 S
 #1463
 The Ducal Pavilion~
-You are in an unfinished room.  Upon entering, thick woolen tapestries line the
+Upon entering, thick woolen tapestries line the
 walls, depicting hunting scenes and religious figures.  Fine carpets from the
 East cover the earthen floor, providing warmth and comfort.  In the center, a
 large table crafted from polished oak dominates the space.  Maps and parchments
@@ -1351,8 +1453,14 @@ D3
 0 0 1450
 S
 #1464
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -1369,8 +1477,13 @@ D3
 0 0 1453
 S
 #1465
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -1391,8 +1504,14 @@ D3
 0 0 1454
 S
 #1466
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -1413,8 +1532,8 @@ D3
 0 0 1455
 S
 #1467
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1435,8 +1554,8 @@ D3
 0 0 1456
 S
 #1468
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -1457,8 +1576,8 @@ D3
 0 0 1457
 S
 #1469
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1479,8 +1598,8 @@ D3
 0 0 1458
 S
 #1470
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -1502,7 +1621,7 @@ D3
 S
 #1471
 The Thunderhead~
-You are in an unfinished room.  The smell of leather, sweat, and horseflesh
+The smell of leather, sweat, and horseflesh
 hangs heavy in the air, a potent mix that speaks of power and purpose.  This is
 the storm before the calm, a swirling vortex of pent-up energy waiting to be
 unleashed.  In the Thunderhead, the very ground seems to vibrate with the
@@ -1553,8 +1672,14 @@ D3
 0 0 1461
 S
 #1473
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -1571,8 +1696,13 @@ D3
 0 0 1464
 S
 #1474
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -1593,8 +1723,14 @@ D3
 0 0 1465
 S
 #1475
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -1615,8 +1751,8 @@ D3
 0 0 1466
 S
 #1476
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1637,8 +1773,8 @@ D3
 0 0 1467
 S
 #1477
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -1659,8 +1795,8 @@ D3
 0 0 1468
 S
 #1478
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1681,8 +1817,8 @@ D3
 0 0 1469
 S
 #1479
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -1755,8 +1891,14 @@ D3
 0 0 1472
 S
 #1482
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D1
@@ -1773,8 +1915,13 @@ D3
 0 0 1473
 S
 #1483
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes~
+   You stand within a sea of grim-faced warriors, forming the unyielding Saxon
+Shield Wall.  The air is thick with the scent of leather, sweat, and impending
+conflict, and the press of heavily armored Huscarls is immense, forcing you
+shoulder-to-shoulder with the elite of Harold's army.  The horizon is a chaotic
+blur of enemy banners, but here, the focus is absolute: the tightly interlocked
+shields and the forest of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -1795,8 +1942,14 @@ D3
 0 0 1474
 S
 #1484
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder behind the elite
+Huscarls.  The air here is less rigid than the front line, filled with nervous
+murmurs, the shifting of feet, and the rhythmic clack of weapons.  The ground is
+littered with discarded gear and supply sacks, offering minimal footing. Before 
+you is a dense, undulating forest of spears and the occasional battle-axe, 
+held ready to fill any gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -1817,8 +1970,8 @@ D3
 0 0 1475
 S
 #1485
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1839,8 +1992,8 @@ D3
 0 0 1476
 S
 #1486
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -1861,8 +2014,8 @@ D3
 0 0 1477
 S
 #1487
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -1883,8 +2036,8 @@ D3
 0 0 1478
 S
 #1488
-An unfinished room~
-You are in an unfinished room.
+Second Rank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -1957,8 +2110,14 @@ D3
 0 0 1481
 S
 #1491
-An unfinished room~
-You are in an unfinished room.
+The Vane of the Wind, Left Flank~
+   You stand on a small, exposed crest of Senlac Hill, where the wind tears
+mercilessly across the battlefield.  The ground here is uneven and covered with
+sparse, dry scrub, offering little in the way of shelter.  This exposed vantage
+point provides a commanding view down the slope, allowing you to clearly see the
+massed formations of the enemy below, yet offers no protection from the
+elements.  The air whistles past, ready to carry any missile or sound to its
+intended target.
 ~
 14 0 0 0 0 0
 D2
@@ -1971,8 +2130,13 @@ D3
 0 0 1482
 S
 #1492
-An unfinished room~
-You are in an unfinished room.
+The Wall of Axes, Left Flank~
+   You stand at the left flank of the forming the unyielding Saxon Shield Wall.  
+The air is thick with the scent of leather, sweat, and impending conflict, and 
+the press of heavily armored Huscarls is immense, forcing you shoulder-to-shoulder 
+with the elite of Harold's army.  The horizon is a chaotic blur of enemy banners, 
+but here, the focus is absolute: the tightly interlocked shields and the forest 
+of massive two-handed Danish axes held ready.
 ~
 14 0 0 0 0 0
 D0
@@ -1989,8 +2153,14 @@ D3
 0 0 1483
 S
 #1493
-An unfinished room~
-You are in an unfinished room.
+The Muster of Spears, Left Flank~
+   You stand amidst the crowded, less-disciplined second rank of the English
+defense, where the Fyrd (local levy) stand shoulder-to-shoulder on the left flank.
+The air here is less rigid than the front line, filled with nervous murmurs, the 
+shifting of feet, and the rhythmic clack of weapons.  The ground is littered with 
+discarded gear and supply sacks, offering minimal footing. Before you is a dense, 
+undulating forest of spears and the occasional battle-axe, held ready to fill any 
+gap that appears in the shield wall.
 ~
 14 0 0 0 0 0
 D0
@@ -2007,8 +2177,8 @@ D3
 0 0 1484
 S
 #1494
-An unfinished room~
-You are in an unfinished room.
+First Rank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -2025,8 +2195,8 @@ D3
 0 0 1485
 S
 #1495
-An unfinished room~
-You are in an unfinished room.
+The Battlefield~
+The chaotic din of battle surrounds you on all sides. Blood soaks the earth, and the air is thick with smoke and the smell of death. Men grapple and die in a brutal struggle for survival.
 ~
 14 0 0 0 0 0
 D0
@@ -2043,8 +2213,8 @@ D3
 0 0 1486
 S
 #1496
-An unfinished room~
-You are in an unfinished room.
+The First Rank, Right Flank~
+You stand on the front lines, the tension palpable in the air. The sounds of clashing steel and cries of men echo around you. The ground is churned to mud beneath your feet.
 ~
 14 0 0 0 0 0
 D0
@@ -2061,8 +2231,8 @@ D3
 0 0 1487
 S
 #1497
-An unfinished room~
-You are in an unfinished room.
+The Second Rank, Right Flank~
+Here in the second rank, you prepare to fill the gaps left by the fallen. The bodies of both friend and foe lie nearby. A nervous energy pulses through the men waiting for their turn to strike.
 ~
 14 0 0 0 0 0
 D0
@@ -2079,7 +2249,7 @@ D3
 0 0 1488
 S
 #1498
-The Thunderhead~
+The Thunderhead, Right Flank~
 The smell of leather, sweat, and horseflesh hangs heavy in the air, a potent mix
 that speaks of power and purpose.  This is the storm before the calm, a swirling
 vortex of pent-up energy waiting to be unleashed.  In the Thunderhead, the very
@@ -2103,7 +2273,7 @@ D3
 0 0 1489
 S
 #1499
-The Arrowstorm~
+The Arrowstorm, Right Flank~
 The air thrums with focused energy.  A low murmur of conversation and the
 rhythmic sharpening of blades create a steady undercurrent.  Experienced
 archers, their faces weathered and marked with the lines of past campaigns,
@@ -2122,4 +2292,5 @@ D3
 ~
 0 0 1490
 S
+$~
 $~

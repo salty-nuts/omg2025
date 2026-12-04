@@ -1,20 +1,1211 @@
 #1400
-mob unfinished~
-the unfinished mob~
-An unfinished mob stands here.
+king harold godwinson~
+King Harold Godwinson~
+King Harold Godwinson paces about with anticipation.
 ~
-It looks unfinished.
+King Harold looks weary but determined, his hand resting on the hilt of his sword. He wears a regal chainmail hauberk and a crown-adorned helmet.
 ~
-8 0 0 0 0 0 0 0 0 E
-0 19 8 1d2+0 1d1+0 0d0+1
+297795592 32 0 0 -2055198344 0 0 0 0 E
+105 205 -77 10000d5253+2152500 102d51+205 21012d25000+2500000
 0 0
 8 8 1
-MobMult: 1
+MobMult: 100
 NumAttacks: 1
-SavingPara: 98
-SavingRod: 98
-SavingPetri: 98
-SavingBreath: 98
-SavingSpell: 98
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1401
+Gyrth Godwinson~
+Gyrth Godwinson~
+Gyrth Godwinson stands here, preparing for battle.
+~
+Gyrth is a stout, fierce-looking warrior. He watches the Norman lines with a veteran's calculating eye, gripping his spear tightly.
+~
+555810842 32 0 0 33565048 0 0 0 0 E
+105 102 -121 8405d8405+8615125 20d20+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1402
+Leofwine Godwinson~
+Leofwine Godwinson~
+Leofwine Godwinson awaits the signal to charge.
+~
+Leofwine, younger and more brash, practically vibrates with nervous energy. His armor is highly polished and his grip on his axe is white-knuckled.
+~
+278921224 16 0 0 75508088 0 0 0 0 E
+105 205 -77 7500d5253+2152500 102d51+205 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1403
+saxon huscarl~
+a Saxon Huscarl~
+A heavily armored Saxon infantryman stands here.
+~
+This elite Huscarl is a mountain of a man, clad in heavy mail. He wields a massive two-handed Danish axe capable of cleaving a horse in two.
+~
+287375368 0 0 0 -2063589120 0 0 0 0 E
+105 155 -33 10000d3003+813750 77d38+155 12012d24025+2402500
+0 0
+8 8 1
+MobMult: 50
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1404
+saxon fyrdman~
+a Saxon Fyrdman~
+An armed Saxon peasant mills about nervously.
+~
+A conscripted peasant of the Fyrd, he wears only a padded tunic and carries a simple spear and wooden round shield. He looks terrified.
+~
+285212680 0 0 0 256 0 0 0 0 E
+105 140 -20 2450d2450+514500 70d35+140 9800d19600+1960000
+0 0
+8 8 1
+MobMult: 35
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1405
+saxon archer~
+a Saxon Archer~
+A Saxon Archer stands on the line, a cluster of arrows at his feet.
+~
+A Saxon archer, lightly armored and carrying a wooden shortbow. He relies on the shield wall for protection while he rains arrows on the enemy.
+~
+-1879048182 0 0 0 -2055208704 0 0 0 0 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
+0 0
+8 8 1
+MobMult: 25
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1406
+saxon huscarl~
+a Saxon Huscarl~
+A heavily armored Saxon infantryman stands here.
+~
+This elite Huscarl is a mountain of a man, clad in heavy mail. He wields a massive two-handed Danish axe capable of cleaving a horse in two.
+~
+287375368 0 0 0 -2063589120 0 0 0 0 E
+105 155 -33 10000d3003+813750 77d38+155 12012d24025+2402500
+0 0
+8 8 1
+MobMult: 50
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1407
+saxon fyrdman~
+a Saxon Fyrdman~
+An armed Saxon peasant mills about nervously.
+~
+A conscripted peasant of the Fyrd, he wears only a padded tunic and carries a simple spear and wooden round shield. He looks terrified.
+~
+285212680 0 0 0 256 0 0 0 0 E
+105 140 -20 2450d2450+514500 70d35+140 9800d19600+1960000
+0 0
+8 8 1
+MobMult: 35
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1408
+saxon archer~
+a Saxon Archer~
+A Saxon Archer stands on the line, a cluster of arrows at his feet.
+~
+A Saxon archer, lightly armored and carrying a wooden shortbow. He relies on the shield wall for protection while he rains arrows on the enemy.
+~
+-1879048182 0 0 0 -2055208704 0 0 0 0 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
+0 0
+8 8 1
+MobMult: 25
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1410
+duke william normandy~
+Duke William, the Bastard~
+A nobleman in a polished hauberk and iron helmet prepares for battle.
+~
+Duke William is a massive, imposing figure. His very presence commands absolute obedience. He wears a masterfully crafted hauberk and iron helmet.
+~
+-1847586808 32 0 0 -2055198344 0 0 0 0 E
+105 205 -77 10000d5253+2152500 102d51+205 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1411
+odo bishop bayeux~
+Odo, Bishop of Bayeux~
+A man wearing a hauberk is deeply in prayer.
+~
+Bishop Odo wears mail like any knight, but wields a heavy wooden club instead of a sword, ostensibly to avoid shedding blood while crushing skulls.
+~
+72351752 8 0 0 83896696 512 0 0 0 E
+105 102 -42 3502d3502+2152500 25d25+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1412
+robert count mortain~
+Robert, Count of Mortain~
+A man wearing a hauberk and iron helmet stands here.
+~
+The Count of Mortain is a wealthy, powerful noble. His armor is ostentatious, and he looks upon the Saxon lines with thinly veiled contempt.
+~
+277876760 0 0 0 -2055208704 0 0 0 0 E
+105 205 -77 5253d5253+2152500 102d51+205 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1413
+William fitzOsbern~
+William fitzOsbern~
+A grizzled, experienced knight sits in the saddle of a magnificent war horse.
+~
+William fitzOsbern is a grizzled veteran, his face scarred from past campaigns. He sits comfortably in the saddle, completely unfazed by the impending battle.
+~
+287375386 0 0 0 -1920988808 0 0 0 0 E
+105 205 -77 5253d5253+2152500 102d51+205 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1414
+eustace count boulogne~
+Eustace II, Count of Boulogne~
+A knight sits pensively in the saddle of his charger.
+~
+Eustace is a proud and arrogant knight. He watches the enemy lines, looking for any weakness to exploit with his devastating cavalry charge.
+~
+553648138 0 0 0 33565048 0 0 0 0 E
+105 51 -140 205d2050+42025 25d25+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1415
+alan rufus~
+Alan Rufus~
+A red haired knight sits in the saddle, looking bored.
+~
+Alan Rufus, with his fiery red hair, looks almost bored by the proceedings. He commands the left flank with a quiet, lethal confidence.
+~
+291573770 0 0 0 -2055198352 0 0 0 0 E
+105 51 -140 205d2050+42025 25d25+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1416
+Robert de Beaumont~
+Robert de Beaumont~
+A nobleman in a fine hauberk commands the infantrymen.
+~
+Robert de Beaumont is young and eager, shouting orders to his infantrymen in an attempt to maintain rigid Norman discipline.
+~
+270536712 0 0 0 -2122317512 0 0 0 0 E
+105 51 -140 205d2050+42025 25d25+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1417
+Walter Giffard Lord Longueville~
+Walter Giffard, Lord of Longueville~
+A nobleman sits in the saddle of a fine gelding.
+~
+Walter Giffard is an older, seasoned lord. He sits quietly on his gelding, preserving his energy for the grueling fight ahead.
+~
+287309834 0 0 0 33562880 0 0 0 0 E
+105 51 -140 205d2050+42025 25d25+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1418
+norman cavalry~
+a Norman Cavalry~
+A Norman Cavalryman sits astride a massive, restless warhorse.
+~
+Encased in chainmail and wielding a long lance and kite shield, this knight is the shock troop of the Norman army, ready to break the enemy lines.
+~
+268435498 0 0 0 16785664 0 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
+0 0
+8 8 1
+MobMult: 50
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1419
+norman archer~
+a Norman Archer~
+A Norman Archer draws his bow string, taking careful aim.
+~
+Wearing light leather armor, he holds a powerful self bow. He is positioned to rain arrows down upon the Saxon lines to weaken their shield wall.
+~
+268435466 0 0 0 83886080 0 0 0 0 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
+0 0
+8 8 1
+MobMult: 25
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1420
+norman infantryman~
+a Norman Infantryman~
+A Norman Infantryman stands ready with a spear and kite shield.
+~
+Clad in a basic hauberk, he holds a large teardrop-shaped kite shield and a thrusting spear. He forms the bulk of the Norman front line.
+~
+1126170666 0 0 0 -2122317824 0 0 0 0 E
+105 35 -42 140d1400+19600 17d17+70 9800d19600+1960000
+0 0
+8 8 1
+MobMult: 35
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1421
+norman infantryman~
+a Norman Infantryman~
+A Norman Infantryman stands ready with a spear and kite shield.
+~
+Clad in a basic hauberk, he holds a large teardrop-shaped kite shield and a thrusting spear. He forms the bulk of the Norman front line.
+~
+1126170666 0 0 0 -2122317824 0 0 0 0 E
+105 35 -42 140d1400+19600 17d17+70 9800d19600+1960000
+0 0
+8 8 1
+MobMult: 35
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#1422
+norman infantryman~
+a Norman Infantryman~
+A Norman Infantryman stands ready with a spear and kite shield.
+~
+Clad in a basic hauberk, he holds a large teardrop-shaped kite shield and a thrusting spear. He forms the bulk of the Norman front line.
+~
+1126170666 0 0 0 -2122317824 0 0 0 0 E
+105 35 -42 140d1400+19600 17d17+70 9800d19600+1960000
+0 0
+8 8 1
+MobMult: 35
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

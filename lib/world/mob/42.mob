@@ -6,39 +6,59 @@ A red dragon is curled up here.
    As you get close enough to see the small details, the dragon whips its snout
 toward you, breathing a small cloud of smoke.  
 ~
-156426298 0 0 0 -2130697864 0 0 0 -1000 E
-105 65 -3 1408d1408+341250 16d16+65 3380d16900+169000
+151183402 0 0 0 -2130697864 0 0 0 -1000 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 22814400
 8 8 0
-MobMult: 25
+MobMult: 50
 BareHandAttack: 8
 NumAttacks: 10
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 5
+Num_0: 3
+Att_0_X: 13
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 4
-Num_1: 5
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4201
-verdigis king green dragons~
+verdigris king green dragons~
 Verdigris, the King of Green Dragons~
-A giant green dragon lies in a pool of acidic swamp water.
+A giant green dragon lies in a pool of corrosive water.
 ~
    Verdigris isn't a creature of fire and fury, but of insidious malice.  His
 immense size is cloaked in scales the color of aged copper, shimmering with an
@@ -53,8 +73,8 @@ maw, a sickly green cloud that melts flesh, withers vegetation in an instant,
 and leaves behind a lingering miasma that continues to sicken and decay long
 after it has passed.
 ~
-561228058 0 0 0 -2122309256 0 0 0 1000 E
-105 102 -121 8405d8405+8615125 20d20+102 8405d25000+250000
+155429146 3 0 0 -2122309256 512 0 0 1000 E
+105 102 -125 5000d5000+3333333 25d25+102 50000d40000+2500000
 0 28518000
 8 8 1
 MobMult: 100
@@ -66,22 +86,49 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 10
+RES_1: 10
+RES_2: 10
+RES_3: 10
+RES_4: 10
+RES_5: 25
 Att_0: 8
-Num_0: 5
-Att_1: 4
-Num_1: 5
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 40
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 26
+Num_1: 2
+Att_1_X: 15
+Att_1_Y: 33
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 4207
 #4204
 black dragon~
 a Black Dragon~
@@ -95,34 +142,54 @@ Each movement sends ripples through the air, a subtle reminder of its inevitable
 Its breath is a cloud of toxic fumes, carrying the weight of death itself.
 
 ~
-299098650 0 0 0 -2122317704 0 0 0 -1000 E
-105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+159638026 0 0 0 -2122317704 0 0 0 -1000 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 1711080
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 8
 NumAttacks: 8
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 4
-Att_1: 4
-Num_1: 4
+Num_0: 3
+Att_0_X: 18
+Att_0_Y: 42
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4205
 red dragon~
@@ -137,34 +204,54 @@ Molten eyes burn with an ancient rage, reflecting the endless hunger of the flam
 Each breath carries the scent of sulfur, promising destruction in a single exhale.
 Its deep, rumbling growl shakes the ground, a warning of the firestorm to come.
 ~
-276030044 0 0 0 -1988083592 0 0 0 -1000 E
-105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+134472268 0 0 0 -1988083592 0 0 0 -1000 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 4780160
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 8
 NumAttacks: 15
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 5
-Att_1: 4
-Num_1: 5
+Num_0: 4
+Att_0_X: 15
+Att_0_Y: 40
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4206
 dragon green~
@@ -174,34 +261,54 @@ A green dragon is standing here!
    The green dragon is big, strong, and dangerous, Unfortunately for you, it has
 already seen you, so there is no good in running.  
 ~
-32760156 0 0 0 167772536 0 0 0 750 E
-105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+159637836 0 0 0 167772536 0 0 0 750 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 4780160
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 8
 NumAttacks: 6
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
 Num_0: 3
-Att_1: 4
-Num_1: 3
+Att_0_X: 16
+Att_0_Y: 45
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4207
 cinderheart heart king dragons red~
@@ -221,34 +328,60 @@ weapon, however, is his fiery breath.  A weaponized inferno spews from his maw,
 a wave of superheated destruction that melts stone, vaporizes flesh, and turns
 entire landscapes into smoldering wastelands.
 ~
-160672282 0 0 0 -2055184008 512 0 0 -1000 E
-105 102 -42 3502d3502+2152500 25d25+102 8405d25000+250000
+165915162 2 0 0 -2055184008 512 0 0 -1000 E
+105 102 -125 10000d1000+9999999 25d25+102 50000d40000+2500000
 0 28518000
 8 8 1
 MobMult: 100
 BareHandAttack: 8
 NumAttacks: 15
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 10
+RES_1: 25
+RES_2: 10
+RES_3: 25
+RES_4: 25
+RES_5: 25
 Att_0: 4
-Num_0: 4
+Num_0: 2
+Att_0_X: 50
+Att_0_Y: 44
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 8
-Num_1: 6
-Att_2: 10
-Num_2: 4
-Att_3: 12
-Num_3: 2
-Att_4: 2
-Num_4: 2
+Num_1: 2
+Att_1_X: 40
+Att_1_Y: 45
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 26
+Num_2: 1
+Att_2_X: 13
+Att_2_Y: 35
+Att_2_Z: 25
+Att_2_TG: 1
+Att_3: 8
+Num_3: 1
+Att_3_X: 25
+Att_3_Y: 50
+Att_3_Z: 100
+Att_3_TG: 1
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 4202
 #4208
@@ -262,34 +395,54 @@ Horns curve back like twisted spires, and bat-like wings shimmer with sharp edge
 Its molten copper eyes gleam with intelligence and a hint of mischief.
 The air around it crackles with electricity, charged with the magic it commands.
 ~
-32760188 0 0 0 151003256 0 0 0 500 E
-105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+159637868 0 0 0 151003256 0 0 0 500 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 4780160
 8 8 1
-MobMult: 25
+MobMult: 50
 BareHandAttack: 8
 NumAttacks: 10
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 4
-Num_0: 3
+Num_0: 1
+Att_0_X: 14
+Att_0_Y: 33
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 8
-Num_1: 3
-Att_2: 6
-Num_2: 2
-Att_3: 14
-Num_3: 2
+Num_1: 2
+Att_1_X: 13
+Att_1_Y: 50
+Att_1_Z: 25
+Att_1_TG: 0
+Att_2: 26
+Num_2: 1
+Att_2_X: 6
+Att_2_Y: 32
+Att_2_Z: 25
+Att_2_TG: 1
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4209
 cyprus copper dragon king~
@@ -306,34 +459,60 @@ When he speaks, his voice rumbles like distant thunder, a sound both commanding
 and filled with an ancient playfulness. The very air around him vibrates with raw
 energy, charged by his presence and the power of his breath.
 ~
-278069530 0 0 0 100819256 512 0 0 1000 E
-105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+283312410 3 0 0 100819256 512 0 0 1000 E
+105 205 -77 5253d2000+9999999 102d51+205 50000d40000+2500000
 0 0
 8 8 1
 MobMult: 100
 BareHandAttack: 8
 NumAttacks: 20
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 15
+RES_1: 20
+RES_2: 5
+RES_3: 15
+RES_4: 15
+RES_5: 25
 Att_0: 8
-Num_0: 4
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 45
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 4
-Num_1: 4
-Att_2: 10
-Num_2: 2
+Num_1: 1
+Att_1_X: 16
+Att_1_Y: 40
+Att_1_Z: 50
+Att_1_TG: 0
+Att_2: 26
+Num_2: 1
+Att_2_X: 12
+Att_2_Y: 50
+Att_2_Z: 50
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 4203
 #4210
@@ -347,8 +526,8 @@ Cold, piercing eyes glow like dying embers, filled with the certainty of death.
 His wings unfurl like the shadow of doom, heavy with the weight of inevitability.
 Every breath he takes feels like a step closer to the end of all things.
 ~
-569616954 0 0 0 67133816 512 0 0 -1000 E
-105 102 -121 8405d8405+8615125 20d20+102 8405d25000+250000
+-1983731142 3 0 0 67133816 512 0 0 -1000 E
+105 102 -42 1000d10000+9999999 25d25+102 50000d40000+2500000
 0 28518000
 8 8 1
 MobMult: 100
@@ -360,22 +539,49 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 30
+RES_1: 50
+RES_2: 30
+RES_3: 30
+RES_4: 30
+RES_5: 50
 Att_0: 8
-Num_0: 4
+Num_0: 2
+Att_0_X: 17
+Att_0_Y: 57
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 4
-Num_1: 4
-Att_2: 6
-Num_2: 2
-Att_3: 12
-Num_3: 2
+Num_1: 1
+Att_1_X: 20
+Att_1_Y: 35
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 26
+Num_2: 1
+Att_2_X: 12
+Att_2_Y: 50
+Att_2_Z: 50
+Att_2_TG: 1
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 4205
 #4211
 huge troll~
 a Huge Troll~
@@ -389,10 +595,10 @@ Gnarled claws, caked in grime and dried blood, flex in anticipation of carnage.
 A rancid stench clings to its massive frame, the scent of rot and damp earth.
 With each lumbering step, the ground quakes beneath its sheer, monstrous weight.
 ~
-541130760 0 0 0 256 0 0 0 0 E
-105 65 -22 3380d3380+2197000 13d13+65 3380d16900+169000
+536936456 0 0 0 256 0 0 0 0 E
+105 65 -22 3380d3380+2197000 13d13+65 8450d16900+1690000
 0 0
-8 8 1
+8 8 0
 MobMult: 25
 NumAttacks: 1
 Str: 10
@@ -401,21 +607,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 9
-Num_0: 4
-Att_1: 6
-Num_1: 4
+Num_0: 2
+Att_0_X: 15
+Att_0_Y: 45
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4212
 guardian emerald throne~
@@ -428,8 +654,8 @@ Massive claws dig into the stone, ready to strike with relentless fury.
 A deep, rumbling growl echoes, warning intruders of their impending doom.
 The air around it hums with ancient magic, thick with natures wrath.
 ~
-1635848218 0 0 0 33554688 512 0 0 0 E
-105 77 -55 4805d4805+3723875 15d15+77 4805d24025+240250
+1367412746 0 0 0 33554688 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
 0 0
 8 8 0
 MobMult: 50
@@ -440,21 +666,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 4
+Num_0: 2
+Att_0_X: 13
+Att_0_Y: 31
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 4
-Num_1: 4
-Att_2: 10
-Num_2: 2
-Att_3: 2
-Num_3: 2
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 42
+Att_1_Z: 25
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4213
 champion copper throne~
@@ -468,8 +714,8 @@ His eyes burn with determination, a guardian forged in Cyprus molten legacy.
 A massive shield, dented from countless battles, rests firmly in his grip.
 Every movement carries the weight of duty, unwavering in his sacred charge.
 ~
-1368391706 0 0 0 33554688 512 0 0 0 E
-105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+1367343114 0 0 0 33554688 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
 0 0
 8 8 0
 MobMult: 50
@@ -480,21 +726,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 4
+Num_0: 2
+Att_0_X: 15
+Att_0_Y: 33
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 4
-Num_1: 4
-Att_2: 10
-Num_2: 2
-Att_3: 2
-Num_3: 2
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 31
+Att_1_Z: 50
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4214
 backer burning throne~
@@ -508,33 +774,53 @@ His eyes smolder like coals, filled with the fury of unwavering loyalty.
 A great sword, its blade blackened by heat, radiates searing waves of fire.
 Each breath he takes releases a haze of smoke, as if forged from the blaze itself.
 ~
-295698458 0 0 0 -2055208704 512 0 0 0 E
-105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+1367343114 0 0 0 -2055208704 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
 0 0
 8 8 0
 MobMult: 50
 NumAttacks: 1
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 4
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 42
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 4
-Num_1: 4
-Att_2: 10
-Num_2: 2
-Att_3: 2
-Num_3: 2
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 48
+Att_1_Z: 50
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #4215
 nomarch necrotic throne~
@@ -548,7 +834,7 @@ The air around him is thick with whispers, voices of the long-forgotten dead.
 His staff, adorned with skulls, pulses with necrotic energy, cold and unholy.
 Each step he takes leaves behind a trail of rot, as life wilts in his wake.
 ~
-1369440282 0 0 0 -2055208704 512 0 0 -1000 E
+1369440266 0 0 0 -2055208704 512 0 0 -1000 E
 105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
 0 0
 8 8 1
@@ -560,20 +846,229 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 7
-Num_0: 4
-Att_1: 12
-Num_1: 4
+Num_0: 2
+Att_0_X: 13
+Att_0_Y: 31
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 9
+Num_1: 1
+Att_1_X: 14
+Att_1_Y: 33
+Att_1_Z: 100
+Att_1_TG: 0
 Att_2: 8
 Num_2: 2
+Att_2_X: 18
+Att_2_Y: 20
+Att_2_Z: 25
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#4216
+fulminar king blue dragons~
+Fulminar, King of Blue Dragons~
+Fulminar, the King of Blue Dragons, crackles and sparks with electricity.
+~
+   Fulminar, King of the Blue Dragons, is a truly terrifying and majestic sight,
+a tyrannical ruler carved from the very essence of the desert storm.  His
+colossal form is sheathed in scales of polished sapphire and deep turquoise,
+constantly shimmering with the raw, unstable power of contained electricity.  
+Every movement is deliberate, imbued with the cold arrogance of a supreme
+predator, and his eyes crackle with arcs of pure lightning, betraying a
+calculating intellect.  The air around him thrums with a subtle hum of static
+electricity, carrying the faint, sharp scent of ozone, a testament to his
+absolute mastery over the skies and sands.
+~
+165915162 1 0 0 -2055184008 512 0 0 -1000 E
+105 102 -125 10000d1000+9999999 25d25+102 50000d40000+2500000
+0 28518000
+8 8 1
+MobMult: 100
+BareHandAttack: 8
+NumAttacks: 15
+Str: 35
+Dex: 50
+Int: 50
+Wis: 18
+Con: 50
+Luck: 50
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 10
+RES_1: 25
+RES_2: 10
+RES_3: 25
+RES_4: 25
+RES_5: 25
+Att_0: 12
+Num_0: 2
+Att_0_X: 50
+Att_0_Y: 44
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 8
+Num_1: 2
+Att_1_X: 40
+Att_1_Y: 45
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 12
+Num_2: 1
+Att_2_X: 13
+Att_2_Y: 35
+Att_2_Z: 100
+Att_2_TG: 1
+Att_3: 26
+Num_3: 1
+Att_3_X: 25
+Att_3_Y: 25
+Att_3_Z: 100
+Att_3_TG: 1
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+T 4208
+T 4209
+#4217
+blue dragon~
+a Blue Dragon~
+a blue dragon skulks around.
+~
+   As you get close enough to see the small details, the dragon whips its snout
+toward you, breathing a small cloud of smoke.  
+~
+151183402 0 0 0 -2130697864 0 0 0 -1000 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
+0 22814400
+8 8 0
+MobMult: 50
+BareHandAttack: 8
+NumAttacks: 10
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 8
+Num_0: 3
+Att_0_X: 13
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 4
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+#4218
+sentinel storm throne cloud swirling~
+a Sentinel of the Storm Throne~
+A swirling storm cloud, crackling with blue lightning, stands on sentinel duty.
+~
+   This colossal sentinel, crafted from swirling storm clouds and jagged blue
+lightning, stands as an unyielding guardian before the throne.  Its form
+crackles with contained electrical fury, its eyes glowing with an intense,
+piercing blue light that seems to scan for any hint of intrusion.  The air
+around it thrums with palpable static, a chilling testament to its absolute
+mastery over the elements it commands.
+~
+1372651530 3 0 0 -2055208704 512 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
+0 0
+8 8 0
+MobMult: 50
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 3
+Att_0_X: 18
+Att_0_Y: 42
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 48
+Att_1_Z: 50
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

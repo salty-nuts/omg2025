@@ -1,11 +1,19 @@
 
-NEWS AS OF 20 APR 2024:
+NEWS AS OF 30 OCT 2025:
 -----------------------
 
-* Added Knight & Bard
-* Added a ton of help files
+* COMBAT POWER:
+  -------------
+  The new maximum is now 200.  The cost increases drastically after 100.
 
-* Added Aztec Temple
-* Balanced Newbie Areas
+* NEW BARD SONGS:
+  ---------------
+* "Winged Waltz" - Fly affect with armor bonus.
+* "Dirge of Devils" - Spells Damage affect.
+* "Suite of Seraphim" - Spells Healing affect.
+* "Storm of Swords" - Damage increased greatly.
+
+* Bard skill "chant" is being reworked, use "dirge of devils" and "suite of seraphim" instead.
+  Unlike chant <harmony/dissonance>, "dirge of devils" and "suite of seraphim" can be used concurrently.
 
 - Salty

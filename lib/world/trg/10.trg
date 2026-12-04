@@ -3,7 +3,7 @@ Ymir Gives Equipment~
 0 g 100
 ~
 * By Salty
-if %actor.is_pc% && %actor.level% < 101
+if %actor.is_pc% && %actor.level% < 50
   wait 2 sec
   if !%actor.eq(*)%
     say get some clothes on! Here, I will help.
@@ -38,13 +38,10 @@ end
 Ymir Greeting~
 0 g 100
 ~
-wait 1 sec
-say Welcome back to The Beginning, %actor.name%.
-wait 1 sec
-if %actor.is_pc% && %actor.level% < 101
-  wait 1 sec
-  if !%actor.eq(*)%
-    say %actor.name%, I have bestowed equipment upon you to aid in your journey.
+if %actor.is_pc%
+nop    say 	cWelcome back to the Beginning, %actor.name%.	n
+  if %actor.level% < 50
+    say 	c%actor.name%, I have bestowed equipment upon you to aid in your journey.	n
     %load% obj 1000 %actor% light
     %load% obj 1001 %actor% rfinger
     %load% obj 1001 %actor% lfinger
@@ -187,9 +184,13 @@ Newbie Teleporter~
 teleport~
 wait 1 sec
 set jade 401
+set jade_z 4
 set farm 500
+set farm_z 5
 set chess 3600
+set chess_z 36
 set elcardo 10609
+set elcardo_z 106
 if !%arg%
   *they didnt type a location
   set fail 1
@@ -209,10 +210,18 @@ if %fail%
   %echoaround% %actor% %actor.name%'s attempt to portal fails.
   halt
 end
-%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+eval home %actor.room.vnum%
 %teleport% %actor% %loc%
-%force% %actor% look
+eval zname %actor.room.zonename%
+%teleport% %actor% %home%
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+wait 1 sec
+%send% %actor% You step into a portal to the %zname%.
+%teleport% %actor% %loc%
 %echoaround% %actor% %actor.name% steps out of space and time.
+wait 1 sec
+%send% %actor% You step out of a portal into the %actor.room.zonename%.
+%force% %actor% look
 ~
 #1011
 Mid Level Teleporter~
@@ -220,9 +229,15 @@ Mid Level Teleporter~
 teleport~
 wait 1 sec
 set pyramid 5300
+set pyramid_z 53
 set arena 2000
+set arena_z 20
 set caves 16999
+set caves_z 169
 set ant 4600
+set ant_z 46
+set tower 2200
+set tower_z 22
 if !%arg%
   *they didnt type a location
   set fail 1
@@ -242,21 +257,38 @@ if %fail%
   %echoaround% %actor% %actor.name%'s attempt to portal fails.
   halt
 end
-%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+eval home %actor.room.vnum%
 %teleport% %actor% %loc%
-%force% %actor% look
+eval zname %actor.room.zonename%
+%teleport% %actor% %home%
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+wait 1 sec
+%send% %actor% You step into a portal to the %zname%.
+%teleport% %actor% %loc%
 %echoaround% %actor% %actor.name% steps out of space and time.
+wait 1 sec
+%send% %actor% You step out of a portal into the %actor.room.zonename%.
+%force% %actor% look
 ~
 #1012
 High Level Teleporter~
 2 c 3
 teleport~
 wait 1 sec
+set basilica 1527
+set basilica_z 15
 set nuclear 1800
+set nuclear_z 18
 set aztec 2100
+set aztec_z 21
 set dragon 4200
+set dragon_z 42
+set enclave 6200
+set enclave_z 62
 set dwarven 6500
+set dwarven_z 65
 set wyvern 14000
+set wyvern_z 140
 if !%arg%
   *they didnt type a location
   set fail 1
@@ -276,10 +308,64 @@ if %fail%
   %echoaround% %actor% %actor.name%'s attempt to portal fails.
   halt
 end
-%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+eval home %actor.room.vnum%
 %teleport% %actor% %loc%
-%force% %actor% look
+eval zname %actor.room.zonename%
+%teleport% %actor% %home%
+%echoaround% %actor% %actor.name% opens a portal and %actor.heshe% steps into another realm.
+wait 1 sec
+%send% %actor% You step into a portal to the %zname%.
+%teleport% %actor% %loc%
 %echoaround% %actor% %actor.name% steps out of space and time.
+wait 1 sec
+%send% %actor% You step out of a portal into the %actor.room.zonename%.
+%force% %actor% look
+~
+#1013
+zone name test~
+0 g 100
+~
+%echo% The zone name is %self.room.zonename%
+~
+#1014
+spells on greet test~
+0 g 100
+~
+* By Rumble of The Builder Academy    tbamud.com 9091
+* Cast a random spell on players that enter. But, only if they are not already
+* affected and only 10 percent of the time.
+switch %random.2%
+  case 1
+    if !%actor.affect(aegis-prot-du)%
+      say don't have aegis 
+      dg_cast 'aegis of protection' %actor%
+    end
+  break
+  case 2
+    if !%actor.affect(purgatory-du)%
+      say you don't have purgatory
+      dg_cast 'purgatory' %actor%
+    end
+  break
+  default
+    say whoops!
+  break
+done
+~
+#1098
+guild guard example~
+0 q 100
+~
+if %direction% == east
+  if %actor.class% == Priest || %actor.class% == Wizard
+    %send% %actor% Welcome to the secret Magic User & Cleric hideout!
+    %echoaround% %actor% %actor.name% slips into a secret door and is gone.
+  else
+    %send% %actor% The guard humiliates you, and blocks your way.
+    %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
+    return 0
+  end
+end
 ~
 #1099
 Ymir Shop~

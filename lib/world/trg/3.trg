@@ -572,9 +572,10 @@ jack's restore~
 if %self.worn_by%
   set actor %self.worn_by%
   eval amount %actor.maxhitp%
+  eval mana %actor.maxmana%
   %damage% %actor% -%amount%
   if %actor.mana% < %actor.maxmana%
-    nop %actor.mana(100)%
+    nop %actor.mana(%mana%)%
   end
 end
 ~

@@ -7,7 +7,7 @@ A decomposing guard is still standing watch here.
 He looks Dead!    
 ~
 6154 0 0 0 33554432 0 0 0 -750 E
-75 19 9 76d760+5776 9d9+38 1155d5776+57760
+60 15 9 61d610+3721 7d7+30 744d3721+37210
 0 162960
 8 8 1
 MobMult: 1
@@ -19,21 +19,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 24
-SavingRod: 24
-SavingPetri: 24
-SavingBreath: 24
-SavingSpell: 24
+SavingPara: 39
+SavingRod: 39
+SavingPetri: 39
+SavingBreath: 39
+SavingSpell: 39
 Att_0: 3
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2201
 zombie knight~
@@ -45,7 +65,7 @@ out in the sun and has shriveled up.  His black armor sits loosely over the
 remains of this undead monsters body.    
 ~
 25233484 0 0 0 33554768 0 0 0 -750 E
-75 19 9 76d760+5776 9d9+38 1155d5776+57760
+65 30 9 66d660+4356 8d8+33 871d4356+43560
 0 244440
 8 8 0
 MobMult: 1
@@ -57,21 +77,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 24
-SavingRod: 24
-SavingPetri: 24
-SavingBreath: 24
-SavingSpell: 24
+SavingPara: 34
+SavingRod: 34
+SavingPetri: 34
+SavingBreath: 34
+SavingSpell: 34
 Att_0: 3
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2202
 zombie servant~
@@ -81,7 +121,7 @@ A zombie servants rotten head almost falls off as he bows before you.
    This dead servant was brought back to life.  You wonder why!    
 ~
 188488 0 0 0 0 0 0 0 -750 E
-45 11 9 46d460+2116 5d5+23 423d2116+21160
+40 25 9 41d410+1681 5d5+20 336d1681+16810
 0 244440
 8 8 0
 MobMult: 1
@@ -92,21 +132,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 54
-SavingRod: 54
-SavingPetri: 54
-SavingBreath: 54
-SavingSpell: 54
-Att_0: 0
+SavingPara: 59
+SavingRod: 59
+SavingPetri: 59
+SavingBreath: 59
+SavingSpell: 59
+Att_0: 8
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2203
 zombie maid~
@@ -117,7 +177,7 @@ A zombie maid picks up after all the zombies.
 soulless husk of a human being.    
 ~
 188488 0 0 0 0 0 0 0 -750 E
-40 10 9 41d410+1681 5d5+20 336d1681+16810
+40 25 9 41d410+1681 5d5+20 336d1681+16810
 0 217280
 8 8 0
 MobMult: 1
@@ -133,16 +193,36 @@ SavingRod: 59
 SavingPetri: 59
 SavingBreath: 59
 SavingSpell: 59
-Att_0: 0
+Att_0: 8
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2204
 zombie lord~
@@ -155,7 +235,7 @@ greatness at one time.  The downfall of his empire seems to weep in his sunken
 eyes.    
 ~
 1048648 0 0 0 67109120 0 0 0 -750 E
-80 20 8 81d810+6561 10d10+40 1312d6561+65610
+75 35 9 76d760+5776 9d9+38 1155d5776+57760
 0 434560
 8 8 0
 MobMult: 1
@@ -166,21 +246,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 19
-SavingRod: 19
-SavingPetri: 19
-SavingBreath: 19
-SavingSpell: 19
+SavingPara: 24
+SavingRod: 24
+SavingPetri: 24
+SavingBreath: 24
+SavingSpell: 24
 Att_0: 3
-Num_0: 2
-Att_1: 0
-Num_1: 0
-Att_2: 0
-Num_2: 0
+Num_0: 1
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
+Att_2: 3
+Num_2: 1
+Att_2_X: 3
+Att_2_Y: 40
+Att_2_Z: 30
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2205
 zombie lady~
@@ -191,7 +291,7 @@ A smelly zombie brushes up against you seductively.
 oozing green puss don't do much to help this lady now.    
 ~
 26214472 0 0 0 256 0 0 0 -750 E
-70 17 9 71d710+5041 8d8+35 1008d5041+50410
+50 20 9 51d510+2601 6d6+25 520d2601+26010
 0 152096
 8 8 0
 MobMult: 1
@@ -203,21 +303,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 29
-SavingRod: 29
-SavingPetri: 29
-SavingBreath: 29
-SavingSpell: 29
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
 Att_0: 8
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2206
 skeleton bones~
@@ -228,7 +348,7 @@ A pile of human bones is lying here.
 actually alive and looks ready to attack.    
 ~
 10 0 0 0 0 0 0 0 -750 E
-55 14 9 56d560+3136 7d7+28 627d3136+31360
+45 20 9 46d460+2116 5d5+23 423d2116+21160
 0 119504
 8 8 0
 MobMult: 1
@@ -240,21 +360,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 44
-SavingRod: 44
-SavingPetri: 44
-SavingBreath: 44
-SavingSpell: 44
+SavingPara: 54
+SavingRod: 54
+SavingPetri: 54
+SavingBreath: 54
+SavingSpell: 54
 Att_0: 3
-Num_0: 1
-Att_1: 0
-Num_1: 0
+Num_0: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2207
 undead~
@@ -264,7 +404,7 @@ An undead corpse walks past you.
    This corpse just stood up and walked past you.  How unnerving.    
 ~
 72 0 0 0 0 0 0 0 -750 E
-40 10 9 41d410+1681 5d5+20 336d1681+16810
+40 20 9 41d410+1681 5d5+20 336d1681+16810
 0 217280
 8 8 0
 MobMult: 1
@@ -283,14 +423,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 8
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2208
 zombie head maid~
@@ -301,7 +461,7 @@ A zombie head maid is supervising the cleaning of the tower.
 with an air of authority that is expected to be respected and followed.    
 ~
 26214410 0 0 0 25166080 0 0 0 -750 E
-70 17 9 71d710+5041 8d8+35 1008d5041+50410
+50 20 9 51d510+2601 6d6+25 520d2601+26010
 0 228144
 8 8 2
 MobMult: 1
@@ -312,21 +472,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 29
-SavingRod: 29
-SavingPetri: 29
-SavingBreath: 29
-SavingSpell: 29
-Att_0: 0
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 8
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2209
 blistered zombie~
@@ -337,7 +517,7 @@ A blistered zombie is smoldering from the heat.
 clothing remains, what does is slowly smoldering into ash.    
 ~
 25165834 0 0 0 8388608 0 0 0 -750 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 35 9 61d610+3721 7d7+30 744d3721+37210
 0 130368
 8 8 0
 MobMult: 1
@@ -356,14 +536,34 @@ SavingBreath: 39
 SavingSpell: 39
 Att_0: 10
 Num_0: 1
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
 Att_1: 12
 Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2210
 zombie~
@@ -374,7 +574,7 @@ A zombie stands here negligent to the heat.
 is none too appealing and makes your eyes burn.    
 ~
 26214410 0 0 0 256 0 0 0 -750 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 35 9 61d610+3721 7d7+30 744d3721+37210
 0 130368
 8 8 0
 MobMult: 1
@@ -391,16 +591,36 @@ SavingRod: 39
 SavingPetri: 39
 SavingBreath: 39
 SavingSpell: 39
-Att_0: 12
+Att_0: 10
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2211
 zombie~
@@ -411,7 +631,7 @@ A zombie has caught on fire here.
 hair and flesh to make you gag.  It seems oblivious to the world.    
 ~
 26214410 0 0 0 0 0 0 0 -750 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 35 9 61d610+3721 7d7+30 744d3721+37210
 0 195552
 8 8 0
 MobMult: 1
@@ -430,14 +650,34 @@ SavingBreath: 39
 SavingSpell: 39
 Att_0: 12
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2212
 algae monster~
@@ -449,7 +689,7 @@ impossible to tell for sure.  It looks very hostile.  Claws and teeth protrude
 from the fungus covered beast.  
 ~
 2110 0 0 0 1048660 0 0 0 0 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 25 9 61d610+3721 7d7+30 744d3721+37210
 0 130368
 8 8 0
 MobMult: 1
@@ -468,14 +708,34 @@ SavingBreath: 39
 SavingSpell: 39
 Att_0: 8
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 4
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2213
 vampire~
@@ -487,7 +747,7 @@ disturbing him.  He wears a black cape that fails to conceal his broad
 shoulders.  He looks to be much more than just your average vampire.    
 ~
 30646334 0 0 0 93323600 1 0 0 -750 E
-73 18 9 74d740+5476 9d9+37 1095d5476+54760
+73 40 9 74d740+5476 9d9+37 1095d5476+54760
 0 158614
 8 8 1
 MobMult: 1
@@ -505,15 +765,35 @@ SavingPetri: 26
 SavingBreath: 26
 SavingSpell: 26
 Att_0: 4
-Num_0: 1
-Att_1: 8
+Num_0: 2
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 4
 Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2214
 damsel~
@@ -524,7 +804,7 @@ A damsel in distress sings so beautifully.
 sirens you've heard of.    
 ~
 10 0 0 0 0 0 0 0 0 E
-50 12 9 51d510+2601 6d6+25 520d2601+26010
+50 20 9 51d510+2601 6d6+25 520d2601+26010
 0 108640
 8 8 2
 MobMult: 1
@@ -540,16 +820,36 @@ SavingRod: 49
 SavingPetri: 49
 SavingBreath: 49
 SavingSpell: 49
-Att_0: 0
+Att_0: 13
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2215
 prisoner~
@@ -560,7 +860,7 @@ A prisoner is standing here, looking hopeless.
 become of him.    
 ~
 72 0 0 0 0 0 0 0 0 E
-40 10 9 41d410+1681 5d5+20 336d1681+16810
+40 20 9 41d410+1681 5d5+20 336d1681+16810
 0 217280
 8 8 0
 MobMult: 1
@@ -578,14 +878,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 0
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2216
 Inquisitor~
@@ -596,7 +916,7 @@ An inquisitor is here, applying her trade to the prisoners.
 black leather and various tools of her trade hang about her.    
 ~
 26221066 0 0 0 8388864 0 0 0 -750 E
-66 16 9 67d670+4489 8d8+33 897d4489+44890
+60 35 9 61d610+3721 7d7+30 744d3721+37210
 0 143404
 8 8 2
 MobMult: 1
@@ -608,21 +928,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 33
-SavingRod: 33
-SavingPetri: 33
-SavingBreath: 33
-SavingSpell: 33
+SavingPara: 39
+SavingRod: 39
+SavingPetri: 39
+SavingBreath: 39
+SavingSpell: 39
 Att_0: 2
 Num_0: 1
-Att_1: 10
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 2
 Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2217
 head inquisitor~
@@ -633,7 +973,7 @@ The head inquisitor is supervising the interrogations.
 you and smiles seductively.  Yet another prisoner in her eyes.    
 ~
 32510010 0 0 0 25166080 1 0 0 -750 E
-77 19 8 78d780+6084 9d9+39 1216d6084+60840
+70 40 9 71d710+5041 8d8+35 1008d5041+50410
 0 334611
 8 8 1
 MobMult: 1
@@ -645,21 +985,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 22
-SavingRod: 22
-SavingPetri: 22
-SavingBreath: 22
-SavingSpell: 22
+SavingPara: 29
+SavingRod: 29
+SavingPetri: 29
+SavingBreath: 29
+SavingSpell: 29
 Att_0: 2
-Num_0: 1
-Att_1: 10
+Num_0: 2
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 2
 Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2218
 animator dead~
@@ -671,7 +1031,7 @@ intricate gestures while mumbling incomprehensible words.  He suddenly notices
 you, and loses his concentration.    
 ~
 172074 0 0 0 0 0 0 0 -750 E
-55 14 9 56d560+3136 7d7+28 627d3136+31360
+60 30 9 61d610+3721 7d7+30 744d3721+37210
 0 179256
 8 8 0
 MobMult: 1
@@ -683,21 +1043,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 44
-SavingRod: 44
-SavingPetri: 44
-SavingBreath: 44
-SavingSpell: 44
-Att_0: 12
-Num_0: 2
-Att_1: 0
-Num_1: 0
+SavingPara: 39
+SavingRod: 39
+SavingPetri: 39
+SavingBreath: 39
+SavingSpell: 39
+Att_0: 5
+Num_0: 1
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 5
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2219
 zombie~
@@ -708,7 +1088,7 @@ A zombie stumbles past you.
 with maggots.    
 ~
 25165896 0 0 0 0 0 0 0 -750 E
-55 14 9 56d560+3136 7d7+28 627d3136+31360
+50 25 9 51d510+2601 6d6+25 520d2601+26010
 0 298760
 8 8 0
 MobMult: 1
@@ -720,21 +1100,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 44
-SavingRod: 44
-SavingPetri: 44
-SavingBreath: 44
-SavingSpell: 44
-Att_0: 6
+SavingPara: 49
+SavingRod: 49
+SavingPetri: 49
+SavingBreath: 49
+SavingSpell: 49
+Att_0: 8
 Num_0: 1
-Att_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2220
 zombie~
@@ -744,7 +1144,7 @@ A zombie covered in mold is lying on the floor.
    This zombie has been lying on the ground too long and has gotten moldy.    
 ~
 72 0 0 0 0 0 0 0 -750 E
-50 12 9 51d510+2601 6d6+25 520d2601+26010
+50 25 9 51d510+2601 6d6+25 520d2601+26010
 0 271600
 8 8 0
 MobMult: 1
@@ -760,16 +1160,36 @@ SavingRod: 49
 SavingPetri: 49
 SavingBreath: 49
 SavingSpell: 49
-Att_0: 0
+Att_0: 8
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2221
 wraith~
@@ -780,7 +1200,7 @@ A wraith floats past you.
 fade in and out of existence, you can't tell if it's real or just your
 imagination.    
 ~
-27265608 0 0 0 25165824 1 0 0 -750 E
+25168456 0 0 0 8388608 1 0 0 -750 E
 70 17 9 71d710+5041 8d8+35 1008d5041+50410
 0 380240
 8 8 0
@@ -800,14 +1220,34 @@ SavingBreath: 29
 SavingSpell: 29
 Att_0: 10
 Num_0: 2
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 10
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2222
 shade~
@@ -817,7 +1257,7 @@ A shade is slowly fading in and out of existence.
    It looks unreal, and definitely undead.    
 ~
 4138 0 0 0 512 0 0 0 -750 E
-55 14 9 56d560+3136 7d7+28 627d3136+31360
+65 37 9 66d660+4356 8d8+33 871d4356+43560
 0 179256
 8 8 2
 MobMult: 1
@@ -829,21 +1269,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 44
-SavingRod: 44
-SavingPetri: 44
-SavingBreath: 44
-SavingSpell: 44
+SavingPara: 34
+SavingRod: 34
+SavingPetri: 34
+SavingBreath: 34
+SavingSpell: 34
 Att_0: 10
 Num_0: 2
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 10
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2223
 zombie~
@@ -854,7 +1314,7 @@ A zombie with icicles hanging on it shuffles by.
 moves even slower than normal.    
 ~
 72 0 0 0 0 0 0 0 -750 E
-55 14 9 56d560+3136 7d7+28 627d3136+31360
+60 30 9 61d610+3721 7d7+30 744d3721+37210
 0 298760
 8 8 0
 MobMult: 1
@@ -866,21 +1326,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 44
-SavingRod: 44
-SavingPetri: 44
-SavingBreath: 44
-SavingSpell: 44
-Att_0: 9
+SavingPara: 39
+SavingRod: 39
+SavingPetri: 39
+SavingBreath: 39
+SavingSpell: 39
+Att_0: 12
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2224
 zombie king~
@@ -892,7 +1372,7 @@ rulership has left him with a smug arrogance in which he expects everything and
 everyone to obey his every command.    
 ~
 26220602 0 0 0 83886416 0 0 0 -750 E
-85 21 8 86d860+7396 10d10+43 1479d7396+73960
+80 45 8 81d810+6561 10d10+40 1312d6561+65610
 0 646408
 8 8 1
 MobMult: 1
@@ -904,21 +1384,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 14
-SavingRod: 14
-SavingPetri: 14
-SavingBreath: 14
-SavingSpell: 14
+SavingPara: 19
+SavingRod: 19
+SavingPetri: 19
+SavingBreath: 19
+SavingSpell: 19
 Att_0: 3
-Num_0: 2
-Att_1: 0
-Num_1: 0
+Num_0: 3
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2225
 zombie queen~
@@ -928,7 +1428,7 @@ A zombie queen sniffs in disdain at you.
    Once beautiful, she is now just another one of the rotting undead.    
 ~
 25331754 0 0 0 33554688 0 0 0 30 E
-80 20 8 81d810+6561 10d10+40 1312d6561+65610
+75 35 9 76d760+5776 9d9+38 1155d5776+57760
 0 434560
 8 8 2
 MobMult: 1
@@ -940,21 +1440,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 19
-SavingRod: 19
-SavingPetri: 19
-SavingBreath: 19
-SavingSpell: 19
-Att_0: 11
-Num_0: 2
-Att_1: 0
-Num_1: 0
+SavingPara: 24
+SavingRod: 24
+SavingPetri: 24
+SavingBreath: 24
+SavingSpell: 24
+Att_0: 8
+Num_0: 1
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2226
 dungeon guard~
@@ -965,7 +1485,7 @@ A dungeon guard stands his watch vigilantly.
 over his armor with two crossed thunderbolts emblazoned on it.    
 ~
 2124 0 0 0 80 0 0 0 750 E
-70 17 9 71d710+5041 8d8+35 1008d5041+50410
+60 25 9 61d610+3721 7d7+30 744d3721+37210
 0 380240
 8 8 2
 MobMult: 1
@@ -977,21 +1497,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 29
-SavingRod: 29
-SavingPetri: 29
-SavingBreath: 29
-SavingSpell: 29
+SavingPara: 39
+SavingRod: 39
+SavingPetri: 39
+SavingBreath: 39
+SavingSpell: 39
 Att_0: 3
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2227
 dungeon sentry~
@@ -1003,7 +1543,7 @@ degree angle, back straight, closed hands against the seam of her trousers.
 She doesn't move an inch.    
 ~
 6154 0 0 0 80 0 0 0 750 E
-66 16 9 67d670+4489 8d8+33 897d4489+44890
+55 28 9 56d560+3136 7d7+28 627d3136+31360
 0 215107
 8 8 2
 MobMult: 1
@@ -1015,21 +1555,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 33
-SavingRod: 33
-SavingPetri: 33
-SavingBreath: 33
-SavingSpell: 33
+SavingPara: 44
+SavingRod: 44
+SavingPetri: 44
+SavingBreath: 44
+SavingSpell: 44
 Att_0: 3
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 3
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2228
 master~
@@ -1040,7 +1600,7 @@ The dungeon master is here protecting the cell to the south.
 crossed lightning bolts engraved on the handle.    
 ~
 239626 0 0 0 33554768 0 0 0 750 E
-80 20 8 81d810+6561 10d10+40 1312d6561+65610
+80 40 8 81d810+6561 10d10+40 1312d6561+65610
 0 434560
 8 8 2
 MobMult: 1
@@ -1059,14 +1619,34 @@ SavingBreath: 19
 SavingSpell: 19
 Att_0: 3
 Num_0: 1
-Att_1: 0
-Num_1: 0
+Att_0_X: 6
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2229
 princess~
@@ -1077,7 +1657,7 @@ The princess is sitting in a corner, cowering in fear.
 on life, will you save her?    
 ~
 202 0 0 0 0 0 0 0 750 E
-85 21 8 86d860+7396 10d10+43 1479d7396+73960
+80 20 8 81d810+6561 10d10+40 1312d6561+65610
 0 277032
 8 8 2
 MobMult: 1
@@ -1089,21 +1669,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: 14
-SavingRod: 14
-SavingPetri: 14
-SavingBreath: 14
-SavingSpell: 14
-Att_0: 8
+SavingPara: 19
+SavingRod: 19
+SavingPetri: 19
+SavingBreath: 19
+SavingSpell: 19
+Att_0: 0
 Num_0: 1
-Att_1: 0
+Att_0_X: 3
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
 Num_1: 0
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 2204
 #2230
@@ -1115,7 +1715,7 @@ The Lord of the Undead ignores your pitiful existence.
 escapes confinement from his warded cell.    
 ~
 30412830 0 0 0 100663632 0 0 0 -1000 E
-100 25 8 101d1010+10201 12d12+50 2040d10201+102010
+80 45 8 81d810+6561 10d10+40 1312d6561+65610
 0 1086400
 8 8 1
 MobMult: 1
@@ -1127,20 +1727,40 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -1
-SavingRod: -1
-SavingPetri: -1
-SavingBreath: -1
-SavingSpell: -1
-Att_0: 10
+SavingPara: 19
+SavingRod: 19
+SavingPetri: 19
+SavingBreath: 19
+SavingSpell: 19
+Att_0: 3
 Num_0: 2
-Att_1: 0
-Num_1: 0
+Att_0_X: 8
+Att_0_Y: 40
+Att_0_Z: 30
+Att_0_TG: 0
+Att_1: 16
+Num_1: 1
+Att_1_X: 6
+Att_1_Y: 30
+Att_1_Z: 30
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

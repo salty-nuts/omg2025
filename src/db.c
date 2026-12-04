@@ -3941,8 +3941,14 @@ void free_char(struct char_data *ch)
       if (GET_HISTORY(ch, i))
         free_history(ch, i);
 
+/*     if (ch->player_specials)
+      free(ch->player_specials); */
+
     if (ch->player_specials)
+    {
       free(ch->player_specials);
+      ch->player_specials = NULL;
+    }      
 
     /* free script proto list */
     free_proto_script(ch, MOB_TRIGGER);

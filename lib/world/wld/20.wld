@@ -5,7 +5,7 @@ cheering and the sounds of battle.  The walls are covered with posters
 announcing future bouts in the arena with some of the famous gladiators.  
 One poster catches your eye as it is written in blood red ink.    
 ~
-20 0 0 0 0 0
+20 4 0 0 0 0
 D0
 Nothing.
 ~
@@ -45,6 +45,10 @@ D0
 ~
 ~
 0 0 -1
+D2
+~
+~
+0 0 2000
 D4
 ~
 ~

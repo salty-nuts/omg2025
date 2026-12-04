@@ -32,6 +32,15 @@
 /* file scope variables */
 /** The mud specific queue of events. */
 static struct dg_queue *event_q;
+static struct q_element *q_el_freelist = NULL;
+
+_Static_assert((NUM_EVENT_QUEUES & (NUM_EVENT_QUEUES - 1)) == 0,
+               "NUM_EVENT_QUEUES must be a power of two");
+
+static inline int event_bucket(long key)
+{
+  return (int)((unsigned long)key & (NUM_EVENT_QUEUES - 1));
+}
 
 /** Initializes the main event queue event_q.
  * @post The main event queue, event_q, has been created and initialized.
@@ -202,11 +211,20 @@ struct q_element *queue_enq(struct dg_queue *q, void *data, long key)
   struct q_element *qe, *i;
   int bucket;
 
-  CREATE(qe, struct q_element, 1);
+  if (q_el_freelist)
+  {
+    qe = q_el_freelist;
+    q_el_freelist = qe->next;
+  }
+  else
+    CREATE(qe, struct q_element, 1);
+
   qe->data = data;
   qe->key = key;
+  qe->prev = NULL;
+  qe->next = NULL;
 
-  bucket = key % NUM_EVENT_QUEUES; /* which queue does this go in */
+  bucket = event_bucket(key); /* which queue does this go in */
 
   if (!q->head[bucket])
   { /* queue is empty */
@@ -258,7 +276,7 @@ void queue_deq(struct dg_queue *q, struct q_element *qe)
 
   assert(qe);
 
-  i = qe->key % NUM_EVENT_QUEUES;
+  i = event_bucket(qe->key);
 
   if (qe->prev == NULL)
     q->head[i] = qe->next;
@@ -270,7 +288,10 @@ void queue_deq(struct dg_queue *q, struct q_element *qe)
   else
     qe->next->prev = qe->prev;
 
-  free(qe);
+  qe->data = NULL;
+  qe->prev = NULL;
+  qe->next = q_el_freelist;
+  q_el_freelist = qe;
 }
 
 /** Removes and returns the data of the first element of the priority queue q.
@@ -285,7 +306,7 @@ void *queue_head(struct dg_queue *q)
   void *dg_data;
   int i;
 
-  i = pulse % NUM_EVENT_QUEUES;
+  i = event_bucket((long)pulse);
 
   if (!q->head[i])
     return NULL;
@@ -305,7 +326,7 @@ long queue_key(struct dg_queue *q)
 {
   int i;
 
-  i = pulse % NUM_EVENT_QUEUES;
+  i = event_bucket((long)pulse);
 
   if (q->head[i])
     return q->head[i]->key;
@@ -346,6 +367,13 @@ void queue_free(struct dg_queue *q)
       }
       free(qe);
     }
+  }
+
+  while (q_el_freelist)
+  {
+    qe = q_el_freelist;
+    q_el_freelist = qe->next;
+    free(qe);
   }
 
   free(q);

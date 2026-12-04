@@ -1,11 +1,19 @@
 #4200
-polished copper bastion band~
-a Polished Copper Bastion~
-A polished copper band lies here.~
+polished copper ring defense~
+the Polished Copper Ring of Defense~
+A polished copper ring lies here.~
 ~
-9 agi 0 0 0 ab 0 0 0 0 0 0 0
+9 bg 0 0 0 ab 0 0 0 0 0 0 0
 10 0 0 0
 0 0 0 0 0 10
+E
+polished copper ring defense~
+   The Polished Copper Ring of Defense is a heavy, unadorned band of burnished
+copper that feels solid and surprisingly cool to the touch.  Its smooth surface
+reflects ambient light in a dull, steady gleam, hinting at an inner resilience.
+When worn, a subtle vibration emanates from it, instilling a deep sense of
+unwavering resolve and steadfast protection.
+~
 A
 18 5
 A
@@ -15,7 +23,7 @@ cuperic greaves stalwart defense~
 the Cuperic Greaves of Stalwart Defense~
 The Cuperic Greaves shimmer with a warm, molten glow, forged in Cyprus' flame.~
 ~
-9 gi 0 0 0 af 0 0 0 0 0 0 0
+9 bgi 0 0 0 af 0 0 0 0 0 0 0
 25 0 0 0
 0 0 0 0 0 10
 A
@@ -31,7 +39,7 @@ cuperic bracers unyielding resolve~
 the Cuperic Bracers of Unyielding Resolve~
 A pair of copper bracers lie here, gleaming with a fierce, molten glow.~
 ~
-9 gi 0 0 0 ai 0 0 0 0 0 0 0
+9 bgi 0 0 0 ai 0 0 0 0 0 0 0
 25 0 0 0
 0 0 0 0 0 10
 A
@@ -44,11 +52,11 @@ A
 33 5
 #4203
 crackling claw conflagration~
-a Crackling Claw of Conflagration~
+the Crackling Claw of Conflagration~
 A gigantic red claw lies here, burning with crackling fire.~
 ~
-5 bgijlv 0 0 0 ano 0 0 0 0 0 0 0
-10 25 5 8
+5 bgilmnqrv 0 0 0 ano 0 0 0 0 0 0 0
+10 30 5 8
 50 1000000 250 0 0 10
 E
 claw red dragon cinderheart~
@@ -68,7 +76,7 @@ pendant everlasting death~
 the Pendant of Everlasting Death~
 A pitch black pendant lies here beckoning you to embrace it.~
 ~
-9 gimnopr 0 0 0 ac 0 0 0 0 0 0 0
+9 bgimnopr 0 0 0 ac 0 0 0 0 0 0 0
 10 0 0 0
 0 0 0 0 0 10
 A
@@ -85,7 +93,7 @@ the Sabatons of the Graveyard Path~
 Heavy sabatons are crafted from darkened iron, weathered by time, lie here.~
 Nothing.
 ~
-9 gi 0 0 0 ag 0 0 0 0 0 0 0
+9 bgi 0 0 0 ag 0 0 0 0 0 0 0
 20 0 0 0
 0 0 0 0 0 10
 A
@@ -119,7 +127,7 @@ diadem emerald dragon king~
 the Diadem of the Emerald Dragon King~
 An emerald encrusted crown radiating the majesty of Verdigris lies here.~
 ~
-9 gmnor 0 0 0 ae 0 0 0 0 0 0 0
+9 bgmnor 0 0 0 ae 0 0 0 0 0 0 0
 20 0 0 0
 0 0 0 0 0 10
 A
@@ -133,7 +141,7 @@ viridescent vierdigris tooth~
 the Viridescent Tooth of Verdigris~
 A giant tooth lies here.~
 ~
-5 g 0 0 0 ao 0 0 0 0 0 0 0
+5 bg 0 0 0 ao 0 0 0 0 0 0 0
 10 9 6 4
 0 0 0 0 0 10
 A
@@ -148,11 +156,11 @@ A
 37 5
 #4209
 blazing spike burning king~
-a Blazing Spike of the Burning King~
+the Blazing Spike of the Burning King~
 A burning spike is stuck in the ground, spreading fire.~
 ~
-5 gijmnpqr 0 0 0 ano 0 0 0 0 0 0 0
-10 20 4 11
+5 bgimnpqr 0 0 0 ano 0 0 0 0 0 0 0
+10 22 4 11
 0 0 0 0 0 10
 A
 18 5
@@ -163,7 +171,7 @@ veridian aegis king~
 the Aegis of the Veridian King~
 A shining green shield lies here.~
 ~
-9 agiopq 0 0 0 aj 0 0 0 0 0 0 0
+9 bgiopq 0 0 0 aj 0 0 0 0 0 0 0
 5 0 0 0
 0 0 0 0 0 10
 A
@@ -180,4 +188,209 @@ A
 26 100
 A
 24 -5
+#4211
+shroud inevitable death~
+the Shroud of Inevitable Death~
+A dark shroud lies here.~
+~
+11 bgnopqr 0 0 0 ak 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+shroud inevitable death~
+   His cloak is woven from impossibly dark threads that seem to drink in the
+light.  Its edges trail faint wisps of shadow, and the air around it feels
+colder, heavieras if burdened by unseen fate.  When worn, the cloak muffles
+sound and dims the wearers presence, as though the world itself forgets they
+exist.  A faint pattern, resembling a dragons wings outstretched in mourning,
+shimmers across the back only when caught in moonlight.  The scent of ash and
+ancient decay clings to its folds.
+~
+A
+29 10
+A
+30 10
+A
+26 50
+A
+24 -5
+#4212
+sovereign mantle burning throne~
+the Sovereign Mantle of the Burning Throne~
+A flame red mantle lies here, burning.~
+~
+11 bgmnqr 0 0 0 ak 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+sovereign mantle burning throne~
+   This imposing mantle is forged from thick, ember-red silk that flickers like
+living flames under any light.  Trimmed with golden thread and crowned with a
+blazing ruby clasp shaped like a dragons claw, it radiates a fierce heat that
+never harms the wearer.  The fabric carries the scent of smoke and molten rock,
+whispering tales of ancient volcanic kingdoms.  When draped over the shoulders,
+the mantle seems to ripple with fire, casting dancing shadows that flicker like
+a crown of flames.  It embodies the unyielding authority and relentless fury of
+Cinderheart, King of the Red Dragons, marking its wearer as a ruler of flame and
+destruction.
+~
+A
+18 3
+A
+19 6
+#4213
+viridescent velvelt mantle verdigris~
+the Viridescent Velvet Mantle of Verdigris~
+A gloriously green veridian velvet mantle lies here.~
+~
+11 bgmopq 0 0 0 ak 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+viridescent velvelt mantle verdigris~
+   Woven from the finest velvet dyed in deep shades of vibrant green, this
+mantle gleams with a subtle iridescence reminiscent of dew-kissed leaves at
+dawn.  Intricate embroidery of twisting vines, thorny tendrils, and delicate
+blossoms in shimmering emerald thread weave across its surface, evoking the
+wild, untamed beauty of Verdigris ancient forest realm.  The mantle carries a
+faint, intoxicating scent of moss and blooming nightshade, hinting at its
+wearers connection to natures darker, more dangerous forces.  When worn, the
+mantle seems to pulse softly with an otherworldly life, as if the very essence
+of the green dragon kings power flows through its threads, cloaking the wearer
+in silent, verdant authority.
+~
+A
+18 2
+A
+19 2
+A
+28 10
+A
+30 10
+A
+26 25
+#4214
+mantle cupriferous monarch~
+the Mantle of the Cupriferous Monarch~
+A richly flowing copper-colored mantle lies here.~
+~
+9 bg 0 0 0 ak 0 0 0 0 0 0 0
+25 0 0 0
+0 0 0 0 0 15
+E
+mantle cupriferous monarch~
+   This majestic mantle gleams with the rich, burnished hues of pure copper, its
+fabric woven with threads of shimmering metallic fiber that catch the light like
+molten ore.  Heavy yet supple, the mantle drapes regally over the shoulders, its
+edges embossed with intricate patterns of ancient draconic runes and swirling
+flames.  The mantle radiates a faint, warm glow, reminiscent of a forges hearth,
+and carries the subtle scent of smelted metal and old smoke.  Wearing it, one
+feels the weight of ancient authority and the unyielding strength of Cyprus
+himself - the eternal ruler of copper dragons, whose dominion is as enduring as the
+metal that names him.
+~
+A
+32 3
+A
+33 3
+A
+34 3
+A
+35 3
+A
+36 3
+A
+37 3
+A
+24 -5
+#4215
+electrified rod azure tempest~
+the Electrified Rod of the Azure Tempest~
+An electrified rod lies here.~
+~
+5 bgnopqr 0 0 0 ao 0 0 0 0 0 0 0
+10 8 8 12
+0 0 0 0 0 15
+E
+electrified rod azure tempest~
+   This electrified rod, seemingly forged from condensed storm clouds and
+polished sapphire, crackles with raw, untamed lightning.  Its surface constantly
+pulses with vibrant blue electrical currents, illuminating faint, intricate
+glyphs that ripple like trapped thunder.  Holding it, you feel a profound static
+charge build in your very bones, ready to unleash the fury of the sky.
+~
+A
+29 20
+A
+24 -5
+#4216
+skyfire chain solidified lightning~
+the Skyfire Chain of Solidified Lightning~
+A firey blue chain lies here, crackling with electrical energy.~
+~
+11 bg 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+skyfire chain solidified lightning~
+   This skyfire chain, forged from countless interwoven links of pure,
+solidified lightning, crackles with raw, untamed electrical energy.  Its surface
+constantly pulses with vibrant blue electrical currents, making the air around
+it hum with static charge.  Holding it, you feel a profound static charge build
+in your very bones, ready to channel the fury of the sky.
+~
+A
+29 15
+A
+30 10
+A
+26 25
+A
+24 -5
+#4217
+charged ring arcing storm~
+the Charged Ring of the Arcing Storm~
+An electrically charged ring lies here.~
+~
+11 bg 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+charged ring arcing storm~
+   A sleek band of polished celestial iron, subtly humming with contained power.
+Its surface crackles with minute, visible arcs of electricity, reflecting the
+restless energy of a brewing tempest.  When worn, a profound static charge
+builds in your very bones, ready to channel the fury of the sky into your arcane
+might.
+~
+A
+29 15
+A
+30 10
+A
+24 -5
+A
+37 3
+A
+26 25
+#4218
+azure vestments stormheart king robes blue~
+the Azure Vestments of the Stormheart King~
+A pair of deep blue robes lies here, radiating electrical energy.~
+~
+9 bg 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+E
+azure vestments stormheart king robes blue~
+   Woven from strands of solidified lightning and ethereal storm cloud, pulse
+with an inner, vibrant blue luminescence.  Their surface ripples with constantly
+shifting patterns, mirroring a brewing tempest, yet they feel impossibly light
+and durable.  When worn, they draw the raw power of the sky, grounding the
+wearer in the heart of the storm.
+~
+A
+29 25
+A
+30 25
 $~

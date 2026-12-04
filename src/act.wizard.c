@@ -3892,7 +3892,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     break;
   case 73:
     RANGE(0, 1000);
-    GET_COMBAT_POWER(vict) = value;
+    GET_COMBAT_POWER_TRAINS(vict) = value;
     affect_total(vict);
     break;
   case 74:
@@ -5423,25 +5423,28 @@ ACMD(do_changelog)
 
 ACMD(do_plist)
 {
-  int i, len = 0, count = 0;
-  char mode, buf[MAX_STRING_LENGTH * 20], name_search[MAX_NAME_LENGTH], timestr[MAX_STRING_LENGTH];
+  int i, count = 0;
+  size_t len = 0, out_cap;
+  char mode, argbuf[MAX_INPUT_LENGTH], name_search[MAX_INPUT_LENGTH], timestr[64];
+  char *outbuf;
   struct time_info_data time_away;
+  time_t now;
   int low = 0, high = LVL_IMPL, low_day = 0, high_day = 10000, low_hr = 0, high_hr = 24;
 
   skip_spaces(&argument);
-  strcpy(buf, argument); /* strcpy: OK (sizeof: argument == buf) */
+  strlcpy(argbuf, argument, sizeof(argbuf));
   name_search[0] = '\0';
 
-  while (*buf)
+  while (*argbuf)
   {
     char arg[MAX_INPUT_LENGTH], buf1[MAX_INPUT_LENGTH];
 
-    half_chop(buf, arg, buf1);
+    half_chop(argbuf, arg, buf1);
     if (isdigit(*arg))
     {
       if (sscanf(arg, "%d-%d", &low, &high) == 1)
         high = low;
-      strcpy(buf, buf1); /* strcpy: OK (sizeof: buf1 == buf) */
+      strlcpy(argbuf, buf1, sizeof(argbuf));
     }
     else if (*arg == '-')
     {
@@ -5449,27 +5452,27 @@ ACMD(do_plist)
       switch (mode)
       {
       case 'l':
-        half_chop(buf1, arg, buf);
+        half_chop(buf1, arg, argbuf);
         sscanf(arg, "%d-%d", &low, &high);
         break;
       case 'n':
-        half_chop(buf1, name_search, buf);
+        half_chop(buf1, name_search, argbuf);
         break;
       case 'i':
-        strcpy(buf, buf1);
+        strlcpy(argbuf, buf1, sizeof(argbuf));
         low = LVL_IMMORT;
         break;
       case 'm':
-        strcpy(buf, buf1);
+        strlcpy(argbuf, buf1, sizeof(argbuf));
         high = LVL_IMMORT - 1;
         break;
       case 'd':
-        half_chop(buf1, arg, buf);
+        half_chop(buf1, arg, argbuf);
         if (sscanf(arg, "%d-%d", &low_day, &high_day) == 1)
           high_day = low_day;
         break;
       case 'h':
-        half_chop(buf1, arg, buf);
+        half_chop(buf1, arg, argbuf);
         if (sscanf(arg, "%d-%d", &low_hr, &high_hr) == 1)
           high_hr = low_hr;
         break;
@@ -5485,18 +5488,23 @@ ACMD(do_plist)
     }
   }
 
-  len = 0;
-  len += snprintf(buf + len, sizeof(buf) - len, "\tW[ Id] (Lv) Name         Last\tn\r\n"
-                                                "%s-------------------------------------%s\r\n",
-                  CCCYN(ch, C_NRM),
-                  CCNRM(ch, C_NRM));
+  out_cap = (size_t)(top_of_p_table > 0 ? top_of_p_table + 1 : 1) * 128 + 256;
+  CREATE(outbuf, char, out_cap);
 
+  len = (size_t)snprintf(outbuf, out_cap, "\tW[ Id] (Lv) Name         Last\tn\r\n"
+                                          "%s-------------------------------------%s\r\n",
+                         CCCYN(ch, C_NRM),
+                         CCNRM(ch, C_NRM));
+
+  now = time(0);
   for (i = 0; i <= top_of_p_table; i++)
   {
+    int written;
+
     if (player_table[i].level < low || player_table[i].level > high)
       continue;
 
-    time_away = *real_time_passed(time(0), player_table[i].last);
+    time_away = *real_time_passed(now, player_table[i].last);
 
     if (*name_search && str_cmp(name_search, player_table[i].name))
       continue;
@@ -5508,15 +5516,30 @@ ACMD(do_plist)
 
     strftime(timestr, sizeof(timestr), "%c", localtime(&player_table[i].last));
 
-    len += snprintf(buf + len, sizeof(buf) - len, "[%3ld] (%2d) %c%-15s %s\r\n",
-                    player_table[i].id, player_table[i].level,
-                    UPPER(*player_table[i].name), player_table[i].name + 1, timestr);
+    if (out_cap - len < 256)
+    {
+      out_cap *= 2;
+      RECREATE(outbuf, char, out_cap);
+    }
+
+    written = snprintf(outbuf + len, out_cap - len, "[%3ld] (%2d) %c%-15s %s\r\n",
+                       player_table[i].id, player_table[i].level,
+                       UPPER(*player_table[i].name), player_table[i].name + 1, timestr);
+    if (written > 0 && (size_t)written < out_cap - len)
+      len += (size_t)written;
     count++;
   }
-  snprintf(buf + len, sizeof(buf) - len, "%s-------------------------------------%s\r\n"
-                                         "%d players listed.\r\n",
+
+  if (out_cap - len < 256)
+  {
+    out_cap += 256;
+    RECREATE(outbuf, char, out_cap);
+  }
+  snprintf(outbuf + len, out_cap - len, "%s-------------------------------------%s\r\n"
+                                        "%d players listed.\r\n",
            CCCYN(ch, C_NRM), CCNRM(ch, C_NRM), count);
-  page_string(ch->desc, buf, TRUE);
+  page_string(ch->desc, outbuf, TRUE);
+  free(outbuf);
 }
 
 ACMD(do_wizupdate)

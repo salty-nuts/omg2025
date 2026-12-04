@@ -37,64 +37,68 @@ static int mag_manacost(struct char_data *ch, int spellnum);
 struct syllable
 {
   const char *org;
+  size_t org_len;
   const char *news;
+  size_t news_len;
 };
-static struct syllable syls[] = {
-    {" ", " "},
-    {"ar", "abra"},
-    {"ate", "i"},
-    {"cau", "kada"},
-    {"blind", "nose"},
-    {"bur", "mosa"},
-    {"cu", "judi"},
-    {"de", "oculo"},
-    {"dis", "mar"},
-    {"ect", "kamina"},
-    {"en", "uns"},
-    {"gro", "cra"},
-    {"light", "dies"},
-    {"lo", "hi"},
-    {"magi", "kari"},
-    {"mon", "bar"},
-    {"mor", "zak"},
-    {"move", "sido"},
-    {"ness", "lacri"},
-    {"ning", "illa"},
-    {"per", "duda"},
-    {"ra", "gru"},
-    {"re", "candus"},
-    {"son", "sabru"},
-    {"tect", "infra"},
-    {"tri", "cula"},
-    {"ven", "nofo"},
-    {"word of", "inset"},
-    {"a", "i"},
-    {"b", "v"},
-    {"c", "q"},
-    {"d", "m"},
-    {"e", "o"},
-    {"f", "y"},
-    {"g", "t"},
-    {"h", "p"},
-    {"i", "u"},
-    {"j", "y"},
-    {"k", "t"},
-    {"l", "r"},
-    {"m", "w"},
-    {"n", "b"},
-    {"o", "a"},
-    {"p", "s"},
-    {"q", "d"},
-    {"r", "f"},
-    {"s", "g"},
-    {"t", "h"},
-    {"u", "e"},
-    {"v", "z"},
-    {"w", "x"},
-    {"x", "n"},
-    {"y", "l"},
-    {"z", "k"},
-    {"", ""}};
+#define SYL(o, n) { o, sizeof(o) - 1, n, sizeof(n) - 1 }
+static const struct syllable syls[] = {
+    SYL(" ", " "),
+    SYL("ar", "abra"),
+    SYL("ate", "i"),
+    SYL("cau", "kada"),
+    SYL("blind", "nose"),
+    SYL("bur", "mosa"),
+    SYL("cu", "judi"),
+    SYL("de", "oculo"),
+    SYL("dis", "mar"),
+    SYL("ect", "kamina"),
+    SYL("en", "uns"),
+    SYL("gro", "cra"),
+    SYL("light", "dies"),
+    SYL("lo", "hi"),
+    SYL("magi", "kari"),
+    SYL("mon", "bar"),
+    SYL("mor", "zak"),
+    SYL("move", "sido"),
+    SYL("ness", "lacri"),
+    SYL("ning", "illa"),
+    SYL("per", "duda"),
+    SYL("ra", "gru"),
+    SYL("re", "candus"),
+    SYL("son", "sabru"),
+    SYL("tect", "infra"),
+    SYL("tri", "cula"),
+    SYL("ven", "nofo"),
+    SYL("word of", "inset"),
+    SYL("a", "i"),
+    SYL("b", "v"),
+    SYL("c", "q"),
+    SYL("d", "m"),
+    SYL("e", "o"),
+    SYL("f", "y"),
+    SYL("g", "t"),
+    SYL("h", "p"),
+    SYL("i", "u"),
+    SYL("j", "y"),
+    SYL("k", "t"),
+    SYL("l", "r"),
+    SYL("m", "w"),
+    SYL("n", "b"),
+    SYL("o", "a"),
+    SYL("p", "s"),
+    SYL("q", "d"),
+    SYL("r", "f"),
+    SYL("s", "g"),
+    SYL("t", "h"),
+    SYL("u", "e"),
+    SYL("v", "z"),
+    SYL("w", "x"),
+    SYL("x", "n"),
+    SYL("y", "l"),
+    SYL("z", "k"),
+    SYL("", "")};
+#undef SYL
 
 static int mag_manacost(struct char_data *ch, int spellnum)
 {
@@ -104,66 +108,94 @@ static int mag_manacost(struct char_data *ch, int spellnum)
 static void say_spell(struct char_data *ch, int spellnum, struct char_data *tch,
                       struct obj_data *tobj)
 {
-  char lbuf[256], buf[256], buf1[256], buf2[256]; /* FIXME */
-  const char *format;
-
+  char buf[256], buf1[256], buf2[256];
+  const char *format, *sname;
   struct char_data *i;
-  int j, ofs = 0;
+  bool has_listener = FALSE, need_garbled = FALSE;
+  bool notify_vict = (tch != NULL && tch != ch && IN_ROOM(tch) == IN_ROOM(ch));
 
-  *buf = '\0';
-  strlcpy(lbuf, skill_name(spellnum), sizeof(lbuf));
-
-  while (lbuf[ofs])
-  {
-    for (j = 0; *(syls[j].org); j++)
-    {
-      if (!strncmp(syls[j].org, lbuf + ofs, strlen(syls[j].org)))
-      {
-        strcat(buf, syls[j].news); /* strcat: BAD */
-        ofs += strlen(syls[j].org);
-        break;
-      }
-    }
-    /* i.e., we didn't find a match in syls[] */
-    if (!*syls[j].org)
-    {
-      log("No entry in syllable table for substring of '%s'", lbuf);
-      ofs++;
-    }
-  }
-
-  if (tch != NULL && IN_ROOM(tch) == IN_ROOM(ch))
-  {
-    if (tch == ch)
-      format = "$n closes $s eyes and utters the words, '%s'.";
-    else
-      format = "$n stares at $N and utters the words, '%s'.";
-  }
-  else if (tobj != NULL &&
-           ((IN_ROOM(tobj) == IN_ROOM(ch)) || (tobj->carried_by == ch)))
-    format = "$n stares at $p and utters the words, '%s'.";
-  else
-    format = "$n utters the words, '%s'.";
-
-  snprintf(buf1, sizeof(buf1), format, skill_name(spellnum));
-  snprintf(buf2, sizeof(buf2), format, buf);
-
+  /* Quick scan: skip all formatting/translation if nobody awake can hear */
   for (i = world[IN_ROOM(ch)].people; i; i = i->next_in_room)
   {
     if (i == ch || i == tch || !i->desc || !AWAKE(i))
       continue;
-    if (PRF_FLAGGED(i, PRF_BRIEF))
-      continue;
-    if (GET_CLASS(ch) == GET_CLASS(i))
-      perform_act(buf1, ch, tobj, tch, i);
-    else
-      perform_act(buf2, ch, tobj, tch, i);
+    has_listener = TRUE;
+    if (GET_CLASS(ch) != GET_CLASS(i))
+      need_garbled = TRUE;
   }
 
-  if (tch != NULL && tch != ch && IN_ROOM(tch) == IN_ROOM(ch))
+  if (notify_vict && tch->desc && AWAKE(tch) && GET_CLASS(ch) != GET_CLASS(tch))
+    need_garbled = TRUE;
+
+  if (!has_listener && !notify_vict)
+    return;
+
+  sname = skill_name(spellnum);
+  buf[0] = '\0';
+
+  if (need_garbled)
+  {
+    size_t ofs = 0, out = 0;
+    int j;
+
+    while (sname[ofs])
+    {
+      for (j = 0; syls[j].org_len > 0; j++)
+      {
+        if (!strncmp(syls[j].org, sname + ofs, syls[j].org_len))
+        {
+          if (out + syls[j].news_len < sizeof(buf))
+          {
+            memcpy(buf + out, syls[j].news, syls[j].news_len);
+            out += syls[j].news_len;
+          }
+          ofs += syls[j].org_len;
+          break;
+        }
+      }
+      if (syls[j].org_len == 0)
+      {
+        log("No entry in syllable table for substring of '%s'", sname);
+        ofs++;
+      }
+    }
+    buf[out] = '\0';
+  }
+
+  if (has_listener)
+  {
+    if (tch != NULL && IN_ROOM(tch) == IN_ROOM(ch))
+    {
+      if (tch == ch)
+        format = "$n closes $s eyes and utters the words, '%s'.";
+      else
+        format = "$n stares at $N and utters the words, '%s'.";
+    }
+    else if (tobj != NULL &&
+             ((IN_ROOM(tobj) == IN_ROOM(ch)) || (tobj->carried_by == ch)))
+      format = "$n stares at $p and utters the words, '%s'.";
+    else
+      format = "$n utters the words, '%s'.";
+
+    snprintf(buf1, sizeof(buf1), format, sname);
+    if (need_garbled)
+      snprintf(buf2, sizeof(buf2), format, buf);
+
+    for (i = world[IN_ROOM(ch)].people; i; i = i->next_in_room)
+    {
+      if (i == ch || i == tch || !i->desc || !AWAKE(i))
+        continue;
+      if (GET_CLASS(ch) == GET_CLASS(i))
+        perform_act(buf1, ch, tobj, tch, i);
+      else
+        perform_act(buf2, ch, tobj, tch, i);
+    }
+  }
+
+  if (notify_vict)
   {
     snprintf(buf1, sizeof(buf1), "$n stares at you and utters the words, '%s'.",
-             GET_CLASS(ch) == GET_CLASS(tch) ? skill_name(spellnum) : buf);
+             GET_CLASS(ch) == GET_CLASS(tch) ? sname : buf);
     act(buf1, FALSE, ch, NULL, tch, TO_VICT);
   }
 }
@@ -183,33 +215,53 @@ const char *skill_name(int num)
 
 int find_skill_num(char *name)
 {
-  int skindex, ok;
-  char *temp, *temp2;
-  char first[256], first2[256], tempbuf[256];
+  int skindex;
+  bool has_space;
+  char first_char;
+
+  if (!name)
+    return -1;
+
+  skip_spaces(&name);
+  if (!*name)
+    return -1;
+
+  first_char = LOWER(*name);
+  has_space = (strchr(name, ' ') != NULL || strchr(name, '\t') != NULL);
 
   for (skindex = 1; skindex <= TOP_SPELL_DEFINE; skindex++)
   {
-    if (is_abbrev(name, spell_info[skindex].name))
-      return (skindex);
+    const char *sname = spell_info[skindex].name;
 
-    ok = TRUE;
-    strlcpy(tempbuf,
-            spell_info[skindex].name, sizeof(tempbuf)); /* strlcpy: OK */
-    temp = any_one_arg(tempbuf, first);
-    temp2 = any_one_arg(name, first2);
-    while (*first && *first2 && ok)
+    if (!sname || sname == unused_spellname || LOWER(*sname) != first_char)
+      continue;
+
+    if (is_abbrev(name, sname))
+      return skindex;
+
+    if (has_space)
     {
-      if (!is_abbrev(first2, first))
-        ok = FALSE;
-      temp = any_one_arg(temp, first);
-      temp2 = any_one_arg(temp2, first2);
-    }
+      int ok = TRUE;
+      char *temp, *temp2;
+      char first[256], first2[256], tempbuf[256];
 
-    if (ok && !*first2)
-      return (skindex);
+      strlcpy(tempbuf, sname, sizeof(tempbuf));
+      temp = any_one_arg(tempbuf, first);
+      temp2 = any_one_arg(name, first2);
+      while (*first && *first2 && ok)
+      {
+        if (!is_abbrev(first2, first))
+          ok = FALSE;
+        temp = any_one_arg(temp, first);
+        temp2 = any_one_arg(temp2, first2);
+      }
+
+      if (ok && !*first2)
+        return skindex;
+    }
   }
 
-  return (-1);
+  return -1;
 }
 
 /* This function is the very heart of the entire magic system.  All invocations
@@ -677,7 +729,7 @@ ACMD(do_cast)
   struct obj_data *tobj = NULL;
   char *s, *t;
   int number, mana, spellnum, i, target = 0;
-  int mana_reduction = 0;
+  /* int mana_reduction = 0; */
   int wait = PULSE_CASTING;
   if (IS_NPC(ch))
     return;
@@ -802,7 +854,7 @@ ACMD(do_cast)
     return;
   }
   mana = mag_manacost(ch, spellnum);
-  if (IS_SET(SINFO.routines, MAG_DAMAGE) && mana > spells_damage(ch))
+/*   if (IS_SET(SINFO.routines, MAG_DAMAGE) && mana > spells_damage(ch))
     mana_reduction = spells_damage(ch);
 
   else if (IS_SET(SINFO.routines, MAG_POINTS) && mana > spells_healing(ch))
@@ -811,7 +863,7 @@ ACMD(do_cast)
   else if (IS_SET(SINFO.routines, MAG_AFFECTS) && mana > spells_affects(ch))
     mana_reduction = spells_affects(ch);
 
-  mana -= mana_reduction;
+  mana -= mana_reduction; */
 
   if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT))
   {
@@ -871,7 +923,7 @@ ACMD(do_sing)
 
   char *s, *t;
   int number, mana, spellnum, i, target = 0;
-  int mana_reduction = 0;
+  /* int mana_reduction = 0; */
   int wait = PULSE_CASTING;
 
   if (IS_NPC(ch))
@@ -1016,7 +1068,7 @@ ACMD(do_sing)
   }
   mana = mag_manacost(ch, spellnum);
 
-  if (IS_SET(SINFO.routines, MAG_DAMAGE) && mana > spells_damage(ch))
+/*   if (IS_SET(SINFO.routines, MAG_DAMAGE) && mana > spells_damage(ch))
     mana_reduction = spells_damage(ch);
 
   else if (IS_SET(SINFO.routines, MAG_POINTS) && mana > spells_healing(ch))
@@ -1025,7 +1077,7 @@ ACMD(do_sing)
   else if (IS_SET(SINFO.routines, MAG_AFFECTS) && mana > spells_affects(ch))
     mana_reduction = spells_affects(ch);
 
-  mana -= mana_reduction;
+  mana -= mana_reduction; */
 
   if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT))
   {
@@ -1807,16 +1859,16 @@ void mag_assign_spells(void)
   skillo(SKILL_KNEE, "knee");
   skillo(SKILL_ROUNDHOUSE, "roundhouse");
   skillo(SKILL_ADRENALINE_RUSH, "adrenaline rush");
-  skillo(SKILL_SPELL_TWINNING, "spell twinning");
-  skillo(SKILL_SPELL_TRIPLING, "spell tripling");
-  skillo(SKILL_SPELL_CRITICAL, "spell critical");
+  skillo(SKILL_BLAST_TWINNING, "blast twinning");
+  skillo(SKILL_BLAST_TRIPLING, "blast tripling");
+  skillo(SKILL_SPELL_CRITICAL, "blast critical");
   skillo(SKILL_ANATOMY_LESSONS, "anatomy lessons");
   skillo(SKILL_WEAPON_PUNCH, "weapon punch");
   skillo(SKILL_SHIELD_SLAM, "shield slam");
   skillo(SKILL_TWIST_OF_FATE, "twist of fate");
   skillo(SKILL_WAR_DANCE, "war dance");
   skillo(SKILL_SLOW_DANCE, "slow dance");
-  skillo(SKILL_GATEWAY, "gateway");
+  skillo(SKILL_RIPOSTE, "riposte");
   skillo(SKILL_SHIELD_BLOCK, "shield block");
   skillo(SKILL_SPIN_KICK, "spinkick");
   skillo(SKILL_RAMPAGE, "rampage");

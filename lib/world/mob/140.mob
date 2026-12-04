@@ -11,7 +11,7 @@ as you look at him as if to ask what you want from him, better not waist his
 time.  
 ~
 22112346 0 0 0 16777592 0 0 0 -1000 E
-105 30 -15 122d1220+14884 15d15+61 2976d14884+148840
+105 50 -15 122d1220+14884 15d15+61 2976d14884+148840
 0 1939224
 8 8 0
 MobMult: 17
@@ -28,16 +28,36 @@ SavingRod: -22
 SavingPetri: -22
 SavingBreath: -22
 SavingSpell: -22
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 2
+Att_0_X: 20
+Att_0_Y: 35
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 17
+Att_1_Y: 19
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14001
 Dust Devil wyv~
@@ -49,7 +69,7 @@ up sand and dust as it goes.  There looks to be a human face within the tiny
 storm.  
 ~
 65612 0 0 0 0 0 0 0 -1000 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 20 9 61d610+3721 7d7+30 744d3721+37210
 0 38024
 8 8 0
 MobMult: 1
@@ -68,14 +88,34 @@ SavingBreath: 39
 SavingSpell: 39
 Att_0: 12
 Num_0: 1
+Att_0_X: 8
+Att_0_Y: 47
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14002
 Sand Crab Wyv~
@@ -87,7 +127,7 @@ hide under.  Looks like you wouldn't want it to get a good hold of you with
 those pincers.  
 ~
 2136 0 0 0 64 0 0 0 0 E
-60 15 8 62d620+3844 7d7+31 768d3844+38440
+60 20 8 62d620+3844 7d7+31 768d3844+38440
 0 130368
 8 8 1
 MobMult: 2
@@ -104,16 +144,36 @@ SavingRod: 38
 SavingPetri: 38
 SavingBreath: 38
 SavingSpell: 38
-Att_0: 0
-Num_0: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 11
+Att_0_Y: 36
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14003
 Heat Monster wyv~
@@ -126,7 +186,7 @@ create this thing.  The fiendish face of the monster grins demonically at you.
 
 ~
 10312 0 0 0 0 0 0 0 -1000 E
-60 15 9 61d610+3721 7d7+30 744d3721+37210
+60 22 9 61d610+3721 7d7+30 744d3721+37210
 0 380240
 8 8 1
 MobMult: 1
@@ -144,15 +204,35 @@ SavingPetri: 39
 SavingBreath: 39
 SavingSpell: 39
 Att_0: 1
-Num_0: 10
+Num_0: 12
+Att_0_X: 15
+Att_0_Y: 27
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14004
 red wyvern gigantic collossal~
@@ -169,7 +249,7 @@ on the beasts hot breath.  Its barbed tail coils and twitches, poised like a
 striking serpent.  A guttural growl rumbles from its chest like distant thunder.
 ~
 277981262 0 0 0 -2147483272 0 0 0 -1000 E
-105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+105 130 -11 2112d5000+341250 65d32+130 3380d16900+169000
 0 2281440
 8 8 2
 MobMult: 25
@@ -186,16 +266,39 @@ SavingRod: -30
 SavingPetri: -30
 SavingBreath: -30
 SavingSpell: -30
+RES_3: 25
+RES_4: 25
+RES_5: 25
 Att_0: 8
 Num_0: 2
-Att_1: 4
-Num_1: 2
-Att_2: 10
-Num_2: 2
+Att_0_X: 17
+Att_0_Y: 57
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 8
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 0
+Att_2: 2
+Num_2: 1
+Att_2_X: 15
+Att_2_Y: 27
+Att_2_Z: 50
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14005
 wyvern citizen wyv~
@@ -206,7 +309,7 @@ A working class wyvern walks these streets without fear.
 you and dismisses you as soon as it does.  How pathetic you are.  
 ~
 2124 0 0 0 0 0 0 0 -1000 E
-70 18 8 72d720+5184 9d9+36 1036d5184+51840
+70 35 8 72d720+5184 9d9+36 1036d5184+51840
 0 228144
 8 8 2
 MobMult: 2
@@ -225,14 +328,34 @@ SavingBreath: 28
 SavingSpell: 28
 Att_0: 8
 Num_0: 1
-Att_1: 4
-Num_1: 1
+Att_0_X: 11
+Att_0_Y: 36
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14006
 Hatchling Wyvern wyv~
@@ -244,7 +367,7 @@ so young that its scales are still shiny from birth.  The baby wyvern looks back
 at you with curiosity, who is this strange being?  
 ~
 2252 0 0 0 0 0 0 0 -1000 E
-50 13 7 53d530+2809 6d6+26 561d2809+28090
+50 15 7 53d530+2809 6d6+26 561d2809+28090
 0 162960
 8 8 1
 MobMult: 3
@@ -263,14 +386,34 @@ SavingBreath: 47
 SavingSpell: 47
 Att_0: 8
 Num_0: 1
+Att_0_X: 7
+Att_0_Y: 20
+Att_0_Z: 10
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14007
 Wyvern guard wyv~
@@ -283,7 +426,7 @@ dull red scales glint faintly in the light and his footsteps echo heavily over
 the voices of those of his lighter brethren.  A deadly opponent.  
 ~
 59464 0 0 0 8256 0 0 0 -1000 E
-90 24 1 97d970+9409 12d12+48 1881d9409+94090
+90 50 1 97d970+9409 12d12+48 1881d9409+94090
 0 684432
 8 8 1
 MobMult: 7
@@ -300,16 +443,36 @@ SavingRod: 3
 SavingPetri: 3
 SavingBreath: 3
 SavingSpell: 3
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 8
+Att_0_Y: 46
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 11
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14008
 wyvern sentry wyv~
@@ -323,7 +486,7 @@ possible danger to her.  A forked tung flickers in and out of her mouth tasting
 the air.  
 ~
 22618 0 0 0 72 0 0 0 -350 E
-100 26 2 105d1050+11025 13d13+52 2205d11025+110250
+100 45 2 105d1050+11025 13d13+52 2205d11025+110250
 0 543200
 8 8 2
 MobMult: 5
@@ -340,16 +503,36 @@ SavingRod: -5
 SavingPetri: -5
 SavingBreath: -5
 SavingSpell: -5
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 48
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14009
 wyvern royal attendant wyv~
@@ -362,7 +545,7 @@ Though he says nothing the 15 foot long reptile conveys a feeling of great
 arrogance and disdain.  He must be very important.  
 ~
 26700 0 0 0 8248 0 0 0 -1000 E
-100 28 -11 115d1150+13225 14d14+57 2645d13225+132250
+100 45 -11 115d1150+13225 14d14+57 2645d13225+132250
 0 1629600
 8 8 1
 MobMult: 15
@@ -379,16 +562,36 @@ SavingRod: -15
 SavingPetri: -15
 SavingBreath: -15
 SavingSpell: -15
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
-Att_2: 0
-Num_2: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 18
+Att_0_Y: 44
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 11
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 0
+Att_2: 26
+Num_2: 1
+Att_2_X: 10
+Att_2_Y: 48
+Att_2_Z: 50
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14010
 Lord wyverns wyvern wyv~
@@ -421,14 +624,34 @@ SavingBreath: -55
 SavingSpell: -55
 Att_0: 8
 Num_0: 2
-Att_1: 4
-Num_1: 2
-Att_2: 10
-Num_2: 2
+Att_0_X: 30
+Att_0_Y: 31
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 18
+Att_1_Y: 44
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 26
+Num_2: 1
+Att_2_X: 18
+Att_2_Y: 45
+Att_2_Z: 50
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14011
 Wyvern wyv wizard~
@@ -440,7 +663,7 @@ at you carefully to make sure you don't try to walk off with anything from his
 shop.  
 ~
 188638 0 0 0 8440 0 0 0 -1000 E
-90 25 -2 100d1000+10000 12d12+50 2000d10000+100000
+90 45 -2 100d1000+10000 12d12+50 2000d10000+100000
 0 977760
 8 8 1
 MobMult: 10
@@ -452,16 +675,36 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-Att_0: 0
-Num_0: 0
+Att_0: 12
+Num_0: 1
+Att_0_X: 9
+Att_0_Y: 45
+Att_0_Z: 40
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14012
 wyvern water worker wyv~
@@ -473,7 +716,7 @@ other.  He watches you with interest.  Wonder if he's hungry or looking for
 business?  
 ~
 188638 0 0 0 8440 0 0 0 0 E
-80 21 4 85d850+7225 10d10+42 1445d7225+72250
+80 25 4 85d850+7225 10d10+42 1445d7225+72250
 0 434560
 8 8 2
 MobMult: 5
@@ -490,16 +733,36 @@ SavingRod: 15
 SavingPetri: 15
 SavingBreath: 15
 SavingSpell: 15
-Att_0: 0
-Num_0: 0
+Att_0: 24
+Num_0: 1
+Att_0_X: 7
+Att_0_Y: 45
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14013
 Wyvern wyv trader~
@@ -510,7 +773,7 @@ A wyvern is here checking over his goods.
 There is a shrewd look in his eye.  Looks like he drives a hard bargain.  
 ~
 190686 0 0 0 8440 0 0 0 -1000 E
-80 21 4 85d850+7225 10d10+42 1445d7225+72250
+80 25 4 85d850+7225 10d10+42 1445d7225+72250
 0 434560
 8 8 1
 MobMult: 5
@@ -527,16 +790,36 @@ SavingRod: 15
 SavingPetri: 15
 SavingBreath: 15
 SavingSpell: 15
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 17
+Att_0_Y: 26
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14014
 wyvern weapon master wyv~
@@ -547,7 +830,7 @@ A huge wyvern is here sharpening his claws.
 back.  It's a good thing he's selling weapons and not using them...  On you.  
 ~
 256094 0 0 0 8440 0 0 0 -1000 E
-100 27 -4 110d1100+12100 13d13+55 2420d12100+121000
+100 50 -4 110d1100+12100 13d13+55 2420d12100+121000
 0 1086400
 8 8 1
 MobMult: 10
@@ -564,27 +847,47 @@ SavingRod: -10
 SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 45
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 15
+Att_1_Y: 47
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14015
 wyvern armor expert wyv~
 a wyvern armor expert~
-A wyvern is here tanning some hides.
+A wyvern armorer works diligently here.
 ~
    This wyvern holds a knife in one hand and a piece of hide in the other.  
 Wonder if she wants your hide too?  
 ~
 256078 0 0 0 8440 0 0 0 -1000 E
-100 27 -4 110d1100+12100 13d13+55 2420d12100+121000
+100 40 -10 110d1100+12100 13d13+55 2420d12100+121000
 0 1086400
 8 8 2
 MobMult: 10
@@ -601,16 +904,36 @@ SavingRod: -10
 SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 13
+Att_0_Y: 42
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 48
+Att_1_Z: 50
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14016
 wyvern cook wyv~
@@ -621,7 +944,7 @@ A big wyvern is here selling his home cooked meals.
 other hand maybe he's had a few too many of his customers.  
 ~
 190686 0 0 0 8440 0 0 0 -1000 E
-80 20 6 83d830+6889 10d10+41 1377d6889+68890
+80 30 6 83d830+6889 10d10+41 1377d6889+68890
 0 260736
 8 8 1
 MobMult: 3
@@ -638,16 +961,36 @@ SavingRod: 17
 SavingPetri: 17
 SavingBreath: 17
 SavingSpell: 17
-Att_0: 0
-Num_0: 0
-Att_1: 0
-Num_1: 0
+Att_0: 8
+Num_0: 1
+Att_0_X: 9
+Att_0_Y: 38
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 26
+Num_1: 1
+Att_1_X: 8
+Att_1_Y: 46
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #14017
 wyvern healer wyv~
@@ -659,7 +1002,7 @@ that a smile on his face?  Or is he just thinking of how much he can charge you?
 
 ~
 190668 0 0 0 8440 0 0 0 -1000 E
-80 20 8 81d810+6561 10d10+40 1312d6561+65610
+80 25 8 81d810+6561 10d10+40 1312d6561+65610
 0 43456
 8 8 1
 MobMult: 1
@@ -676,15 +1019,35 @@ SavingRod: 19
 SavingPetri: 19
 SavingBreath: 19
 SavingSpell: 19
-Att_0: 0
-Num_0: 0
+Att_0: 5
+Num_0: 1
+Att_0_X: 9
+Att_0_Y: 32
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

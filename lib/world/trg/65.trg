@@ -52,7 +52,7 @@ end
 ~
 #6503
 Healer~
-0 k 66
+0 k 50
 ~
 eval cast %random.100%
 if (%cast% > 99)
@@ -76,8 +76,8 @@ if (%self.hitp% < %self.maxhitp% / 3)
   eval heal (%self.maxhitp%-%self.hitp%)
   if (%num% < %number%)
     %echo% 
-    %echo% @Y%self.name% runs to the shelf where %self.heshe% grabs some medical supplies!@n
-    %echo% @Y%self.name% applies first aid and heals %self.himher%self!@n
+    %echo% 	Y%self.name% runs to the shelf where %self.heshe% grabs some medical supplies!	n
+    %echo% 	Y%self.name% applies first aid and heals %self.himher%self!	n
     %echo% 
     %damage% %self% -%heal%
     eval num %num% + 1
@@ -117,7 +117,7 @@ Taskmaster Calls Help~
 0 k 25
 ~
 if %self.fighting%
-  %zoneecho% %self.room.vnum% @Y%self.name% shouts, 'INTRUDERS!  GUARDS, ASSEMBLE ON ME!'@n
+  %zoneecho% %self.room.vnum% 	Y%self.name% shouts, 'INTRUDERS!  GUARDS, ASSEMBLE ON ME!'	n
   %load% mob 6518
 end
 ~

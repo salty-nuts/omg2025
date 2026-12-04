@@ -51,9 +51,10 @@ spikes erupt from the armrests, hinting at the countless sacrifices made to
 appease the lord of the underworld.  These spikes are slick with a sickly green
 ichor, the lingering residue of past offerings.
 ~
-15 0 0 0 0 0 0 0 0 0 0 0 0
--1 15 2104 0
+6 0 0 0 0 0 0 0 0 0 0 0 0
+1 0 0 0
 10000 0 0 0 0 100
+T 2116
 #2104
 ribcage key~
 the Ribcage Key~
@@ -73,8 +74,8 @@ a Bag of Souls~
 A bag of souls lies here, wailing.~
 ~
 15 ab 0 0 0 a 0 0 0 0 0 0 0
--1 1 -1 0
-0 0 0 0 2 100
+100000 1 -1 0
+0 0 0 0 0 50
 #2106
 Mictlantecuhtli bone sceptre~
 Mictlantecuhtli's Bone Sceptre~
@@ -99,14 +100,14 @@ A
 A
 30 10
 A
-26 1000
+26 100
 A
 19 10
 A
 18 10
 #2107
 xiucoatl fire serpent~
-Xiuhcoatl the Fire Serpent~
+Xiuhcoatl, the Fire Serpent~
 The very embodiment of Huitzilopochtli's wrath, Xiuhcoatl is no ordinary spear~
 Huitzilopochtli's obsidian spear shimmers with an inner fire!
 
@@ -195,8 +196,8 @@ A
 A
 19 5
 #2111
-mark death~
-the Mark of Death~
+Miquiztlitltl mark death~
+Miquiztlitltl, the Mark of Death~
 A midnight black bracelet with a glowing red Aztec symbol lies here.~
 ~
 9 ginopqr 0 0 0 am 0 0 0 0 0 0 0
@@ -241,7 +242,7 @@ sigil blood moon~
 the Sigil of the Blood Moon~
 A deep crimson circle, the color of fresh blood, crackling with energy.~
 ~
-1 gi 0 0 0 a 0 0 0 0 0 0 0
+1 abgi 0 0 0 a 0 0 0 0 0 0 0
 0 0 -1 0
 0 0 0 0 0 10
 T 2112
@@ -264,9 +265,19 @@ anger staff unleashed~
 Staff of Unleashed Anger~
 A red laquered staff with gold inlay. ~
 ~
-4 0 0 0 0 ap 0 0 0 0 0 0 0
-105 10 10 56
+9 g 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
 1 1 0 100 0 100
+A
+28 5
+A
+29 5
+A
+30 5
+A
+19 5
+A
+26 5
 #2114
 jade serpent arm armband~
 a jade serpent armband~
@@ -316,9 +327,9 @@ A
 A
 19 3
 #2118
-fire-wrought fire wrought obsidian bracers~
-a Fire-Wrought Obsidian Bracer~
-Bracers of smoldering obsidian, flames flickering within the stone, defy logic.~
+Yaoyotltlamatiliztli art battle~
+Yaoyotltlamatiliztli, the Art of Battle~
+A battle-worn bracer lies here.~
 ~
 9 gimnqr 0 0 0 am 0 0 0 0 0 0 0
 10 0 0 0
@@ -475,9 +486,9 @@ A
 A
 26 100
 #2124
-mark life~
-the Mark of Life~
-A midnight black bracelet with a glowing red Aztec symbol lies here.~
+art healing ticitlayotl~
+Ticitlayotl, the Art of Healing~
+A white cloth bracelet with a glowing red Nahuatl symbol lies here.~
 ~
 9 gimopqr 0 0 0 am 0 0 0 0 0 0 0
 10 0 0 0
@@ -569,4 +580,126 @@ A
 30 10
 A
 26 100
+#2128
+key pit~
+the Key to Life~
+A small key made from bone lies here.~
+~
+18 0 0 0 0 a 0 0 0 0 0 0 0
+100 0 0 0
+0 0 0 0 0 100
+#2129
+Ehecacozcatl Wind Jewel conch~
+Ehecacozcatl, the Wind Jewel~
+A glowing conch shell lies here tied to a red leather throng.~
+~
+11 bgimopqr 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+A
+18 3
+A
+19 7
+A
+28 10
+A
+30 10
+A
+26 25
+A
+37 5
+#2130
+bone ring forgotten ancestors~
+the Bone Ring of Forgotten Ancestors~
+A small bone ring mourns for the ancestors.~
+~
+11 bgmnqr 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+bone ring forgotten ancestors~
+   This bone ring is not merely carved but appears to be fused from countless
+fragments of ancient, hardened bone, each whispering with forgotten lineage.  
+Its surface, smooth yet unnervingly porous, subtly glows with a cold, pale light
+that seems to draw warmth from the surrounding air.  When held, a profound chill
+permeates your very being, and you hear the faint, distant echo of countless
+ancestral voices, calling from the silent depths of Mictlan itself.
+~
+A
+18 3
+A
+19 7
+A
+37 3
+#2131
+band celestial twins~
+the Band of the Celestial Twins~
+A small celestial band lies here.~
+~
+11 bgimopq 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+A
+18 1
+A
+19 7
+A
+28 10
+A
+29 10
+A
+26 25
+#2132
+golden halo morning star~
+the Golden Halo of the Morning Star~
+Strangely, there seems to be a small planet orbiting a golden halo lying on the floor.~
+~
+9 gimopq 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+A
+18 3
+A
+19 5
+A
+28 10
+A
+30 10
+A
+26 25
+A
+33 3
+#2133
+feathered serpentscale hauberk~
+a Feathered Serepentscale Hauberk~
+A feathered serpentscale hauberk lies here.~
+~
+9 bgimopqr 0 0 0 ad 0 0 0 0 0 0 0
+20 0 0 0
+0 0 0 0 0 15
+E
+feathered serpentscale hauberk~
+   A truly extraordinary hauberk, crafted from countless iridescent feathers and
+perfectly aligned, shimmering serpent scales.  Its surface pulses with a
+vibrant, inner green light, and the entire garment feels impossibly light and
+flexible, like a living skin.  Subtle currents of warmth and vitality emanate
+from it, hinting at the boundless life it embodies.  This divine armor hums with
+the ancient power of creation and the gentle wisdom of the winds.
+~
+A
+18 1
+A
+19 5
+A
+28 10
+A
+30 10
+A
+26 25
+A
+35 3
+A
+36 3
+A
+37 3
 $~

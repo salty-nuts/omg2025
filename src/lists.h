@@ -24,6 +24,7 @@ struct list_data
 {
   struct item_data *pFirstItem;
   struct item_data *pLastItem;
+  struct item_data *pGlobalItem;
   unsigned short int iIterators;
   unsigned short int iSize;
 };

@@ -313,6 +313,7 @@ int load_char(const char *name, struct char_data *ch)
     GET_TOTAL_EXP(ch) = PFDEF_TOTAL_EXP;
     GET_RANK(ch) = PFDEF_RANK;
 
+
     /* Salty Regen Eq */
     GET_HITP_REGEN(ch) = PFDEF_HITP_REGEN;
     GET_MANA_REGEN(ch) = PFDEF_MANA_REGEN;
@@ -322,6 +323,14 @@ int load_char(const char *name, struct char_data *ch)
     GET_SPELLS_AFFECTS(ch) = PFDEF_SPELLS_DAMAGE;
     /* 		for (i = 0; i < NUM_RESISTS; i++)
           GET_RESISTS(ch, i) = PFDEF_RESISTS; */
+    GET_HITP_REGEN_TRAINS(ch) = PFDEF_HITP_REGEN_TRAINS;
+    GET_MANA_REGEN_TRAINS(ch) = PFDEF_MANA_REGEN_TRAINS;
+    GET_MOVE_REGEN_TRAINS(ch) = PFDEF_MOVE_REGEN_TRAINS;
+    GET_SPELLS_HEALING_TRAINS(ch) = PFDEF_SPELLS_HEALING_TRAINS;
+    GET_SPELLS_DAMAGE_TRAINS(ch) = PFDEF_SPELLS_DAMAGE_TRAINS;
+    GET_SPELLS_AFFECTS_TRAINS(ch) = PFDEF_SPELLS_AFFECTS_TRAINS;
+    GET_COMBAT_POWER_TRAINS(ch) = PFDEF_COMBAT_POWER_TRAINS;
+
 
     for (i = 0; i < AF_ARRAY_MAX; i++)
       AFF_FLAGS(ch)
@@ -472,7 +481,6 @@ int load_char(const char *name, struct char_data *ch)
           ch->player.time.logon = atol(line);
         else if (!strcmp(tag, "Lern"))
           GET_PRACTICES(ch) = atoi(line);
-
         else if (!strcmp(tag, "Levl"))
           GET_LEVEL(ch) = atoi(line);
         else if (!strcmp(tag, "Lmot"))
@@ -624,6 +632,20 @@ int load_char(const char *name, struct char_data *ch)
             add_trigger(SCRIPT(ch), t, -1);
           }
         }
+        else if (!strcmp(tag, "Thpr"))
+          GET_HITP_REGEN_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tmpr"))
+          GET_MANA_REGEN_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tvpr"))
+          GET_MOVE_REGEN_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tsht"))
+          GET_SPELLS_HEALING_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tsdt"))
+          GET_SPELLS_DAMAGE_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tsat"))
+          GET_SPELLS_AFFECTS_TRAINS(ch) = atoi(line);
+        else if (!strcmp(tag, "Tcpt"))
+          GET_COMBAT_POWER_TRAINS(ch) = atoi(line);
         break;
 
       case 'V':
@@ -906,7 +928,7 @@ void save_char(struct char_data *ch)
     fprintf(fl, "TEXP: %ld\n", GET_TOTAL_EXP(ch));
   if (GET_RANK(ch) != PFDEF_RANK)
     fprintf(fl, "Rank: %d\n", GET_RANK(ch));
-  if (GET_HITP_REGEN(ch) != PFDEF_HITP_REGEN)
+/*   if (GET_HITP_REGEN(ch) != PFDEF_HITP_REGEN)
     fprintf(fl, "R_Hp: %d\n", GET_HITP_REGEN(ch));
   if (GET_MANA_REGEN(ch) != PFDEF_MANA_REGEN)
     fprintf(fl, "R_Ma: %d\n", GET_MANA_REGEN(ch));
@@ -917,7 +939,7 @@ void save_char(struct char_data *ch)
   if (GET_SPELLS_DAMAGE(ch) != PFDEF_SPELLS_DAMAGE)
     fprintf(fl, "SDam: %d\n", GET_SPELLS_DAMAGE(ch));
   if (GET_SPELLS_AFFECTS(ch) != PFDEF_SPELLS_AFFECTS)
-    fprintf(fl, "SAff: %d\n", GET_SPELLS_AFFECTS(ch));
+    fprintf(fl, "SAff: %d\n", GET_SPELLS_AFFECTS(ch));  */
   if (GET_SHEPHERD(ch) != PFDEF_SHEPHERD)
     fprintf(fl, "Shep: %d\n", GET_SHEPHERD(ch));
   if (GET_FOCUSED(ch) != PFDEF_FOCUSED)
@@ -927,6 +949,23 @@ void save_char(struct char_data *ch)
   if (GET_BLAST(ch) != PFDEF_BLAST)
     fprintf(fl, "Blas: %d\n", GET_BLAST(ch));
       
+  if (GET_HITP_REGEN_TRAINS(ch) != PFDEF_HITP_REGEN_TRAINS)
+    fprintf(fl, "Thpr: %d\n", GET_HITP_REGEN_TRAINS(ch));
+  if (GET_MANA_REGEN_TRAINS(ch) != PFDEF_MANA_REGEN_TRAINS)
+    fprintf(fl, "Tmpr: %d\n", GET_MANA_REGEN_TRAINS(ch));
+  if (GET_MOVE_REGEN_TRAINS(ch) != PFDEF_MOVE_REGEN_TRAINS)
+    fprintf(fl, "Tvpr: %d\n", GET_MOVE_REGEN_TRAINS(ch));
+  if (GET_SPELLS_HEALING_TRAINS(ch) != PFDEF_SPELLS_HEALING_TRAINS)
+    fprintf(fl, "Tsht: %d\n", GET_SPELLS_HEALING_TRAINS(ch));
+  if (GET_SPELLS_DAMAGE_TRAINS(ch) != PFDEF_SPELLS_DAMAGE_TRAINS)
+    fprintf(fl, "Tsdt: %d\n", GET_SPELLS_DAMAGE_TRAINS(ch));
+  if (GET_SPELLS_AFFECTS_TRAINS(ch) != PFDEF_SPELLS_AFFECTS_TRAINS)
+    fprintf(fl, "Tsat: %d\n", GET_SPELLS_AFFECTS_TRAINS(ch));
+  if (GET_COMBAT_POWER_TRAINS(ch) != PFDEF_COMBAT_POWER_TRAINS)
+    fprintf(fl, "Tcpt: %d\n", GET_COMBAT_POWER_TRAINS(ch));
+
+
+    
   if (SCRIPT(ch))
   {
     for (t = TRIGGERS(SCRIPT(ch)); t; t = t->next)

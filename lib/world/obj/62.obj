@@ -15,7 +15,7 @@ manacles~
 a set of manacles~
 A set of iron manacles lie here.~
 ~
-9 h 0 0 0 ah 0 0 0 0 0 0 0
+9 0 0 0 0 ah 0 0 0 0 0 0 0
 0 0 0 0
 20 100 20 0 0 100
 E
@@ -29,7 +29,7 @@ shackles~
 a set of shackles~
 A set of shackles sit here, discarded.~
 ~
-9 h 0 0 0 ag 0 0 0 0 0 0 0
+9 0 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
 20 100 20 0 0 100
 E
@@ -39,13 +39,14 @@ shackles~
 A
 14 -50
 #6203
-Runestone rune stone~
-the Runestone~
-A small stone with an inscription sits here.~
+dark runestone forbidden magic~
+the Dark Runestone of Forbidden Magic~
+A small runestone lies here, enshrouded in a magical darkness.~
 ~
-1 ai 0 0 0 a 0 0 0 0 0 0 0
+1 abgnopqr 0 0 0 a 0 0 0 0 0 0 0
 0 0 -1 0
 1 1000 200 0 0 25
+T 6204
 E
 runestone rune stone~
    It is a small, carved stone with a strange symbol carved upon it.  
@@ -56,9 +57,9 @@ A
 A
 19 5
 A
-29 5
+29 10
 A
-30 5
+30 10
 #6204
 club~
 a club~
@@ -72,11 +73,11 @@ club~
    It is a big, wooden club.  
 ~
 #6205
-eternal blade~
-the Eternal Blade~
-A knife hums with eternal energy here.~
+obsidian scalpel immoral experiments~
+the Obsidian Scalpel of Immoral Experiments~
+An obsidian scalpel lies here, radiating evil.~
 ~
-5 bgnopqr 0 0 0 ano 0 0 0 0 0 0 0
+5 bgjnopqr 0 0 0 ao 0 0 0 0 0 0 0
 5 8 8 3
 10 1000000 200 0 0 25
 E
@@ -85,16 +86,14 @@ starkblade knife dagger blade~
 constantly, and your hand stings a bit when you touch it.  
 ~
 A
-18 10
+29 10
 A
-29 5
-A
-30 5
+30 10
 A
 26 50
 #6206
-crown oak leaves~
-a Crown of Oak Leaves~
+jagged crown oak leaves~
+the Jagged Crown of Oak Leaves~
 A circle of oak leaves in the shape of a crown lies here.~
 ~
 11 gi 0 0 0 ae 0 0 0 0 0 0 0
@@ -119,9 +118,9 @@ war club orc chief~
 the War Club of the Orc Chief~
 A massive club crafted from gnarled ironwood and tipped with jagged obsidian lies here.~
 ~
-5 gmo 0 0 0 an 0 0 0 0 0 0 0
-0 5 18 7
-20 100000 0 0 0 25
+5 bgmop 0 0 0 an 0 0 0 0 0 0 0
+10 25 4 7
+20 100000 0 0 0 15
 E
 war club orc chief~
    The War Club of the Orc Chief is a weapon that inspires terror and respect in
@@ -133,7 +132,381 @@ end, a massive chunk of obsidian has been crudely but effectively lashed to the
 wood.
 ~
 A
-18 8
+18 10
+A
+19 10
+A
+36 5
+A
+17 -10
+#6208
+gorfax warhorn orcish~
+the Warhorn of Gorfax, the Orcish Chieftain~
+A large bone warhorn carved with orcish runes lies here.~
+Nothing.
+~
+14 bgimnop 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
+10 10 0 0 0 15
+E
+taskmaster golden clarion~
+   Unlike the traditional hunting horns used on the surface, the Clarion boasts
+a more compact design, a tightly coiled length that speaks to the dwarven love
+of efficiency.  The instrument, though surprisingly weighty, feels perfectly
+balanced in the Taskmaster's grip, a testament to dwarven craftsmanship.  The
+true power of the Taskmaster's Clarion lies not in its volume, but in its
+piercing clarity.  With a single, sharp blast, the Taskmaster can unleash a call
+that cuts through the din of the forge, echoing through the caverns with an
+unmistakable authority.  This sound carries a power that transcends mere
+communication.  It carries the rhythm of the forge in a series of sharp notes, a
+language understood by every dwarf a call to action, a change of shift, a
+warning of danger.
+~
+A
+18 10
+A
+19 10
+A
+28 10
+A
+30 10
+A
+26 250
+#6209
+necklace severed human ears throng leather~
+a Necklace of Severed Human Ears~
+A leather throng of severed human ears lies here.~
+~
+11 bgi 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 10
+E
+Resistance Insignia Necklace~
+   The Resistance insignia necklace whispers of a long and brutal struggle.  A
+length of worn leather, its surface imbued with the sweat and grime of countless
+battles, serves as the cord.  From it hangs a simple pendant, crafted from a
+piece of scavenged metal.  The once-bright sheen has been dulled by time and the
+elements, etched with a network of scratches and faint scorch marks each a story
+waiting to be told.  Yet, upon its surface, a proud symbol remains the insignia
+of the Resistance.  Though weathered and worn, the emblem retains its sharp
+definition, a defiant spark against the backdrop of hardship.  This necklace is
+more than an ornament it's a badge of honor, a silent testament to the
+sacrifices made and the unwavering resolve that fuels the fight for freedom.
+~
+A
+18 1
+A
+19 7
+#6210
+leather belt dangling skulls~
+a Leather Belt of Dangling Skulls~
+A leather belt with dangling skulls lies here.~
+~
+9 bgmnr 0 0 0 al 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+A
+18 3
+A
+19 7
+#6211
+starwoven cap cosmic insight woven star-woven~
+the Star-Woven Cap of Cosmic Insight~
+A dark cap with twinkling stars woven into the fabric lies here.~
+~
+9 bgnopqr 0 0 0 ae 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+A
+29 10
+A
+30 10
+A
+26 100
+A
+18 1
+A
+19 3
+A
+3 1
+#6212
+moonglow loop etheral acumen~
+the Moonglow Loop of Etheral Acumen~
+A glowing, ring-sized, loop lies here.~
+~
+11 bgjlnopqr 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 3 0 15
+A
+29 10
+A
+30 10
+A
+26 100
+A
+18 1
+A
+19 2
+#6213
+starwoven star-woven amulet cosmic truths~
+the Star-Woven Amulet of Cosmic Truths~
+An amulet of captured stars, woven together like a constellation, lies here.~
+~
+11 bgjlnopqr 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+A
+29 10
+A
+30 10
+A
+26 100
+A
+18 1
+A
+19 2
+#6214
+night-shrouded tunic silent dominion nightshrouded~
+the Night-Shrouded Tunic of Silent Dominion~
+A midnight black mantle floats here radiating evil energy.~
+~
+11 bgjlnopqr 0 0 0 ad 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 10
+A
+29 10
+A
+30 10
+A
+26 100
+A
+18 5
+A
+19 5
+#6215
+iron brazier~
+an Ancient Iron Brazier~
+An ancient iron brazier sends tendrils of incense smoke curling upwards.~
+~
+6 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
+E
+iron brazier~
+   The brazier is a wide, squat vessel of blackened iron, its surface mottled
+with soot and age.  Thick copper bands reinforce its rim, etched with crude but
+purposeful runes that pulse faintly in the firelight.  Inside, heavy coals burn
+with a deep, steady glowmore ember than flamecasting long shadows and sending up
+slow, spiraling plumes of fragrant smoke.  Scattered around its base are charred
+bones, dried herbs, and tiny totemsofferings to whatever spirits Zugrala
+communes with in the flickering dark.
+~
+#6216
+bindings burning brazier~
+the Bindings of the Burning Brazier~
+A pair of arm bindings lay here, burning.~
+~
+9 bgmopq 0 0 0 ai 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+E
+bindings burning brazier~
+   Thick forearm wraps crafted from flame-cured leather, darkened by smoke and
+stained with ember-red hues.  Intricate embroidery of crimson and ochre threads
+traces swirling patterns that mimic rising flames and curling smoke.  Along the
+edges, jagged fragments of blackened bone and glowing emberstones are woven
+securely into the leather, faintly pulsing with a warm, inner light.  The
+bindings emit a subtle heat, as if a fire smolders just beneath their surface,
+and faint hums of ancestral magic seem to ripple and faint hums of ancestral
+magic seem to ripple through their worn fibers.  These bindings carry the weight
+of ancient fire rites, said to strengthen resolve and ignite the wearers spirit
+in the face of shadow.
+~
+A
+18 3
+A
+19 5
+A
+28 10
+A
+30 10
+A
+26 50
+A
+24 -5
+A
+33 3
+A
+37 3
+#6217
+kilt cinderbone rite leather~
+the Leather Kilt of the Cinderbone Rite~
+A kilt made of leather panels and charred bones lies here.~
+~
+9 bgmopq 0 0 0 af 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+E
+kilt cinderbone rite leather~
+   This heavy, ritualistic kilt is fashioned from darkened leather panels
+stitched with sinew and edged in scorched fur.  Charred bone plateseach carved
+with a spirit runehang from braided cords along the hem, clattering softly with
+every movement like the rattling breath of ancient ghosts.  The leather bears
+the faint imprint of old handprints, as if pressed by the dead during rites long
+forgotten.  Worn only in times of deep communion or war, the Kilt of Cinderbone
+marks Zugrala as one who walks the boundary between flame, flesh, and the fading
+world beyond.
+~
+A
+18 5
+A
+19 7
+A
+28 10
+A
+30 10
+A
+26 50
+A
+24 -5
+#6218
+belt smoldering veil~
+the Belt of the Smoldering Veil~
+A smoldering belt lies here.~
+~
+9 bgmopq 0 0 0 al 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+E
+belt smoldering veil~
+   Woven from fire-hardened leather and braided sinew, this belt is adorned with
+charred bone fragments, smoky quartz, and tiny spirit fetishes that seem to
+twitch in unseen breezes.  A faint heat radiates from it, as if embers still
+linger within its stitching.  Whispers sometimes rise from the belt when near
+death or deep magic, cloaking the wearer in flickering shadows and ash.  Said to
+bind Zugrala to both the spirit world and the flame, it is as much a relic as it
+is armor.
+~
+A
+18 5
+A
+19 7
+A
+26 20
+A
+28 10
+A
+30 10
+#6219
+moccasins spirit walk~
+the Moccasins of the Spirit Walk~
+The Moccasins of the Spirit Walk~
+~
+9 bgmopq 0 0 0 ag 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+E
+moccasins scorchfire spirit walk~
+   These worn but resilient moccasins are crafted from supple leather treated in
+sacred flames until darkened and supple, their surfaces mottled with ash and
+ember stains.  The soles are thick and flexible, layered with charred bark and
+reinforced with sinew to protect the wearer from both sharp stones and hot
+coals.  Along the edges, intricate stitching of ember red and smoky gray thread
+forms swirling patterns that seem to flicker like living flames.  Small
+talismans, tiny bones and smoothed stones etched with spirit glyphs, are woven
+into the straps that secure the moccasins, believed to guide and protect the
+wearer on their journey between the physical world and the realm of spirits.  
+When worn, these moccasins seem to hum faintly with the heat of long
+extinguished fires, empowering each step with the ancient power of the scorched
+earth and the restless spirits who walk its ashes.
+
+~
+A
+18 1
+A
+19 3
+A
+28 10
+A
+30 10
+A
+26 20
+A
+24 -10
+#6220
+ironhide boots orc chieftain~
+the Ironhide Boots of the Orc Chieftain~
+A pair of rough, ironhide boots lie here.~
+~
+9 bgmnqr 0 0 0 ag 0 0 0 0 0 0 0
+15 0 0 0
+0 0 0 0 0 15
+E
+ironhide boots chieftain~
+   These boots exude raw dominance.  Each step in them thuds with the weight of
+tribal authority, echoing like a war drum across the battlefield.  The thick
+leather is mottled and scarred, darkened from years of blood, ash, and storm.  
+Iron plates crudely hammered but unbreakable are riveted along the shins and
+toes, each one engraved with symbols of conquest in the runic tongue of the old
+orc tribes.
+~
+A
+18 4
 A
 19 8
+#6221
+leather armband warfighter~
+the Leather Armband of the Warfighter~
+A leather armband lies here.~
+~
+11 bgmnqr 0 0 0 ai 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+leather armband warfighter~
+   This armband is a symbol of grit and unyielding resolve, worn by seasoned
+warriors who have survived the crucible of war.  The leather is thick but
+flexible, molded over time to the shape of the wearers arm like a second skin.
+Deep grooves and notches mark its surface each telling a story of a duel won or
+a battlefield endured.  Iron studs line the edges, not only to reinforce but
+also to remind foes of the wearers readiness to strike.  Faint remnants of red
+war paint cling stubbornly to its surface, remnants of the fierce tribal rituals
+before battle.  To the untrained eye, it may seem simple, but to those who know,
+it is a badge of honor, endurance, and raw strength.
+~
+A
+18 5
+A
+19 7
+#6222
+fistwraps fleshforged mutant~
+the Fistwraps of the Fleshforged Mutant~
+A pair of fistraps lie here, reeking of rotting flesh.~
+~
+9 bg 0 0 0 ah 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 0
+E
+fistwraps fleshforged mutant~
+   These are not gloves in the traditional sensejust lengths of thick, blackened
+leather, torn from tanned beast-hide and reek with the scent of scorched flesh.
+Each strip is roughly stitched with sinew, some still bearing the puckered
+texture of the flesh it was peeled from.  They're wrapped tightly around the
+wearer's knuckles, forearms, and wrists, forming a makeshift second skin that's
+more restraint than armor.  The leather itself is stiff, yet somehow
+pliantrumored to have been soaked in alchemical vats to hold against the warped
+growth of the mutant orc who first wore them.  Under strain, the wraps groan
+like twisted bark, and faint scars of heat-forged sigils pulse when the wearer
+clenches a fist.  There are no ornaments.  No plates.  No elegance.  Only
+purpose: to bind together muscle too massive for nature, and to focus it into
+one brutal intentdestruction.
+~
+A
+18 10
+A
+19 10
+A
+17 10
+A
+24 10
 $~

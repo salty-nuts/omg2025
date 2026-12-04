@@ -1243,6 +1243,9 @@ ACMD(do_pour)
   struct obj_data *from_obj = NULL, *to_obj = NULL;
   int amount = 0;
 
+  if (subcmd != SCMD_POUR && subcmd != SCMD_FILL)
+    return;
+
   two_arguments(argument, arg1, arg2);
 
   if (subcmd == SCMD_POUR)
@@ -1344,13 +1347,14 @@ ACMD(do_pour)
     send_to_char(ch, "A most unproductive effort.\r\n");
     return;
   }
-  if ((GET_OBJ_VAL(to_obj, 0) < 0) ||
-      (!(GET_OBJ_VAL(to_obj, 1) < GET_OBJ_VAL(to_obj, 0))))
+  if ((GET_OBJ_VAL(to_obj, 1) != 0) &&
+      (GET_OBJ_VAL(to_obj, 2) != GET_OBJ_VAL(from_obj, 2)))
   {
     send_to_char(ch, "There is already another liquid in it!\r\n");
     return;
   }
-  if (!(GET_OBJ_VAL(to_obj, 1) < GET_OBJ_VAL(to_obj, 0)))
+  if ((GET_OBJ_VAL(to_obj, 0) < 0) ||
+      !(GET_OBJ_VAL(to_obj, 1) < GET_OBJ_VAL(to_obj, 0)))
   {
     send_to_char(ch, "There is no room for more.\r\n");
     return;
@@ -1472,8 +1476,8 @@ static void wear_message(struct char_data *ch, struct obj_data *obj, int where)
       {"$n places $p on $s face.",
        "You place $p on your face."},
 
-      {"$n tether $p to $s belt.",
-        "You tether $p to your belt."}
+      {"$n slides $p around $s wrist.",
+        "You slide $p around your wrist."}
   };
 
   act(wear_messages[where][0], TRUE, ch, obj, 0, TO_ROOM);
@@ -1605,6 +1609,18 @@ int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
 
   if (!arg || !*arg)
   {
+    if (CAN_WEAR(obj, ITEM_WEAR_HOLD) && GET_OBJ_TYPE(obj) == ITEM_LIGHT)
+      where = WEAR_LIGHT;
+    if (CAN_WEAR(obj, ITEM_WEAR_HOLD) && GET_OBJ_TYPE(obj) != ITEM_LIGHT)
+      where = WEAR_HOLD;      
+    if (CAN_WEAR(obj, ITEM_WEAR_WIELD) && !CAN_WEAR(obj, ITEM_WEAR_OFFHAND))
+      where = WEAR_WIELD;
+    if (CAN_WEAR(obj, ITEM_WEAR_OFFHAND) && !CAN_WEAR(obj, ITEM_WEAR_WIELD))
+      where = WEAR_OFFHAND;
+    if (CAN_WEAR(obj, ITEM_WEAR_FLOATING))
+      where = WEAR_FLOATING;
+    if (CAN_WEAR(obj, ITEM_WEAR_KEYRING))
+      where = WEAR_KEYRING;
     if (CAN_WEAR(obj, ITEM_WEAR_FINGER))
       where = WEAR_FINGER_R;
     if (CAN_WEAR(obj, ITEM_WEAR_NECK))

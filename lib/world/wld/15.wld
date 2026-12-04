@@ -1,742 +1,1643 @@
 #1500
-A Road Leading From The Bank~
-   You find yourself on a small road leading away from the edge
-of the River of Lost Souls.  The dark waters of the River can
-be seen and heard just south of here.  Looking to the east and
-west, you see only the walls of the rocky cliffs.  Off to the
-north a strange path seems to lead straight into the depths of
-the mountain.
+The Pathway Before the Bridge~
+You are in an unfinished room.
 ~
-15 4 0 0 0 4
+15 4 0 0 0 0
 D0
-A strange path leads northwards.
 ~
 ~
-0 -1 1501
-D2
-The River of Lost Souls flows just to the south of here.
-~
-~
-0 -1 5619
+0 0 1501
 S
 #1501
-A Long Road~
-   You stand here in spiritual emptiness, beginning a long and dangerous
-path.  Your honest submission has already been made, but the truth of your
-heart has yet to be told.  Leave here now, and do not come back until
-you have grown.
+The Southern Anchor of the Bridge of Light~
+   You step onto a shimmering pathway of solidified light, spanning an infinite,
+star-dusted void.  A gentle, resonant hum fills the air.  The light is pure,
+ethereal, and impossibly beautiful.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1502
+0 0 1502
 D2
 ~
 ~
-0 -1 1500
+0 0 1500
 S
 #1502
-A Long Road~
-   You stop for a moment, screaming in frustration.  Surely it was that one
-sin that was avoidable, of all that you regret.  The hitting and the hurting
-flash briefly before you.  Moments later the pain passes, and the straight
-path reveals itself before you.
+The Bridge of Light~
+   The bridge curves gently upwards, the light around you intensifying subtly.
+Distant, ethereal music begins to filter through the hum.  Below, the void seems
+to deepen, dotted with pinpricks of light that could be distant stars or cosmic
+dust.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1503
+0 0 1503
 D2
 ~
 ~
-0 -1 1501
+0 0 1501
 S
 #1503
-A Long Road~
-   The road clears, the fog and pain of the first few steps left behind
-you.  Despite the sudden clarity, your mind is still haunted, images of
-an old woman kneeling in prayer, eyes closing, smiling and crying.
+The Crest of the Bridge of Light~
+   Here, the bridge arches to its highest point, offering an unparalleled view
+of the Empyrean expanse.  The light here feels purest and most intense,
+resonating deep within you as if the very air sings with divine energy.  Below,
+the cosmic void stretches infinitely, studded with countless, impossibly bright
+celestial bodies.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1504
+0 0 1504
 D2
 ~
 ~
-0 -1 1502
+0 0 1502
 S
 #1504
-A Long Road~
-   Looking ahead, you can see that the path you have been following will
-soon come to an end, but something in the cold and the breeze tells you
-that that will be only the beginning of the journey.
+The Bridge of Light~
+   As you pass the crest, the Bridge of Light begins its gentle downward slope.
+The majestic gateway to the Spires, once a distant glimmer, now looms larger and
+more defined ahead, radiating an undeniable pull.  The air, still vibrant with
+light and song, feels like it's drawing you forward, promising deeper wonders
+within the celestial realm.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1505
+0 0 1505
 D2
 ~
 ~
-0 -1 1503
+0 0 1503
 S
 #1505
-A Test for the Faithful~
-   It is here finally that decisions must be made.  The first one that
-confronts you is simple enough, to walk in the darkness, or to walk in
-the light.  Only the depths of your soul can decide, but remember this
-much: the same truth lies at the end of both paths.
+The Northern Anchor of the Bridge of Light~
+   You've reached the very end of the Bridge of Light, where its shimmering,
+ethereal form firmly connects to a vast, radiant platform.  This platform serves
+as the immediate foundation for the colossal Gateway to the Spires, which towers
+majestically before you.  The air here thrums with concentrated celestial power,
+signaling your imminent entry into the heart of the Empyrean realm.
 ~
-15 8 0 0 0 0
-D4
-~
-~
-0 -1 1507
-D5
+15 0 0 0 0 0
+D0
 ~
 ~
-0 -1 1506
+0 0 1506
+D2
+~
+~
+0 0 1504
 S
 #1506
-Halls of the Forgotten~
-   Even the darkest have a place on the road to the truth.  It is in this
-place, so empty and forgotten, that God has chosen the worst, and brought
-them close to Him for one last time.
+The Gateway to the Spires of Light~
+   Passing beyond the northern anchor of the bridge, you stand directly before
+the immense Gateway to the Celestial Spires.  This isn't a mere archway, but a
+structure seemingly woven from pure starlight and solidified divine will,
+reaching impossible heights.  Its surface shimmers with iridescent colors, and a
+profound, resonating hum emanates from its depths, promising entry into a realm
+of untold splendor and power.
 ~
-15 8 0 0 0 0
-D1
-~
-~
-0 -1 1513
-D3
-~
-~
-0 -1 1508
-D4
+15 0 0 0 0 0
+D0
 ~
 ~
-0 -1 1505
+0 0 1507
+D2
+~
+~
+0 0 1505
 S
 #1507
-Shahadah~
-   It was written once, on an ancient parchment in a curious and flowing
-script, that there is in fact no god but Allah, and that Muhammad was
-the last of His Prophets.  With this recognition, all else became empty
-and meaningless.
+The Spires of Light~
+   You step through the colossal Gateway and into the heart of The Spires of
+Light.  Towering, translucent structures of pure celestial crystal and condensed
+starlight pierce the infinite sky in every direction, radiating an almost
+blinding brilliance.  Pathways of solidified light weave between these
+monumental formations, and the entire expanse hums with a deep, pervasive
+energy, a testament to the divine architects of this wondrous city.
 ~
-15 8 0 0 0 0
-D1
-~
-~
-0 -1 1523
-D3
+15 0 0 0 0 0
+D0
 ~
 ~
-0 -1 1518
-D5
+0 0 1508
+D2
 ~
 ~
-0 -1 1505
+0 0 1506
 S
 #1508
-Earthly Evil~
-   Whatever it carries, that rage converts into a weapon.  Wrath supplies
-all with arms.  When an angry man thirsts for blood anything will serve
-him for a spear.  Fury turns a stick into a cudgel.
+The Southern Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1509
+0 0 1516
 D1
 ~
 ~
-0 -1 1506
+0 0 1509
+D2
+~
+~
+0 0 1507
+D3
+~
+~
+0 0 1515
 S
 #1509
-Misguidance~
-   Some have been brought here not for what they did, but what they
-failed to do.  It is these, the poor souls that were presented the
-fair evidence and rejected it with an honest mind, that deserve our
-pity the most of all.
+The Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1510
-D2
+0 0 1510
+D3
 ~
 ~
-0 -1 1508
+0 0 1508
 S
 #1510
-Temptation~
-   Old tales tell of a conversation between the devil and the Prophet
-Jesus: the devil offered him a kingdom, vast riches, the temptation of
-a glorious near-death saved by his angels.  Even this Messenger of God
-was forced to stop and think.  Imagine how hard it could be for the rest.
+The Eastern Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1511
+0 0 1511
+D1
+~
+~
+0 0 1522
 D2
 ~
 ~
-0 -1 1509
+0 0 1509
+D3
+~
+~
+0 0 1516
 S
 #1511
-Hypocrisy~
-   He called the populace to strict religious purity, rigidly enforcing
-the times of prayer and the most correct forms of the words of the Muezzin.
-All of this he strengthened by his most impeccable example, shunning all
-riches and riding in tattered rags through his capital on the back of a
-donkey.  Despite all this, remember.  Behind closed doors, all men are
-hypocrites.
+The Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
-D0
-~
-~
-0 -1 1512
+15 0 0 0 0 0
 D2
 ~
 ~
-0 -1 1510
+0 0 1510
+D3
+~
+~
+0 0 1512
 S
 #1512
-Hate~
-   There is little in life much easier, and truthfully, little that is a
-quicker ticket to damnation.  You give brief thanks that you have come to
-the end of these trials, but your words are drowned out by something
-much louder, a mechanical preaching that drowns your ears in anger.  You
-hear a steady, repetitive litany of the same phrase, over and over again:
-"I go the way history dictates with the blind assurance of a sleep-walker."
+The Northern Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1528
+0 0 1527
+D1
+~
+~
+0 0 1511
 D2
 ~
 ~
-0 -1 1511
+0 0 1516
+D3
+~
+~
+0 0 1513
 S
 #1513
-Spiritual Danger~
-   Some evils are tangible, solid, so evident that they spit you right in
-the face.  Others are more clever, more subtle, and it is these that present
-the greatest danger.  Looking down the hall before you, a great fear fills
-your heart, and a great, heavy longing.
+The Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
-D0
-~
-~
-0 -1 1514
-D3
+15 0 0 0 0 0
+D1
 ~
 ~
-0 -1 1506
+0 0 1512
+D2
+~
+~
+0 0 1514
 S
 #1514
-The Fall~
-   In the beginning, he was the best, the most beautiful of all the angels,
-and God's most loved creation.  Look at your own beauty, human, and do what
-he could not.  Look at your beauty, and learn to kneel!
+The Western Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1515
+0 0 1513
+D1
+~
+~
+0 0 1516
 D2
 ~
 ~
-0 -1 1513
+0 0 1515
+D3
+~
+~
+0 0 1517
 S
 #1515
-Temptation~
-   Temptation is the IF, the wondering, the second-guessing, the "I will
-be a better man... if..."  And that if is usually taken, sitting alone,
-listening to that voice, calling you, offering such an easy way, but such
-a crooked one.
+The Lumina Plaza~
+   You find yourself amidst the sprawling beauty of the Lumina Plaza, a vibrant
+heart within the Spires of Light.  Here, pathways of shimmering, condensed light
+weave between colossal, translucent spires that hum with celestial energy.  The
+air is alive with a soft, harmonious resonance, and the light, while intensely
+brilliant, feels warm and inviting.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1516
-D2
+0 0 1514
+D1
 ~
 ~
-0 -1 1514
+0 0 1508
 S
 #1516
-The Last Day~
-   The din of a great battle shakes these halls, the moans of the earth
-erupting at the shakings of the End Time.  Be ready for that day, be very
-ready, for if you are not, he will claim you for one of his own.
+The Nexus of the Lumina~
+   This central chamber is where all the plaza's radiant pathways converge.  
+Here, the surrounding spires appear to culminate, their light focusing into a
+singular, breathtaking brilliance.  The air itself feels distilled, vibrating
+with pure Empyrean essence, and the harmonious hum of the entire complex reaches
+its most resonant point, creating an overwhelming sense of divine power and
+perfect order.  This is clearly the strategic and energetic core of this
+celestial district.
 ~
-15 9 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1517
+0 0 1512
+D1
+~
+~
+0 0 1510
 D2
 ~
 ~
-0 -1 1515
+0 0 1508
+D3
+~
+~
+0 0 1514
 S
 #1517
-Flame~
-   Undescribable horror and pain, a blackness drowned out only by the
-burning anguish, the inextinguishable fire coming not from some burning
-wood or molten lava but from the brightness and pain of the horrible,
-tortured souls that surround, everywhere you turn.
+The Vestibule of Whispers~
+   This section of the Lumina Plaza feels more hushed, less bustling than the
+central Nexus.  The light here is softer, almost diffused, revealing intricate
+carvings of celestial script upon the translucent crystalline walls.  A faint,
+almost imperceptible hum, like distant murmurs, can be felt in the air.
 ~
-15 9 0 0 0 0
-D0
-~
-~
-0 -1 1530
-D2
+15 0 0 0 0 0
+D1
 ~
 ~
-0 -1 1516
+0 0 1514
+D3
+~
+~
+0 0 1518
 S
 #1518
-Earthly Light~
-   To slip into evil is easy, but walking this path is the hardest of
-all.  Even the four you will find here today have strayed from the line
-at least once in their lives, and there are still some living who curse
-the very sound of their names.  Despite all this, confront them now, and
-let their actions serve as your example.
+The Scriptorium Threshold~
+   The soft light from the plaza fades as you step into a narrower, more solemn
+corridor.  The walls here are lined with glowing, crystalline shelves holding
+countless scrolls of pure light and shimmering tomes.  A faint, scholarly scent,
+like ozone and ancient parchment, hangs in the air, hinting at the vast
+knowledge contained within.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1519
+0 0 1520
 D1
 ~
 ~
-0 -1 1507
+0 0 1517
+D2
+~
+~
+0 0 1521
+D3
+~
+~
+0 0 1519
 S
 #1519
-The Light of the Rashidun~
-   Many believed that the Prophet would never die, but when the stark
-evidence of his body confronted them, it soon became necessary to provide
-for the future.  The four that came after are called the Rashidun, the
-rightly-guided Caliphs that would spread the word and the light, and with
-it forge one of history's greatest empires.
+The Western Scriptorium~
+   You step into a vast and solemn chamber carved from luminous obsidian and
+veined with glowing celestial script.  Countless crystalline shelves, impossibly
+high, stretch into the ethereal distance, laden with tomes of pure light,
+shimmering scrolls, and resonating tablets.  The air is still, thick with the
+scent of ozone and timeless knowledge, and a faint, almost imperceptible whisper
+of ancient truths seems to emanate from the very walls.
 ~
-15 8 0 0 0 0
-D0
-~
-~
-0 -1 1520
-D2
+15 0 0 0 0 0
+D1
 ~
 ~
-0 -1 1518
+0 0 1518
 S
 #1520
-The Light of the Rashidun~
-   The first Caliphs were chosen by consultation with a noble council
-of elders, each of whom, hoping to lead the world of Islam alone, voted
-to elect the one amongst them they thought was the weakest.  Each time,
-they were wrong.  Each one was more noble, more upright than the one
-before.
+The Northern Scriptorium~
+   You step into a vast and solemn chamber carved from luminous obsidian and
+veined with glowing celestial script.  Countless crystalline shelves, impossibly
+high, stretch into the ethereal distance, laden with tomes of pure light,
+shimmering scrolls, and resonating tablets.  The air is still, thick with the
+scent of ozone and timeless knowledge, and a faint, almost imperceptible whisper
+of ancient truths seems to emanate from the very walls.
 ~
-15 8 0 0 0 0
-D0
-~
-~
-0 -1 1521
+15 0 0 0 0 0
 D2
 ~
 ~
-0 -1 1519
+0 0 1518
 S
 #1521
-The Light of the Rashidun~
-   Every majestic and happy tale must end, usually all too soon, and thus
-it was with the golden age of the Caliphate.  The Rashidun were pure men,
-good men, true to the path, but their followers soon began to bicker, and
-civil war was on the horizon.
+The Southern Scriptorium~
+   You step into a vast and solemn chamber carved from luminous obsidian and
+veined with glowing celestial script.  Countless crystalline shelves, impossibly
+high, stretch into the ethereal distance, laden with tomes of pure light,
+shimmering scrolls, and resonating tablets.  The air is still, thick with the
+scent of ozone and timeless knowledge, and a faint, almost imperceptible whisper
+of ancient truths seems to emanate from the very walls.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1522
-D2
-~
-~
-0 -1 1520
+0 0 1518
 S
 #1522
-The Light of the Rashidun~
-   The end of the Rashidun was the beginning of Schism.  The memories
-of the Prophet and the living example of the Caliphs proved to be
-insufficient example to the faithful.  Ali died, and some say that
-with him the Caliphate died too, a martyr, his blood still flowing in
-the nameless river.
+The Fiery Antechamber~
+   The luminous beauty of the Lumina Plaza gives way to a chamber that pulses
+with intense, radiant heat.  The walls here are molten crystal, constantly
+shifting with inner light, and the air shimmers as if seen through a heat haze.
+The distant clang of colossal hammers on divine metal echoes through the space,
+signaling an active forge of immense power.
 ~
-15 8 0 0 0 0
-D0
-~
-~
-0 -1 1531
-D2
+15 0 0 0 0 0
+D1
 ~
 ~
-0 -1 1521
+0 0 1523
+D3
+~
+~
+0 0 1510
 S
 #1523
-Spritual Reward~
-   Behold, Allah is the Provider, the most Generous.  He would not suffer
-his believers to walk the path of light without guidance.  He provided the
-Prophets, may peace be upon them, and in the examples of their own growth,
-we shall find the truth of our own.
+The Celestial Forge~
+   You step into a breathtaking chamber of unimaginable scale where raw divine
+power is honed and shaped.  Rivers of incandescent light flow like molten metal
+through channels in the obsidian-like floor, culminating in a colossal central
+anvil, seemingly forged from a captured star.  Colossal ethereal hammers,
+wielded by unseen forces, rise and fall with thunderous, rhythmic precision,
+sending showers of brilliant sparks that light the cavernous space.  The heat
+The heat here is immense, yet it feels purifying rather than destructive, as the
+very essence of creation hums in the air.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1524
+0 0 1524
+D1
+~
+~
+0 0 1526
+D2
+~
+~
+0 0 1525
 D3
 ~
 ~
-0 -1 1507
+0 0 1522
 S
 #1524
-Creation~
-   In the creation of the heavens and the earth, and in the alternation of
-night and day, there are signs for men of sense; those that remember Allah
-say: "Lord, You have not created this in vain!"
+The Armament Forge~
+   You step into a chamber dedicated to the meticulous creation of divine
+defenses.  Colossal crystalline presses, powered by contained starlight, slowly
+descend to shape impossibly tough plates of solidified light.  Ethereal beings
+meticulously inscribe runes of protection onto nascent shields, while shimmering
+streams of liquid-gold aether flow into intricate molds.  The air here hums with
+a focused, resilient energy, a testament to the unyielding nature of the armor
+being forged.
 ~
-15 8 0 0 0 0
-D0
-~
-~
-0 -1 1525
+15 0 0 0 0 0
 D2
 ~
 ~
-0 -1 1523
+0 0 1523
 S
 #1525
-Revelation~
-   The Angel Gabriel came to him and said: "Read!"  He replied: "But I
-cannot!"  The order was repeated three times, until the Angel himself
-said: "Read, in the name of your Lord who created man from clots of blood.
-Praise be to God, Lord of the Universe."
+The Weapons Forge~
+   You enter a roaring chamber ablaze with contained starlight, where the very
+essence of combat is painstakingly crafted.  Here, colossal presses condense raw
+light into razor-sharp blades, while ethereal smiths rhythmically hammer bolts
+of pure plasma into impossibly precise weapon forms.  The air crackles with
+untamed power, echoing with the sharp ring of divine steel and the hiss of
+superheated energy.  This is where the instruments of Empyrean might are brought
+to perfection.
 ~
-15 8 0 0 0 0
+15 0 0 0 0 0
 D0
 ~
 ~
-0 -1 1526
-D2
-~
-~
-0 -1 1524
+0 0 1523
 S
 #1526
-Conversion~
-   Unbelievers, I do not worship what you worship, nor do you worship
-what I worship.  I shall never worship what you worship, nor will you
-ever worship what I worship.  You have your own religion, and I have
-mine.
+The Relic Forge~
+   You step into a chamber bathed in soft, pulsing light, where the air hums
+with profound, ancient magic.  Here, shimmering fragments of celestial essence
+are carefully infused into nascent artifacts, and cosmic dust swirls around
+crystalline altars where divine will is bound into potent talismans.  Glowing
+sigils activate and fade across the floor, guiding intricate rituals of
+attunement and power.  This is where the Empyrean's most unique and sacred
+relics are brought into being.
 ~
-15 8 0 0 0 0
-D0
+15 0 0 0 0 0
+D3
 ~
 ~
-0 -1 1527
-D2
-~
-~
-0 -1 1525
+0 0 1523
 S
 #1527
-Deliverance~
-   The balance had been made, the soul placed in readiness, and the final
-measurement taken.  For those that have come this far, surely this is the
-day of immortality!
+The Celestial Radiance~
+   You step into a chamber of pure, unadulterated light, where the very fabric
+of existence seems to shimmer with divine energy.  This is a place of
+overwhelming brilliance, where celestial radiance pulses with a rhythmic
+intensity that can almost be felt as a physical touch.  Pathways here appear to
+be woven from solidified starlight, leading ever upward into the boundless
+heavens.  An immense power hums within every particle of air, signaling your
+proximity to the highest celestial beings.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
 D0
 ~
 ~
-0 -1 1533
-D2
+0 0 1528
+D4
 ~
 ~
-0 -1 1526
+0 0 1005
 S
 #1528
-Repentance~
-   God forgives those who commit evil in ignorance, for He is all-knowing
-and wise.  But He will not forgive those who do evil, and when death comes
-to them, say: "Now we repent!"  For those We have prepared a woeful scourge.
+The Consecrated Approach~
+   A grand, crystalline pathway stretches before you, flanked by towering
+effigies of silent, watchful angels with lowered wings.  The radiant light here
+is filtered, creating a serene, almost blinding white glow that seems to cleanse
+the very air you breathe.  A profound sense of solemnity pervades this space,
+guiding you forward towards the awe-inspiring edifice that slowly reveals itself
+in the distance.  Every step on this hallowed ground feels like an ascent, a
+preparation for entrance into an ultimate sanctuary.
 ~
-15 9 0 0 0 0
-D1
+15 8388608 0 0 0 0
+D0
 ~
 ~
-0 -1 1529
+0 0 1529
 D2
 ~
 ~
-0 -1 1512
-D4
-~
-~
-0 -1 1534
+0 0 1527
 S
 #1529
-Pilgrimage~
-   It is incumbent upon all Muslims to make the pilgrimage to Mecca once
-in their lifetime, if they are able, and for those unfortunate enough to
-follow the lives of the lower evils, such a pilgrimage with an open and
-contrite heart shall absolve them of all.
+The Consecrated Approach~
+   A grand, crystalline pathway stretches before you, flanked by towering
+effigies of silent, watchful angels with lowered wings.  The radiant light here
+is filtered, creating a serene, almost blinding white glow that seems to cleanse
+the very air you breathe.  A profound sense of solemnity pervades this space,
+guiding you forward towards the awe-inspiring edifice that slowly reveals itself
+in the distance.  Every step on this hallowed ground feels like an ascent, a
+preparation for entrance into an ultimate sanctuary.
 ~
-15 9 0 0 0 0
-D1
-~
-~
-0 -1 1530
-D3
-~
-~
-0 -1 1528
-D4
+15 8388608 0 0 0 0
+D0
 ~
 ~
-0 -1 1535
+0 0 1530
+D2
+~
+~
+0 0 1528
 S
 #1530
-Intercession~
-   It is written that no one may intercede with God on behalf of another.
-No prayers from another may save the soul of a doomed man; his only hope
-is prayers of his own.
+The Consecrated Approach~
+   A grand, crystalline pathway stretches before you, flanked by towering
+effigies of silent, watchful angels with lowered wings.  The radiant light here
+is filtered, creating a serene, almost blinding white glow that seems to cleanse
+the very air you breathe.  A profound sense of solemnity pervades this space,
+guiding you forward towards the awe-inspiring edifice that slowly reveals itself
+in the distance.  Every step on this hallowed ground feels like an ascent, a
+preparation for entrance into an ultimate sanctuary.
 ~
-15 9 0 0 0 0
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1532
 D2
 ~
 ~
-0 -1 1517
-D3
-~
-~
-0 -1 1529
-D4
-~
-~
-0 -1 1536
+0 0 1529
 S
 #1531
-The Upper Reaches~
-   You have traveled the righteous path, and you have faced the examples
-of the true models of the Prophet.  Only the final journey awaits you;
-live like this and you shall live forever.
+Before the Basilica of the Most High~
+   A vast, open plaza of polished, celestial crystal stretches before you,
+bathed in a soft, ethereal glow.  In the distance, rising impossibly high into
+the Empyrean heavens, you can discern the majestic, shimmering form of the
+Basilica, its upper spires piercing distant nebulae.  Directly ahead, a colossal
+stairway of pure, condensed light begins its arduous ascent towards that
+ultimate sanctuary.  The air here vibrates with an profound, expectant silence,
+marking the true commencement of your journey to the divine.
 ~
-15 8 0 0 0 0
-D1
+15 8388608 0 0 0 0
+D0
 ~
 ~
-0 -1 1532
+0 0 1532
 D2
 ~
 ~
-0 -1 1522
-D5
-~
-~
-0 -1 1534
+0 0 1530
 S
 #1532
-The Upper Reaches~
-   When the records of men's deeds are laid open, and heaven is stripped
-bare; when Hell burns fiercely and Paradise is brought near: then each
-soul shall know what it has done.
+The Stairway to the Basilica~
+   A colossal stairway of flawless, shimmering light ascends before you,
+seemingly without end, piercing through layers of ethereal clouds.  Each
+luminous riser radiates with an ancient, silent power, leading ever higher
+towards the monumental archway of the ultimate sanctuary.  The ascent is
+arduous, but the sheer majesty of the journey urges you onward, drawing you
+closer to the heart of the celestial realm.  This hallowed climb embodies the
+final approach to the divine.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
 D1
 ~
 ~
-0 -1 1533
+0 0 1533
 D3
 ~
 ~
-0 -1 1531
-D5
-~
-~
-0 -1 1535
+0 0 1530
 S
 #1533
-The Upper Reaches~
-   You have traveled the righteous path, and your own journey has
-imitated the evolution of the most perfect soul.  Only one final
-path awaits you; die as the one in the room before, and your death
-will mean nothing.
+The Narthex of the Basilica~
+   You step through the colossal, gleaming doors into a vast, awe-inspiring
+antechamber where the sheer scale of the divine architecture truly begins to
+unfold.  Soaring columns of pure light pierce an impossibly high, vaulted
+ceiling, and intricate celestial patterns glow softly on the polished,
+crystalline floor.  A profound silence, deeper than any you've known, fills this
+space, broken only by the distant, echoing resonance of the grand nave ahead.  
+This hallowed vestibule prepares your spirit for the ultimate sanctity of the
+chambers beyond.
 ~
-15 8 0 0 0 0
+15 8388612 0 0 0 0
+D0
+~
+~
+0 0 1552
+D1
+~
+~
+0 0 1534
 D2
 ~
 ~
-0 -1 1527
+0 0 1547
 D3
 ~
 ~
-0 -1 1532
-D5
-~
-~
-0 -1 1536
+0 0 1532
 S
 #1534
-The Final Facing~
-   The last of the darkness lies behind you; only the straight path
-remains.  Go forth with a clean heart.  Only the penitent shall find
-what they seek. Continue to receive the reward you deserve.
+The Western Nave of the Basilica~
+   You've stepped into a vast and awe-inspiring expanse where soaring arches of
+pure light converge high overhead.  Sunlight, purer than any earthly ray,
+streams through colossal stained-glass windows, illuminating rows of
+meticulously crafted pews carved from glowing crystal.  This hallowed space hums
+with a profound sense of divine order and quiet reverence.
 ~
-15 12 0 0 0 0
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1557
 D1
 ~
 ~
-0 -1 1535
-D4
+0 0 1535
+D2
 ~
 ~
-0 -1 1531
-D5
+0 0 1562
+D3
 ~
 ~
-0 -1 1528
+0 0 1533
 S
 #1535
-The Final Facing~
-   The last of the darkness lies behind you; only the straight path
-remains.  Go forth with a clean heart.  Only the penitent shall find
-what they seek. Continue to receive the reward you deserve.
+The Nave of the Basilica~
+   You stand within a magnificent, soaring hall where colossal arches of pure
+light converge high above, creating a breathtaking expanse.  Sunlight, purer
+than any earthly ray, floods the space through immense stained-glass windows,
+illuminating meticulously crafted pews and alcoves holding powerful Archangel
+statues.  This hallowed ground hums with an immense, palpable reverence, serving
+as the central heart of the divine edifice.
 ~
-15 12 0 0 0 0
+15 8388608 0 0 0 0
 D0
 ~
 ~
-0 -1 1537
+0 0 1558
 D1
 ~
 ~
-0 -1 1536
+0 0 1536
+D2
+~
+~
+0 0 1563
 D3
 ~
 ~
-0 -1 1534
-D4
-~
-~
-0 -1 1532
-D5
-~
-~
-0 -1 1529
+0 0 1534
 S
 #1536
-The Final Facing~
-   The last of the darkness lies behind you; only the straight path
-remains.  Go forth with a clean heart.  Only the penitent shall find
-what they seek. Continue to receive the reward you deserve.
+The Central Nave of the Basilica~
+   You stand at the very heart of the cathedral's immense central hall, where
+colossal arches converge overhead, drawing all eyes towards a distant, blazing
+altar.  Pews of pure light stretch outwards in perfect symmetry, bathed in the
+brilliant, unfiltered glow streaming from a towering central spire.  Here, the
+presence of the divine feels most concentrated, resonating with every step on
+the hallowed floor.
 ~
-15 12 0 0 0 0
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1559
+D1
+~
+~
+0 0 1537
+D2
+~
+~
+0 0 1564
 D3
 ~
 ~
-0 -1 1535
+0 0 1535
+S
+#1537
+The Nave of the Basilica~
+   You stand within a magnificent, soaring hall where colossal arches of pure
+light converge high above, creating a breathtaking expanse.  Sunlight, purer
+than any earthly ray, floods the space through immense stained-glass windows,
+illuminating meticulously crafted pews and alcoves holding powerful Archangel
+statues.  This hallowed ground hums with an immense, palpable reverence, serving
+as the central heart of the divine edifice.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1560
+D1
+~
+~
+0 0 1538
+D2
+~
+~
+0 0 1565
+D3
+~
+~
+0 0 1536
+S
+#1538
+The Eastern Nave of the Basilica~
+   You find yourself in the eastern expanse of the grand hall, where colossal
+arches of pure light mirror those on the opposing side, creating a breathtaking
+sense of symmetrical majesty.  Here, the light gleams with a softer, almost
+ethereal quality, illuminating intricate murals depicting celestial victories
+and divine prophecies on the shimmering walls.  This serene section of the nave
+feels imbued with a hopeful, visionary energy, drawing you further into its
+sacred depths.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1561
+D1
+~
+~
+0 0 1539
+D2
+~
+~
+0 0 1566
+D3
+~
+~
+0 0 1537
+S
+#1539
+The Crossing of the Basilica~
+   You stand at the awe-inspiring intersection of the cathedral's primary axes,
+where the vast nave, soaring transepts, and the hallowed chancel dramatically
+converge.  Light from an unseen celestial source above streams down through this
+immense central void, bathing everything in an overwhelming, pure brilliance.  
+The very air here hums with an immense, palpable power, serving as the resonant
+heart and spiritual focal point of the entire divine edifice.
+~
+15 8388612 0 0 0 0
+D0
+~
+~
+0 0 1543
+D1
+~
+~
+0 0 1540
+D2
+~
+~
+0 0 1545
+D3
+~
+~
+0 0 1538
+S
+#1540
+The Choir of the Basilica~
+   You step into a hallowed sanctuary, separated from the main crossing by
+screens of shimmering light and intricate, gilded railings.  Ornate choir
+stalls, carved from glowing crystal, line the walls, facing a magnificent high
+altar that pulses with an inner, divine light.  The air here vibrates with an
+ethereal, almost silent symphony, a profound harmony that resonates with every
+fiber of your being, preparing you for the ultimate presence.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1567
+D1
+~
+~
+0 0 1541
+D2
+~
+~
+0 0 1575
+D3
+~
+~
+0 0 1539
+S
+#1541
+The Choir of the Basilica~
+   You step into a hallowed sanctuary, separated from the main crossing by
+screens of shimmering light and intricate, gilded railings.  Ornate choir
+stalls, carved from glowing crystal, line the walls, facing a magnificent high
+altar that pulses with an inner, divine light.  The air here vibrates with an
+ethereal, almost silent symphony, a profound harmony that resonates with every
+fiber of your being, preparing you for the ultimate presence.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1568
+D1
+~
+~
+0 0 1542
+D2
+~
+~
+0 0 1574
+D3
+~
+~
+0 0 1540
+S
+#1542
+The Apse of the Basilica~
+   You step into the most sacred and radiant heart of the cathedral, a vast,
+curving sanctuary bathed in a blinding, pure brilliance that emanates from an
+unseen source.  At its center stands the magnificent High Altar, a colossal slab
+of pulsating light that seems to draw all celestial energy towards it, radiating
+an overwhelming sense of divine presence.  The very air here vibrates with the
+raw power of Adonai, preparing your soul for the ultimate encounter.
+~
+15 8388608 0 0 0 0
+D3
+~
+~
+0 0 1541
+S
+T 1505
+#1543
+The Northern Trancept of the Basilica~
+   You step into the grand, north-facing arm of the Basilica, a vast hall filled
+with an intense, unwavering light that seems to emanate from every surface.  At
+its far end, a colossal alcove dominates the space, within which stands a
+magnificent statue radiating immense, palpable power, unmistakably representing
+one of Adonai's mightiest Archangels.  The air here thrums with concentrated
+divine energy, a testament to the powerful celestial being enshrined within.
+~
+15 8388612 0 0 0 0
+D0
+~
+~
+0 0 1544
+D1
+~
+~
+0 0 1567
+D2
+~
+~
+0 0 1539
+D3
+~
+~
+0 0 1561
+S
+#1544
+The Northernmost Trancept of the Basilica~
+   You have reached the furthest northern reach of the Basilica, a sanctified
+chamber culminating in a singular, breathtaking alcove where an Archangel's
+presence is overwhelming.  Light here is distilled into pure, vibrant essence,
+illuminating the very air and revealing intricate, ancient celestial glyphs
+etched into every surface.  The air vibrates with an undeniable, focused power,
+almost a silent demand for utter reverence from any mortal who dares to intrude
+upon this sacred domain.
+~
+15 8388608 0 0 0 0
+D2
+~
+~
+0 0 1543
+S
+#1545
+The Southern Trancept of the Basilica~
+   You enter the grand, south-facing arm of the Basilica, a vast hall bathed in
+a warm, compassionate light that seems to soothe the spirit.  Along its
+shimmering walls, intricate carvings depict acts of divine solace and healing,
+leading your gaze towards a magnificent alcove.  Within this sacred space stands
+a colossal statue, radiating immense, gentle power, unmistakably representing
+another of Adonai's powerful Archangels.
+~
+15 8388612 0 0 0 0
+D0
+~
+~
+0 0 1539
+D1
+~
+~
+0 0 1575
+D2
+~
+~
+0 0 1546
+D3
+~
+~
+0 0 1566
+S
+#1546
+The Southernmost Trancept of the Basilica~
+   You have reached the deepest southern reach of the Basilica, a hallowed
+chamber culminating in a singular, breathtaking alcove where an Archangel's
+presence is profound and undeniable.  Here, the light takes on a warm, golden
+hue, illuminating intricate murals depicting celestial wisdom and ancient
+covenants etched into the polished walls.  The very air resonates with a quiet,
+enduring strength, a testament to the powerful celestial being enshrined within
+this ultimate sanctuary.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1545
+S
+#1547
+The Base of the Southern Tower~
+   You step into the sturdy base of a colossal tower, where walls of pure,
+unblemished light rise steeply around you, hinting at immense height.  A grand,
+spiraling stairway of shimmering crystal ascends upwards, disappearing into the
+luminous gloom high above.  The air here is still, carrying only a faint,
+resonant hum from unseen mechanisms further up, promising a challenging ascent
+within the divine structure.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1533
 D4
 ~
 ~
-0 -1 1533
+0 0 1548
+S
+#1548
+The Southern Bell Tower~
+   You continue your climb up the spiraling crystal staircase, reaching a
+spacious landing where the towering walls now feature narrow, elongated
+openings, offering glimpses of the sprawling Lumina Plaza far below.  The air
+here feels cooler, with subtle currents hinting at the vast open spaces above,
+and the faint, resonant hum from the bells grows slightly more distinct.  
+Intricate patterns of celestial mechanics glow softly along the walls,
+indicating the tower's complex inner workings.
+~
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1549
 D5
 ~
 ~
-0 -1 1530
+0 0 1547
 S
-#1537
-A Straight Path~
-   The Compassionate, the Merciful, Sovereign of the Day of Judgment!
-You alone we worship, and to You alone we turn for help.  Guide us to
-the Straight Path, the path of those whom You have favored, not of
-those who have gone astray.
+#1549
+The Southern Bell Tower~
+   You continue your ascent, the spiraling staircase now narrower, bringing you
+closer to the colossal bells hinted at from below.  The resonant hum is
+significantly louder here, vibrating through the very crystal beneath your feet,
+and the towering walls narrow towards observation apertures offering
+breathtaking, dizzying views of the heavens.  Intricate celestial gears and
+mechanisms, glowing with inner light, fill the space, hinting at the immense
+power harnessed within this divine structure.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1550
+D5
+~
+~
+0 0 1548
+S
+#1550
+The Southern Bell Tower~
+   You continue your climb, the spiraling crystal staircase now reaching its
+highest point within the tower's solid structure.  The resonant hum of immense
+celestial bells is deafening here, vibrating through every fiber of your being,
+and narrow, high-arched openings reveal dizzying glimpses of the vast Empyrean
+heavens.  This lofty chamber is filled with intricate mechanisms of light and
+ethereal energy, the final prelude to the bell chamber above.
+~
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1551
+D5
+~
+~
+0 0 1549
+S
+#1551
+The Southern Belfry~
+   You stand at the very pinnacle of the tower, a vast, open chamber where
+colossal celestial bells of pure light hang suspended, their surfaces subtly
+pulsing with immense power.  The immense, open arches of the bell chamber offer
+dizzying, unobstructed views of the Empyrean heavens, revealing swirling nebulae
+and distant cosmic phenomena.  The air here vibrates with an overwhelming,
+almost painful resonance, indicating the raw, unfiltered might of these divine
+chimes.
+~
+15 8388608 0 0 0 0
+D5
+~
+~
+0 0 1550
+S
+#1552
+The Base of the Northern Tower~
+   You step into the sturdy base of a colossal tower, its walls of pure,
+unblemished light rising steeply around you towards unseen heights.  A grand,
+spiraling stairway of shimmering crystal ascends into the luminous gloom above,
+hinting at a long climb within the divine structure.  The air here is still,
+carrying a faint, resonant hum from higher mechanisms, hinting at cosmic
+observation or immense, guarded knowledge.
+~
+15 8388608 0 0 0 0
+D2
+~
+~
+0 0 1533
+D4
+~
+~
+0 0 1553
+S
+#1553
+The Northern Bell Tower~
+   You continue your climb up the spiraling crystal staircase, reaching a
+spacious landing where the towering walls now feature narrow, elongated
+openings, offering glimpses of the sprawling Lumina Plaza and the distant Bridge
+of Light.  The air here feels cool and crisp, carrying subtle currents that hint
+at the vast open spaces above, and the faint hum of countless unseen mechanisms
+further up.  Intricate patterns of celestial charting and astronomical
+alignments glow softly along the walls, indicating the tower's role in cosmic
+observation.
+~
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1554
+D5
+~
+~
+0 0 1552
+S
+#1554
+The Northern Bell Tower~
+   You continue your ascent, the spiraling staircase now narrower, bringing you
+closer to the colossal bells hinted at from below.  The resonant hum is
+significantly louder here, vibrating through the very crystal beneath your feet,
+and the towering walls narrow towards observation apertures offering
+breathtaking, dizzying views of the heavens.  Intricate celestial gears and
+mechanisms, glowing with inner light, fill the space, hinting at the immense
+power harnessed within this divine structure.
+~
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1555
+D5
+~
+~
+0 0 1553
+S
+#1555
+The Northern Bell Tower~
+   You continue your climb, the spiraling crystal staircase now reaching its
+highest point within the tower's solid structure.  The resonant hum of immense
+celestial bells is deafening here, vibrating through every fiber of your being,
+and narrow, high-arched openings reveal dizzying glimpses of the Empyrean
+heavens.  This lofty chamber is filled with intricate mechanisms of light and
+ethereal energy, the final prelude to the bell chamber above.
+~
+15 8388608 0 0 0 0
+D4
+~
+~
+0 0 1556
+D5
+~
+~
+0 0 1554
+S
+#1556
+The Northern Belfry~
+   You stand at the very pinnacle of the tower, a vast, open chamber where
+colossal celestial bells of pure light hang suspended, their surfaces subtly
+pulsing with immense, arcane power.  The immense, open arches offer dizzying,
+unobstructed views of the Empyrean heavens, revealing swirling nebulae and
+distant cosmic phenomena.  The air here vibrates with an overwhelming, almost
+painful resonance, indicating the raw, unfiltered might of these divine chimes,
+often used for cosmic communication.
+~
+15 8388608 0 0 0 0
+D5
+~
+~
+0 0 1555
+S
+#1557
+The Northern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+northern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of quiet introspection,
+offers a more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1558
+D2
+~
+~
+0 0 1534
+S
+#1558
+The Northern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+northern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of quiet introspection,
+offers a more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1559
+D2
+~
+~
+0 0 1535
+D3
+~
+~
+0 0 1557
+S
+#1559
+The Northern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+northern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of quiet introspection,
+offers a more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1560
+D2
+~
+~
+0 0 1536
+D3
+~
+~
+0 0 1558
+S
+#1560
+The Northern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+northern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of quiet introspection,
+offers a more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1561
+D2
+~
+~
+0 0 1537
+D3
+~
+~
+0 0 1559
+S
+#1561
+The Northern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+northern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of quiet introspection,
+offers a more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1543
+D2
+~
+~
+0 0 1538
+D3
+~
+~
+0 0 1560
+S
+#1562
+The Southern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+southern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of gentle comfort, offers a
+more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
 D0
 ~
 ~
-0 -1 1538
-D2
+0 0 1534
+D1
 ~
 ~
-0 -1 1535
+0 0 1563
 S
-#1538
-Progression~
-   Were We worn out by the First Creation?  Yet they are in doubt about
-a new creation.  WE created man.  We know the promptings of his soul,
-and are closer to him than his jugular vein.
+#1563
+The Southern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+southern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of gentle comfort, offers a
+more secluded vantage point within the cathedral's sacred embrace.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
 D0
 ~
 ~
-0 -1 1539
-D2
+0 0 1535
+D1
 ~
 ~
-0 -1 1537
+0 0 1564
+D3
+~
+~
+0 0 1562
 S
-#1539
-Judgment~
-   Undoubtedly the shortest path is the straightest one.  Only one more
-step awaits before a final decision is made and a home given to you for
-all eternity.
+#1564
+The Southern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+southern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of gentle comfort, offers a
+more secluded vantage point within the cathedral's sacred embrace.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
 D0
 ~
 ~
-0 -1 1540
-D2
+0 0 1536
+D1
 ~
 ~
-0 -1 1538
+0 0 1565
+D3
+~
+~
+0 0 1563
 S
-#1540
-The Utmost Throne~
-   You have come at last to the resting place of the most holy.  Startling
-crystal clarity of vision has been granted to you; seven guardians rim
-the periphery of the throne and all is bathed in a warm and clean light.
-It is here that the final choice is to be made, and no defiance of yours
-can change the outcome.
+#1565
+The Southern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+southern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of gentle comfort, offers a
+more secluded vantage point within the cathedral's sacred embrace.
 ~
-15 8 0 0 0 0
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1537
+D1
+~
+~
+0 0 1566
+D3
+~
+~
+0 0 1564
+S
+#1566
+The Southern Aisle of the Basilica~
+   You find yourself in a narrower, quieter passage running parallel to the
+grand main hall, separated from its central expanse by towering columns of pure
+light.  The brilliant illumination from the nave filters softly into this
+southern adjoining space, casting long, serene shadows across the polished
+floor.  This hallowed pathway, imbued with a sense of gentle comfort, offers a
+more secluded vantage point within the cathedral's sacred embrace.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1538
+D1
+~
+~
+0 0 1545
+D3
+~
+~
+0 0 1565
+S
+#1567
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1568
 D2
 ~
 ~
-0 -1 1539
+0 0 1540
+D3
+~
+~
+0 0 1543
+S
+#1568
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1569
+D2
+~
+~
+0 0 1541
+D3
+~
+~
+0 0 1567
+S
+#1569
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1570
+D3
+~
+~
+0 0 1568
+S
+#1570
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D2
+~
+~
+0 0 1571
+D3
+~
+~
+0 0 1569
+S
+#1571
+The Ambulatory behind the Apse~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1570
+D2
+~
+~
+0 0 1572
+S
+#1572
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1571
+D3
+~
+~
+0 0 1573
+S
+#1573
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D1
+~
+~
+0 0 1572
+D3
+~
+~
+0 0 1574
+S
+#1574
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1541
+D1
+~
+~
+0 0 1573
+D3
+~
+~
+0 0 1575
+S
+#1575
+The Ambulatory of the Basilica~
+   You find yourself in a curving, solemn passage that arcs gracefully behind
+the high altar, encircling the most sacred core of the Basilica.  Soft, ethereal
+light filters through intricate grilles and devotional stained-glass,
+illuminating small, radiant chapels and alcoves that line its outer wall.  The
+air here hums with ancient prayers and a profound, quiet reverence, inviting
+contemplation as you traverse the periphery of ultimate holiness.
+~
+15 8388608 0 0 0 0
+D0
+~
+~
+0 0 1540
+D1
+~
+~
+0 0 1574
+D3
+~
+~
+0 0 1545
+S
+#1597
+The Pinnacle of Ascendant Pride~
+   You step into a colossal, echoing chamber, its very architecture a testament
+to absolute defiance and overwhelming self-glory.  Walls of polished obsidian
+and dark, shimmering celestial metal climb to an unseen zenith, perpetually
+crackling with contained, malevolent light.  At its immense heart, a jagged
+throne, forged from twisted lightning and solidified ego, pulses with a cold,
+triumphant power.  The air here doesn't merely breathe it hums with the chilling
+conviction of a solitary, unyielding will, awaiting the presence of its defiant
+master.
+~
+15 34078728 0 0 0 1
+S
+#1598
+Purgatory~
+   A vast, desolate expanse stretches endlessly, shrouded in a perpetual
+twilight where shadow clings to every surface.  The air hangs heavy with a
+chilling silence, broken only by the faint, distant echoes of unseen
+lamentations.  Here, the very ground seems to pulse with a low, mournful thrum,
+hinting at the countless souls confined within its ethereal, inescapable grasp.
+This realm is a place of endless trial and solemn reflection, where past burdens
+weigh heavily.
+~
+15 67109012 0 0 0 0
+D0
+~
+~
+0 0 1598
+D1
+~
+~
+0 0 1598
+D2
+~
+~
+0 0 1598
+D3
+~
+~
+0 0 1598
+D4
+~
+~
+0 0 1598
+D5
+~
+~
+0 0 1598
+S
+#1599
+The God Room~
+You are in the God Room
+~
+15 1573888 0 0 0 0
 S
 $~

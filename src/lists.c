@@ -29,12 +29,16 @@ struct list_data *create_list(void)
 
   pNewList->pFirstItem = NULL;
   pNewList->pLastItem = NULL;
+  pNewList->pGlobalItem = NULL;
   pNewList->iIterators = 0;
   pNewList->iSize = 0;
 
   /* Add to global lists, primarily for debugging purposes */
   if (first_list == FALSE)
+  {
     add_to_list(pNewList, global_lists);
+    pNewList->pGlobalItem = global_lists->pLastItem;
+  }
   else
     first_list = FALSE;
 
@@ -54,22 +58,60 @@ static struct item_data *create_item(void)
   return (pNewItem);
 }
 
+static void unlink_item(struct item_data *pRemovedItem, struct list_data *pList)
+{
+  if (pRemovedItem == pList->pFirstItem)
+    pList->pFirstItem = pRemovedItem->pNextItem;
+
+  if (pRemovedItem == pList->pLastItem)
+    pList->pLastItem = pRemovedItem->pPrevItem;
+
+  if (pRemovedItem->pPrevItem)
+    pRemovedItem->pPrevItem->pNextItem = pRemovedItem->pNextItem;
+
+  if (pRemovedItem->pNextItem)
+    pRemovedItem->pNextItem->pPrevItem = pRemovedItem->pPrevItem;
+
+  pList->iSize--;
+  if (pList->iSize == 0)
+  {
+    pList->pFirstItem = NULL;
+    pList->pLastItem = NULL;
+  }
+  free(pRemovedItem);
+}
+
 void free_list(struct list_data *pList)
 {
-  void *pContent;
+  struct item_data *pItem, *pNext;
 
-  clear_simple_list();
+  if (pList == NULL)
+    return;
 
-  if (pList->iSize)
-    while ((pContent = simple_list(pList)))
-      remove_from_list(pContent, pList);
+  if (pLastList == pList)
+    clear_simple_list();
 
-  if (pList->iSize > 0)
-    mudlog(CMP, LVL_GOD, TRUE, "List being freed while not empty.");
+  for (pItem = pList->pFirstItem; pItem != NULL; pItem = pNext)
+  {
+    pNext = pItem->pNextItem;
+    free(pItem);
+  }
+  pList->pFirstItem = NULL;
+  pList->pLastItem = NULL;
+  pList->iSize = 0;
 
   /* Global List for debugging */
-  if (pList != global_lists)
-    remove_from_list(pList, global_lists);
+  if (pList != global_lists && global_lists != NULL)
+  {
+    if (pList->pGlobalItem != NULL)
+      unlink_item(pList->pGlobalItem, global_lists);
+    else
+      remove_from_list(pList, global_lists);
+  }
+  else if (pList == global_lists)
+  {
+    global_lists = NULL;
+  }
 
   free(pList);
 }
@@ -114,25 +156,7 @@ void remove_from_list(void *pContent, struct list_data *pList)
     return;
   }
 
-  if (pRemovedItem == pList->pFirstItem)
-    pList->pFirstItem = pRemovedItem->pNextItem;
-
-  if (pRemovedItem == pList->pLastItem)
-    pList->pLastItem = pRemovedItem->pPrevItem;
-
-  if (pRemovedItem->pPrevItem)
-    pRemovedItem->pPrevItem->pNextItem = pRemovedItem->pNextItem;
-
-  if (pRemovedItem->pNextItem)
-    pRemovedItem->pNextItem->pPrevItem = pRemovedItem->pPrevItem;
-
-  pList->iSize--;
-  if (pList->iSize == 0)
-  {
-    pList->pFirstItem = NULL;
-    pList->pLastItem = NULL;
-  }
-  free(pRemovedItem);
+  unlink_item(pRemovedItem, pList);
 }
 
 /** Merges an iterator with a list
@@ -212,36 +236,24 @@ void *next_in_list(struct iterator_data *pIterator)
 
 struct item_data *find_in_list(void *pContent, struct list_data *pList)
 {
-  void *pFoundItem;
-  struct item_data *pItem = NULL;
-  bool found;
+  struct item_data *pItem;
 
-  pFoundItem = merge_iterator(&Iterator, pList);
-
-  for (found = FALSE; pFoundItem != NULL; pFoundItem = next_in_list(&Iterator))
-  {
-    if (pFoundItem == pContent)
-    {
-      found = TRUE;
-      break;
-    }
-  }
-
-  if (found)
-    pItem = Iterator.pItem;
-
-  remove_iterator(&Iterator);
-
-  if (found)
-    return (pItem);
-  else
+  if (pList == NULL)
     return NULL;
+
+  for (pItem = pList->pFirstItem; pItem != NULL; pItem = pItem->pNextItem)
+    if (pItem->pContent == pContent)
+      return pItem;
+
+  return NULL;
 }
 
 void clear_simple_list(void)
 {
   loop = FALSE;
   pLastList = NULL;
+  Iterator.pList = NULL;
+  Iterator.pItem = NULL;
 }
 
 void *simple_list(struct list_data *pList)
@@ -281,34 +293,19 @@ void *simple_list(struct list_data *pList)
 
 void *random_from_list(struct list_data *pList)
 {
-  struct iterator_data localIterator;
-  void *pFoundItem;
-  bool found;
-  int number;
-  int count = 1;
+  struct item_data *pItem;
+  int number, count = 1;
 
-  if (pList->iSize <= 0)
+  if (pList == NULL || pList->iSize <= 0)
     return NULL;
-  else
-    number = rand_number(1, pList->iSize);
 
-  pFoundItem = merge_iterator(&localIterator, pList);
+  number = rand_number(1, pList->iSize);
 
-  for (found = FALSE; pFoundItem != NULL; pFoundItem = next_in_list(&localIterator), count++)
-  {
+  for (pItem = pList->pFirstItem; pItem != NULL; pItem = pItem->pNextItem, count++)
     if (count == number)
-    {
-      found = TRUE;
-      break;
-    }
-  }
+      return pItem->pContent;
 
-  remove_iterator(&localIterator);
-
-  if (found)
-    return (pFoundItem);
-  else
-    return NULL;
+  return NULL;
 }
 
 struct list_data *randomize_list(struct list_data *pList)

@@ -314,7 +314,7 @@ Dough Punisher, the Golden Rolling Pin~
 This solid gold rolling pin gleams with a warm luster.~
 ~
 5 bgi 0 0 0 ano 0 0 0 0 0 0 0
-10 10 7 9
+10 15 6 7
 0 0 0 0 0 10
 E
 dough punisher golden rolling pin~
@@ -427,7 +427,7 @@ A
 A
 19 10
 A
-28 10
+28 50
 A
 30 10
 #6532
@@ -469,4 +469,16 @@ A
 18 5
 A
 19 5
+#6533
+giant golden bracelet~
+a Giant's Golden Bracelet~
+An large golden hoop lies here.~
+~
+9 bg 0 0 0 ac 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 33
+A
+18 3
+A
+19 3
 $~

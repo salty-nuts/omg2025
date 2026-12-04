@@ -864,11 +864,11 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 0
 Num_0: 0
 Att_0_X: 0
@@ -909,29 +909,29 @@ A big ole BooBoo zombie
 ~
 This zombie is animated by some foul magics, indeed.
 ~
-4227082 0 0 0 0 0 0 0 1000 E
-105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+272666634 0 0 0 0 0 0 0 1000 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
 0 1516003125
 8 8 2
-MobMult: 25
+MobMult: 50
 NumAttacks: 1
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
-Att_0: 0
-Num_0: 0
-Att_0_X: 0
-Att_0_Y: 0
-Att_0_Z: 0
-Att_0_TG: 0
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 16
+Num_0: 4
+Att_0_X: 100
+Att_0_Y: 35
+Att_0_Z: 100
+Att_0_TG: 3
 Att_1: 0
 Num_1: 0
 Att_1_X: 0
@@ -957,61 +957,59 @@ Att_4_Y: 0
 Att_4_Z: 0
 Att_4_TG: 0
 E
-T 2108
 #1299
 juju zombie~
 a JuJu Zombie~
-a hulking JuJu Zombie
+A big ole JuJu Zombie
 ~
 This zombie is animated by some foul magics, indeed.
 ~
-536903690 0 0 0 0 512 0 0 1000 E
-105 500 -121 8405d8405+8615125 20d20+0 8405d25000+250000
-0 2851800
+268468234 0 0 0 0 0 0 0 1000 E
+105 205 -77 1d1+1000000 102d51+205 21012d25000+2500000
+0 1516003125
 8 8 1
 MobMult: 100
-NumAttacks: 2
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
-Att_0: 15
-Num_0: 5
-Att_0_X: 20
-Att_0_Y: 100
-Att_0_Z: 10
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 16
+Num_0: 0
+Att_0_X: 100
+Att_0_Y: 35
+Att_0_Z: 100
 Att_0_TG: 2
-Att_1: 5
-Num_1: 4
-Att_1_X: 99
-Att_1_Y: 99
-Att_1_Z: 100
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
 Att_1_TG: 0
-Att_2: 4
-Num_2: 5
-Att_2_X: 30
-Att_2_Y: 99
-Att_2_Z: 100
-Att_2_TG: 3
-Att_3: 17
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
 Num_3: 0
-Att_3_X: 99
-Att_3_Y: 3
-Att_3_Z: 100
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
 Att_3_TG: 0
-Att_4: 1
+Att_4: 0
 Num_4: 0
-Att_4_X: 10
-Att_4_Y: 99
-Att_4_Z: 100
-Att_4_TG: 1
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-T 1221
 $

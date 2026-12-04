@@ -12,6 +12,12 @@ shirt panhandler ragged~
 ~
 A
 6 2
+A
+5 -1
+A
+25 -10
+A
+19 1
 #10601
 altar~
 a large altar~
@@ -26,7 +32,7 @@ a Flame Hardened Quarterstaff~
 A nicely burnt quarterstaff is lying here.~
 ~
 5 gj 0 0 0 an 0 0 0 0 0 0 0
-4 3 6 6
+5 7 6 5
 5 25 2 0 0 100
 A
 28 2
@@ -40,7 +46,7 @@ a Cast Iron Rebel Spear~
 A long thin shaft with a sharpened tip lies here.~
 ~
 5 gjmnr 0 0 0 an 0 0 0 0 0 0 0
-0 6 10 14
+5 10 4 14
 7 350 35 0 0 100
 A
 18 3
@@ -89,143 +95,233 @@ suncas bodyplate~
 a Forged Suncas Bodyplate~
 A roughly shaped forged bodyplate lays here with the symbol of Suncas on it.~
 ~
-9 j 0 0 0 ad 0 0 0 0 0 0 0
+9 gj 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 20 1000 100 0 0 100
+A
+18 3
+A
+19 3
+A
+35 2
+A
+36 2
+A
+17 -5
 #10608
 suncas kilt cloth~
 a Suncas Cloth Kilt~
 A protective kilt lays here with the symbol of Suncas on it.~
 ~
-9 j 0 0 0 al 0 0 0 0 0 0 0
+9 gj 0 0 0 al 0 0 0 0 0 0 0
 2 0 0 0
 7 7 0 0 0 100
+A
+18 3
+A
+19 3
+A
+36 -2
+A
+35 -2
 #10609
 suncas banded wristguard~
 a Suncas Banded Wristguard~
 A ring made of forged iron lays here with the symbol of Suncas embossed in it.~
 ~
-9 j 0 0 0 am 0 0 0 0 0 0 0
+9 gj 0 0 0 am 0 0 0 0 0 0 0
 1 0 0 0
 6 300 30 0 0 100
+A
+18 3
+A
+19 3
 #10610
 suncas tin plated leather helmet~
 a Suncas Tin Scaled Leather Helmet~
 An tin scaled leather helmet is here, seemingly collasped into itself.~
 ~
-9 j 0 0 0 ae 0 0 0 0 0 0 0
-4 0 0 0
+9 gj 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
 10 100 10 0 0 100
+A
+18 3
+A
+19 2
 #10611
 sandal suncas rebel~
 a Pair of Suncas Untanned Leather Sandals~
 A pair of sandals made from untanned leather lies here.~
 ~
-9 j 0 0 0 ag 0 0 0 0 0 0 0
+9 gj 0 0 0 ag 0 0 0 0 0 0 0
 1 0 0 0
 3 30 3 0 0 100
+A
+18 -2
+A
+19 3
 #10612
 elcadorian arming sword~
 an Elcardorian Arming Sword~
 A crudely fashioned military sword is lying here.~
 ~
-5 k 0 0 0 an 0 0 0 0 0 0 0
-6 3 8 3
+5 gk 0 0 0 an 0 0 0 0 0 0 0
+5 9 4 3
 20 1000 100 0 0 100
+A
+18 3
+A
+19 4
 #10613
 longsword elcardorian military~
 an Elcardorian Military Longsword~
 A well-made longsword is lying here with the Elcardorian badge on it.~
 ~
-5 k 0 0 0 an 0 0 0 0 0 0 0
-6 3 6 3
+5 gk 0 0 0 an 0 0 0 0 0 0 0
+5 10 5 3
 14 700 70 0 0 100
+A
+18 2
+A
+19 5
 #10614
 rapier military elcardorian~
 an Elcardorian Military Rapier~
 A finely polished silver edged rapier is lying here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
-5 2 5 14
+5 g 0 0 0 an 0 0 0 0 0 0 0
+5 15 4 14
 5 250 25 0 0 100
+A
+18 5
+A
+19 1
+A
+29 5
+A
+30 4
+A
+26 10
 #10615
 platinum Elcardorian sceptre~
 a Platinum Elcardorian Sceptre~
 A sceptre belonging to the late mayor of Elcardo lays here now, unwanted.~
 ~
-1 gklp 0 0 0 ao 0 0 0 0 0 0 0
+1 gl 0 0 0 a 0 0 0 0 0 0 0
 0 0 -1 0
 2 600 60 0 0 100
 A
-12 15
+18 5
+A
+19 3
+A
+17 -5
+A
+28 3
+A
+29 3
+A
+30 3
 #10616
 military combat plate elcardorian~
 an Elcardorian Military Combat Plate~
 An awkwardly shaped plate lays here collecting dust.~
 ~
-9 gk 0 0 0 ad 0 0 0 0 0 0 0
-5 0 0 0
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+20 0 0 0
 15 750 75 0 0 100
 A
-13 15
+18 2
+A
+19 4
+A
+32 2
+A
+33 2
 #10617
 elcardorian military shin guard~
 an Elcardorian Military Shin Guard~
 Some plates of bent metal lay here, looking like they belong to the military.~
 ~
-9 kl 0 0 0 af 0 0 0 0 0 0 0
-7 0 0 0
+9 gkl 0 0 0 af 0 0 0 0 0 0 0
+10 0 0 0
 16 800 80 0 0 100
+A
+18 2
+A
+19 4
 #10618
 arm plate elcardorian military~
 some Elcardorian Military Arm Plates~
 Some plates of raw metal have been tossed here.~
 ~
-9 0 0 0 0 ai 0 0 0 0 0 0 0
+9 g 0 0 0 ai 0 0 0 0 0 0 0
 7 0 0 0
 10 500 50 0 0 100
+A
+18 5
 #10619
 cloak elcardorian~
 a Blue Elcardorian Cloak~
 A cloth of soft blue material lies on the ground.~
 ~
-9 kp 0 0 0 ak 0 0 0 0 0 0 0
-2 0 0 0
+9 gkp 0 0 0 ak 0 0 0 0 0 0 0
+5 0 0 0
 1 10 1 0 0 100
+A
+18 5
+A
+19 1
 #10620
 shield elcardorian leather~
 a Leather Elcardorian Shield~
 A piece of metal plate with Elcardorian decorations lies here on the ground.~
 ~
-9 kmno 0 0 0 aj 0 0 0 0 0 0 0
-8 0 0 0
+9 g 0 0 0 aj 0 0 0 0 0 0 0
+10 0 0 0
 23 150 11 0 0 100
+A
+18 5
+A
+19 1
+A
+34 -1
+A
+32 -1
+A
+35 1
+A
+36 1
 #10621
 helmet elcardorian~
 an Elcardorian Helmet~
 A large alloy helmet lays here on the ground.~
 ~
-9 ko 0 0 0 ae 0 0 0 0 0 0 0
-8 0 0 0
+9 g 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
 15 750 75 0 0 100
+A
+18 4
 #10622
 axe executioner double bladed~
 a Double Bladed Executioner's Axe~
 A huge axe is lying here stuck one sided into the ground.~
 ~
 5 bgjmno 0 0 0 an 0 0 0 0 0 0 0
-1 4 7 3
+-2 4 20 17
 30 267 26 0 0 100
 A
 18 -1
 A
-19 3
+19 8
+A
+2 -2
 #10623
 noose~
 a Rope Noose~
 Circular pieces of rope lie here on the ground.~
 ~
-11 h 0 0 0 ac 0 0 0 0 0 0 0
+11 g 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 2 2 0 0 0 100
 A
@@ -234,6 +330,14 @@ A
 12 -50
 A
 14 -50
+A
+29 3
+A
+30 3
+A
+18 -3
+A
+19 -3
 #10624
 torture rack~
 a Torture Rack~
@@ -252,18 +356,19 @@ cast iron shackles~
 a Pair Of Cast Iron Shackles~
 A pair of cast iron shackles lay here on the floor.~
 ~
-9 egh 0 0 0 af 0 0 0 0 0 0 0
-2 0 0 0
+9 g 0 0 0 af 0 0 0 0 0 0 0
+5 0 0 0
 15 750 75 0 0 100
 A
-17 -10
+18 -5
+A
+2 -2
 #10626
 parliament ring~
-a Parliament Ring
-~
+a Parliament Ring~
 A solid gold ring lies here.~
 ~
-12 gk 0 0 0 ab 0 0 0 0 0 0 0
+12 g 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 1 950 100 0 0 100
 E
@@ -271,15 +376,21 @@ ring gold~
    The ring is engraved symbol of Elcardo.  
 ~
 A
-17 -5
+18 5
+A
+19 3
 #10627
 wire barbed whip~
 a Barb Wire Whip~
 A coil of barb wire lays here on the ground with a handle on the end.~
 ~
-5 hj 0 0 0 an 0 0 0 0 0 0 0
-7 5 4 2
+5 g 0 0 0 an 0 0 0 0 0 0 0
+5 15 4 2
 1 20 2 0 0 100
+A
+18 5
+A
+19 5
 #10628
 cinnamon danish~
 a cinnamon danish~
@@ -305,76 +416,94 @@ A bun coated with tasty cheese has been left here.~
 3 0 0 0
 1 170 17 0 0 100
 #10631
-ebony vial jar~
+ebony vial~
 an Ebony Vial~
 A dark glass jar lies here.~
 ~
-10 0 0 0 0 a 0 0 0 0 0 0 0
-12 29 -1 -1
+10 g 0 0 0 a 0 0 0 0 0 0 0
+50 71 -1 -1
 2 300 30 0 0 100
 #10632
 blue waters~
 a Jar of Blue Waters~
 An empty looking jar lays here.~
 ~
-10 0 0 0 0 a 0 0 0 0 0 0 0
-12 51 -1 -1
+10 g 0 0 0 a 0 0 0 0 0 0 0
+50 28 -1 -1
 4 180 20 0 0 100
 #10633
 bright yellow gel jar~
 a Jar Containing Bright Yellow Gel~
 A jar glowing in bright yellow sits here.~
 ~
-10 0 0 0 0 a 0 0 0 0 0 0 0
-12 44 -1 -1
+10 g 0 0 0 a 0 0 0 0 0 0 0
+50 64 36 -1
 5 160 16 0 0 100
 #10634
 cherry tube~
 a Cherry Coloured Tube~
 A long cherry coloured test tube lays here.~
 ~
-10 0 0 0 0 a 0 0 0 0 0 0 0
-12 21 -1 -1
+10 g 0 0 0 a 0 0 0 0 0 0 0
+50 56 -1 -1
 4 170 17 0 0 100
 #10635
 ring suncas authority~
 an Authority Ring Of The Suncas Clan~
 A symbol of authority and power sits in a ring lying here in the middle of the room.~
 ~
-12 jlm 0 0 0 ab 0 0 0 0 0 0 0
+12 gm 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 1 495 55 0 0 100
+A
+28 3
+A
+30 3
+A
+26 25
+A
+12 100
 #10636
 backpack lambskin~
 a Lambskin Backpack~
 A backpack either made or covered of lamb skin lays here.~
 ~
-15 0 0 0 0 ak 0 0 0 0 0 0 0
-100 0 -1 0
+15 g 0 0 0 ak 0 0 0 0 0 0 0
+1000 1 -1 0
 15 75 7 0 0 100
+A
+2 -1
+A
+18 -1
 #10637
 torch~
 a Kerosene Soaked Torch~
 A kerosene soaked torch reeks.~
 ~
-1 0 0 0 0 ao 0 0 0 0 0 0 0
+1 g 0 0 0 a 0 0 0 0 0 0 0
 0 0 10 0
 3 15 1 0 0 100
+A
+18 -2
+A
+19 4
+A
+2 -1
 #10638
 waterskin buffalo water~
 a Buffalo Waterskin~
 A small buffalo waterskin is leaking onto the ground.~
 ~
-17 0 0 0 0 a 0 0 0 0 0 0 0
-20 20 0 0
-25 50 5 0 0 100
+17 g 0 0 0 a 0 0 0 0 0 0 0
+-1 100 0 0
+105 50 5 0 0 100
 #10639
 null gravity potion~
 a Null Gravity Potion~
 A small jar is here floating in the middle of the room.~
 ~
-10 0 0 0 0 a 0 0 0 0 0 0 0
-12 53 -1 -1
+10 g 0 0 0 a 0 0 0 0 0 0 0
+50 53 -1 -1
 1 500 50 0 0 100
 #10640
 banks~
@@ -389,7 +518,15 @@ assassins dagger~
 an Assassins Dagger~
 A long slender dagger is lying here~
 ~
-5 n 0 0 0 an 0 0 0 0 0 0 0
-5 4 4 11
+5 gn 0 0 0 an 0 0 0 0 0 0 0
+5 8 8 14
 1 100 10 0 0 100
+A
+2 3
+A
+6 3
+A
+18 3
+A
+19 5
 $~

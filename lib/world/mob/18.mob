@@ -14,7 +14,7 @@ symbol peeks out from beneath their flak jacket a mark of unit pride and a
 reminder of the comrades they fight alongside.  They are a living shield, a
 bulwark against the machines, and a symbol of hope for a future yet to be won.
 ~
-275775562 0 0 0 -2063597568 0 0 0 -1000 E
+270532682 0 0 0 -2063597568 0 0 0 -1000 E
 105 110 5 1512d1512+57750 55d27+110 2420d12100+121000
 0 4562880
 8 8 0
@@ -33,17 +33,109 @@ SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
 Att_0: 12
-Num_0: 4
+Num_0: 2
+Att_0_X: 25
+Att_0_Y: 50
+Att_0_Z: 50
+Att_0_TG: 3
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 1801
+#1808
+heavy assault crusher terminator bipedal fortress~
+a Heavy Assault Crusher~
+A hulking bipedal fortress towers above you.
+~
+   The Crusher is a colossal, bipedal fortress of scarred, dark titanium alloy,
+easily towering several times the height of a man.  Its immense chassis is
+covered in overlapping plates of thick ablative armor, designed to shrug off
+sustained infantry fire.  This heavy assault platform moves with a slow,
+grinding inevitability, each step vibrating the very ground beneath it.  
+Instead of humanoid arms, its integrated weapon systems feature colossal railgun
+cannons mounted on reinforced shoulder pylons and multibarreled missile racks
+concealed within its chest cavity.  Smoke and heat visibly vent from its joints,
+indicating the tremendous energy required for its fire cycle.  Its head is a
+fixed, heavily reinforced optical cluster glowing with a single, cold red light,
+giving the impression of a ruthless, unstoppable siege engine.
+~
+272801800 0 0 0 120 0 0 0 -1000 E
+105 180 -100 3000d4000+1417500 90d45+180 40000d25000+2500000
+0 22814400
+8 8 0
+MobMult: 75
+BareHandAttack: 10
+NumAttacks: 5
+Str: 50
+Dex: 18
+Int: 18
+Wis: 18
+Con: 50
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 25
+RES_1: 25
+RES_2: 25
+RES_3: 25
+RES_4: 25
+RES_5: 25
+Att_0: 12
+Num_0: 3
+Att_0_X: 25
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 15
+Att_1_Y: 45
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 33
+Num_2: 2
+Att_2_X: 25
+Att_2_Y: 25
+Att_2_Z: 100
+Att_2_TG: 1
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
 #1809
 john connor resistance~
 John Connor~
@@ -53,10 +145,10 @@ John Connor is giving orders here.
 to prove it.    
 ~
 293845274 0 0 0 125845840 512 0 0 1000 E
-105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+105 205 -77 5555d5555+2152500 102d51+205 40000d30000+2500000
 0 28518000
 8 8 1
-MobMult: 50
+MobMult: 100
 BareHandAttack: 12
 NumAttacks: 8
 Str: 10
@@ -65,26 +157,46 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 12
-Num_0: 8
-Att_1: 0
-Num_1: 0
+Num_0: 2
+Att_0_X: 50
+Att_0_Y: 44
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 25
+Att_1_Y: 43
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 1800
 #1810
-series 800 temrinator~
-a series 800 terminator~
+series 800 terminator~
+a Series 800 Terminator~
 A terminator is looking for a human to kill.
 ~
    This metal endoskeleton is the perfect killing weapon.  The mechanical red
@@ -110,14 +222,34 @@ SavingBreath: -6
 SavingSpell: -6
 Att_0: 12
 Num_0: 3
+Att_0_X: 12
+Att_0_Y: 40
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1811
 flying hunter killer aerial terminator~
@@ -127,8 +259,8 @@ A flying hunter killer zooms past you, it's turbines whining.
    This flying metal machine has a mind of it's own and was made for the sole
 purpose of hunting down humans and killing them.    
 ~
-269484104 0 0 0 25165824 0 0 0 -1000 E
-105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+268435528 0 0 0 -2055208840 0 0 0 -1000 E
+105 130 -11 2112d2112+341250 65d32+130 10000d16900+169000
 0 1140720
 8 8 0
 MobMult: 25
@@ -140,21 +272,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 12
-Num_0: 10
-Att_1: 0
-Num_1: 0
+Num_0: 1
+Att_0_X: 15
+Att_0_Y: 32
+Att_0_Z: 100
+Att_0_TG: 1
+Att_1: 12
+Num_1: 2
+Att_1_X: 20
+Att_1_Y: 35
+Att_1_Z: 100
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1812
 hunter killer tank terminator~
@@ -182,15 +334,35 @@ SavingPetri: -15
 SavingBreath: -15
 SavingSpell: -15
 Att_0: 12
-Num_0: 5
-Att_1: 0
-Num_1: 0
+Num_0: 2
+Att_0_X: 14
+Att_0_Y: 49
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 12
+Num_1: 2
+Att_1_X: 5
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1813
 centurion terminator~
@@ -199,7 +371,7 @@ A centurion runs past.
 ~
    This four legged gun pod is fast and deadly accurate.    
 ~
-269490264 0 0 0 16777592 512 0 0 -1000 E
+268441688 0 0 0 16777592 512 0 0 -1000 E
 105 110 5 1512d1512+57750 55d27+110 2420d12100+121000
 0 570360
 8 8 0
@@ -218,15 +390,35 @@ SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
 Att_0: 12
-Num_0: 10
+Num_0: 3
+Att_0_X: 10
+Att_0_Y: 35
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1814
 silverfish terminator~
@@ -253,16 +445,36 @@ SavingRod: 9
 SavingPetri: 9
 SavingBreath: 9
 SavingSpell: 9
-Att_0: 12
-Num_0: 1
+Att_0: 4
+Num_0: 2
+Att_0_X: 10
+Att_0_Y: 30
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1816
 t1000 terminator~
@@ -272,8 +484,8 @@ A T1000 is shapeshifting before you.
    A poly-alloy or liquid medal, this is the latest and greatest invention of
 the robots.    
 ~
-279158798 0 0 0 92274760 0 0 0 -1000 E
-105 140 -20 2450d2450+514500 70d35+140 3920d19600+196000
+277061646 0 0 0 92274760 0 0 0 -1000 E
+105 140 -20 2450d2450+514500 70d35+1 3920d19600+196000
 0 22814400
 8 8 0
 MobMult: 35
@@ -285,21 +497,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -40
-SavingRod: -40
-SavingPetri: -40
-SavingBreath: -40
-SavingSpell: -40
-Att_0: 0
-Num_0: 0
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 3
+Att_0_X: 14
+Att_0_Y: 34
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 10
-Num_1: 5
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 31
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1817
 guerilla soldier resistance~
@@ -327,18 +559,38 @@ SavingBreath: -6
 SavingSpell: -6
 Att_0: 12
 Num_0: 2
+Att_0_X: 20
+Att_0_Y: 35
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1818
 autonomous terminator~
-an autonomous terminator~
+an Autonomous Terminator~
 An autonomous terminator is guarding skynet.
 ~
    This terminator was made as a sentry to keep all from entering skynet
@@ -363,15 +615,35 @@ SavingPetri: -6
 SavingBreath: -6
 SavingSpell: -6
 Att_0: 12
-Num_0: 5
+Num_0: 2
+Att_0_X: 16
+Att_0_Y: 48
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1819
 guerilla child~
@@ -401,14 +673,34 @@ SavingBreath: 9
 SavingSpell: 9
 Att_0: 2
 Num_0: 1
+Att_0_X: 9
+Att_0_Y: 46
+Att_0_Z: 10
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1820
 guerilla officer resistance~
@@ -437,15 +729,35 @@ SavingPetri: -6
 SavingBreath: -6
 SavingSpell: -6
 Att_0: 12
-Num_0: 5
-Att_1: 0
-Num_1: 0
+Num_0: 1
+Att_0_X: 25
+Att_0_Y: 35
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 10
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1821
 german shepherd resistance~
@@ -473,15 +785,35 @@ SavingPetri: -6
 SavingBreath: -6
 SavingSpell: -6
 Att_0: 4
-Num_0: 2
+Num_0: 1
+Att_0_X: 9
+Att_0_Y: 38
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 8
-Num_1: 2
+Num_1: 1
+Att_1_X: 5
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1822
 kyle reese resistance~
@@ -490,11 +822,11 @@ Kyle Reese is hiding from the terminators.
 ~
    If only he knew what the future held for him.    
 ~
-294652232 0 0 0 167772496 512 0 0 1000 E
-105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+293603656 0 0 0 167772496 512 0 0 1000 E
+105 205 -77 5555d5555+2152500 102d51+205 40000d25000+2500000
 0 28518000
 8 8 1
-MobMult: 50
+MobMult: 100
 BareHandAttack: 12
 NumAttacks: 8
 Str: 10
@@ -503,20 +835,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 12
-Num_0: 8
-Att_1: 13
-Num_1: 4
+Num_0: 3
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 12
+Num_1: 2
+Att_1_X: 50
+Att_1_Y: 45
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1802
 $

@@ -359,7 +359,6 @@ cpp_extern const struct command_info cmd_info[] = {
     {"teleport", "tele", POS_DEAD, do_teleport, LVL_BUILDER, 0},
     {"tedit", "tedit", POS_DEAD, do_tedit, LVL_GOD, 0}, /* XXX: Oasisify */
     {"testcmd", "testcmd", POS_DEAD, do_testcmd, LVL_IMPL, 0},
-    {"testgroup", "testg", POS_DEAD, do_testgroup, LVL_IMPL, 0},
     {"thaw", "thaw", POS_DEAD, do_wizutil, LVL_GRGOD, SCMD_THAW},
     {"title", "title", POS_DEAD, do_title, 0, 0},
     {"time", "time", POS_DEAD, do_time, 0, 0},

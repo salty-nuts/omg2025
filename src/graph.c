@@ -25,72 +25,40 @@
 
 /* local functions */
 static int VALID_EDGE(room_rnum x, int y);
-static void bfs_enqueue(room_rnum room, int dir);
-static void bfs_dequeue(void);
-static void bfs_clear_queue(void);
 static int find_first_step(room_rnum src, room_rnum target);
 
 struct bfs_queue_struct
 {
   room_rnum room;
   char dir;
-  struct bfs_queue_struct *next;
 };
 
-static struct bfs_queue_struct *queue_head = 0, *queue_tail = 0;
+static struct bfs_queue_struct *bfs_queue = NULL;
+static unsigned int *bfs_visited = NULL;
+static size_t bfs_capacity = 0;
+static unsigned int bfs_gen = 0;
 
 /* Utility macros */
-#define MARK(room) (SET_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
-#define UNMARK(room) (REMOVE_BIT_AR(ROOM_FLAGS(room), ROOM_BFS_MARK))
-#define IS_MARKED(room) (ROOM_FLAGGED(room, ROOM_BFS_MARK))
+#define MARK(room) (bfs_visited[(room)] = bfs_gen)
+#define IS_MARKED(room) (bfs_visited[(room)] == bfs_gen)
 #define TOROOM(x, y) (world[(x)].dir_option[(y)]->to_room)
-#define IS_CLOSED(x, y) (EXIT_FLAGGED(world[(x)].dir_option[(y)], EX_CLOSED))
 
 static int VALID_EDGE(room_rnum x, int y)
 {
-  if (world[x].dir_option[y] == NULL || TOROOM(x, y) == NOWHERE)
+  struct room_direction_data *exit_dir = world[x].dir_option[y];
+  room_rnum to_room;
+
+  if (exit_dir == NULL)
     return 0;
-  if (CONFIG_TRACK_T_DOORS == FALSE && IS_CLOSED(x, y))
+  to_room = exit_dir->to_room;
+  if (to_room == NOWHERE || to_room > top_of_world)
     return 0;
-  if (ROOM_FLAGGED(TOROOM(x, y), ROOM_NOTRACK) || IS_MARKED(TOROOM(x, y)))
+  if (CONFIG_TRACK_T_DOORS == FALSE && EXIT_FLAGGED(exit_dir, EX_CLOSED))
+    return 0;
+  if (IS_MARKED(to_room) || ROOM_FLAGGED(to_room, ROOM_NOTRACK))
     return 0;
 
   return 1;
-}
-
-static void bfs_enqueue(room_rnum room, int dir)
-{
-  struct bfs_queue_struct *curr;
-
-  CREATE(curr, struct bfs_queue_struct, 1);
-  curr->room = room;
-  curr->dir = dir;
-  curr->next = 0;
-
-  if (queue_tail)
-  {
-    queue_tail->next = curr;
-    queue_tail = curr;
-  }
-  else
-    queue_head = queue_tail = curr;
-}
-
-static void bfs_dequeue(void)
-{
-  struct bfs_queue_struct *curr;
-
-  curr = queue_head;
-
-  if (!(queue_head = queue_head->next))
-    queue_tail = 0;
-  free(curr);
-}
-
-static void bfs_clear_queue(void)
-{
-  while (queue_head)
-    bfs_dequeue();
 }
 
 /* find_first_step: given a source room and a target room, find the first step
@@ -100,7 +68,7 @@ static void bfs_clear_queue(void)
 static int find_first_step(room_rnum src, room_rnum target)
 {
   int curr_dir;
-  room_rnum curr_room;
+  size_t needed, head = 0, tail = 0;
 
   if (src == NOWHERE || target == NOWHERE || src > top_of_world || target > top_of_world)
   {
@@ -110,38 +78,58 @@ static int find_first_step(room_rnum src, room_rnum target)
   if (src == target)
     return (BFS_ALREADY_THERE);
 
-  /* clear marks first, some OLC systems will save the mark. */
-  for (curr_room = 0; curr_room <= top_of_world; curr_room++)
-    UNMARK(curr_room);
+  needed = (size_t)top_of_world + 1;
+  if (needed > bfs_capacity)
+  {
+    RECREATE(bfs_queue, struct bfs_queue_struct, needed);
+    RECREATE(bfs_visited, unsigned int, needed);
+    memset(bfs_visited, 0, needed * sizeof(*bfs_visited));
+    bfs_capacity = needed;
+    bfs_gen = 0;
+  }
+
+  if (++bfs_gen == 0)
+  {
+    memset(bfs_visited, 0, bfs_capacity * sizeof(*bfs_visited));
+    bfs_gen = 1;
+  }
 
   MARK(src);
 
   /* first, enqueue the first steps, saving which direction we're going. */
   for (curr_dir = 0; curr_dir < DIR_COUNT; curr_dir++)
+  {
     if (VALID_EDGE(src, curr_dir))
     {
-      MARK(TOROOM(src, curr_dir));
-      bfs_enqueue(TOROOM(src, curr_dir), curr_dir);
+      room_rnum next_room = TOROOM(src, curr_dir);
+      if (next_room == target)
+        return (curr_dir);
+      MARK(next_room);
+      bfs_queue[tail].room = next_room;
+      bfs_queue[tail].dir = curr_dir;
+      tail++;
     }
+  }
 
   /* now, do the classic BFS. */
-  while (queue_head)
+  while (head < tail)
   {
-    if (queue_head->room == target)
+    room_rnum curr_room = bfs_queue[head].room;
+    int first_dir = bfs_queue[head].dir;
+    head++;
+
+    for (curr_dir = 0; curr_dir < DIR_COUNT; curr_dir++)
     {
-      curr_dir = queue_head->dir;
-      bfs_clear_queue();
-      return (curr_dir);
-    }
-    else
-    {
-      for (curr_dir = 0; curr_dir < DIR_COUNT; curr_dir++)
-        if (VALID_EDGE(queue_head->room, curr_dir))
-        {
-          MARK(TOROOM(queue_head->room, curr_dir));
-          bfs_enqueue(TOROOM(queue_head->room, curr_dir), queue_head->dir);
-        }
-      bfs_dequeue();
+      if (VALID_EDGE(curr_room, curr_dir))
+      {
+        room_rnum next_room = TOROOM(curr_room, curr_dir);
+        if (next_room == target)
+          return (first_dir);
+        MARK(next_room);
+        bfs_queue[tail].room = next_room;
+        bfs_queue[tail].dir = first_dir;
+        tail++;
+      }
     }
   }
 

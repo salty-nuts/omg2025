@@ -115,7 +115,7 @@ int effective_armor_class(struct char_data *ch)
 }
 int compute_armor_class(struct char_data *ch)
 {
-  int armorclass = GET_AC(ch) - (GET_COMBAT_POWER(ch) / 10);
+  int armorclass = GET_AC(ch) - (combat_power(ch) / 10);
 
   if (AWAKE(ch))
     armorclass += dex_app[GET_DEX(ch)].defensive * 10;
@@ -421,6 +421,15 @@ static void perform_group_gain(struct char_data *ch, long base, struct char_data
   if (IS_AFFECTED(ch, AFF_EXPGAIN) && !IS_NPC(ch))
     base *= 1000;
 
+  for (int i = 0; i < NUM_WEARS; i++)
+  {
+    if (GET_EQ(ch, i) && GET_OBJ_TYPE(GET_EQ(ch, i)) == ITEM_EXPGAIN)
+    {
+      base *= GET_OBJ_VAL(GET_EQ(ch, i), 0);
+      send_to_char(ch, "Your %s grants you an experience gain multiplier of %d.\r\n", GET_OBJ_SHORT(GET_EQ(ch, i)), GET_OBJ_VAL(GET_EQ(ch, i), 0));
+    }
+  }
+
   share = LMIN(CONFIG_MAX_EXP_GAIN, LMAX(1, base));
 
   if ((IS_HAPPYHOUR) && (IS_HAPPYEXP))
@@ -471,6 +480,11 @@ static void group_gain(struct char_data *ch, struct char_data *victim)
 
   if (tot_members > 1)
     base = tot_gain / tot_members;
+  else
+  {
+    solo_gain(ch, victim);
+    return;
+  }
 
   /* send_to_room(IN_ROOM(ch), "tmembers %d, tgain %ld, fmembers %f, fexp %f, fmult %f, base %ld\r\n",
                  tot_members, tot_gain, 0.0, 0.0, 0.0, base);  */
@@ -516,6 +530,15 @@ static void solo_gain(struct char_data *ch, struct char_data *victim)
 
   if (IS_AFFECTED(ch, AFF_EXPGAIN) && !IS_NPC(ch))
     exp *= 2;
+  
+  for (int i = 0; i < NUM_WEARS; i++)
+  {
+    if (GET_EQ(ch, i) && GET_OBJ_TYPE(GET_EQ(ch, i)) == ITEM_EXPGAIN)
+    {
+      exp *= GET_OBJ_VAL(GET_EQ(ch, i), 0);
+      send_to_char(ch, "Your %s grants you an experience gain multiplier of %d.\r\n", GET_OBJ_SHORT(GET_EQ(ch, i)), GET_OBJ_VAL(GET_EQ(ch, i), 0));
+    }
+  }
 
   if (IS_HAPPYHOUR && IS_HAPPYEXP)
   {
@@ -653,9 +676,7 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
     msgnum = 8;
   else if (dam <= 1500)
     msgnum = 9;
-  else if (dam <= 2000) // 10
-    msgnum = 10;
-  else
+  else // 10
     msgnum = 10;
 
   // damage message to onlookers
@@ -879,6 +900,7 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
     case SKILL_BACKSTAB:
     case SKILL_CIRCLE:
     case SKILL_DISEMBOWEL:
+    case SKILL_RIPOSTE:
       resist_type = RESIST_PIERCE;
       break;
 
@@ -1277,7 +1299,9 @@ Salty 04 JAN 2019
      * NPC cannot dodge backstab and circle
      *
      */
-    if (type != SKILL_GARROTTE &&
+    if (
+        type != SKILL_RIPOSTE &&
+        type != SKILL_GARROTTE &&
         type != SKILL_BACKSTAB &&
         type != SKILL_CIRCLE &&
         type != SKILL_ASSAULT &&
@@ -1431,75 +1455,50 @@ Salty 04 JAN 2019
   if (!dam)
   {
     /* skill misses should use the skill message */
-    if (type == SKILL_BACKSTAB)
-      damage(ch, victim, 0, SKILL_BACKSTAB);
-    else if (type == SKILL_CIRCLE)
-      damage(ch, victim, 0, SKILL_CIRCLE);
-    else if (type == SKILL_GARROTTE)
-      damage(ch, victim, 0, SKILL_GARROTTE);
-    else if (type == SKILL_ASSAULT)
-      damage(ch, victim, 0, SKILL_ASSAULT);
-    else if (type == SKILL_HEADBUTT)
-      damage(ch, victim, 0, SKILL_HEADBUTT);
-    else if (type == SKILL_HEADBUTT2)
-      damage(ch, victim, 0, SKILL_HEADBUTT2);
-    else if (type == SKILL_TUMBLE)
-      damage(ch, victim, 0, SKILL_TUMBLE);
-    else if (type == SKILL_SHIELD_SLAM)
-      damage(ch, victim, 0, SKILL_SHIELD_SLAM);
-    else if (type == SKILL_WEAPON_PUNCH)
-      damage(ch, victim, 0, SKILL_WEAPON_PUNCH);
-    else if (type == SKILL_IMPALE)
-      damage(ch, victim, 0, SKILL_IMPALE);
-    else if (type == SKILL_REND)
-      damage(ch, victim, 0, SKILL_REND);
-    else if (type == SKILL_MINCE)
-      damage(ch, victim, 0, SKILL_MINCE);
-    else if (type == SKILL_THRUST)
-      damage(ch, victim, 0, SKILL_THRUST);
-    else if (type == SKILL_TUMBLE)
-      damage(ch, victim, 0, SKILL_TUMBLE);
-    else if (type == SKILL_THRUST)
-      damage(ch, victim, 0, SKILL_THRUST);
-    else if (type == SKILL_KNEE)
-      damage(ch, victim, 0, SKILL_KNEE);
-    else if (type == SKILL_TRIP)
-      damage(ch, victim, 0, SKILL_TRIP);
-    else if (type == SKILL_ELBOW)
-      damage(ch, victim, 0, SKILL_ELBOW);
-    else if (type == SKILL_KICK)
-      damage(ch, victim, 0, SKILL_KICK);
-    else if (type == SKILL_PUNCH)
-      damage(ch, victim, 0, SKILL_PUNCH);
-    else if (type == SKILL_R_HOOK)
-      damage(ch, victim, 0, SKILL_R_HOOK);
-    else if (type == SKILL_L_HOOK)
-      damage(ch, victim, 0, SKILL_L_HOOK);
-    else if (type == SKILL_SUCKER_PUNCH)
-      damage(ch, victim, 0, SKILL_SUCKER_PUNCH);
-    else if (type == SKILL_UPPERCUT)
-      damage(ch, victim, 0, SKILL_UPPERCUT);
-    else if (type == SKILL_HAYMAKER)
-      damage(ch, victim, 0, SKILL_HAYMAKER);
-    else if (type == SKILL_CLOTHESLINE)
-      damage(ch, victim, 0, SKILL_CLOTHESLINE);
-    else if (type == SKILL_PILEDRIVER)
-      damage(ch, victim, 0, SKILL_PILEDRIVER);
-    else if (type == SKILL_PALM_STRIKE)
-      damage(ch, victim, 0, SKILL_PALM_STRIKE);
-    else if (type == SKILL_CHOP)
-      damage(ch, victim, 0, SKILL_CHOP);
-    else if (type == SKILL_ROUNDHOUSE)
-      damage(ch, victim, 0, SKILL_ROUNDHOUSE);
-    else
+    switch (type)
+    {
+    case SKILL_BACKSTAB:
+    case SKILL_CIRCLE:
+    case SKILL_GARROTTE:
+    case SKILL_ASSAULT:
+    case SKILL_HEADBUTT:
+    case SKILL_HEADBUTT2:
+    case SKILL_TUMBLE:
+    case SKILL_SHIELD_SLAM:
+    case SKILL_WEAPON_PUNCH:
+    case SKILL_IMPALE:
+    case SKILL_REND:
+    case SKILL_MINCE:
+    case SKILL_THRUST:
+    case SKILL_KNEE:
+    case SKILL_TRIP:
+    case SKILL_ELBOW:
+    case SKILL_KICK:
+    case SKILL_PUNCH:
+    case SKILL_R_HOOK:
+    case SKILL_L_HOOK:
+    case SKILL_SUCKER_PUNCH:
+    case SKILL_UPPERCUT:
+    case SKILL_HAYMAKER:
+    case SKILL_CLOTHESLINE:
+    case SKILL_PILEDRIVER:
+    case SKILL_PALM_STRIKE:
+    case SKILL_CHOP:
+    case SKILL_ROUNDHOUSE:
+    case SKILL_RIPOSTE:
+      damage(ch, victim, 0, type);
+      break;
+    default:
       damage(ch, victim, 0, w_type);
+      break;
+    }
   }
   else
   {
     /* okay, we know the guy has been hit.  now calculate damage.
      * Start with the damage bonuses: the damroll and strength apply */
     dam = str_app[STRENGTH_APPLY_INDEX(ch)].todam;
-    dam += GET_DAMROLL(ch) + (GET_COMBAT_POWER(ch) / 10);
+    dam += GET_DAMROLL(ch) + (combat_power(ch) / 10);
 
     /* Maybe holding arrow? */
     if (wielded && (GET_OBJ_TYPE(wielded) == ITEM_WEAPON))
@@ -1648,6 +1647,7 @@ Salty 04 JAN 2019
     case SKILL_TUMBLE:
     case SKILL_SHIELD_SLAM:
     case SKILL_WEAPON_PUNCH:
+    case SKILL_RIPOSTE:
       damage(ch, victim, skill_mult(ch, dam, type), type);
       break;
 
@@ -1681,14 +1681,51 @@ Salty 04 JAN 2019
   hitprcnt_mtrigger(victim);
 }
 
+static const int extra_attack_skills[] = {
+  SKILL_SECOND_ATTACK,
+  SKILL_THIRD_ATTACK,
+  SKILL_FOURTH_ATTACK,
+  SKILL_FIFTH_ATTACK,
+  SKILL_SIXTH_ATTACK,
+  SKILL_SEVENTH_ATTACK
+};
+
+static int roll_extra_attacks(struct char_data *ch, int last_skill, int bonus,
+                              int roll_max, bool do_improve, bool require_skill)
+{
+  size_t i;
+  int extra = 0;
+
+  for (i = 0; i < sizeof(extra_attack_skills) / sizeof(extra_attack_skills[0]); i++)
+  {
+    int sn = extra_attack_skills[i];
+    int skl = GET_SKILL(ch, sn);
+
+    if (!require_skill || skl > 0)
+    {
+      if (skl + bonus >= rand_number(1, roll_max))
+      {
+        extra++;
+        if (do_improve)
+          check_improve(ch, sn, TRUE);
+      }
+      else if (do_improve)
+      {
+        check_improve(ch, sn, FALSE);
+      }
+    }
+
+    if (sn == last_skill)
+      break;
+  }
+
+  return extra;
+}
+
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
   struct char_data *ch, *tch, *vict;
-
-  int dw_num_att = 0, num_attack = 0, sh_num_att = 0, unarmed_num_att = 0;
-  int rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att;
-  int off_stance_bonus = 0;
 
   for (ch = combat_list; ch; ch = next_combat_list)
   {
@@ -1745,96 +1782,48 @@ void perform_violence(void)
           vict = FIGHTING(ch);
 
         /* If mob has default number of attacks we give it 1 hit */
+        int slot, has_attacks = 0;
+        int attack_counts[MAX_ATTACKS];
 
-        if (!wtype4_count(ch))
+        for (slot = 0; slot < MAX_ATTACKS; slot++)
         {
-          if (!wtype3_count(ch))
+          attack_counts[slot] = wtype_count(ch, slot);
+          if (attack_counts[slot] > 0)
+            has_attacks = 1;
+        }
+
+        if (!has_attacks)
+        {
+          NPC_ATTACK_NUM(ch, 0) = 1;
+          attack_counts[0] = wtype_count(ch, 0);
+        }
+
+        for (slot = 0; slot < MAX_ATTACKS; slot++)
+        {
+          if (attack_counts[slot] <= 0)
+            continue;
+
+          int attack_type = NPC_ATTACK_TYPE(ch, slot) + TYPE_HIT;
+          int attack_num = NPC_ATTACK_NUM(ch, slot);
+          int x = NPC_ATTACK_X(ch, slot);
+          int y = NPC_ATTACK_Y(ch, slot);
+          int z = NPC_ATTACK_Z(ch, slot);
+
+          switch (NPC_ATTACK_TG(ch, slot))
           {
-            if (!wtype2_count(ch))
-            {
-              if (!wtype1_count(ch))
-              {
-                if (!wtype0_count(ch))
-                  NPC_ATTACK_NUM(ch, 0) = 1;
-              }
-            }
+          case 0: /* Tank */
+            mob_hit_tank(ch, vict, attack_type, attack_num, x, y, z);
+            break;
+          case 1: /* Attackers */
+            mob_hit_attackers(ch, vict, attack_type, attack_num, x, y, z);
+            break;
+          case 2: /* Group */
+            mob_hit_group(ch, attack_type, attack_num, x, y, z);
+            break;
+          case 3: /* Room */
+            mob_hit_room(ch, vict, attack_type, attack_num, x, y, z);
+            break;
           }
-        }
-
-        if (wtype0_count(ch) > 0)
-        {
-          if (NPC_ATTACK_TG(ch, 0) == 0) /* Tank */
-            mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
-                        NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
-          else if (NPC_ATTACK_TG(ch, 0) == 1) /* Attackers */
-            mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
-                              NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
-          else if (NPC_ATTACK_TG(ch, 0) == 2) /* Group */
-            mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
-                          NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
-          else if (NPC_ATTACK_TG(ch, 0) == 3) /* Room */
-            mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 0) + TYPE_HIT, NPC_ATTACK_NUM(ch, 0),
-                        NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));
-        }
-        if (wtype1_count(ch) > 0)
-        {
-          if (NPC_ATTACK_TG(ch, 1) == 0) /* Tank */
-            mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
-                        NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
-          else if (NPC_ATTACK_TG(ch, 1) == 1) /* Attackers */
-            mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
-                              NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
-          else if (NPC_ATTACK_TG(ch, 1) == 2) /* Group */
-            mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
-                          NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
-          else if (NPC_ATTACK_TG(ch, 1) == 3) /* Room */
-            mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 1) + TYPE_HIT, NPC_ATTACK_NUM(ch, 1),
-                        NPC_ATTACK_X(ch, 1), NPC_ATTACK_Y(ch, 1), NPC_ATTACK_Z(ch, 1));
-        }
-        if (wtype2_count(ch) > 0)
-        {
-          if (NPC_ATTACK_TG(ch, 2) == 0) /* Tank */
-            mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
-                        NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
-          else if (NPC_ATTACK_TG(ch, 2) == 1) /* Attackers */
-            mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
-                              NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
-          else if (NPC_ATTACK_TG(ch, 2) == 2) /* Group */
-            mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
-                          NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
-          else if (NPC_ATTACK_TG(ch, 2) == 3) /* Room */
-            mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 2) + TYPE_HIT, NPC_ATTACK_NUM(ch, 2),
-                        NPC_ATTACK_X(ch, 2), NPC_ATTACK_Y(ch, 2), NPC_ATTACK_Z(ch, 2));
-        }
-        if (wtype3_count(ch) > 0)
-        {
-          if (NPC_ATTACK_TG(ch, 3) == 0) /* Tank */
-            mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
-                        NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
-          else if (NPC_ATTACK_TG(ch, 3) == 1) /* Attackers */
-            mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
-                              NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
-          else if (NPC_ATTACK_TG(ch, 3) == 2) /* Group */
-            mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
-                          NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
-          else if (NPC_ATTACK_TG(ch, 3) == 3) /* Room */
-            mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 3) + TYPE_HIT, NPC_ATTACK_NUM(ch, 3),
-                        NPC_ATTACK_X(ch, 3), NPC_ATTACK_Y(ch, 3), NPC_ATTACK_Z(ch, 3));
-        }
-        if (wtype4_count(ch) > 0)
-        {
-          if (NPC_ATTACK_TG(ch, 4) == 0) /* Tank */
-            mob_hit_tank(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
-                        NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
-          else if (NPC_ATTACK_TG(ch, 4) == 1) /* Attackers */
-            mob_hit_attackers(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
-                              NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
-          else if (NPC_ATTACK_TG(ch, 4) == 2) /* Group */
-            mob_hit_group(ch, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
-                          NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
-          else if (NPC_ATTACK_TG(ch, 4) == 3) /* Room */
-            mob_hit_room(ch, vict, NPC_ATTACK_TYPE(ch, 4) + TYPE_HIT, NPC_ATTACK_NUM(ch, 4),
-                        NPC_ATTACK_X(ch, 4), NPC_ATTACK_Y(ch, 4), NPC_ATTACK_Z(ch, 4));
         }
       }
 
@@ -1847,6 +1836,10 @@ void perform_violence(void)
 
     if (!IS_NPC(ch))
     {
+      int num_attack = 1, dw_num_att = 0, sh_num_att = 0, unarmed_num_att = 0;
+      int rc_num_attack, rc_dw_num_att, rc_sh_num_att, rc_unarmed_num_att;
+      int off_stance_bonus = 0;
+      bool hasted;
 
       if (GET_POS(ch) < POS_FIGHTING)
       {
@@ -1855,165 +1848,68 @@ void perform_violence(void)
       }
 
       if (IS_WIZARD(ch) && FIGHTING(ch) != NULL)
-      {      
+      {
         check_wizard_blast(ch);
-        if (GET_SKILL(ch, SKILL_SPELL_TWINNING))
+        if (GET_SKILL(ch, SKILL_BLAST_TWINNING))
           check_wizard_blast(ch);
-        if (GET_SKILL(ch, SKILL_SPELL_TRIPLING))
+        if (GET_SKILL(ch, SKILL_BLAST_TRIPLING))
           check_wizard_blast(ch);
       }
-      num_attack = 1;
 
-      if (IS_AFFECTED(ch, AFF_OFFENSE) && (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_STR(ch) + GET_LUCK(ch) >= rand_number(1, 200)) && !IS_AFFECTED(ch, AFF_WITHER))
+      hasted = IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE);
+
+      if (IS_AFFECTED(ch, AFF_OFFENSE) && !IS_AFFECTED(ch, AFF_WITHER) &&
+          (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_STR(ch) + GET_LUCK(ch) >= rand_number(1, 200)))
         off_stance_bonus = GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
 
-      if (IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
-        num_attack++;        
+      if (hasted)
+        num_attack++;
 
-      if (GET_SKILL(ch, SKILL_SECOND_ATTACK) && (GET_SKILL(ch, SKILL_SECOND_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_SECOND_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_SECOND_ATTACK, FALSE);
-      if (GET_SKILL(ch, SKILL_THIRD_ATTACK) && (GET_SKILL(ch, SKILL_THIRD_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_THIRD_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_THIRD_ATTACK, FALSE);
-      if (GET_SKILL(ch, SKILL_FOURTH_ATTACK) && (GET_SKILL(ch, SKILL_FOURTH_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_FOURTH_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_FOURTH_ATTACK, FALSE);
-      if (GET_SKILL(ch, SKILL_FIFTH_ATTACK) && (GET_SKILL(ch, SKILL_FIFTH_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_FIFTH_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_FIFTH_ATTACK, FALSE);
-      if (GET_SKILL(ch, SKILL_SIXTH_ATTACK) && (GET_SKILL(ch, SKILL_SIXTH_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_SIXTH_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_SIXTH_ATTACK, FALSE);
-      if (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) && (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) + GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus >= rand_number(1, 300)))
-      {
-        num_attack++;
-        check_improve(ch, SKILL_SEVENTH_ATTACK, TRUE);
-      }
-      else
-        check_improve(ch, SKILL_SEVENTH_ATTACK, FALSE);
+      num_attack += roll_extra_attacks(ch, SKILL_SEVENTH_ATTACK, GET_STR(ch) + GET_LUCK(ch) + off_stance_bonus, 300, TRUE, TRUE);
 
       /* Dual Wield */
-      if (IS_ROGUE(ch) && GET_SKILL(ch, SKILL_DUAL_WIELD))
+      if (IS_ROGUE(ch) && GET_SKILL(ch, SKILL_DUAL_WIELD) &&
+          GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
       {
-        dw_num_att = 0;
-        if (!GET_EQ(ch, WEAR_OFFHAND))
-          dw_num_att = 0;
-
-        else if (GET_EQ(ch, WEAR_WIELD) && GET_EQ(ch, WEAR_OFFHAND))
+        if (GET_SKILL(ch, SKILL_DUAL_WIELD) >= rand_number(1, 101))
         {
-          if (GET_SKILL(ch, SKILL_DUAL_WIELD) >= rand_number(1, 101))
-          {
-            dw_num_att = 1;
-            check_improve(ch, SKILL_DUAL_WIELD, TRUE);
-            if (IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
-              dw_num_att++;
-            if (GET_SKILL(ch, SKILL_SECOND_ATTACK) && ((GET_SKILL(ch, SKILL_SECOND_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200)))
-              dw_num_att++;
-            if (GET_SKILL(ch, SKILL_THIRD_ATTACK) && ((GET_SKILL(ch, SKILL_THIRD_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200)))
-              dw_num_att++;
-          }
-          else
-          {
-            dw_num_att = 0;
-            check_improve(ch, SKILL_DUAL_WIELD, FALSE);
-          }
+          dw_num_att = 1 + (hasted ? 1 : 0);
+          check_improve(ch, SKILL_DUAL_WIELD, TRUE);
+          dw_num_att += roll_extra_attacks(ch, SKILL_THIRD_ATTACK, GET_LUCK(ch), 200, FALSE, TRUE);
         }
-      } 
+        else
+          check_improve(ch, SKILL_DUAL_WIELD, FALSE);
+      }
 
       /* Shield Mastery */
-      if (IS_KNIGHT(ch) && GET_SKILL(ch, SKILL_SHIELD_MASTER))
+      if (IS_KNIGHT(ch) && GET_SKILL(ch, SKILL_SHIELD_MASTER) && GET_EQ(ch, WEAR_SHIELD))
       {
-        sh_num_att = 0;
-        if (!GET_EQ(ch, WEAR_SHIELD))
-          sh_num_att = 0;
-
-        else if (GET_EQ(ch, WEAR_SHIELD))
+        if (GET_SKILL(ch, SKILL_SHIELD_MASTER) >= rand_number(1, 101))
         {
-          if (GET_SKILL(ch, SKILL_SHIELD_MASTER) >= rand_number(1, 101))
-          {
-            sh_num_att = 1;
-            if (IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_SECOND_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_THIRD_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_FOURTH_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_FIFTH_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_SIXTH_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;
-            if ((GET_SKILL(ch, SKILL_SEVENTH_ATTACK) + GET_LUCK(ch)) >= rand_number(1, 200))
-              sh_num_att++;            
-            check_improve(ch, SKILL_SHIELD_MASTER, TRUE);
-          }
-          else
-          {
-            sh_num_att = 0;
-            check_improve(ch, SKILL_SHIELD_MASTER, FALSE);
-          }
+          sh_num_att = 1 + (hasted ? 1 : 0);
+          sh_num_att += roll_extra_attacks(ch, SKILL_SEVENTH_ATTACK, GET_LUCK(ch), 200, FALSE, FALSE);
+          check_improve(ch, SKILL_SHIELD_MASTER, TRUE);
         }
+        else
+          check_improve(ch, SKILL_SHIELD_MASTER, FALSE);
       }
 
       /* Unarmed Combat */
-      if (IS_FIGHTER(ch))
+      if (IS_FIGHTER(ch) && GET_SKILL(ch, SKILL_UNARMED_COMBAT) && is_fighter_unarmed(ch))
       {
-        unarmed_num_att = 0;
-        if (is_fighter_unarmed(ch))
+        if (GET_SKILL(ch, SKILL_UNARMED_COMBAT) >= rand_number(1, 101))
         {
-          if ( GET_SKILL(ch, SKILL_UNARMED_COMBAT)  >= rand_number(1, 101))
-          {
-            unarmed_num_att = 1;
+          unarmed_num_att = 1 + (hasted ? 1 : 0);
 
-            if (IS_AFFECTED(ch, AFF_OFFENSE) & !IS_AFFECTED(ch, AFF_WITHER) &&
-                (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_LUCK(ch) + GET_STR(ch) >= rand_number(1, 300)))
-              off_stance_bonus = GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);            
+          if (IS_AFFECTED(ch, AFF_OFFENSE) && !IS_AFFECTED(ch, AFF_WITHER) &&
+              (GET_SKILL(ch, SKILL_OFFENSIVE_STANCE) + GET_LUCK(ch) + GET_STR(ch) >= rand_number(1, 300)))
+            off_stance_bonus = GET_SKILL(ch, SKILL_OFFENSIVE_STANCE);
 
-            if (IS_AFFECTED(ch, AFF_HASTE) || PLR_FLAGGED(ch, PLR_RANK_HASTE))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_SECOND_ATTACK) && (GET_SKILL(ch, SKILL_SECOND_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_THIRD_ATTACK) && (GET_SKILL(ch, SKILL_THIRD_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_FOURTH_ATTACK) && (GET_SKILL(ch, SKILL_FOURTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_FIFTH_ATTACK) && (GET_SKILL(ch, SKILL_FIFTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_SIXTH_ATTACK) && (GET_SKILL(ch, SKILL_SIXTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            if (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) && (GET_SKILL(ch, SKILL_SEVENTH_ATTACK) + off_stance_bonus + GET_LUCK(ch)) >= rand_number(1, 300))
-              unarmed_num_att++;
-            
-            check_improve(ch, SKILL_UNARMED_COMBAT, TRUE);
-          }
-          else
-          {
-            unarmed_num_att = 0;
-            check_improve(ch, SKILL_UNARMED_COMBAT, FALSE);
-          }
+          unarmed_num_att += roll_extra_attacks(ch, SKILL_SEVENTH_ATTACK, off_stance_bonus + GET_LUCK(ch), 300, FALSE, TRUE);
+          check_improve(ch, SKILL_UNARMED_COMBAT, TRUE);
         }
+        else
+          check_improve(ch, SKILL_UNARMED_COMBAT, FALSE);
       }
       /* Hit with wield, shield or offhand weapon */
 

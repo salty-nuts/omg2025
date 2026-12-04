@@ -135,6 +135,7 @@ int do_simple_move(struct char_data *ch, int dir, int following);
 int perform_move(struct char_data *ch, int dir, int following);
 
 /* in limits.c */
+int combat_power(struct char_data *ch);
 int mana_gain(struct char_data *ch);
 int hit_gain(struct char_data *ch);
 int move_gain(struct char_data *ch);
@@ -712,6 +713,16 @@ void char_from_furniture(struct char_data *ch);
 #define GET_TOTAL_EXP(ch) ((ch)->points.total_exp)
 #define GET_RANK(ch) ((ch)->points.rank)
 #define GET_TOTAL(ch) (GET_LEVEL(ch) + GET_RANK(ch))
+
+#define GET_HITP_REGEN_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.hitp_regen_trains))
+#define GET_MANA_REGEN_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.mana_regen_trains))
+#define GET_MOVE_REGEN_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.move_regen_trains))
+#define GET_SPELLS_HEALING_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.spells_healing_trains))
+#define GET_SPELLS_DAMAGE_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.spells_damage_trains))
+#define GET_SPELLS_AFFECTS_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.spells_affects_trains))
+#define GET_COMBAT_POWER_TRAINS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.combat_power_trains))
+
+
 
 /** The current skill level of ch for skill i. */
 #define GET_SKILL(ch, i) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.skills[i]))

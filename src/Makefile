@@ -8,7 +8,17 @@ CC = gcc
 # Any special flags you want to pass to the compiler
 MYFLAGS = -Wall -Wno-char-subscripts -Wno-unused-but-set-variable -Wno-format-truncation
 
-#flags for profiling (see hacker.doc for more information)
+# Parallel jobs used by default when -j is not passed on the command line
+JOBS ?= $(shell nproc 2>/dev/null || echo 1)
+SUBMAKE_JOBS = $(if $(filter 0,$(MAKELEVEL)),$(if $(filter -j%,$(MAKEFLAGS)),,-j$(JOBS)))
+
+# Link-Time Optimization (set to empty for fastest incremental debug links, e.g. make LTO=)
+LTO = -flto=auto
+
+# Target CPU architecture (override with e.g. make ARCH= for a portable binary)
+ARCH = -march=native
+
+# Flags for profiling (see hacker.doc for more information; set LTO= when profiling)
 PROFILE = 
 
 ##############################################################################
@@ -17,43 +27,43 @@ PROFILE =
 
 BINDIR = ../bin
 
-CFLAGS = -g -O2 $(MYFLAGS) $(PROFILE)
+DEPFLAGS = -MMD -MP
+OPTFLAGS = -g -O2 $(ARCH)
+CFLAGS = $(OPTFLAGS) -pipe $(MYFLAGS) $(LTO) $(PROFILE)
+LDFLAGS = $(OPTFLAGS) $(LTO) $(PROFILE)
 
-LIBS =  -lcrypt 
+LIBS = -lcrypt
 
 SRCFILES := $(wildcard *.c)
-OBJFILES := $(patsubst %.c,%.o,$(SRCFILES))  
+OBJFILES := $(patsubst %.c,%.o,$(SRCFILES))
+DEPFILES := $(OBJFILES:.o=.d)
+
+.PHONY: default all utils circle clean
 
 default: all
 
 all: .accepted
-	$(MAKE) $(BINDIR)/omgmud
-	$(MAKE) utils
+	$(MAKE) $(SUBMAKE_JOBS) $(BINDIR)/omgmud
+	$(MAKE) $(SUBMAKE_JOBS) utils
 
 .accepted:
 	@./licheck less
 
 utils: .accepted
-	(cd util; $(MAKE) all)
+	$(MAKE) $(SUBMAKE_JOBS) -C util all
 
 circle:
-	$(MAKE) $(BINDIR)/omgmud
+	$(MAKE) $(SUBMAKE_JOBS) $(BINDIR)/omgmud
 
-$(BINDIR)/omgmud : $(OBJFILES)
-	$(CC) -o $(BINDIR)/omgmud $(PROFILE) $(OBJFILES) $(LIBS)
+$(BINDIR)/omgmud: $(OBJFILES)
+	$(CC) -o $@ $(LDFLAGS) $(OBJFILES) $(LIBS)
 
-$%.o: %.c
-	$(CC) $< $(CFLAGS) -c -o $@ 
+%.o: %.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 clean:
-	rm -f *.o depend
+	rm -f *.o *.d depend
 
-# Dependencies for the object files (automagically generated with
-# gcc -MM)
-
-depend:
-	$(CC) -MM *.c > depend
-
--include depend
+-include $(DEPFILES)
 
 

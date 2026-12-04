@@ -524,7 +524,7 @@ D0
 D4
 ~
 maw~
-4 2100 2128
+2 2100 2128
 S
 #2128
 The Second Tier~
@@ -546,7 +546,7 @@ D3
 D5
 ~
 maw~
-4 2100 2127
+2 2100 2127
 S
 #2129
 The Feathered Serpent's Passage~
@@ -679,7 +679,7 @@ D2
 D4
 ~
 wind~
-4 2101 2144
+2 2101 2144
 S
 #2137
 The Trial of Wind~
@@ -817,7 +817,7 @@ D3
 D5
 ~
 wind~
-4 2101 2136
+2 2101 2136
 S
 #2145
 The Priest's Sanctum~
@@ -958,7 +958,7 @@ D5
 A bloody altar carved from obsidian
 ~
 bloody altar obsidian~
-4 2102 2153
+2 2102 2153
 S
 #2153
 The Howling Descent~
@@ -972,7 +972,7 @@ D4
 A bloody altar carved from obsidian
 ~
 bloody altar obsidian~
-4 2102 2152
+2 2102 2152
 D5
 ~
 ~
@@ -1006,11 +1006,16 @@ skeletal god of the underworld.  His hollow eyes, burning with an eerie green
 light, pierce through the darkness as he gazes upon you.  Jagged obsidian shards
 pierce his skeletal frame, a gruesome reminder of the sacrifices he claims.  
 ~
-21 8 0 0 0 0
+21 17301512 0 0 0 0
 D4
 ~
 ~
 0 0 2154
+D5
+A prison grate made of bones.
+~
+bones prison grate~
+2 2128 2157
 S
 T 2109
 #2156
@@ -1033,5 +1038,25 @@ D3
 ~
 ~
 0 0 2135
+S
+#2157
+The Bone-Scatter Pit~
+   This is not a natural crevice in the desolate landscape of Mictlan, but a
+deliberate, insidious trap carved by the malevolent will of Mictlantecuhtli.  
+Its maw yawns like a jagged, obsidian wound in the underworld's grim earth, an
+abyssal descent so profound it seems to drink the very whispers of forgotten
+souls.  The air around its rim is unnaturally still and cold, a heavy silence
+pregnant with hidden malice.  Its edges are treacherous, slick with unseen damp
+or perhaps the lingering essence of despair, offering no purchase to the unwary.
+Designed for a sudden, calamitous fall, it was within this suffocating void that
+Quetzalcoatl, burdened with the ancestral bones of nascent humanity, stumbled.
+And it was upon its unforgiving depths that the fragile remnants of past ages
+were scattered and broken, forever marking
+~
+21 17301504 0 0 0 0
+D4
+~
+bones prison grate~
+2 2128 2155
 S
 $~

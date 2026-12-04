@@ -1,206 +1,1193 @@
+#1500
+high altar slab pulsating light~
+the High Altar~
+The High Altar, a colossal slab of pulsating light, radiates an overwhelming divine presence.~
+~
+6 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
+E
+high altar slab pulsating light~
+   This colossal slab, seemingly carved from solidified starlight, pulses with
+an inner, vibrant energy that bathes the entire sanctuary in blinding
+brilliance.  Its surface, flawlessly smooth, reflects the boundless power of the
+heavens, while intricate patterns of pure light subtly shift across its form.  
+Standing before it, one feels an undeniable surge of divine presence, a profound
+connection to the very essence of Adonai himself.
+~
 #1501
-scroll parchment~
-the Scroll of the Messenger~
-You see a solid and silver-lined scroll resting on the ground.~
+pew celestial rest~
+a Pew of Celestial Rest~
+A pew of glowing crystal offers burdened souls a rest and chance to worship the Most High.~
 ~
-12 g 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-1 500 500 0 0
-E
-scroll parchment~
-   It seems to be some sort of spell designed to transport its user across vast
-distances, but how to make use of it is impossible to tell.  
-~
-A
-14 15
-A
-19 -1
+6 b 0 0 0 a 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 100
 #1502
-sword blazing~
-a blazing sword~
-You are startled by the sight of a sword that glows as you approach it.~
+uncorrupted trumpet gabriel proclaimation~
+the Uncorrupted Trumpet of Proclaimation~
+Lying on the ground, a glowing trumpet of celestial gold, hums divinely.~
 ~
-5 abgkn 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 11
-10 500 90 0 0
-E
-sword blazing~
-   The edge of the blade is lined with writing, religious verse apparently, in a
-fine, silver-laced and flowing script.  
-~
-A
-13 -5
-#1503
-protector faithful shield~
-the Protector of the Faithful~
-A weighty looking shield has been abandoned by one unworthy to hold it.~
-~
-9 kn 0 0 0 aj 0 0 0 0 0 0 0
-10 0 0 0
-20 500 150 0 0
-E
-protector faithful shield~
-   It evades your attempts to focus on it, deflecting your gaze as it deflects
-the weapons that will try to kill you.  
-~
-#1504
-armband band faded~
-a faded armband~
-A ragged and faded looking piece of cloth has been left here, forgotten.~
-~
-12 j 0 0 0 ai 0 0 0 0 0 0 0
+14 bgu 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
-1 15 50 0 0
+0 0 0 0 1 100
 E
-armband faded band~
-   It has some sort of militia insignia on it, perhaps an indication of a rank
-or award in some military order unknown to you.  
+uncorrupted trumpet gabriel proclaimation~
+   A horn of pure, gleaming celestial gold rests before you, its impossibly
+smooth surface radiating an inner, vibrant brilliance.  It hums with an immense,
+resonant power that causes a subtle tremor deep within your very bones, hinting
+at a sound too profound for earthly ears.  The very air around it feels too
+pure, too potent, suggesting its divine melodies would shatter mortal senses,
+leaving only awe and disarray.
 ~
 A
-6 2
+18 100
 A
-5 -1
+19 100
+A
+28 1000
+A
+29 1000
+A
+30 1000
+#1503
+vibrant flame insight uriel~
+the Vibrant Flame of Insight~
+A vibrant flame floats here, pulsating.~
+~
+5 abdgu 0 0 0 an 0 0 0 0 0 0 0
+10 50 5 32
+0 0 0 0 0 100
+E
+vibrant flame insight uriel~
+   A perfectly spherical orb of pure, vibrant flame pulses with an inner,
+kaleidoscopic light, seeming to hold the very secrets of the cosmos within its
+depths.  It hums with a searing intellect, its brilliance not merely physical
+but capable of burning away falsehoods and shadows from all it touches.  This
+formidable conduit of divine truth projects searing insight with every luminous
+thrum.
+~
+A
+18 100
+A
+19 100
+#1504
+southern tower bell~
+the Southern Tower Bell~
+A colossal bell of pure, luminous crystal hangs suspended, subtly pulsing with inner light.~
+~
+12 b 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
+E
+southern tower bell~
+   A colossal bell of pure, luminous crystal.  Its suspension points unseen,
+subtly pulsing with an inner light.  An impossibly smooth, cool surface, devoid
+of seams.  Faint, intricate glyphs, hinting at cosmic harmonies within.  A
+massive, ethereal clapper within, poised for striking.
+~
 #1505
-scimitar jeweled~
-a jeweled scimitar~
-A stunning curved blade glistens on the ground.~
+northern tower bell~
+the Northern Tower Bell~
+A colossal bell of pure, luminous crystal hangs suspended, subtly pulsing with inner light.~
 ~
-5 akn 0 0 0 an 0 0 0 0 0 0 0
-0 7 1 3
-5 500 50 0 0
+12 b 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
 E
-scimitar jeweled~
-   The entire rim and edge of the scimitar's handle is bedecked in a gorgeous
-array of stones and precious metals.  
+northern tower bell~
+   A colossal bell of pure, luminous crystal.  Its suspension points unseen,
+subtly pulsing with an inner light.  An impossibly smooth, cool surface, devoid
+of seams.  Faint, intricate glyphs, hinting at cosmic harmonies within.  A
+massive, ethereal clapper within, poised for striking.
 ~
 #1506
-ember charred~
-a charred ember~
-You glance briefly at a smouldering ember that rests at your feet.~
+luminous sword heavens~
+the Luminous Sword of the Heavens~
+A sword made of pure light floats here.~
 ~
-1 ajnop 0 0 0 ao 0 0 0 0 0 0 0
-0 0 -1 0
-1 5 25 0 0
-E
-ember charred~
-   It glares back at you, almost angrily.  
-~
+5 abg 0 0 0 an 0 0 0 0 0 0 0
+10 15 6 3
+0 0 0 0 0 15
 A
-18 2
+18 10
 A
-12 10
+19 10
+A
+17 -10
+A
+24 -5
+A
+37 5
 #1507
-ethereal flame~
-an ethereal flame~
-The entire room is aglow from the flame at your feet.~
+blood christ lamb sacrifice~
+the Blood of the Lamb~
+A vibrant red drop of blood hovers here, glowing with divinity.~
 ~
-1 ajkop 0 0 0 ao 0 0 0 0 0 0 0
-0 0 -1 0
-1 5 25 0 0
-E
-ethereal flame~
-   Even being near it fills you with a peaceful and comforted feeling.  
-~
-A
-12 8
-A
-13 10
-#1508
-key gates~
-the Key to the Gates~
-You have found at last the Key to the Gates of eternity.~
-~
-18 aikl 0 0 0 ao 0 0 0 0 0 0 0
+12 abcgi 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-1 100 50 0 0
+0 0 0 0 0 100
 E
-key gates~
-   There are no gates.  They are inside of you.  
+blood christ lamb sacrifice~
+   This radiant, ethereal essence, shimmering with an inner, purifying light,
+pulses with a profound warmth.  It feels impossibly pure and vibrantly alive in
+your grasp, embodying boundless mercy and redemptive power.  A single drop seems
+to hum with the quiet resonance of ultimate sacrifice, capable of cleansing all
+sin and illuminating the path to divine grace.
+~
+#1520
+aegis righteousness golden~
+the Golden Aegis of Righteousness~
+A colossal shield of shimmering celestial gold, infused with divine will, lies here.~
+~
+9 bgimopr 0 0 0 aj 0 0 0 0 0 0 0
+35 0 0 0
+0 0 0 0 0 15
+E
+aegis righteousness golden~
+   A colossal shield of shimmering celestial gold pulses with an unbreakable
+holy aura.  Its surface radiates immense divine will, deflecting incoming
+attacks and reflecting the very essence of evil back upon its source.  
+Impossibly light, yet unyielding, it forms an impenetrable bastion against any
+darkness.
 ~
 A
-3 2
-#1509
-history burnt book~
-a burnt history~
-You have found a burnt book, some forgotten history lying on the ground.~
+32 5
+A
+33 5
+A
+34 5
+A
+35 5
+A
+36 5
+A
+37 5
+A
+24 -5
+A
+18 5
+#1521
+helm celestial command starlight~
+the Starlight Helm of Celestial Command~
+Here lies a magnificent helm forged from solidified starlight.~
 ~
-13 0 0 0 0 ao 0 0 0 0 0 0 0
+9 bgmor 0 0 0 ae 0 0 0 0 0 0 0
+25 0 0 0
+0 0 0 0 0 15
+E
+helm celestial command starlight~
+   A magnificent helm, forged from solidified starlight, pulses with an inner,
+ethereal glow.  Adorned with an ever-burning crest of divine fire, it channels
+profound strategic insight directly to the wearer.  This celestial headpiece
+radiates an aura of absolute authority, compelling celestial legions to
+unwavering obedience.
+~
+A
+18 5
+A
+19 7
+A
+24 -5
+A
+37 -3
+#1522
+cuirass divine valor gleaming~
+the Gleaming Cuirass of Divine Valor~
+A breastplate gleams with an impenetrable brilliance.~
+~
+9 bgmnor 0 0 0 ad 0 0 0 0 0 0 0
+30 0 0 0
+0 0 0 0 0 15
+E
+cuirass divine valor gleaming~
+   A magnificent breastplate, crafted from layered plates of condensed pure
+light, gleams with an impenetrable brilliance.  It not only withstands any blow
+but also fuels the wearer's unwavering courage, turning righteous defiance into
+a palpable force.  This celestial armor pulses with an inner vitality, offering
+ultimate protection and inspiring unwavering resolve.
+~
+A
+32 5
+A
+33 5
+A
+34 5
+A
+35 5
+A
+36 5
+A
+37 5
+A
+18 5
+A
+24 -5
+#1523
+uncorrupted blade heavens~
+the Uncorrupted Blade of the Heavens~
+A sword of pure, solidified light pulses with an unearthly, divine hum.~
+~
+5 abgu 0 0 0 an 0 0 0 0 0 0 0
+99 100 100 3
+0 0 0 0 0 100
+E
+uncorrupted blade heavens~
+   A sword of pure, solidified light rests on the ground, its impossibly sharp
+edge gleaming with internal brilliance.  An unearthly hum emanates from its
+hilt, vibrating through the air like a silent hymn.  Despite its earthly repose,
+it feels imbued with a profound, untouchable power, unmistakably forged by the
+heavens themselves.
+~
+A
+18 100
+A
+19 100
+A
+24 -100
+#1524
+saint michael pendant valiant~
+the Radiant Pendant of Saint Michael~
+A pendant of Saint Michael floats here, radiating divine energy.~
+~
+9 bgmor 0 0 0 ac 0 0 0 0 0 0 0
+12 0 0 0
+0 0 0 0 0 15
+A
+32 3
+A
+33 3
+A
+34 3
+A
+35 3
+A
+36 3
+A
+37 3
+A
+18 5
+A
+24 -5
+#1525
+uncorrupted scythe harvester~
+the Uncorrupted Scythe of the Harvester~
+A vast, curved blade of solidified shadow, attached to a staff of ancient, bone-crystal lies here.~
+~
+5 bgu 0 0 0 an 0 0 0 0 0 0 0
+99 100 100 16
+0 0 0 0 0 100
+E
+uncorrupted scythe harvester~
+   A vast, gracefully curved blade of solidified shadow and pure light, attached
+to a staff of ancient, resonant bone-crystal.  It possesses no cutting edge
+visible to mortals, yet with a single, silent sweep, it severs the ethereal
+tether between soul and body.  This weapon cannot be wielded by mortals and
+dissipates upon Azrael's defeat.
+~
+A
+18 100
+A
+19 100
+A
+29 1000
+A
+30 1000
+A
+26 5000
+A
+24 -10
+#1526
+cowl whispered absolution shadowed~
+the Shadowed Cowl of Whispered Absolution~
+A hood woven from threads of purified shadow, cool and soft to the touch, lies here.~
+~
+9 bgopq 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+A
+28 10
+A
+29 10
+A
+30 10
+A
+26 50
+A
+24 -5
+A
+18 5
+A
+19 5
+#1527
+shard soul ledger twilight~
+the Twilight Shard of the Soul Ledger~
+A fragment of solidified twilight, inscribed with a single, shimmering glyph floats here.~
+~
+11 bgnopqr 0 0 0 aq 0 0 0 0 0 0 0
 0 0 0 0
-2 10 500 0 0
+0 0 0 0 0 15
 E
-history burnt book~
-   So this is the jester's joke.  All of our works have turned to dust, and will
-end in nothing.  It is for this that he laughs.  
+shard soul ledger~
+   A fragment of solidified twilight, this shard feels impossibly cold to the
+touch, yet a faint, melancholic hum emanates from its depths.  Inscribed with a
+single, shimmering glyph that constantly shifts like compressed starlight, it
+seems to record an unspoken truth.  This ethereal piece floats around the
+wearer, a constant, subtle presence.
 ~
 A
-4 2
-#1510
-surah book~
-a surah of the book~
-You notice a thin parchment, with flowing script and rich decorative trim.~
+29 10
+A
+30 10
+A
+24 -10
+A
+37 10
+A
+17 -10
+A
+26 100
+A
+18 10
+A
+19 10
+#1528
+cincture bound fates twilight~
+the Twilight Cincture of Bound Fates~
+A belt is woven from strands of solidified twilight and unbreakable celestial chain, lies here.~
 ~
-1 dklmn 0 0 0 ao 0 0 0 0 0 0 0
-0 0 -1 0
-1 500 80 0 0
+9 bgopqr 0 0 0 al 0 0 0 0 0 0 0
+15 0 0 0
+0 0 0 0 0 15
 E
-surah book~
-   Al-Kafirun Say: "Oh ye that reject the Faith, I do not worship what you
-worship, nor do you worship what I worship.  To you be your Way, and to me mine.
-"
+cincture bound fates twilight~
+   Woven from strands of solidified twilight and shimmering celestial chain,
+this belt subtly pulses with ancient energy.  From it hang countless miniature,
+ethereal lockets, each containing a faint, unique light, like tiny, captured
+stars.  The air around you hums with the profound weight of destined moments, a
+silent echo of every life's passage, creating a constant, subtle pull on your
+awareness.  Its exquisite craftsmanship speaks of a purpose far beyond mortal
+understanding, tying the wearer to the very fabric of fate.
 ~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+18 5
+A
+19 5
+A
+24 -5
+#1529
+silk gloves soul harvester~
+the Silk Gloves of the Soul Harvester~
+A pair of silk gloves woven from pure twilight and shadow lie here.~
+~
+9 bgnopqr 0 0 0 ah 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+A
+29 10
+A
+30 10
+A
+37 10
+A
+26 25
+A
+24 -5
+A
+18 5
+A
+19 5
+#1530
+dark sceptre silent passage~
+the Dark Sceptre of Silent Passage~
+A dark and slender sceptre, carved from solidified despair, lies here.~
+dark scepter is shrouded in darkness and voices whisper from the void.
+~
+5 bgnopqr 0 0 0 an 0 0 0 0 0 0 0
+10 10 10 12
+0 0 0 0 0 15
+A
+29 10
+A
+30 10
+A
+24 -10
+A
+37 5
+A
+18 5
+A
+19 5
+#1531
+luminous orb cosmic insight~
+the Luminous Orb of Cosmic Insight~
+An impossibly luminous orb floats here.~
+~
+12 bgmopq 0 0 0 aq 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+luminous orb cosmic insight~
+   A perfectly spherical orb of pure, vibrant flame pulses with an inner,
+kaleidoscopic light, seeming to hold the very secrets of the cosmos within its
+depths.  It hums with a searing intellect, its brilliance not merely physical
+but capable of burning away falsehoods and shadows from all it touches.  This
+formidable conduit of divine truth projects searing insight with every luminous
+thrum.
+~
+A
+28 10
+A
+30 10
+A
+24 -5
+A
+37 5
+A
+18 10
+A
+19 10
+#1532
+etheral mask boundless insight~
+the Ethereal Mask of Boundless Insight~
+An ethereal mask, crafted from shimmering, woven light and faint stardust, lies here.~
+~
+12 bgopqr 0 0 0 ar 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+etheral mask boundless insight~
+   A celestial mask, crafted from shimmering, woven light and faint stardust,
+covers the upper face.  It possesses no eyeholes in the mortal sense, but its
+surface constantly shifts with swirling cosmic patterns.  This artifact grants
+unfiltered perception of all truths, allowing discernment of every secret and
+illusion within its gaze.
+~
+A
+29 20
+A
+30 10
+A
+24 -5
+A
+37 5
+A
+26 25
+#1533
+sandals enlightened path~
+the Sandals of the Enlightened Path~
+A pair of sandals lie here, waiting to illuminate the path ahead.~
+~
+11 bgnopqr 0 0 0 ag 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+sandals enlightened path~
+   These sandals, crafted from impossibly fine strands of solidified moonlight
+and bound with glowing runic laces, feel utterly weightless on your feet.  With
+every step, they subtly illuminate the ground ahead, revealing hidden contours
+and spiritual pathways otherwise unseen.  A quiet, pervasive wisdom hums from
+them, gently guiding your movements with an inner clarity.
+~
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+18 1
+A
+19 3
+#1534
+breeches divine illumination~
+the Breeches of Divine Illumination~
+A pair of breeches made of pure, solidified light, lie here.~
+~
+11 bgnopqr 0 0 0 af 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+breeches divine illumination~
+   These breeches, woven from threads of pure, solidified light, feel impossibly
+soft and weightless against your legs.  Their surface shimmers with an inner
+luminescence, subtly illuminating your immediate surroundings and revealing
+details otherwise hidden by shadow.  A profound sense of mental clarity and
+focus permeates your being when you wear them, guiding your movements with
+divine insight.
+~
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+37 5
 A
 18 3
 A
 19 3
-#1511
-forge unity~
-the Forge of Unity~
-It is surely the best of men who has left these gloves to aid you.~
+#1535
+uncorrupted prism cosmic truth~
+the Uncorrupted Prism of Cosmic Truth~
+A perfectly faceted, colossal prism of pure light, illuminates cosmic truths.~
 ~
-9 iklmn 0 0 0 ah 0 0 0 0 0 0 0
-5 0 0 0
-5 120 40 0 0
-A
-19 2
-A
-13 10
-#1512
-ankh~
-an Ankh~
-You see a beautiful pendant of ancient and noble craftsmanship.~
-~
-11 al 0 0 0 ac 0 0 0 0 0 0 0
-0 0 0 0
-3 500 200 0 0
+1 bgu 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 100
 E
-ankh~
-   It is an even earlier version of the old Christian cross, an oval loop above
-the crossed arms of white gold.  
+uncorrupted prism cosmic truth~
+   A perfectly faceted, colossal prism of pure, crystalline light hangs
+suspended in the air by unseen forces.  It endlessly refracts and distills the
+very essence of Adonai's omnipresent wisdom, casting an overwhelming spectrum of
+celestial knowledge across the realm.  Its brilliance is too profound, its
+truths too absolute, for any mortal mind to grasp without being shattered.
 ~
 A
-12 10
+28 1000
 A
-12 5
-#1513
-amulet ra~
-the Amulet of Ra~
-You have found a beautiful gleaming disc with a golden image of the sun god.~
+29 1000
+A
+30 1000
+A
+24 -50
+A
+18 100
+A
+19 100
+#1536
+flawless sphere solidified starlight~
+the Flawless Sphere of Solidified Starlight~
+An impossibly smooth sphere made from solidified starlight lies here.~
 ~
-11 ag 0 0 0 ac 0 0 0 0 0 0 0
+8 bgopqr 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
-5 750 150 0 0
-A
-3 2
-A
-4 2
-#1514
-image azathoth graven~
-a graven image of Azathoth~
-You frown in disgust at the hideous icon of a false god that you have found.~
+0 0 0 0 0 15
+E
+flawless sphere solidified starlight~
+   This flawless sphere, crafted from pure, solidified starlight, feels
+impossibly cool and smooth against your palm.  Within its depths, miniature
+galaxies slowly swirl, reflecting the infinite complexities of the cosmos and
+the boundless wisdom they contain.  Holding it, you feel a profound clarity, as
+if the veil between thought and universal truth momentarily thins.
 ~
-1 jlq 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-2 1000 500 0 0
 A
-6 2
+29 10
+A
+30 10
+A
+24 -5
+A
+37 5
+A
+18 5
+A
+19 5
+#1537
+amulet angelic oration starlight chain~
+the Amulet of Angelic Oration~
+An amulet crafted of fine crystal hangs from a chain woven of pure starlight.~
+~
+9 abgmnopq 0 0 0 ac 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+E
+amulet angelic oration starlight chain~
+   A dazzling cluster of impossibly fine, translucent crystals vibrates with a
+pure, resounding tone that seems to echo through the very air.  It hangs from a
+delicate chain of spun light, pulsing with the very essence of momentous divine
+pronouncements, its every facet a testament to celestial craftsmanship.  This
+exquisite piece of celestial jewelry radiates an inherent grandeur, reflecting
+the boundless authority of the heavens.
+~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+26 25
+A
+18 5
+A
+19 5
+#1538
+vestments celestial herald~
+the Vestments of the Celestial Herald~
+The magnificent herald's robes woven from starlight and silver float here. ~
+~
+9 bgmopq 0 0 0 ad 0 0 0 0 0 0 0
+15 0 0 0
+0 0 0 0 0 15
+E
+vestments celestial herald~
+   These flowing robes, woven from threads of pure, resonant silver and
+condensed starlight, feel substantial yet incredibly light against your skin.  
+Their surface shimmers with bold, constantly shifting glyphs that pulse with the
+force of divine pronouncements.  Wearing them, your voice gains a commanding
+presence, and your spells resonate with celestial authority.
+~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+26 50
+A
+18 10
+A
+19 10
+#1539
+gloves celestial herald~
+the Gloves of the Celestial Herald~
+A pair of gloves woven of silver and starlight signify the office of the celestial herald.~
+~
+9 bgmnopq 0 0 0 ah 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 10
+A
+28 10
+A
+29 10
+A
+30 10
+A
+26 50
+A
+18 10
+A
+19 10
+#1540
+sovereign seal most high diamond~
+the Sovereign Seal of the Most High~
+A giant starlight diamond floats here, glowing with the seal of the Most High.~
+~
+8 bgopq 0 0 0 aq 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 10
+A
+28 10
+A
+29 10
+A
+30 10
+A
+26 100
+A
+18 10
+A
+19 10
+A
+24 -5
+#1541
+golden trumpet first dawn~
+the Golden Trumpet of the First Dawn~
+A splendid golden trumpet lies here, radiating the energy of the first dawn.~
+~
+14 bgmnopq 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+golden trumpet first dawn~
+   A magnificent instrument, forged from pure, gleaming celestial gold, its
+surface impossibly smooth and cool to the touch.  It pulses with an inner,
+vibrant brilliance, and when lifted, the air around it seems to thicken with the
+anticipation of momentous divine announcements.  It doesn't produce mere sound,
+but resonates with the very essence of momentous divine announcements, capable
+of cutting through darkness and uncertainty.
+~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+37 5
+A
+18 10
+A
+19 10
+#1542
+golden crook divine shepherd~
+the Golden Crook of the Divine Shepherd~
+A golden shepherd's crook lies here.~
+~
+5 bgmopqr 0 0 0 an 0 0 0 0 0 0 0
+10 16 6 7
+0 0 0 0 0 15
+E
+golden crook divine shepherd~
+   This staff, formed from pure celestial gold, subtly curves at its apex,
+reminiscent of a shepherd's crook.  It pulses with a gentle, vital energy, and
+its very presence infuses the air with a profound sense of protective guidance.
+This celestial implement can mend the deepest wounds, soothe the most tormented
+spirits, and lead lost souls through any spiritual or physical darkness.
+~
+A
+28 50
+A
+26 100
+A
+24 -5
+A
+18 10
+A
+19 10
+A
+37 5
+#1543
+blessed gloves holy intercession~
+the Blessed Gloves of Holy Intercession~
+A pair of blessed gloves lie here, radiating holy energy.~
+~
+9 bgimopqr 0 0 0 ah 0 0 0 0 0 0 0
+10 0 0 0
+0 0 0 0 0 15
+E
+blessed gloves holy intercession~
+   These gloves, forged from radiant silver and inlaid with miniature,
+prayer-charged crystals, resonate with every beat of your heart.  They amplify
+your unspoken pleas to the Most High, channeling raw divine energy through your
+fingertips, making every touch a sacred conduit.  Your very gestures become
+potent acts of profound worship and intercession, drawing down blessings from
+the celestial realm.  A subtle warmth radiates from their surface, a constant
+reminder of the divine grace flowing through you.
+~
+A
+28 10
+A
+30 10
+A
+26 25
+A
+24 -5
+A
+18 5
+A
+19 5
+A
+37 5
+#1544
+blessed censer sacramental incense~
+the Blessed Censer of Sacramental Incense~
+Sacramental incense billows from a polished silver censer lying here.~
+~
+8 abgmopqr 0 0 0 ap 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+blessed censer sacramental incense~
+   This censer, crafted from polished celestial silver, emits a continuous wisp
+of shimmering, smoke-like light when held, humming with an inner radiance.  Its
+intricate carvings depict ancient rites of purification, and tiny,
+prayer-charged crystals subtly glow within its frame.  The air around it feels
+consecrated, infused with the essence of countless blessings, a direct conduit
+for divine grace.
+~
+A
+28 10
+A
+30 10
+A
+26 10
+A
+18 10
+A
+19 10
+#1545
+annointed rod guiding star~
+the Annointed Rod of the Guiding Star~
+A rod of pure platinum lies here, radiating an internal light.~
+~
+5 abgimopqr 0 0 0 ao 0 0 0 0 0 0 0
+10 22 4 7
+0 0 0 0 0 15
+E
+annointed rod guiding star~
+   This rod, forged from gleaming, anointed platinum, shimmers with an internal,
+cool light, its surface impossibly smooth.  It pulses with a gentle, vital
+energy, and subtle, star-like patterns glow along its length, reflecting the
+boundless vitality and divine guidance it contains.  Holding it, you feel a
+profound sense of inner peace and the promise of endless restoration, capable of
+channeling life itself.
+~
+A
+28 25
+A
+26 50
+A
+24 -5
+A
+37 5
+A
+18 10
+A
+19 10
+#1546
+uncorrupted sphere boundless solace~
+the Uncorrupted Sphere of Boundless Solace~
+A spherical orb floats here, radiating compassion and comfort.~
+~
+8 bgu 0 0 0 aq 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
+E
+uncorrupted sphere boundless solace~
+   A perfectly spherical orb of pure, shimmering light hangs suspended,
+radiating an aura of profound, boundless peace.  Its very presence bathes the
+area in a soothing, ethereal warmth that washes away all pain and sorrow.  For a
+mortal, its infinite comfort would not merely heal, but could overwhelm the
+physical form with pure tranquility, leading to blissful dissolution.
+~
+A
+28 1000
+A
+30 1000
+A
+26 1000
+A
+25 1000
+A
+24 -10
+#1547
+sanctified cassock unwavering grace~
+the Sanctified Cassock of Unwavering Grace~
+A fine linen cassock lies here, glowing with a sanctified aura.~
+~
+9 bgimopqr 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+0 0 0 0 0 15
+E
+sanctified cassock unwavering grace~
+   This long, flowing cassock, woven from impossibly fine celestial linen and
+imbued with threads of pure, solidified light, feels both humble and immensely
+powerful.  Its deep, lustrous fabric is subtly illuminated by an inner glow,
+hinting at the profound divine presence it channels.  When worn, it radiates an
+aura of quiet authority and boundless compassion, guiding its wearer through any
+spiritual turmoil.
+~
+A
+28 20
+A
+30 10
+A
+24 -5
+A
+18 10
+A
+19 10
+#1548
+shadowed sleeves soul harvest~
+the Shadowed Sleeves of the Soul Harvest~
+A pair of shadowy sleeves woven from twilight and sinew lie here.~
+~
+11 bgnopqr 0 0 0 ai 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+shadowed sleeves soul harvest~
+   Woven from threads of pure twilight and sinew from beings of the outer void,
+these sleeves possess an unsettling, yet profound lightness, fitting your arms
+with chilling precision.  Etched with intricate glyphs that subtly shift like
+destinies being written, they hum with latent, captured spiritual energy.  A
+subtle, cold aura emanates from their surface, hinting at the profound power
+they hold over mortal essences.
+~
+A
+29 10
+A
+30 10
+A
+24 -5
+A
+37 5
+A
+18 5
+A
+19 5
+#1549
+twilight veil final passage~
+the Twilight Veil of the Final Passage~
+A veil woven of threads of pure shadow lies here.~
+~
+11 bgmnpqr 0 0 0 ar 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+shadowed veil soul harvester~
+   This veil, woven from threads of pure twilight and the sinew of beings from
+the outer void, feels impossibly light and cold against your skin.  Its surface
+subtly shifts, absorbing ambient light and deepening shadows around you, making
+your presence almost imperceptible.  Etched with intricate, ever-shifting
+glyphs, it hums with latent, captured spiritual energy, guiding your passage
+through the liminal spaces between realms.
+~
+A
+18 10
+A
+19 10
+A
+17 20
+A
+24 -10
+A
+37 5
+#1550
+golden visor divine champion~
+the Golden Visor of the Divine Champion~
+A divinely crafted golden visor lies here.~
+~
+9 bgmnor 0 0 0 ar 0 0 0 0 0 0 0
+20 0 0 0
+0 0 0 0 0 15
+E
+golden visor divine champion~
+   This golden visor, forged from pure, radiant light, gleams with the
+brilliance of a thousand suns, shielding the eyes from celestial glare.  Its
+surface pulses with an inner, fiery resolve, etched with ancient glyphs of
+unwavering courage.  When worn, it imbues the wearer with a sense of divine
+purpose, sharpening their focus on righteous victory.
+~
+A
+18 5
+A
+19 5
+A
+33 3
+A
+34 3
+A
+35 3
+A
+36 3
+A
+37 3
+A
+24 -3
+#1551
+visage grace most high~
+the Visage of the Grace of the Most High~
+A visage of grace, peace and calm lies here.~
+~
+11 bgmopqr 0 0 0 ar 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+visage grace most high~
+   This visage, seemingly sculpted from solidified light and pure serenity,
+settles gently upon your face, merging with your features.  It is utterly smooth
+and unblemished, radiating an aura of profound, transcendent calm, as if
+reflecting the ultimate peace of having communed with the Most High.  Every
+trace of fear, doubt, or earthly turmoil vanishes from your expression, replaced
+by an unbreakable, divine composure that inspires boundless trust and comfort in
+others.
+~
+A
+28 20
+A
+30 10
+A
+26 25
+A
+18 5
+A
+19 5
+#1552
+translucent veil inspiring muse~
+the Translucent Veil of the Inspiring Muse~
+A translucent veil woven from threads of pure inspiration lies here.~
+~
+11 bgmnopq 0 0 0 ar 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 15
+E
+translucent veil inspiring muse~
+   This translucent veil, woven from strands of pure, golden inspiration and
+ethereal cloud-silk, flows gracefully to softly frame your face.  It subtly
+illuminates your features with a gentle, encouraging radiance, projecting an
+aura of profound creativity and courage that deeply affects those around you.
+~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+26 50
+A
+18 5
+A
+19 5
+A
+24 -5
+A
+37 5
+#1553
+blackened lantern soul collector~
+the Blackened Lantern of the Soul Collector~
+A cold, blackened lantern lies here, absorbing the surrounding light.~
+~
+1 bgmnpqr 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 5
+T 1501
+E
+blackened lantern soul collector~
+   This lantern, crafted from dark bone-crystal, feels impossibly cold to the
+touch, its surface subtly absorbing all ambient light.  Within its single pane
+of glass, a chilling, spectral glow swirls like captured spirits, drawing the
+vitality from living things it illuminates.  The air around it whispers with
+unseen passages, a faint, melancholic hum emanating from its core.
+~
+A
+18 10
+A
+19 10
+A
+24 -5
+A
+2 5
+A
+6 5
+#1554
+golden orb lionhearted sentinel~
+the Golden Orb of the Lionhearted Sentinel~
+A fist-sized orb floats here, pulsating with the golden light of dawn.~
+~
+1 abgmnor 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 5
+T 1501
+E
+golden orb lionhearted sentinel~
+   This hallowed orb, the size of a fist, floats gently in your palm, its pure
+golden light pulsing with an unwavering courage.  Its surface feels as hard as
+celestial adamantine, a tiny, self-contained bastion against encroaching
+darkness.  A subtle warmth radiates from it, inspiring acts of selfless bravery
+and guiding your spirit towards unwavering righteousness.
+~
+A
+18 10
+A
+19 10
+A
+17 -10
+A
+24 -5
+A
+37 5
+A
+1 5
+A
+5 5
+#1555
+pulsating lumina empyrean thought~
+the Pulsating Lumina of Empyrean Thought~
+A pulsating luminous orb floats here.~
+~
+1 bgnopqr 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 5
+T 1501
+E
+pulsating lumina empyrean thought~
+   The Pulsating Lumina of Empyrean Thought is a perfectly clear, crystalline
+orb, cool to the touch, gleaming with a vibrant, inner luminescence.  Within its
+depths, miniature galaxies slowly swirl, reflecting an endless tapestry of
+cosmic understanding.  Holding it, your thoughts flow with clarity, and your
+very essence is subtly guided towards universal goodness.
+~
+A
+29 20
+A
+30 10
+A
+26 20
+A
+24 -5
+A
+37 5
+A
+3 5
+A
+5 5
+#1556
+harmonic mote celestial choir~
+the Harmonic Mote of the Celestial Choir~
+A celestial mote floats here, harmonizing the infitity of the celestial choir.~
+~
+1 abgmnopq 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 5
+T 1501
+E
+harmonic mote celestial chorus~
+   A small, crystalline bell-mote, floats suspended by invisible aether, subtly
+vibrating as it emits faint, perfectly tuned notes that are more felt than
+heard.  Its light shifts in hue, reflecting the purity of surrounding harmony or
+subtly dimming in discord.  Holding it, your heart resonates with divine
+balance, drawing your spirit towards virtuous expressions, and its essence seems
+to flow from the very breath of Gabriel's own celestial choir.
+~
+A
+28 10
+A
+29 10
+A
+30 10
+A
+18 10
+A
+19 10
+A
+4 5
+A
+5 5
+#1557
+glowing ichthys cleansing waters~
+the Glowing Ichthys of Cleansing Waters~
+A glowing emblem in the shape of a fish floats here.~
+~
+1 abgmopqr 0 0 0 ap 0 0 0 0 0 0 0
+0 0 -1 0
+0 0 0 0 0 5
+T 1501
+E
+glowing ichthys cleansing waters~
+   A small, perfectly sculpted fish of pure, luminous crystal, feels cool and
+utterly pure to the touch.  It pulses with a soft, inner radiance, and fine,
+ethereal currents of light seem to flow from its surface, hinting at the
+boundless healing and purification it embodies.  A profound sense of peace
+emanates from it, capable of washing away spiritual impurities.
+~
+A
+28 10
+A
+30 10
+A
+18 10
+A
+19 10
+A
+4 5
+A
+5 5
 $~

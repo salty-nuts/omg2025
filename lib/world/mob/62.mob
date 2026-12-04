@@ -1,15 +1,15 @@
 #6200
 deer~
-the deer~
+a Deer~
 A deer looks at you with fear in its eyes.
 ~
    That is one nice looking deer!  
 ~
-200 0 0 0 0 0 0 0 0 E
-70 17 9 71d710+5041 8d8+35 1008d5041+50410
+268435656 0 0 0 0 0 0 0 0 E
+70 71 9 630d630+4970 35d17+71 2520d5041+504100
 0 38024
 8 8 1
-MobMult: 1
+MobMult: 5
 NumAttacks: 1
 Str: 10
 Dex: 10
@@ -24,24 +24,45 @@ SavingBreath: 29
 SavingSpell: 29
 Att_0: 0
 Num_0: 1
+Att_0_X: 10
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 6205
 #6201
 rabbit~
-the rabbit~
+a Rabbit~
 A small rabbit nibbles at a leaf here.
 ~
    It is a small, furry rodent with big ears.  
 ~
-200 0 0 0 0 0 0 0 0 E
-65 17 5 70d700+4900 8d8+35 980d4900+49000
+276824264 0 0 0 0 0 0 0 0 E
+65 70 7 612d612+22750 35d17+70 2450d4900+490000
 0 3530800
 8 8 0
 MobMult: 5
@@ -59,27 +80,47 @@ SavingBreath: 30
 SavingSpell: 30
 Att_0: 0
 Num_0: 2
+Att_0_X: 10
+Att_0_Y: 50
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6202
 squirrel~
-the squirrel~
+a Squirrel~
 A squirrel spots you and runs around a tree!
 ~
    It is a small, brown squirrel.  Kind of like a fuzzy high-tension spring.  
 ~
-200 0 0 0 0 0 0 0 0 E
-65 16 9 66d660+4356 8d8+33 871d4356+43560
+268435656 0 0 0 0 0 0 0 0 E
+65 66 9 544d544+4290 33d16+66 2178d4356+435600
 0 35308
 8 8 0
-MobMult: 1
+MobMult: 5
 NumAttacks: 2
 Str: 10
 Dex: 10
@@ -92,30 +133,50 @@ SavingRod: 34
 SavingPetri: 34
 SavingBreath: 34
 SavingSpell: 34
-Att_0: 0
-Num_0: 2
-Att_1: 0
-Num_1: 0
+Att_0: 4
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 40
+Att_0_Z: 50
+Att_0_TG: 0
+Att_1: 8
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6203
 orc hunter~
-the orc hunter~
+an Orc Hunter~
 An orc hunter looks at you with hateful eyes.
 ~
    He looks angry, desperate, and maybe a little sick.  His green skin is
 definitely mottled, and he seems to limp a little bit...  
 ~
-4200 0 0 0 67133696 0 0 0 -350 E
-100 26 2 105d1050+11025 13d13+52 2205d11025+110250
+-1870659480 0 0 0 92299520 0 0 0 -350 E
+105 125 -7 1953d1953+262500 62d31+125 7812d15625+1562500
 0 543200
 8 8 1
-MobMult: 5
+MobMult: 20
 BareHandAttack: 11
 NumAttacks: 2
 Str: 10
@@ -124,35 +185,55 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -5
-SavingRod: -5
-SavingPetri: -5
-SavingBreath: -5
-SavingSpell: -5
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 11
-Num_0: 2
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 75
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 14
-Num_1: 1
+Num_1: 2
+Att_1_X: 10
+Att_1_Y: 60
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6204
-orc chief~
-the orc chief~
-An orc chief growls at you!
+gorfax orc chieftain~
+Gorfax, the Orc Chieftain~
+Gorfax, the Orc Chieftain growls at you!
 ~
    He wears a crown of oak leaves to show he is a leader.  He carries a club to
 show he is a warrior.  You wonder how good he is at both.  
 ~
-26220586 0 0 0 -2122292992 0 0 0 -600 E
-105 32 -27 130d1300+16900 16d16+65 3380d16900+169000
+293607466 0 0 0 -2122292992 0 0 0 -600 E
+105 205 -77 7500d5000+2152500 102d51+205 21012d25000+2500000
 0 2851800
 8 8 1
-MobMult: 25
+MobMult: 100
 NumAttacks: 3
 Str: 10
 Dex: 10
@@ -160,32 +241,59 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
-Att_0: 7
-Num_0: 2
-Att_1: 5
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 20
+RES_1: 20
+RES_2: 20
+RES_3: 20
+RES_4: 20
+RES_5: 20
+Att_0: 9
+Num_0: 1
+Att_0_X: 50
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 1
+Att_1: 19
 Num_1: 1
-Att_2: 0
-Num_2: 0
-Att_3: 0
-Num_3: 0
-Att_4: 0
-Num_4: 0
+Att_1_X: 20
+Att_1_Y: 100
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 18
+Num_2: 1
+Att_2_X: 20
+Att_2_Y: 30
+Att_2_Z: 100
+Att_2_TG: 1
+Att_3: 29
+Num_3: 1
+Att_3_X: 50
+Att_3_Y: 20
+Att_3_Z: 100
+Att_3_TG: 0
+Att_4: 15
+Num_4: 1
+Att_4_X: 100
+Att_4_Y: 20
+Att_4_Z: 100
+Att_4_TG: 0
 E
+T 6205
 #6205
 orc woman~
-the orc woman~
+an Orc Woman~
 An orc woman stands here, frightened of you.
 ~
    As you stare her down, she raises her hands slowly, as if to say, 'Don't kill
 me'.  
 ~
-200 0 0 0 0 0 0 0 -50 E
-90 23 3 95d950+9025 11d11+47 1805d9025+90250
+67109064 0 0 0 33571072 0 0 0 -50 E
+90 47 7 752d752+42750 11d11+47 4512d9025+902500
 0 488880
 8 8 2
 MobMult: 5
@@ -203,18 +311,38 @@ SavingBreath: 5
 SavingSpell: 5
 Att_0: 8
 Num_0: 2
+Att_0_X: 20
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6206
 orc child~
-the orc child~
+an Orc Child~
 An orc child frantically searches for her mother.
 ~
    She is raggedy, and seems to be covered with sores.  
@@ -238,27 +366,47 @@ SavingBreath: 19
 SavingSpell: 19
 Att_0: 8
 Num_0: 1
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 4
 Num_1: 1
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6207
 orc woman~
-the orc woman~
+an Orc Woman~
 A pregnant orc woman tries to stand to flee from you.
 ~
    She is too far gone to move very quickly.  You could kill her easily.  
 ~
-138 0 0 0 0 0 0 0 -50 E
-90 23 6 93d930+8649 11d11+46 1729d8649+86490
+268435594 0 0 0 0 0 0 0 -50 E
+90 93 7 1081d1081+25110 46d23+93 4324d8649+864900
 0 293328
 6 6 2
-MobMult: 3
+MobMult: 5
 NumAttacks: 2
 Str: 10
 Dex: 10
@@ -272,29 +420,49 @@ SavingPetri: 7
 SavingBreath: 7
 SavingSpell: 7
 Att_0: 8
-Num_0: 2
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6208
 orc mutant mutated~
-the mutant orc~
+a Mutant Orc~
 A mutant orc lies here, barely alive.
 ~
    Its body has been twisted beyond all hope.  It is dying, and nothing will
 stop that.  
 ~
-72 0 0 0 0 0 0 0 0 E
-105 27 2 110d1100+12100 13d13+55 2420d12100+121000
+536870984 0 0 0 33579264 0 0 0 0 E
+105 65 -22 3380d3380+2197000 13d13+65 8450d16900+1690000
 0 570360
 5 5 0
-MobMult: 5
+MobMult: 25
 NumAttacks: 2
 Str: 10
 Dex: 10
@@ -302,35 +470,55 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -10
-SavingRod: -10
-SavingPetri: -10
-SavingBreath: -10
-SavingSpell: -10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
 Num_0: 2
+Att_0_X: 20
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6209
 orc mutant mutated~
-the mutant orc~
+a Mutant Orc~
 A horribly mutated orc stands here, gibbering.
 ~
    It doesn't even appear to have registered your arrival...  It is just talking
 to itself.  Its body is a twisted wreck of orc, man, beast, and what-not.  
 ~
-17825896 0 0 0 -2130706432 0 0 0 0 E
-105 28 -5 115d1150+13225 14d14+57 2645d13225+132250
+285212776 0 0 0 -2122317824 0 0 0 0 E
+105 155 -33 3003d3003+813750 77d38+155 12012d24025+2402500
 0 1140720
 8 8 0
-MobMult: 10
+MobMult: 50
 BareHandAttack: 9
 NumAttacks: 4
 Str: 10
@@ -339,35 +527,63 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -15
-SavingRod: -15
-SavingPetri: -15
-SavingBreath: -15
-SavingSpell: -15
-Att_0: 9
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 8
 Num_0: 2
+Att_0_X: 19
+Att_0_Y: 77
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 4
 Num_1: 2
-Att_2: 0
-Num_2: 0
+Att_1_X: 30
+Att_1_Y: 30
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 28
+Num_2: 1
+Att_2_X: 38
+Att_2_Y: 38
+Att_2_Z: 100
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6210
-wizard elf elven Elstar~
-Elstar~
-An elven wizard is here.  He looks angry.
+wizard elf elven elstar black~
+Elstar, the Black Wizard~
+An elven wizard, robed in black, stands here.
 ~
-   He looks at you archly as he wonders why you have invaded his domain.  No
-matter...  It shouldn't be too hard for him to destroy you, no?  
+   Elstar, the Black Wizard, is a chilling study in corrupted elegance.  He
+possesses the inherent grace and refined features characteristic of his elven
+kind, yet these traits are twisted by a profound, ancient malevolence.  His
+frame is unnaturally slender, almost spectral, lending his movements an
+unsettling fluidity that belies the vast power he wields.  His face, framed by
+dark, perhaps impossibly long hair, is sharp and ascetic, revealing an intellect
+honed to razor-like cruelty.  But it is his eyes that truly captivate and
+terrify: ancient, fathomless pools of shadow or cold, piercing light that seem
+to hold the weight of millennia of dark knowledge.  They betray no warmth, only
+a calculating, relentless ambition.
 ~
-142608426 0 0 0 369099128 512 0 0 -1000 E
-105 65 -3 1408d1408+341250 16d16+65 3380d16900+169000
+142608426 1 0 0 369099128 512 0 0 -1000 E
+105 102 -42 3502d3502+2152500 25d25+102 21012d25000+2500000
 0 28518000
 8 8 1
-MobMult: 25
+MobMult: 100
 BareHandAttack: 12
 NumAttacks: 3
 Str: 10
@@ -376,26 +592,48 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 12
 Num_0: 3
+Att_0_X: 20
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 1
 Att_1: 14
-Num_1: 1
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 11
-Num_2: 1
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 6200
 T 6201
+T 6207
 #6211
 child elf elven apprentice~
-the elven child~
+an Elven Child~
 An elven child casts his fishing pole into the river.
 ~
    He looks young and innocent.  You wonder what he is doing here.  
@@ -419,28 +657,48 @@ SavingBreath: 17
 SavingSpell: 17
 Att_0: 2
 Num_0: 2
+Att_0_X: 10
+Att_0_Y: 45
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6212
 mutant thing~
-the mutant thing~
+a Mutant Thing~
 A mutant... thing rushes at you!
 ~
    It might've been an orc, once.  Now it is a living terror, pushing everything
 out of its way to get at you.  
 ~
-17827944 0 0 0 -2122317824 0 0 0 -800 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+285214824 0 0 0 -2122317824 0 0 0 -800 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
 0 1711080
 8 8 0
-MobMult: 15
+MobMult: 25
 BareHandAttack: 10
 NumAttacks: 4
 Str: 10
@@ -454,30 +712,50 @@ SavingRod: -20
 SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
-Att_0: 10
+Att_0: 18
 Num_0: 2
-Att_1: 4
+Att_0_X: 16
+Att_0_Y: 16
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 9
 Num_1: 2
-Att_2: 8
-Num_2: 2
+Att_1_X: 48
+Att_1_Y: 31
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 27
+Num_2: 1
+Att_2_X: 40
+Att_2_Y: 24
+Att_2_Z: 100
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6213
 mutant thing~
-the mutant thing~
+a Mutant Thing~
 A mutant... thing rushes at you!
 ~
    It might've been an orc, once.  Now it is a living terror, pushing everything
 out of its way to get at you.  
 ~
-17832040 0 0 0 -2122317824 0 0 0 -800 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+268441704 0 0 0 -2122317824 0 0 0 -800 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
 0 1711080
 8 8 0
-MobMult: 15
+MobMult: 25
 BareHandAttack: 6
 NumAttacks: 4
 Str: 10
@@ -491,30 +769,50 @@ SavingRod: -20
 SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
-Att_0: 10
-Num_0: 2
-Att_1: 4
-Num_1: 2
+Att_0: 18
+Num_0: 4
+Att_0_X: 25
+Att_0_Y: 58
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 28
+Num_1: 1
+Att_1_X: 25
+Att_1_Y: 58
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 8
-Num_2: 2
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6214
 mutant thing~
-the mutant thing~
+a Mutant Thing~
 A mutant... thing rushes at you!
 ~
    It might've been an orc, once.  Now it is a living terror, pushing everything
 out of its way to get at you.  
 ~
-27265098 0 0 0 -2122317824 0 0 0 -800 E
-105 27 5 108d1080+11664 13d13+54 2332d11664+116640
+268441674 0 0 0 -2122317824 0 0 0 -800 E
+105 130 -11 2112d2112+341250 65d32+130 8450d16900+1690000
 0 342216
 8 8 0
-MobMult: 3
+MobMult: 25
 BareHandAttack: 10
 NumAttacks: 1
 Str: 10
@@ -523,21 +821,217 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -8
-SavingRod: -8
-SavingPetri: -8
-SavingBreath: -8
-SavingSpell: -8
-Att_0: 10
-Num_0: 1
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 18
+Num_0: 2
+Att_0_X: 35
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6203
+#6215
+orc shaman zugrala bonefire~
+Zugrala Bonefire, the Orc Shaman~
+An old woman stands near a brazier, her tusked face lit softly by flickering flames.
+~
+   Zugrala Bonefire is a towering orcish shaman draped in layers of roughspun
+cloth, animal hides, and talismans that jingle with every movement - fetishes of
+bone, feather, and carved stone strung together by sinew and time.  Her
+greenish-gray skin is weathered like old bark, marked with swirling ochre
+tattoos that trace the paths of spirits across her body.  Her eyes are a pale,
+eerie yellow, unfocused yet piercing, as if forever watching things no one else
+can see.  Thick, matted braids hang over her shoulders, woven with teeth and
+bits of scorched metal.  The air around her hums with quiet power, as if the
+veil between worlds is always thinner in her presence.
+~
+83902986 1 0 0 8405368 512 0 0 0 E
+105 102 -42 3502d7500+2152500 25d25+102 21012d25000+2500000
+0 0
+8 8 2
+MobMult: 100
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_5: 25
+Att_0: 7
+Num_0: 1
+Att_0_X: 35
+Att_0_Y: 74
+Att_0_Z: 100
+Att_0_TG: 1
+Att_1: 7
+Num_1: 2
+Att_1_X: 21
+Att_1_Y: 99
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 7
+Num_2: 3
+Att_2_X: 22
+Att_2_Y: 77
+Att_2_Z: 100
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+T 6206
+#6216
+mutant giant orc~
+a Giant Mutant Orc~
+A towering mutant orc looms, muscles bulging and eyes burning with rage.
+~
+   The giant mutant orc stands nearly twice the height of a normal warrior, its
+hulking frame swollen with unnatural muscle and mottled skin stitched together
+from scars and twisted growths.  Jagged tusks jut from its snarling maw, and its
+glowing red eyes burn with primal fury.  Thick veins pulse beneath rough, patchy
+hide, while bone spikes protrude from its shoulders and forearms like crude
+armor.  Its heavy breath fogs the air, each step shaking the ground beneath like
+thunder, an unstoppable force of brutal strength and savage rage.
+~
+-780074966 0 0 0 -2122315400 0 0 0 0 E
+105 205 -77 7500d5253+2152500 102d51+205 25000d25000+10000000
+0 0
+8 8 0
+MobMult: 100
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 25
+RES_1: 25
+RES_2: 25
+RES_3: 25
+RES_4: 25
+RES_5: 50
+Att_0: 18
+Num_0: 1
+Att_0_X: 83
+Att_0_Y: 33
+Att_0_Z: 100
+Att_0_TG: 3
+Att_1: 29
+Num_1: 3
+Att_1_X: 63
+Att_1_Y: 45
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 6
+Num_2: 1
+Att_2_X: 48
+Att_2_Y: 50
+Att_2_Z: 100
+Att_2_TG: 3
+Att_3: 4
+Num_3: 1
+Att_3_X: 60
+Att_3_Y: 48
+Att_3_Z: 100
+Att_3_TG: 3
+Att_4: 19
+Num_4: 1
+Att_4_X: 50
+Att_4_Y: 50
+Att_4_Z: 100
+Att_4_TG: 3
+E
+T 6208
+#6217
+orc warrior~
+an Orc Warrior~
+An orc warrior stands here
+~
+It looks unfinished.
+~
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 1
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
 $

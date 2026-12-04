@@ -6,8 +6,8 @@ A dwarven guard is here.
    The guard looks very tough and mean.  He wears his beard long, and he smells
 like he hasn't bathed in over a month.  
 ~
-30476298 0 0 0 109060432 0 0 0 1000 E
-90 26 -9 105d1050+11025 13d13+52 2205d11025+110250
+567347210 0 0 0 109060432 0 0 0 1000 E
+90 52 -6 2205d2205+1157625 10d10+52 5512d11025+1102500
 0 1466640
 8 8 1
 MobMult: 15
@@ -26,14 +26,34 @@ SavingBreath: -5
 SavingSpell: -5
 Att_0: 7
 Num_0: 1
+Att_0_X: 13
+Att_0_Y: 40
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 5
 Num_1: 1
+Att_1_X: 13
+Att_1_Y: 31
+Att_1_Z: 25
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6501
 worker dwarven dwarf mining~
@@ -62,14 +82,34 @@ SavingBreath: 9
 SavingSpell: 9
 Att_0: 7
 Num_0: 2
+Att_0_X: 7
+Att_0_Y: 42
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 5
-Num_1: 2
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6502
 wraith~
@@ -78,8 +118,8 @@ A wraith is awaiting your first move here.
 ~
    A black, almost transparent wraith.  
 ~
-148037674 0 0 0 92291328 512 0 0 -900 E
-105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+142794794 0 0 0 92291328 512 0 0 -900 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 28518000
 8 8 1
 MobMult: 50
@@ -91,21 +131,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 10
-Num_0: 3
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 45
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 12
-Num_1: 3
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6500
 T 6505
@@ -116,8 +176,8 @@ The Hide & Tooth storekeeper is standing here, waiting patiently.
 ~
    The storekeeper is very rotund, but looks in excellent condition.  
 ~
-28313610 0 0 0 109052176 0 0 0 1000 E
-105 38 -65 155d1550+24025 19d19+77 4805d24025+240250
+565184522 0 0 0 109052176 0 0 0 1000 E
+105 77 -55 4805d4805+3723875 15d15+77 12012d24025+2402500
 0 2851800
 8 8 1
 MobMult: 50
@@ -129,21 +189,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 7
-Num_0: 3
+Num_0: 2
+Att_0_X: 30
+Att_0_Y: 31
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 5
-Num_1: 3
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 50
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6502
 #6504
@@ -153,8 +233,8 @@ Granite Head, the baker, is waiting for a customer here.
 ~
    Granite Head is covered with flour and grains.  
 ~
-97519626 0 0 0 109068560 512 0 0 900 E
-105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+92276746 0 0 0 100688144 512 0 0 900 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 28518000
 8 8 1
 MobMult: 50
@@ -166,21 +246,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 5
-Num_0: 3
+Num_0: 1
+Att_0_X: 18
+Att_0_Y: 45
+Att_0_Z: 100
+Att_0_TG: 1
 Att_1: 7
-Num_1: 3
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6503
 #6505
@@ -191,8 +291,8 @@ A giant lizard is foraging for food along the cavern floor here.
    This scaly creature looks like it is well adapted to its underground habitat.
 He looks very powerful.  
 ~
-32505928 0 0 0 92274704 0 0 0 100 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+29360200 0 0 0 92274704 0 0 0 100 E
+105 30 -12 120d1200+14400 15d15+60 7200d14400+1440000
 0 570360
 8 8 1
 MobMult: 15
@@ -210,15 +310,35 @@ SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
 Att_0: 4
-Num_0: 2
+Num_0: 1
+Att_0_X: 8
+Att_0_Y: 46
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 8
-Num_1: 2
+Num_1: 1
+Att_1_X: 9
+Att_1_Y: 38
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6506
 giant~
@@ -228,8 +348,8 @@ A giant is wandering around the mountainside here.
    The giant is about 18 feet tall, with arms of steel, and looks in excellent
 physical condition.  
 ~
-16844808 0 0 0 -2130704384 0 0 0 600 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+285280264 0 0 0 -2130704384 0 0 0 600 E
+105 120 -3 1800d1800+189000 60d30+120 7200d14400+1440000
 0 1711080
 8 8 1
 MobMult: 15
@@ -247,15 +367,35 @@ SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
 Att_0: 6
-Num_0: 3
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 42
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 5
-Num_1: 3
+Num_1: 1
+Att_1_X: 13
+Att_1_Y: 36
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6507
 mineworker dwarven dwarf miner worker~
@@ -284,14 +424,34 @@ SavingBreath: 9
 SavingSpell: 9
 Att_0: 11
 Num_0: 2
+Att_0_X: 8
+Att_0_Y: 40
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 7
-Num_1: 1
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6508
 mineleader dwarven dwarf mine leader taskmaster~
@@ -301,8 +461,8 @@ The Taskmaster, leader of the dwarven mines, is here supervising.
    The mine leader is very big and very strong, though he must be fairly bright
 also, to have gotten this job.  
 ~
-297801738 0 0 0 -2055208704 0 0 0 700 E
-105 155 -33 3003d3003+813750 77d38+155 4805d24025+240250
+566237194 0 0 0 -2055208704 0 0 0 700 E
+105 77 -55 4805d4805+3723875 15d15+77 12012d24025+2402500
 0 28518000
 8 8 1
 MobMult: 50
@@ -314,21 +474,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 2
 Num_0: 2
+Att_0_X: 16
+Att_0_Y: 38
+Att_0_Z: 50
+Att_0_TG: 1
 Att_1: 1
 Num_1: 2
-Att_2: 10
-Num_2: 1
+Att_1_X: 11
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6506
 #6509
@@ -339,7 +519,7 @@ The dwarven doctor is here, aiding the sick of his people.
    He is a very skilled healer, and extremely faithful to his god.  
 ~
 92276746 0 0 0 176177464 512 0 0 999 E
-105 52 -16 2002d2002+813750 9d19+77 4805d24025+240250
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
 0 28518000
 8 8 1
 MobMult: 50
@@ -351,21 +531,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 13
 Num_0: 1
+Att_0_X: 15
+Att_0_Y: 47
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6504
 #6510
@@ -377,7 +577,7 @@ A dwarven peon is awaiting help here.
 awaiting orders.  
 ~
 4104 0 0 0 0 0 0 0 500 E
-70 17 9 71d710+5041 8d8+35 1008d5041+50410
+70 17 9 71d710+5041 8d8+35 2520d5041+504100
 0 38024
 8 8 1
 MobMult: 1
@@ -396,14 +596,34 @@ SavingBreath: 29
 SavingSpell: 29
 Att_0: 13
 Num_0: 1
+Att_0_X: 8
+Att_0_Y: 39
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6511
 off-duty off duty dwarf~
@@ -413,7 +633,7 @@ An off-duty dwarf is here.
    He is short and stout as their kind is famed to be.  
 ~
 8 0 0 0 0 0 0 0 500 E
-90 22 8 91d910+8281 11d11+45 1656d8281+82810
+90 22 8 91d910+8281 11d11+45 4140d8281+828100
 0 488880
 8 8 1
 MobMult: 1
@@ -432,14 +652,34 @@ SavingBreath: 9
 SavingSpell: 9
 Att_0: 13
 Num_0: 2
+Att_0_X: 15
+Att_0_Y: 32
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6514
 guard barrack~
@@ -448,8 +688,8 @@ A barrack guard is here, lounging around while off duty.
 ~
    This middle aged man seems lost without something to guard.  
 ~
-4106 0 0 0 0 0 0 0 100 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+536875018 0 0 0 33579264 0 0 0 100 E
+105 60 -9 2880d2880+1728000 12d12+60 7200d14400+1440000
 0 1711080
 8 8 1
 MobMult: 15
@@ -468,14 +708,34 @@ SavingBreath: -20
 SavingSpell: -20
 Att_0: 5
 Num_0: 2
+Att_0_X: 13
+Att_0_Y: 40
+Att_0_Z: 25
+Att_0_TG: 0
 Att_1: 7
 Num_1: 2
+Att_1_X: 9
+Att_1_Y: 36
+Att_1_Z: 25
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6516
 mazekeeper keeper~
@@ -497,21 +757,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 10
 Num_0: 2
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 2
 Num_1: 2
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 6500
 #6517
@@ -523,8 +803,8 @@ There is a giant snake here.
 The scaly skin is a mottled brown, black, and grey that blends into the
 surrounding terrain.  
 ~
-1114154 0 0 0 16777216 0 0 0 -1000 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+65578 0 0 0 16777216 0 0 0 -1000 E
+105 30 -12 120d1200+14400 15d15+60 7200d14400+1440000
 0 1711080
 8 8 1
 MobMult: 15
@@ -542,15 +822,35 @@ SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
 Att_0: 4
-Num_0: 3
-Att_1: 6
-Num_1: 1
+Num_0: 1
+Att_0_X: 18
+Att_0_Y: 42
+Att_0_Z: 50
+Att_0_TG: 1
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #6518
 Dwarven Mine Guard~
@@ -560,8 +860,8 @@ A guard of the dwarven mine is here looking for intruders.
    The dwarven mine guard is heavily muscled and sports a thickly braided red
 beard.  
 ~
-23074858 0 0 0 2168 0 0 0 600 E
-105 30 -12 120d1200+14400 15d15+60 2880d14400+144000
+285218858 0 0 0 2168 0 0 0 600 E
+105 120 -3 1800d1800+189000 60d30+120 7200d14400+1440000
 0 1711080
 8 8 1
 MobMult: 15
@@ -579,14 +879,34 @@ SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
 Att_0: 7
-Num_0: 2
+Num_0: 1
+Att_0_X: 11
+Att_0_Y: 50
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 9
-Num_1: 2
+Num_1: 1
+Att_1_X: 9
+Att_1_Y: 40
+Att_1_Z: 50
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

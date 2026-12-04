@@ -41,7 +41,7 @@ static int compare_spells(const void *x, const void *y)
   int a = *(const int *)x,
       b = *(const int *)y;
 
-  return strcmp(spell_info[a].name, spell_info[b].name);
+  return str_cmp(spell_info[a].name, spell_info[b].name);
 }
 
 void sort_spells(void)
@@ -64,60 +64,52 @@ Redone to be percentage based.
 Salty
 03 JAN 2019
 */
-void list_skills(struct char_data *ch)
+static void print_sorted_skills(struct char_data *ch, int min_sn, int max_sn)
 {
   int i, num = 0;
 
+  for (i = 1; i <= MAX_SKILLS; i++)
+  {
+    int sn = spell_sort_info[i];
+
+    if (sn < min_sn || sn > max_sn)
+      continue;
+
+    if (!spell_info[sn].name || spell_info[sn].name == unused_spellname || !strcmp(spell_info[sn].name, unused_spellname))
+      continue;
+
+    if ((GET_LEVEL(ch) >= spell_info[sn].min_level[(int)GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
+    {
+      send_to_char(ch, "%-17s %3d %%   ", spell_info[sn].name, GET_SKILL(ch, sn));
+      num++;
+      if ((num % 3) == 0)
+        send_to_char(ch, "\n\r");
+    }
+  }
+}
+
+void list_skills(struct char_data *ch)
+{
   send_to_char(ch, "You have %d practice session%s remaining.\r\n", GET_PRACTICES(ch), GET_PRACTICES(ch) == 1 ? "" : "s");
 
   if (!IS_BARD(ch) || GET_LEVEL(ch) > LVL_MAX_MORTAL)
   {
     send_to_char(ch, "\n\rYou know of the following spells:\r\n");
     send_to_char(ch, "---------------------------------------------------------------------------\n\r");
-
-    /* Begin counting Spells */
-    for (i = 1; i <= NUM_SPELLS; i++)
-    {
-      if ((GET_LEVEL(ch) >= spell_info[i].min_level[GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
-      {
-        send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
-        num += 1;
-        if ((num % 3) == 0)
-          send_to_char(ch, "\n\r");
-      }
-    }
+    print_sorted_skills(ch, 1, NUM_SPELLS);
   }
-  num = 0;
+
   if (IS_BARD(ch) || GET_LEVEL(ch) > LVL_MAX_MORTAL)
   {
     send_to_char(ch, "\n\r\n\rYou know of the following songs:\r\n");
     send_to_char(ch, "---------------------------------------------------------------------------\n\r");
-    for (i = ZERO_SONGS + 1; i <= ZERO_SONGS + NUM_SONGS; i++)
-    {
-      if ((GET_LEVEL(ch) >= spell_info[i].min_level[GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
-      {
-        send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
-        num += 1;
-        if ((num % 3) == 0)
-          send_to_char(ch, "\n\r");
-      }
-    }
+    print_sorted_skills(ch, ZERO_SONGS + 1, ZERO_SONGS + NUM_SONGS);
   }
+
   send_to_char(ch, "\n\r\n\rYou know of the following skills:\r\n");
   send_to_char(ch, "---------------------------------------------------------------------------\n\r");
+  print_sorted_skills(ch, ZERO_SKILLS + 1, ZERO_SKILLS + NUM_SKILLS);
 
-  num = 0;
-  /*  Begin counting Skills */
-  for (i = ZERO_SKILLS + 1; i <= ZERO_SKILLS + NUM_SKILLS; i++)
-  {
-    if ((GET_LEVEL(ch) >= spell_info[i].min_level[(int)GET_CLASS(ch)]) || GET_LEVEL(ch) > LVL_IMMORT)
-    {
-      send_to_char(ch, "%-17s %3d %%   ", spell_info[i].name, GET_SKILL(ch, i));
-      num += 1;
-      if ((num % 3) == 0)
-        send_to_char(ch, "\n\r");
-    }
-  }
   send_to_char(ch, "\n\r");
 }
 

@@ -45,9 +45,9 @@ while ( : ) do
 
   DATE=`date`
   echo "autorun starting game $DATE" >> syslog
-  echo "running bin/circle $FLAGS $PORT" >> syslog
+  echo "running bin/omgmud $FLAGS $PORT" >> syslog
 
-  bin/circle $FLAGS $PORT >> syslog 2>&1
+  bin/omgmud $FLAGS $PORT >> syslog 2>&1
 
   tail -30 syslog > syslog.CRASH
 
@@ -91,7 +91,7 @@ while ( : ) do
     sleep 10
   done
 
-  if [ -s lib/core ]; then
-    gdb bin/circle lib/core -command gdb.tmp >lib/backtrace.$(date +%d.%m.%Y.%T)
-  fi
+#  if [ -s lib/core ]; then
+#    gdb bin/omgmud lib/core -command gdb.tmp >lib/backtrace.$(date +%d.%m.%Y.%T)
+#  fi
 done

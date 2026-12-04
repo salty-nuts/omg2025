@@ -43,8 +43,8 @@ struct event
 /**************************************************************************
  * Begin priority queue structures and defines.
  **************************************************************************/
-/** Number of buckets available in each queue. Reduces enqueue cost. */
-#define NUM_EVENT_QUEUES 10
+/** Number of buckets available in each queue (must be a power of two). */
+#define NUM_EVENT_QUEUES 256
 
 /** The priority queue. */
 struct dg_queue

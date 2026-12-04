@@ -492,6 +492,7 @@ const char *item_types[] = {
     "PEN",
     "BOAT",
     "FOUNTAIN",
+    "EXPGAIN",
     "\n"};
 
 /** Describes the wear flags set on an item.

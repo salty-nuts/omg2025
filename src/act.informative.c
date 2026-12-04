@@ -1845,7 +1845,7 @@ ACMD(do_score)
                nrm, grn, spells_damage(ch), nrm, nrm,
                nrm, grn, mana_gain(ch), nrm, nrm,
                nrm, grn, GET_RESISTS(ch, RESIST_BLUNT), nrm, nrm,
-               nrm, grn, GET_COMBAT_POWER(ch), nrm, nrm,
+               nrm, grn, combat_power(ch), nrm, nrm,
                nrm, grn, spells_healing(ch), nrm, nrm,
                nrm, grn, move_gain(ch), nrm, nrm,
                nrm, grn, GET_RESISTS(ch, RESIST_PIERCE), nrm, nrm,
@@ -2501,7 +2501,7 @@ ACMD(do_who)
 
 ACMD(do_users)
 {
-  char line[200], line2[220], idletime[10], classname[20];
+  char line[256], line2[300], idletime[16], classname[20];
   char state[30], timestr[9], mode;
   char name_search[MAX_INPUT_LENGTH], host_search[MAX_INPUT_LENGTH];
   struct char_data *tch;
@@ -2600,41 +2600,39 @@ ACMD(do_users)
         continue;
 
       if (d->original)
-        sprintf(classname, "[%2d %s]", GET_LEVEL(d->original),
-                CLASS_ABBR(d->original));
+        snprintf(classname, sizeof(classname), "[%2d %s]", GET_LEVEL(d->original),
+                 CLASS_ABBR(d->original));
       else
-        sprintf(classname, "[%2d %s]", GET_LEVEL(d->character),
-                CLASS_ABBR(d->character));
+        snprintf(classname, sizeof(classname), "[%2d %s]", GET_LEVEL(d->character),
+                 CLASS_ABBR(d->character));
     }
     else
-      strcpy(classname, "   -   ");
+      strlcpy(classname, "   -   ", sizeof(classname));
 
     strftime(timestr, sizeof(timestr), "%H:%M:%S", localtime(&(d->login_time)));
 
     if (STATE(d) == CON_PLAYING && d->original)
-      strcpy(state, "Switched");
+      strlcpy(state, "Switched", sizeof(state));
     else
-      strcpy(state, connected_types[STATE(d)]);
+      strlcpy(state, connected_types[STATE(d)], sizeof(state));
 
     if (d->character && STATE(d) == CON_PLAYING)
-      sprintf(idletime, "%5d", d->character->char_specials.timer * SECS_PER_MUD_HOUR / SECS_PER_REAL_MIN);
+      snprintf(idletime, sizeof(idletime), "%5d", d->character->char_specials.timer * SECS_PER_MUD_HOUR / SECS_PER_REAL_MIN);
     else
-      strcpy(idletime, "     ");
+      strlcpy(idletime, "     ", sizeof(idletime));
 
-    sprintf(line, "%3d %-7s %-12s %-14s %-3s %-8s ", d->desc_num, classname,
-            d->original && d->original->player.name ? d->original->player.name : d->character && d->character->player.name ? d->character->player.name
-                                                                                                                           : "UNDEFINED",
-            state, idletime, timestr);
-
-    if (*d->host)
-      sprintf(line + strlen(line), "[%s]\r\n", d->host);
-    else
-      strcat(line, "[Hostname unknown]\r\n");
+    snprintf(line, sizeof(line), "%3d %-7s %-12s %-14s %-3s %-8s [%s]\r\n",
+             d->desc_num, classname,
+             d->original && d->original->player.name ? d->original->player.name
+             : d->character && d->character->player.name ? d->character->player.name
+                                                         : "UNDEFINED",
+             state, idletime, timestr,
+             *d->host ? d->host : "Hostname unknown");
 
     if (STATE(d) != CON_PLAYING)
     {
-      sprintf(line2, "%s%s%s", CCGRN(ch, C_SPR), line, CCNRM(ch, C_SPR));
-      strcpy(line, line2);
+      snprintf(line2, sizeof(line2), "%s%s%s", CCGRN(ch, C_SPR), line, CCNRM(ch, C_SPR));
+      strlcpy(line, line2, sizeof(line));
     }
     if (STATE(d) != CON_PLAYING || (STATE(d) == CON_PLAYING && CAN_SEE(ch, d->character)))
     {
@@ -2986,7 +2984,7 @@ ACMD(do_toggle)
   char /* buf2[4],  */ arg[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
   int toggle, tp, wimp_lev, result = 0, len = 0, i;
   const char *types[] = {"off", "brief", "normal", "on", "\n"};
-  char wimp[6];
+  char wimp[16];
 
   const struct
   {
@@ -3104,9 +3102,9 @@ ACMD(do_toggle)
   if (!*arg)
   {
     if (!GET_WIMP_LEV(ch))
-      strcpy(wimp, "OFF"); /* strcpy: OK */
+      strlcpy(wimp, "OFF", sizeof(wimp));
     else
-      sprintf(wimp, "%-5.5d", GET_WIMP_LEV(ch)); /* sprintf: OK */
+      snprintf(wimp, sizeof(wimp), "%-5.5d", GET_WIMP_LEV(ch));
 
     if (GET_LEVEL(ch) == LVL_IMPL)
     {
@@ -3529,7 +3527,7 @@ ACMD(do_history)
 void add_history(struct char_data *ch, char *str, int type)
 {
   int i = 0;
-  char time_str[MAX_STRING_LENGTH], buf[MAX_STRING_LENGTH];
+  char time_str[16], buf[4096];
   struct txt_block *tmp;
   time_t ct;
 
@@ -3540,7 +3538,7 @@ void add_history(struct char_data *ch, char *str, int type)
   ct = time(0);
   strftime(time_str, sizeof(time_str), "%H:%M ", localtime(&ct));
 
-  sprintf(buf, "%s%s", time_str, str);
+  snprintf(buf, sizeof(buf), "%s%s", time_str, str);
 
   if (!tmp)
   {

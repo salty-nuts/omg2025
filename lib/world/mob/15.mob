@@ -1,581 +1,1188 @@
 #1500
-allah god yahweh~
-Allah~
-You resist the urge to avert your eyes from the sight of the one true God.
+statue jesus christ~
+the Statue of Jesus Christ~
+The Statue of Jesus Christ hangs crucified upon a shimmering crystal cross.
 ~
-   The sight is for each man a different, a mirror into the true nature of each
-person's body and soul.  At first a proud, bitter old man, but just as easily a
-gentle extended hand, a smile, and gardens...  Gardens.  
+   This figure, carved from pure, radiant light, hangs suspended upon a cross of
+shimmering celestial crystal, its form bearing the marks of profound sacrifice.
+A crude crown of thorns, woven from sharp, dark energy, pierces his brow, and a
+visible wound marks his side, pulsing with a faint, sorrowful light.  Above,
+etched in celestial script on a tablet resembling the Roman sign, the words
+Iesus Nazarenus Rex Iudaeorum faintly glow.  Despite the immense agony depicted,
+aura of boundless mercy and divine love emanates from the figure, its very light
+seeming to cleanse and purify.
 ~
-256282 0 0 0 0 0 0 0 1000 E
-30 4 -3 30d30+8100 12d6+20
-506666 760000
+-1579950054 1 0 0 234973560 512 0 0 1000 E
+105 102 -121 5000d5000+3000000 20d20+102 21012d25000+2500000
+0 760000
 8 8 1
-Str: 20
-Dex: 20
-Int: 20
-Wis: 20
-Con: 20
-Luck: 20
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 32
+Num_0: 2
+Att_0_X: 14
+Att_0_Y: 99
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1500
 #1501
-michael angel archangel~
-Michael~
-The archangel Michael turns and begins to look you over.
+statue michael archangel xtrigmichaelx~
+the Statue of Michael~
+A statue of Michael, the Archangel, towers above you.
 ~
-   At first you see nothing but a bright and comforting glow; then the image
-sharpens suddenly, and you see a face, eyes, hands, but then that too fades, and
-you see nothing.  
+   Standing before you is a formidable figure carved from pure light and
+celestial crystal, radiating an aura of unwavering power.  His broad shoulders
+are draped in shimmering plate, and his face, though serene, holds an expression
+of intense resolve.  In his mighty grasp, a luminous sword pulses with an
+internal, white-hot fire, held ready for an unseen adversary.
 ~
-2058 0 0 0 0 0 0 0 1000 E
-29 3 0 29d29+6728 10d5+18
-466666 700000
+-1848567522 1 0 0 -2055198344 512 0 0 1000 E
+105 205 -77 10000d5000+9999999 300d50+1000 50000d50000+2500000
+0 700000
 8 8 1
-Str: 19
-Dex: 19
-Int: 19
-Wis: 19
-Con: 19
-Luck: 19
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 100
+NumAttacks: 1
+Str: 50
+Dex: 50
+Int: 50
+Wis: 50
+Con: 50
+Luck: 50
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 20
+RES_1: 20
+RES_2: 20
+RES_3: 20
+RES_4: 20
+RES_5: 20
+Att_0: 3
+Num_0: 2
+Att_0_X: 24
+Att_0_Y: 100
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 16
+Num_1: 2
+Att_1_X: 31
+Att_1_Y: 66
+Att_1_Z: 100
+Att_1_TG: 0
+Att_2: 3
+Num_2: 2
+Att_2_X: 23
+Att_2_Y: 91
+Att_2_Z: 100
+Att_2_TG: 1
+Att_3: 32
+Num_3: 1
+Att_3_X: 30
+Att_3_Y: 90
+Att_3_Z: 100
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 100
+Att_4_Y: 100
+Att_4_Z: 5000
+Att_4_TG: 0
 E
+T 1515
 #1502
-gabriel angel archangel~
-Gabriel~
-The archangel Gabriel smiles, and begins to tell you something.
+statue gabriel archangel xtriggabrielx~
+the Statue of Gabriel~
+The Statue of Gabriel, the Archangel, stands serenely before you.
 ~
-   Known as the Messenger, it is this angel that has brought the Divine Word to
-the chosen prophets, and in turn brought the Seal of the Prophets on a
-miraculous journey to the holy city of Jerusalem.  
+   A figure of serene grace, crafted from pure light and ethereal crystal,
+radiates an aura of profound revelation.  In one hand, a celestial trumpet
+gleams, poised to sound forth divine decrees, while the other presents a glowing
+scroll unfurling with cosmic script.  An intricately carved Seal of Adonai's
+Will rests at his feet, embodying the absolute authority behind his messages.  
+His features embody a quiet wisdom, reflecting a deep understanding of divine
+will and sacred truths.
 ~
-2058 0 0 0 0 0 0 0 1000 E
-29 2 0 29d29+6728 10d5+18
-466666 700000
+-2066736870 1 0 0 10616 512 0 0 1000 E
+105 102 -42 6250d6250+0 25d25+102 35000d25000+2500000
+0 700000
 8 8 1
-Str: 19
-Dex: 19
-Int: 19
-Wis: 19
-Con: 19
-Luck: 19
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 32
+Num_0: 3
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 32
+Num_1: 1
+Att_1_X: 50
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1510
 #1503
-raphael angel archangel~
-Raphael~
-The archangel Raphael looks up and frowns at you in disapproval.
+statue raphael archangel xtrigraphaelx~
+the Statue of Raphael~
+The statue of Raphael, the Archangel, radiates a feeling of safety.
 ~
-   It is impossible to get a solid glance at the archangel.  He is nothing that
-is human, and with a mere whisper, he dispels every image that you attempt to
-create in your mind.  
+   You stand before a figure of serene grace, carved from flowing light and
+compassionate energy.  Though strong, its form exudes a gentle calm, and its
+face holds an expression of deep empathy.  One hand extends in a gesture of
+healing, while the other clasps a staff poised to guide, and a small, shimmering
+fish rests at its feet, an emblem of healing and safe passage.  Its very
+presence infuses the air with a profound sense of peace, beckoning those in need
+of solace and direction.
 ~
-2058 0 0 0 0 0 0 0 1000 E
-29 2 0 29d29+6728 10d5+17
-466666 700000
+72595738 1 0 0 33581432 512 0 0 1000 E
+105 102 -42 2000d7500+4444444 25d25+102 45000d25000+2500000
+0 700000
 8 8 1
-Str: 19
-Dex: 19
-Int: 19
-Wis: 19
-Con: 19
-Luck: 19
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 7
+Num_0: 3
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 7
+Num_1: 1
+Att_1_X: 40
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1508
+T 1507
+T 1509
 #1504
-uriel angel archangel~
-Uriel~
-Uriel, the angel of darkness, stands here guarding the way forward.
+statue uriel archangel xtrigurielx~
+the Statue of Uriel~
+The Statue of Uriel, the Archangel, holds the light of knowledge in his outstreched hand.
 ~
-   After the Fall of the bringer of light, the Lord had need for the service of
-a fourth, and it was this angel, Uriel, that rose to the highest ranks.  
+   A radiant figure of pure light stands before you, carved with an aura of
+profound revelation.  In his outstretched hand, a small, vibrant flame pulses,
+illuminating unseen truths with a steady, inner glow.  His serene features,
+though unreadable, exude an ancient, unwavering wisdom that seems to pierce
+through shadows.  The very air around him feels charged with cosmic
+understanding, a silent invitation to deeper knowledge.
 ~
-2058 0 0 0 0 0 0 0 1000 E
-29 5 0 29d29+6728 10d5+15
-466666 700000
+-2007951078 1 0 0 302000504 512 0 0 1000 E
+105 102 -42 4000d8000+6666666 25d25+102 50000d25000+2500000
+0 700000
 8 8 1
-Str: 19
-Dex: 19
-Int: 19
-Wis: 19
-Con: 19
-Luck: 19
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 32
+Num_0: 3
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1511
+T 1512
+T 1513
 #1505
-cherub cherubin cherubim~
-the cherubin~
-The cherubin of the blazing sword looks at you and begins to chuckle.
+statue azrael archangel xtrigazraelx~
+the Statue of Azrael~
+The Statue of Azrael, the Archangel, stands in silent judgment, awaiting your final breath.
 ~
-   The monster before you seems to be nothing more than a baby or young child,
-wrapped in a glowing white cloth, but as you try to walk past, the beast grins
-and cackles, drawing its sword and blocking the way.  
+   A solemn figure carved from obsidian-like light stands before you, draped in
+sweeping, ethereal robes that seem to absorb all surrounding brilliance.  His
+face is shrouded, yet his gaze holds an ancient, profound understanding of all
+mortal existence and its end.  In his right hand, he holds hold a celestial
+hourglass, its sands shimmering with silent passage, symbolizing the inevitable
+finality he oversees.  In his left hand, he holds hold a vast, celestial ledger,
+its pages filled with an infinite, shimmering script, recording the names of all
+souls who have journeyed through mortal existence.
 ~
-42 0 0 0 0 0 0 0 0 E
-17 10 8 17d17+2023 8d4+12
-280000 420000
+-2007822054 1 0 0 335554936 512 0 0 0 E
+105 102 -42 7500d5000+5000000 25d25+102 35000d50000+2500000
+0 0
 8 8 0
-SavingPara: 4
-SavingRod: 4
-SavingPetri: 4
-SavingBreath: 4
-SavingSpell: 4
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 32
+Num_0: 2
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1502
+T 1503
+T 1504
 #1506
-jester~
-the jester~
-A mad, drunken jester is sitting here, lost in his deepening stupor.
+archbishop bishop elias priest~
+Archbishop Elias~
+A priest stands before you, robes shimmering with subtle celestial light.
 ~
-   He is dimly aware of your gaze.  Chuckling softly, you hear him mutter
-something obscure: dragons, the temple, the falling of great empires.  He laughs
-at you and takes another drink.  
+   A figure of immense spiritual authority stands before you, his ancient face
+etched with profound wisdom and compassion.  Draped in robes woven from pure,
+shimmering light, he holds a staff that pulses with a gentle, inner glow,
+symbolizing his divine office.  His gaze, though serene, seems to encompass all,
+radiating an aura of unwavering conviction and silent power.  The very air
+around him feels consecrated, suffused with a palpable sense of peace and divine
+grace.
 ~
-10 0 0 0 0 0 0 0 -300 E
-13 12 9 13d13+1183 8d4+9
-226666 340000
-6 6 1
-SavingPara: 3
-SavingRod: 3
-SavingPetri: 3
-SavingBreath: 3
-SavingSpell: 3
+67112970 1 0 0 167782776 512 0 0 1000 E
+105 97 -37 2000d2000+1842750 24d24+97 19012d25000+2500000
+0 0
+8 8 1
+MobMult: 90
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 7
+Num_0: 1
+Att_0_X: 25
+Att_0_Y: 25
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 1514
 #1507
-jinn sprite~
-the jinn~
-One of the jinn dances in and out of the air before your eyes, taunting you.
+sacristan pure flame~
+the Sacristan of the Pure Flame~
+An ethereal figure, clad in robes of pure light, diligently tends the sacred artifacts. 
 ~
-   You have heard legends of these creatures, the mischievous little demons said
-to be trapped in lamps and bottles, capable of granting all kinds of powerful
-wishes.  To you, it looks like nothing more than an annoying little sprite.  
+   A figure clad in robes of pure, pristine white light diligently tends to
+glowing braziers and polishes sacred vessels near the altar.  Their movements
+are silent and precise, imbued with an unwavering devotion to the sanctity of
+the space.  From their very being, a subtle, purifying warmth emanates, hinting
+at the divine flame they guard within their spirit.  This celestial attendant
+oversees the immaculate purity of the holy artifacts used in ceremony.
 ~
-76 0 0 0 4 0 0 0 0 E
-23 7 3 23d23+4232 10d5+12
-386666 580000
+67112970 1 0 0 10616 512 0 0 0 E
+105 92 -32 2852d2852+1554000 23d23+92 17112d25000+2500000
+0 0
 8 8 0
-Str: 15
-Dex: 15
-Int: 15
-Wis: 15
-Con: 15
-Luck: 15
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
+MobMult: 80
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1508
-man old~
-the slumped old man~
-A slumped, shaking old man stands up and begins to yell at the world.
+celestial choristers~
+a Celestial Chorister~
+A silent, robed figure, faces the altar and intones the hymns of the Most High.
 ~
-   He wears a faded uniform, decorated with honors of his own creation,
-slackened jaws and pasty white bags sagging under his ugly, hating eyes.  A tuft
-of reckless dark hair scatters across his forehead, and his right hand shakes
-and shakes.  
+   A silent, robed figure stands perpetually facing the altar, its form
+radiating a soft, melodious light that seems to fill the very air with harmony.
+Though no discernible sound emanates from its lips, a profound, internal hymn of
+the Most High resonates from its being, a testament to eternal worship.  Its
+posture is one of unwavering devotion, subtly influencing the spiritual
+atmosphere of the sacred space.  This celestial being embodies the constant,
+pure adoration within the hallowed Choir.
 ~
-42 0 0 0 16 0 0 0 -1000 E
-26 2 2 26d26+5408 10d5+18
-426666 640000
-8 8 1
-Str: 17
-Dex: 17
-Int: 17
-Wis: 17
-Con: 17
-Luck: 17
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+67112970 1 0 0 10616 512 0 0 0 E
+105 87 -26 2552d2552+1286250 21d21+87 15312d25000+2500000
+0 0
+8 8 0
+MobMult: 70
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 2
+Att_0_X: 25
+Att_0_Y: 25
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 12
+Num_1: 1
+Att_1_X: 25
+Att_1_Y: 25
+Att_1_Z: 100
+Att_1_TG: 3
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1509
-caliph hakim al-hakim~
-al-Hakim~
-The mad Caliph al-Hakim is here, dissecting a young boy.
+acolyte reverence~
+an Acolyte of Reverence~
+An angelic being in simple, shimmering robes, quietly prepares the sacred space with devotion.
 ~
-   The darkest skin, and eyes so white.  Covered only in a shoddy woolen tunic,
-he has not bathed in months nor eaten in days, and yet his smile, so charming.
-
+   A figure in simple, shimmering robes moves with quiet devotion, meticulously
+preparing the sacred space with a serene grace.  Their youthful features reflect
+an earnest purity, and their eyes, though downcast in reverence, absorb every
+detail of the rituals they observe.  A subtle aura of budding sanctity emanates
+from them, hinting at a profound spiritual journey.  This diligent attendant
+epitomizes humble service within the hallowed halls.
 ~
-42 0 0 0 16 0 0 0 -1000 E
-26 4 2 26d26+5408 10d5+18
-426666 640000
-8 8 1
-Str: 17
-Dex: 17
-Int: 17
-Wis: 17
-Con: 17
-Luck: 17
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+67108874 1 0 0 10616 512 0 0 0 E
+105 77 -16 2002d2002+813750 19d19+77 12012d24025+2402500
+0 0
+8 8 0
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 1
+Att_0_X: 15
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1510
-judas escariot apostle~
-Judas Escariot~
-The wayward apostle approaches slowly, extending his arms in a hug.
+harmonic conductor~
+the Harmonic Conductor~
+A majectic, multi-winged angelic being subtly guides the unseen chorus.
 ~
-   You see nothing but the sadness of a man who would sell his own God.  
+   You behold a majestic, multi-winged angelic being, its form radiating pure,
+harmonious light.  With graceful, almost imperceptible movements, its hands
+subtly guide an unseen chorus, weaving an intricate tapestry of divine melody
+through the very air.  Its presence embodies the perfect balance and profound
+beauty of celestial sound, directing the worship within this hallowed space.
 ~
-14 0 0 0 16 0 0 0 -1000 E
-25 3 2 25d25+5000 10d5+13
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+67112970 1 0 0 10616 512 0 0 0 E
+105 92 -32 2852d2852+1554000 23d23+92 17112d25000+2500000
+0 0
+8 8 0
+MobMult: 80
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 31
+Num_0: 3
+Att_0_X: 50
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 31
+Num_1: 1
+Att_1_X: 20
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1511
-pharoah~
-Pharoah~
-Pharoah has been sent here in retribution for a lifetime of evils.
+luminous pilgrim~
+a Luminous Pilgrim~
+An ethereal figure of shimmering light offers devotions to the Most High.
 ~
-   Richly clothed and postured in arrogance and love of power, he looks at you
-with nothing more than a smirk of contempt.  
+   An ethereal figure shimmers with a soft, internal luminescence, its form
+seemingly woven from pure light and stardust.  They move with a quiet,
+purposeful grace, their gaze often directed towards the grand altar, reflecting
+a deep spiritual yearning.  Though they carry no visible burdens, an ancient
+weariness is subtly evident in their serene posture, hinting at journeys across
+vast celestial planes.  This devoted worshipper seeks solace and divine insight
+within the hallowed halls of the Basilica.
 ~
-10 0 0 0 16 0 0 0 -1000 E
-25 4 2 25d25+5000 10d5+15
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+-2147483640 0 0 0 10616 512 0 0 0 E
+105 38 -65 3100d1550+24025 19d19+77 12012d24025+2402500
+0 0
+8 8 0
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 10
+Num_0: 1
+Att_0_X: 20
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1512
-abu bakr first caliph~
-Abu Bakr~
-Abu Bakr, first of the Rashidun, mourns over the death of the Prophet.
+celestial devotee~
+a Celestial Devotee~
+A being of pure, condensed starlight, kneels in silent prayer.
 ~
-   You see a simple man, dressed in dark and unadorned robes, bent over and
-pensive, reliving the memories of a man he never thought would die.  
+   A figure composed of pure, condensed starlight kneels silently amidst the
+radiant pews, its form emitting a soft, constant glow.  Its features are serene
+and unchanging, fixed in an expression of profound adoration as it perpetually
+faces the distant altar.  A deep, resonant hum, an unheard hymn, emanates from
+its very being, a silent testament to an unceasing devotion to Adonai.  This
+being exists solely to offer endless worship within the hallowed halls.
 ~
-10 0 0 0 16 0 0 0 1000 E
-25 6 2 25d25+5000 10d5+14
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+-2147483638 0 0 0 10616 512 0 0 0 E
+105 38 -65 2555d1275+24025 19d19+77 12012d24025+2402500
+0 0
+8 6 0
+MobMult: 50
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 50
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1513
-umar second caliph~
-Umar~
-You see Umar, second of the Rashidun, the successors of the Prophet.
+bell ringer bell-ringer~
+the Grand Bell-Ringer~
+A towering, multi-winged being, orchestrates the cosmic tolling of the bells.
 ~
-   You are amazed at the piety of the man.  He looks at you in sadness, saying:
-"I do not wish to fight you, but if you refuse the truth of the Word, then I
-must.  "
+   A towering, multi-winged being, its form radiating pure, resonant light,
+stands at the very heart of the belfry.  Its myriad wings subtly shift, creating
+unseen currents of aether that orchestrate the cosmic tolling of the colossal
+bells around it.  Its gaze, though distant, holds an ancient understanding of
+universal harmony, and its very presence causes the entire chamber to vibrate
+with immense power.  This majestic figure is the sublime conductor of the
+heavens' grand symphony.
 ~
-10 0 0 0 16 0 0 0 1000 E
-25 5 2 25d25+5000 10d5+16
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+562102282 1 0 0 -2113918600 0 0 0 0 E
+105 90 -88 6480d6480+5832000 18d18+90 16200d25000+2500000
+0 0
+8 8 0
+MobMult: 75
+NumAttacks: 1
+Str: 10
+Dex: 10
+Int: 10
+Wis: 10
+Con: 10
+Luck: 10
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 12
+Num_0: 2
+Att_0_X: 25
+Att_0_Y: 25
+Att_0_Z: 100
+Att_0_TG: 0
+Att_1: 12
+Num_1: 2
+Att_1_X: 25
+Att_1_Y: 25
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1514
-uthman third caliph~
-Uthman~
-The third of the rightly-guided Caliphs, Uthman, stands before you.
+lucifer son morning devil satan~
+Lucifer, Son of the Morning~
+A resplendent being floats here, his form radiating a powerful, self-assured brilliance.
 ~
-   He was chosen as leader by a clique of jealous rivals who could agree upon no
-other.  The memory of the Prophet fading quickly from the minds of the faithful,
-he could do little, and was in the end killed by his enemies.  
+It looks unfinished.
 ~
-42 0 0 0 16 0 0 0 1000 E
-26 4 2 26d26+5408 10d5+15
-426666 640000
-8 8 1
-Str: 17
-Dex: 17
-Int: 17
-Wis: 17
-Con: 17
-Luck: 17
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+-1846362088 3 0 0 -2063447688 512 0 0 -1000 E
+105 205 -130 7000d5253+9999999 102d51+205 21012d25000+2500000
+0 0
+8 8 0
+MobMult: 100
+NumAttacks: 1
+Str: 50
+Dex: 50
+Int: 50
+Wis: 50
+Con: 50
+Luck: 50
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+RES_0: 25
+RES_1: 25
+RES_2: 25
+RES_3: 25
+RES_4: 25
+RES_5: 25
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1515
-ali fourth last caliph~
-Ali~
-You have come before Ali, fourth and last of the Rashidun.
+T 1506
+#1594
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   Some view him as the closest to God among all of the Caliphs, the one most
-deserving of our respect and reverence.  Still others saw him as a schismatic, a
-heretic, one to be killed and forgotten.  To look at him now is for you to
-decide for yourself.  
+It looks unfinished.
 ~
-42 0 0 0 16 0 0 0 1000 E
-26 4 2 26d26+5408 10d5+16
-426666 640000
-8 8 1
-Str: 17
-Dex: 17
-Int: 17
-Wis: 17
-Con: 17
-Luck: 17
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1516
-angel beautiful iblis~
-Iblis~
-You gaze in awe at the most beautiful of all angels, Iblis, the Fallen.
+#1595
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   He smiles calmly, and begins to tell you of the time when he would not kneel,
-would not prostrate himself before the first human beings.  And then he gestures
-at you, smiling, and conjures an image of all the temptations that will be yours
-if you in turn but follow him.  
+It looks unfinished.
 ~
-46 0 0 0 16 0 0 0 -1000 E
-25 4 2 25d25+5000 10d5+15
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1517
-iblis satan devil voice~
-the Temptation~
-You pause nervously as a voice whispers at you from over your shoulder.
+#1596
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   There is no physical figure attached to the presence that dominates this
-place, just tormented laughter, moaning, screaming, and begging.  
+It looks unfinished.
 ~
-46 0 0 0 16 0 0 0 -1000 E
-25 5 2 25d25+5000 10d5+13
-413333 620000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1518
-serpent dragon devil iblis~
-the raging dragon~
-A raging dragon turns to you in violent lust for your soul.
+#1597
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   The serpent of babylon, the aged and violet hued monster that has watched all
-of mankind succumb before its power, turns to you as its last victim.  
+It looks unfinished.
 ~
-46 0 0 0 16 0 0 0 -1000 E
-27 2 1 27d27+5832 10d5+14
-440000 660000
-8 8 1
-Str: 18
-Dex: 18
-Int: 18
-Wis: 18
-Con: 18
-Luck: 18
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1519
-demon fire~
-the demon~
-The hell-fire around you is dominated by a massive, burning demon.
+#1598
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   You see nothing but the inexorably red and burning anger of the lord of the
-underworld that you fear to be your fate.  
+It looks unfinished.
 ~
-46 0 0 0 16 0 0 0 -1000 E
-27 5 1 27d27+5832 10d5+18
-440000 660000
-8 8 1
-Str: 18
-Dex: 18
-Int: 18
-Wis: 18
-Con: 18
-Luck: 18
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-#1520
-baby innocent~
-the innocent baby~
-Lying on the ground wrapped in blankets is the most innocent of babies.
+#1599
+lucifer clone player~
+a Luciferian Clone of a Player~
+An unfinished mob stands here.
 ~
-   The baby is barely aware of your presence, lost in a sleepy and contented
-yawn.  
+It looks unfinished.
 ~
-10 0 0 0 16 0 0 0 1000 E
-22 8 4 22d22+3872 10d5+13
-373333 560000
-4 4 1
-Str: 14
-Dex: 14
-Int: 14
-Wis: 14
-Con: 14
-Luck: 14
-SavingPara: 5
-SavingRod: 5
-SavingPetri: 5
-SavingBreath: 5
-SavingSpell: 5
-E
-#1521
-boy teenage~
-the teenage boy~
-You stop in surprise at the sight of a teenage boy staring off to the distance.
-~
-   He is young, and has not yet seen the bloodiness of this world.  You follow
-his gaze and notice that he is gazing in wonderment at the fullness of the moon.
-
-~
-10 0 0 0 16 0 0 0 1000 E
-24 7 3 24d24+4608 10d5+14
-400000 600000
-8 8 1
-Str: 16
-Dex: 16
-Int: 16
-Wis: 16
-Con: 16
-Luck: 16
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
-E
-#1522
-man~
-the man~
-A middle-aged man is here, kneeling in prayer.
-~
-   He is tired, the lines of age marking his face, but in his robe, kneeling, he
-is the image of perfect contentment.  
-~
-2058 0 0 0 16 0 0 0 1000 E
-26 3 2 26d26+5408 10d5+14
-426666 640000
-5 5 1
-Str: 17
-Dex: 17
-Int: 17
-Wis: 17
-Con: 17
-Luck: 17
-SavingPara: 6
-SavingRod: 6
-SavingPetri: 6
-SavingBreath: 6
-SavingSpell: 6
-E
-#1523
-soul~
-the bodyless soul~
-You are overwhelmed by the presence of a soul that has transcended its body.
-~
-   You sense certain tastes and smells, the winds through the gardens.  Nothing
-can explain or describe this perfection, this utter bliss.  
-~
-42 0 0 0 16 0 0 0 1000 E
-28 4 1 28d28+6272 10d5+15
-453333 680000
-8 8 1
-Str: 18
-Dex: 18
-Int: 18
-Wis: 18
-Con: 18
-Luck: 18
-SavingPara: 7
-SavingRod: 7
-SavingPetri: 7
-SavingBreath: 7
-SavingSpell: 7
+8 0 0 0 0 0 0 0 0 E
+0 0 10 1d1+0 1d1+0 1d1+1
+0 0
+8 8 0
+MobMult: 1
+Att_0: 0
+Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

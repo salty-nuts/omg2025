@@ -477,12 +477,15 @@ static void oedit_disp_val1_menu(struct descriptor_data *d)
   case ITEM_TOKEN: /* Not implemented, but should be handled here */
     write_to_output(d, "Number of quest points it is worth :");
     break;
-  case ITEM_BARD: /* Not implemented, but should be handled here */
+  case ITEM_BARD: /* Bard Instruments */
     oedit_disp_menu(d);
     break;
   case ITEM_KEY:
     write_to_output(d, "Chance to break when used. 0-100: ");
     break;
+  case ITEM_EXPGAIN: /* Experience gain item */
+    write_to_output(d, "Experience gain multiplier: ");
+    break;        
   default:
     mudlog(BRF, LVL_BUILDER, TRUE, "SYSERR: OLC: Reached default case in oedit_disp_val1_menu()!");
     break;

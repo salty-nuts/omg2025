@@ -35,7 +35,7 @@ max_exp_loss = 0
 max_npc_corpse_time = 5
 
 * Number of tics before PC corpses decompose.
-max_pc_corpse_time = 10
+max_pc_corpse_time = 1440
 
 * Number of tics before a PC is sent to the void.
 idle_void = 8

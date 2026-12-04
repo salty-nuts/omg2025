@@ -2098,7 +2098,7 @@ void mag_bard(int level, struct char_data *ch, int spellnum, int savetype, bool 
   if (spellnum == SPELL_BARD_RALLY)
   {
     send_to_char(ch, "You shout a courageous rallying cry and charge the enemy!\r\n");
-    //    act("You are encouraged by $n's heroic rallying cry!", FALSE, ch, 0, NULL, TO_BRIEF);
+    act("You are encouraged by $n's heroic rallying cry!", FALSE, ch, 0, NULL, TO_BRIEF);
   }
 
   if (!IS_NPC(ch))
@@ -2477,7 +2477,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   if (!IS_NPC(ch))
   {
     skill = GET_SKILL(ch, spellnum);
-    skill += GET_COMBAT_POWER(ch);
+    skill += combat_power(ch);
   }
   else
   {

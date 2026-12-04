@@ -18,15 +18,21 @@ D4
 ~
 ~
 0 0 1098
+D5
+~
+~
+0 0 1099
 S
 T 1008
 #1001
 The Arcade of Adventure~
-You have found something for everyone!  Here you have many
-different places to be, and many interesting times for which to
-be.  Whatever may be.  So be it.  But only if you choose.
+   The Arcade of Adventure is a grand passage with arching stone vaults.  
+Arches line the way, each framing a glowing teleporter.  To the west, a portal
+hums with energy for novice explorers.  To the east, a steady shimmer marks
+paths for seasoned travelers.  To the north, a fierce radiance beckons the most
+daring heroes.
 ~
-10 20 0 0 0 1
+10 20 0 0 0 0
 D0
 ~
 ~
@@ -57,7 +63,9 @@ D0
 S
 #1003
 Alcove of the Low Level~
-Novices, follow this path and you will find the knowledge you seek.
+   A quiet alcove with a soft, welcoming glow.  A shimmering runestone
+teleporter hums gently, awaiting new adventurers.  Faint etchings on the walls
+depict tales of first journeys.
 ~
 10 20 0 0 0 0
 D1
@@ -68,8 +76,9 @@ S
 T 1010
 #1004
 Alcove of the Mid Level~
-Adventurers, along this avenue you may find what feeds the burning
-desire in your soul.  You may also meet your maker.
+   A sturdy alcove with a steady, pulsing glow.  The runestone teleporter
+shimmers, calling seasoned explorers onward.  Walls bear marks of past battles
+and hard-won victories.
 ~
 10 20 0 0 0 0
 D3
@@ -80,10 +89,9 @@ S
 T 1011
 #1005
 Alcove of the High Level~
-Is it power you seek, adventurer?  Absolute power corrupts, absolutely.
-You shall find your corruption on this parkway, if you manage to survive.
-Just know, adventurer, that you have been warned to META and TRAIN prior to
-seeking out the Parkway of Power.
+   A grand alcove bathed in a fierce, crackling glow.  The runestone teleporter
+surges with power, awaiting only the boldest.  Scars on the stone whisper of
+legendary battles fought here.
 ~
 10 20 0 0 0 0
 D2
@@ -96,8 +104,26 @@ T 1012
 Training Room~
 This room is for learning stuff.
 ~
-10 0 0 0 0 1
+10 0 0 0 0 0
 D5
+~
+~
+0 0 1000
+S
+#1099
+The Morgue~
+   A heavy stillness clings to this cold, stone chamber.  A single iron sconce
+flickers, casting long, shifting shadows.  Runes etched into the walls pulse
+faintly in the dim light.  The air smells of old blood, ash, and distant,
+forgotten fires.  Granite slabs lie in rows, each bearing a warrior's lifeless
+form.  Iron hooks dangle from chains in the rafters, rusted but sharp.  At the
+far end, a wide iron door is sealed by ancient runes.  A statue of Hel watches
+from a niche, her gaze cold and hollow.  This is no place of peaceonly a pause
+between life and legend.  Here the fallen rest, awaiting remembrance...  Or
+resurrection.  You feel the weight of your mortality pressing ever closer.
+~
+10 0 0 0 0 0
+D4
 ~
 ~
 0 0 1000

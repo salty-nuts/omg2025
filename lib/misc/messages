@@ -73,9 +73,9 @@ $n completely dissolves $N!
 $N is unaffected by your goodness!
 $n thinks that $e is really good, and tries to dispel you.
 $N laughs at $n as $e tries to dispel $M!
-$N shivers and suffers from $S evilness!
-$n makes your soul hurt and suffer!
-$n makes $N's evil spirit shiver and suffer!
+A blinding column of holy light descends upon $N, searing $S flesh!
+Your flesh is seared as a you are bathed in a column of holy light!
+A blinding column of holy light descends upon $N, searing $S flesh!
 Did you really expect $M to suffer?
 $n unfruitfully tries to dispel you.
 $n is stupid...
@@ -89,9 +89,9 @@ The earth opens beneath $N's feet and swallows $M whole!
 $N desperately tries to keep $S balance as the earth shakes beneath $S feet!
 You desperately try to keep your balance as the earth shakes beneath your feet!
 $N desperately tries to keep $S balance as the earth shakes beneath $S feet!
-$N falls down and hurts $Mself!
-You fall down and hurt yourself!
-$N falls down and hurts $Mself!
+$N struggle to keep $S balance as the earth shakes beneath $S feet!
+You struggle to keep your balance as the earth shakes beneath your feet!
+$N struggle to keep $S balance as the earth shakes beneath $S feet!
 $N gracefully levitates as the earth shifts beneath $S feet under $M.
 You gracefully levitate as the earth shifts underneath you.
 $N gracefully levitates as the earth shifts beneath $S feet under $M.
@@ -160,6 +160,22 @@ Your lightning bolt is extinguished as mighty $N moves $S ears!
 You move your ears to extinguish $n's lightning bolt.
 $N moves $S ears and $n's lightning bolt is extinguished!
 
+* magic missile 32
+M
+32
+The magic missile tears away the remaining life of $N!
+You only have time to notice $n uttering strange sounds before everything is dark!
+The magic missile sent by $n causes $N to stagger and collaps in a lifeless heap!
+The magic missile penetrates the air miles above $N.
+You don't even have to duck as $n sends a magic missile way over your head.
+$n tries in vain to correct the course of the magic missile meant to hit $N.
+You watch with selfpride as your magic missile hits $N!
+You stagger as a magic missile from $n hits you!
+$n throws a magic missile at $N who staggers under the blow!
+Your magic missile makes $N roar with laughter.
+You can't help laughing as $n sends a magic missile at you.
+$N starts to roar with laughter as $n sends a magic missile at $M.
+
 * shocking grasp 37
 M
 37
@@ -215,11 +231,11 @@ $N is electrocuted by your host ofbolts!
 You have been electrocuted by a host of bolts from $n!
 $N has been electrocuted by a host of bolts from $n!
 Your host of bolts misses $N!
-$n's host of bolts misses you!
+$n's host of lightning bolts misses you!
 $n's host of bolts misses $N!
-Your host of bolts zaps $N, and throws $M backward!
-A host of bolts	n from $n zaps you, and throws you backward!
-A host of bolts from $n zaps $N, and throws $M backward!
+Your blast $N with a host of lightning bolts!
+A blast of lightning bolts from $n zaps you!
+A blast of lightning bolts from $n zaps $N!
 Your host of bolts misses $N!
 $n's host of bolts misses you!
 $n's host of bolts misses $N!
@@ -248,8 +264,8 @@ $n dissolves you, you regret having been so weak, and die...
 $n completely dissolves $N with a concussive wave!
 $N is unaffected by your concussive wave!
 $n tries to concuss you, but fails.
-$n tries, but fails, to blast $N with a concussive wave!
-You blast $N about the head with a concussive wave -- OUCH!
+$n tries, but fails, to concuss $N with $s bash!
+You make $N's head ring with your mighty bash, $E is concussed!
 $n makes your head ring and body ache!
 $n makes $N's head ring and body ache from a concussive wave!
 Your concussive wave turns to sprinkles as it softly lands on $N.
@@ -265,9 +281,9 @@ The magic symbol left by $n destroys $N!
 $N fails to understand the meaning of your magic symbol.
 You fail to understand the meaning of $n's magic symbol.
 $N doesn't seem to understand the magic symbol left by $n.
-You scribe a magic symbol in the air, and $N succumbs to your power!
-You writhe in pain as the magic symbol left by $n fills the room!
-$n fills the room with a Dmagic symbol, and $N writhes in pain!
+You scribe a symbol of pain in the air, and $N succumbs to your power!
+You writhe in agony as the $n's symbol of pain fills the room!
+$n fills the room with a symbol of pain, and $N writhes in agony!
 Your magic symbol is to elementary for $N
 You choose to ignore $n's magic symbol	n.
 $n's magic symbol is ignored by $N.
@@ -288,21 +304,6 @@ Your nightmare fails to effect $N!
 The nightmare originating from $n fails to harm you!
 A nightmare conjured by $n and directed towards $N fails to do any harm!
 
-* magic missile 32
-M
-32
-The magic missile tears away the remaining life of $N!
-You only have time to notice $n uttering strange sounds before everything is dark!
-The magic missile sent by $n causes $N to stagger and collaps in a lifeless heap!
-The magic missile penetrates the air miles above $N.
-You don't even have to duck as $n sends a magic missile way over your head.
-$n tries in vain to correct the course of the magic missile meant to hit $N.
-You watch with selfpride as your magic missile hits $N!
-You stagger as a magic missile from $n hits you!
-$n throws a magic missile at $N who staggers under the blow!
-Your magic missile makes $N roar with laughter.
-You can't help laughing as $n sends a magic missile at you.
-$N starts to roar with laughter as $n sends a magic missile at $M.
 
 * eldritch blast 110
 M
@@ -351,6 +352,135 @@ $N convulses as $n's arcane disruption tears through their soul!
 $n tried to blast you with arcane energy. Pathetic.
 $n launches a feeble arcane disruption at you.
 Unaware of the risks, $n tries to blast $N with arcane energy.
+
+* fireshield 125
+M
+125
+$N is burned to a crisp by your fireshield!
+$n's fireshield burns you to death as $e watches.
+$n's fireshield burns the remaining life from $N!
+Your fireshield has no effect on $N!
+A fireshield flickers but has no effect on you!
+$n's fireshield flickers, but has no effect on $N.
+Your fireshield burns $N!
+$n's fireshield burns you.
+$n's fireshield burns $N.
+*
+*
+*
+
+* acid breath 203
+M
+203
+$N is killed by your acid breath.
+You are corroded to nothing, as $n breathes acid on you.
+$n's vicious acid breath corrodes $N to nothing.
+$N deftly avoids $n's corrosive acid breath.
+$n breathes corrosive acid at you, but you avoid it.
+$N avoids $n's corrosive acid breath.
+$N is blasted by corrosive acid breathed from the maw of $n.
+$n corrodes your flesh with $S acid breath.
+$N is corroded as $n breathes acid across the room.
+$N is immortal, and thus is immune to acid.
+$n helps you clean your hands with a little acid.
+$n helps $N cleaning.
+
+* fire breath 204
+M
+204
+$N is killed by your fire breath.
+You are burned to a crisp, as $n breathes fire on you.
+$n's vicious fire breath burns $N to ashes.
+$N deftly avoids $n's scorching fire breath.
+$n breathes blazing fire at you, but you avoid it.
+$N avoids $n's blazing fire breath.
+$N is roasted by blazing fire breathed from the maw of $n.
+$n roasts your flesh with $S fire breath.
+$N is roasted as $n breathes fire across the room.
+$N is immortal, and thus is immune to fire.
+$n helps light a candle for you.
+$n helps $N lighting a candle.
+
+* divine decree 211
+M
+211
+$N's head is exploded by your divine decree.
+Your head is exploded by the tremendous volume of $n's divine decree.
+The tremendous volume of $n's divine decree explodes $N's head.
+$N's steadfast will helps $M resist your divine decree.
+$n blasts you with a shockwave of sound and holy force, but you somehow resist.
+$N's steadfast will helps $M resist $n's divine decree.
+Your divine decree blasts $N with tremendous volume and divine force!
+A tremendous shockwave of sound and divine force blast into your brain!
+$N's eyes glaze over as $n blasts $M with with a shockwave of sound and divine force!
+$N is immortal, and thus is as divine as the Most High.
+$n has a message for you from the Most High.
+$n hands $N a message from the Most High.
+
+* angelic aura 213
+M
+213
+$N is burned to dust by your angelic aura.
+You are burned to dust by $n's angelic aura.
+The brilliant heat of $n's angelic aura burns $N to a crisp.
+$N stands firm against the onslaught of your angelic aura.
+You stand firm against the onslaugt of $n's angelic aura.
+$N stands firm against the onslaught of $n's angelic aura.
+Your angelic aura blasts $N with the heat of 10,000 suns.
+You are blasted by waves of white-hot light radiating from $n's angelic aura.
+$N is blasted by waves of of white-hot light radiating from $n's angelic aura.
+$N is immortal, and thus is as divine as the Most High.
+$n bathes $N in an angelic aura.
+$N smiles as $n bathes $M in an angelic aura.
+
+* flames of insight 215
+M
+215
+You watch in horror as $N is burned to a crisp by the flames of insight.
+You are burned to a crisp by $n's flames of insight.
+$n's searing hot flames of insight burns $N to a crisp.
+$N avoids the firery maelstorm of your insightful flames.
+You avoid the firery maelstorm of $n's insightful flames.
+$N avoids the firery maelstorm of $n's insightful flames.
+Your flames of insight blacken an burn $N's flesh, $E screams in pain!
+Your flesh is blackended and charred by $n's flames of insight.
+$N is cries out in pain as $E is badly burned by $n's flames of insight.
+$N is an immortal and is warmed by your flames of insight.
+$n bathes $N in a warm glow.
+$N smiles as $n bathes $M in a warm glow.
+
+* soulfire lance 216
+M
+216
+A bolt of pure soulfire erupts from $n's hand, piercing the very essence of $N!
+You feel a burning conviction as you unleash the soulfire lance.
+A searing lance of soulfire erupts from $n's hand, striking $N with devastating force!
+The soulfire lance pierces the air high above $N.
+You barely flinch as $n's soulfire lance streaks harmlessly overhead.
+$n's soulfire lance veers wildly off course, missing $N entirely.
+You watch with grim satisfaction as your soulfire lance finds its mark on $N!
+A searing lance of soulfire erupts from $n's hand, striking you with burning pain!
+$n unleashes a soulfire lance at $N, who cries out as it strikes!
+Your soulfire lance glances harmlessly off $N, who seems unaffected.
+You almost chuckle as $n's soulfire lance harmlessly washes over you.
+$N just looks bewildered as $n's soulfire lance strikes $M.
+
+lightning_breath 218
+M
+218
+$N is electrocuted to death by your lightning breath.
+You are electrocuted to death by searing lightning, as $n breathes on you.
+$n's furious lightning breath electrocutes $N into a smoking corpse.
+$N deftly avoids $n's arcing lightning breath.
+$n breathes crackling lightning at you, but you avoid it.
+$N avoids $n's surging lightning breath.
+$N is electrocuted by crackling lightning breathed from the maw of $n.
+$n electrocutes you with $s lightning breath.
+$N is electrocuted as $n breathes lightning across the room.
+$N is immortal, and thus is immune to lightning.
+$n generates a minor static discharge for you.
+$n generates a minor static discharge for $N.
+
 
 * horrid wilting 306
 M
@@ -435,9 +565,9 @@ $n dares a bash at $N and is sent sprawling without touching $M.
 * kick 404
 M
 404
-Your kick at $N's kidneys made $M die.
-$n kills you by kicking your kidneys in!
-$N dies from $n's last kick in $S kidneys!
+Your kick at $N's liver made $M double over and die.
+$n kills you by kicking your liver in!
+$N dies from $n's last kick in $S liver!
 You miss your kick at $N's groin, much to $S relief...
 $n misses a kick at your groin, you breathe lighter now...
 $n misses a kick at $N's groin, much to $N's relief...
@@ -449,7 +579,23 @@ When $n tries to kick you, you quickly make him fall in some mud you have create
 $n falls face down in some mud created by $N.
 
 
-* circle 420
+* punch 419
+M
+419
+Your punch collapses $N's skull and $E falls over dead.
+$n kills you by punching your skull in!
+$n's powerful punch collapes $N's skull, $N falls over dead!
+You miss your punch as $N moves $S head at the last moment.
+Your head movement causes $n to miss $s punch at your face.
+$n misses a punch at $N's face due to $N's expert head movement.
+Your punch connects squarely on $N's jaw, causing $M to spit blood!
+Your teeth rattle in your jaw as $n connects with a punch!
+$N spits blood after $n punches $M squarely in the jaw!
+$N moves $S head at the last moment and you miss your punch to $S face..
+Your head movement causes $n to miss $s punch at your face.
+$n misses a punch at $N's face due to $N's expert head movement.
+
+* circle 420 
 M
 420
 $N slumps down, and is suddenly very still as you place $p in $S back.
@@ -785,6 +931,22 @@ $N's ribs are smashed into bits by the powerful force of $n's elbow!
 #
 #
 
+* garrotte
+M
+472
+Your garrotte chokes $N and $E falls over dead.
+$n garrottes you, choking you, and you die.
+$N falls over dead after $n garrottes $M.
+Your garrotte swishes harmlessly through the empty air!
+You nimbly sidestep $n's incoming garrotte!
+$N effortlessly steps aside, causing $n's garrotte to hit nothing but air!
+Your garrotte tightens around $N's throat, choking the life out of $M!
+Your throat collapses under the brutal pressure of $n's garrotte, and you gasp for breath!
+$N's throat is savagely crushed by the merciless pull of $n's garrotte!
+#
+#
+#
+
 * weapon punch 477
 M
 477
@@ -816,6 +978,22 @@ $n slams $s shield into $N, forcing $M to $S knees.
 Shield slam a God?  How about no?
 Um, $n tried to shield slam you.  *sigh*
 Poor $n tries to shield slam $N.
+
+* riposte 482
+M
+482
+Your flawless parry opens $N's guard, and your lethal riposte ends the fight! -- $E is dead.
+$n parries your blow and drives a fatal riposte right through your guard... you die!
+$n parries $N's attack and strikes $M down with a flawless riposte!
+You parry $N's attack, but $E deftly deflects your swift riposte!
+$n parries your attack, but you deftly deflect $s swift riposte!
+$n parries $N's attack, but $N deftly deflects the swift riposte!
+You turn aside $N's attack and land a punishing riposte!
+$n turns aside your attack and strikes you with a punishing riposte!
+$n turns aside $N's attack and strikes $M with a punishing riposte!
+You attempt to riposte $N, but overextend and stumble!
+$n attempts to riposte your attack, but overextends and stumbles!
+$n attempts to riposte $N's attack, but overextends and stumbles!
 
 * headbutt2 486
 M
@@ -1427,21 +1605,7 @@ $N is immortal, and thus avoids your frost breath.
 $n supplies you with air conditioning.
 $n supplies $N with air conditioning.
 
-* !UNUSED! 205
-M
-205
-$N is killed by your acid breath.
-You are corroded to nothing, as $n breathes on you.
-$n corrodes $N to nothing.
-$N is missed by acid.
-$n breathes acid at you, but you avoids it.
-$N avoids $n's acidbreath.
-$N is hit by acid.
-$n corrodes you.
-$N is corroded as $n breaths acid.
-$N is immortal, and thus is immune to acid.
-$n helps you clean your hands with a little acid.
-$n helps $N cleaning.
+
 
 * !UNUSED! 206
 M

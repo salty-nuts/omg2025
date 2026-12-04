@@ -84,11 +84,10 @@ int is_name(const char *str, const char *namelist)
 }
 
 /* allow abbreviations */
-#define WHITESPACE " \t"
 int isname(const char *str, const char *namelist)
 {
-  char *newlist;
-  char *curtok;
+  const char *p;
+  char first;
 
   if (!str || !*str || !namelist || !*namelist)
     return 0;
@@ -96,17 +95,39 @@ int isname(const char *str, const char *namelist)
   if (!strcmp(str, namelist)) /* the easy way */
     return 1;
 
-  newlist = strdup(namelist); /* make a copy since strtok 'modifies' strings */
-  for (curtok = strtok(newlist, WHITESPACE); curtok; curtok = strtok(NULL, WHITESPACE))
-    if (curtok && is_abbrev(str, curtok))
+  first = LOWER(*str);
+  p = namelist;
+  while (*p)
+  {
+    while (*p == ' ' || *p == '\t')
+      p++;
+    if (!*p)
+      break;
+
+    if (LOWER(*p) == first)
     {
-      /* Don't allow abbreviated numbers. - Sryth */
-      if (isdigit(*str) && (atoi(str) != atoi(curtok)))
-        return 0;
-      free(newlist);
-      return 1;
+      const char *tok = p;
+      const char *s = str + 1;
+      p++;
+
+      while (*s && *p && *p != ' ' && *p != '\t' && LOWER(*s) == LOWER(*p))
+      {
+        s++;
+        p++;
+      }
+
+      if (!*s)
+      {
+        /* Don't allow abbreviated numbers. - Sryth */
+        if (!isdigit((unsigned char)*str) || atoi(str) == atoi(tok))
+          return 1;
+      }
     }
-  free(newlist);
+
+    while (*p && *p != ' ' && *p != '\t')
+      p++;
+  }
+
   return 0;
 }
 
@@ -278,27 +299,30 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sh_int mod, char *m
   } /* switch */
 }
 
-void affect_modify_ar(struct char_data *ch, byte loc, sh_int mod, int bitv[], bool add)
+static inline void affect_bits_modify(struct char_data *ch, const int bitv[], bool add)
 {
-  int i, j;
+  int i;
 
   if (add)
   {
     for (i = 0; i < AF_ARRAY_MAX; i++)
-      for (j = 0; j < 32; j++)
-        if (IS_SET_AR(bitv, (i * 32) + j))
-          SET_BIT_AR(AFF_FLAGS(ch), (i * 32) + j);
+      AFF_FLAGS(ch)[i] |= bitv[i];
   }
   else
   {
     for (i = 0; i < AF_ARRAY_MAX; i++)
-      for (j = 0; j < 32; j++)
-        if (IS_SET_AR(bitv, (i * 32) + j))
-          REMOVE_BIT_AR(AFF_FLAGS(ch), (i * 32) + j);
-    mod = -mod;
+      AFF_FLAGS(ch)[i] &= ~bitv[i];
   }
+}
 
-  aff_apply_modify(ch, loc, mod, "affect_modify_ar");
+void affect_modify_ar(struct char_data *ch, byte loc, sh_int mod, int bitv[], bool add)
+{
+  affect_bits_modify(ch, bitv, add);
+  if (!add)
+    mod = -mod;
+
+  if (loc != APPLY_NONE)
+    aff_apply_modify(ch, loc, mod, "affect_modify_ar");
 }
 
 /* This updates a character by subtracting everything he is affected by
@@ -306,33 +330,48 @@ void affect_modify_ar(struct char_data *ch, byte loc, sh_int mod, int bitv[], bo
 void affect_total(struct char_data *ch)
 {
   struct affected_type *af;
+  struct obj_data *obj;
   int i, j;
 
   for (i = 0; i < NUM_WEARS; i++)
   {
-    if (GET_EQ(ch, i))
+    if ((obj = GET_EQ(ch, i)) != NULL)
+    {
+      affect_bits_modify(ch, GET_OBJ_AFFECT(obj), FALSE);
       for (j = 0; j < MAX_OBJ_AFFECT; j++)
-        affect_modify_ar(ch, GET_EQ(ch, i)->affected[j].location,
-                         GET_EQ(ch, i)->affected[j].modifier,
-                         GET_OBJ_AFFECT(GET_EQ(ch, i)), FALSE);
+        if (obj->affected[j].location != APPLY_NONE)
+          aff_apply_modify(ch, obj->affected[j].location,
+                           -obj->affected[j].modifier, "affect_total");
+    }
   }
 
   for (af = ch->affected; af; af = af->next)
-    affect_modify_ar(ch, af->location, af->modifier, af->bitvector, FALSE);
+  {
+    affect_bits_modify(ch, af->bitvector, FALSE);
+    if (af->location != APPLY_NONE)
+      aff_apply_modify(ch, af->location, -af->modifier, "affect_total");
+  }
 
   ch->aff_abils = ch->real_abils;
 
   for (i = 0; i < NUM_WEARS; i++)
   {
-    if (GET_EQ(ch, i))
+    if ((obj = GET_EQ(ch, i)) != NULL)
+    {
+      affect_bits_modify(ch, GET_OBJ_AFFECT(obj), TRUE);
       for (j = 0; j < MAX_OBJ_AFFECT; j++)
-        affect_modify_ar(ch, GET_EQ(ch, i)->affected[j].location,
-                         GET_EQ(ch, i)->affected[j].modifier,
-                         GET_OBJ_AFFECT(GET_EQ(ch, i)), TRUE);
+        if (obj->affected[j].location != APPLY_NONE)
+          aff_apply_modify(ch, obj->affected[j].location,
+                           obj->affected[j].modifier, "affect_total");
+    }
   }
 
   for (af = ch->affected; af; af = af->next)
-    affect_modify_ar(ch, af->location, af->modifier, af->bitvector, TRUE);
+  {
+    affect_bits_modify(ch, af->bitvector, TRUE);
+    if (af->location != APPLY_NONE)
+      aff_apply_modify(ch, af->location, af->modifier, "affect_total");
+  }
 
 
   /*
@@ -351,7 +390,7 @@ void affect_total(struct char_data *ch)
   // GET_STR(ch) = MAX(0, GET_STR(ch));  //salty
   GET_STR(ch) = MAX(0, MIN(GET_STR(ch), i));
 
-  for (int j = 0; j < NUM_RESISTS; j++)
+  for (j = 0; j < NUM_RESISTS; j++)
     GET_RESISTS(ch, j) = MAX(-1000, MIN(GET_RESISTS(ch, j), 1000));
 }
 
@@ -682,10 +721,11 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   else
     log("SYSERR: IN_ROOM(ch) = NOWHERE when equipping char %s.", GET_NAME(ch));
 
+  affect_bits_modify(ch, GET_OBJ_AFFECT(obj), TRUE);
   for (j = 0; j < MAX_OBJ_AFFECT; j++)
-    affect_modify_ar(ch, obj->affected[j].location,
-                     obj->affected[j].modifier,
-                     GET_OBJ_AFFECT(obj), TRUE);
+    if (obj->affected[j].location != APPLY_NONE)
+      aff_apply_modify(ch, obj->affected[j].location,
+                       obj->affected[j].modifier, "equip_char");
 
   affect_total(ch);
 }
@@ -719,10 +759,11 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
 
   GET_EQ(ch, pos) = NULL;
 
+  affect_bits_modify(ch, GET_OBJ_AFFECT(obj), FALSE);
   for (j = 0; j < MAX_OBJ_AFFECT; j++)
-    affect_modify_ar(ch, obj->affected[j].location,
-                     obj->affected[j].modifier,
-                     GET_OBJ_AFFECT(obj), FALSE);
+    if (obj->affected[j].location != APPLY_NONE)
+      aff_apply_modify(ch, obj->affected[j].location,
+                       -obj->affected[j].modifier, "unequip_char");
 
   affect_total(ch);
 

@@ -10,7 +10,7 @@ D0
 ~
 ~
 0 0 2201
-D2
+D4
 ~
 ~
 0 0 1004
@@ -1492,7 +1492,7 @@ D5
 0 0 2288
 S
 #2291
-Rumbles Dungeon~
+The Dungeon~
    You stare up at the ladder that was retracted and is now about 10 feet above
 your head.  There is no turning back now.  The hall continues east and west.  
 A large cell fills the entire room just to the north.    
@@ -1508,7 +1508,7 @@ D3
 0 0 2292
 S
 #2292
-Rumbles Dungeon~
+The Dungeon~
    Your footsteps echo off the walls as you plod along.  This place is 
 heavily guarded and looks to be impossible to escape from.  What kind of 
 prisoner could need this much protection.    
@@ -1524,7 +1524,7 @@ D1
 0 0 2291
 S
 #2293
-Rumbles Dungeon~
+The Dungeon~
    The smells of death and decay are not evident in the basement of the tower.
 This safe haven seems strangely peaceful, yet an evil presence can be detected
 through the cell to the east.    
@@ -1540,7 +1540,7 @@ D2
 0 0 2292
 S
 #2294
-Rumbles Dungeon~
+The Dungeon~
    The walls here are newly reinforced by what appears to be a second layer of
 mortar and stone freshly laid.  The passage is clean and well kept.  Guards
 patrol these halls constantly.    
@@ -1556,7 +1556,7 @@ D2
 0 0 2293
 S
 #2295
-Rumbles Dungeon~
+The Dungeon~
    To the south is a huge metal door.  A large lock and chains make it
 impossible to open.  The door glows with a faint aura.  There is also a 
 sign here with crossed lightning bolts above it.    
@@ -1583,7 +1583,7 @@ RUMBLE
 ~
 S
 #2296
-Rumbles Dungeon~
+The Dungeon~
    An unnerving feeling of evil eminates from the cell to the southwest.  A
 strange glow seems to be coming from within it.  Some form of magical
 enchantment maybe.  The walls are heavily reinforced and recently erected.    
@@ -1599,7 +1599,7 @@ D3
 0 0 2295
 S
 #2297
-Rumbles Dungeon~
+The Dungeon~
    To the west is a reinforced cell, with no door in evidence.  The cell seems
 to be the only other structure in this hidden basement and must contain someone
 of great importance to be so heavily guarded.    
@@ -1615,7 +1615,7 @@ D2
 0 0 2298
 S
 #2298
-Rumbles Dungeon~
+The Dungeon~
    Guards pace back and forth around the cell.  Seemingly waiting for someone
 or something to break through those impenetrable walls.  The guards are heavily
 armored and look well trained.    

@@ -24,14 +24,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2001
 priest~
@@ -59,14 +79,34 @@ SavingBreath: 64
 SavingSpell: 64
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2002
 augur~
@@ -76,8 +116,8 @@ An augur is trying to predict the winner of the next bout.
    Known for their predictions by the reading of omens, these men are very
 popular among the rich.    
 ~
-33556696 0 0 0 64 0 0 0 0 E
-30 15 9 30d300+3000 7d15+15 150d300+90000
+2264 0 0 0 64 0 0 0 0 E
+30 7 9 31d310+961 3d3+15 480d961+9610
 0 280000
 8 8 1
 MobMult: 1
@@ -95,14 +135,34 @@ SavingBreath: 69
 SavingSpell: 69
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2003
 magistrate~
@@ -130,14 +190,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2004
 vestal virgin~
@@ -165,14 +245,34 @@ SavingBreath: 69
 SavingSpell: 69
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2005
 samnite~
@@ -202,14 +302,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2006
 thracian warrior~
@@ -238,14 +358,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2007
 slave~
@@ -276,14 +416,34 @@ SavingBreath: 69
 SavingSpell: 69
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2008
 ostrich bird~
@@ -312,14 +472,34 @@ SavingBreath: 69
 SavingSpell: 69
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2009
 horse giraffe~
@@ -348,14 +528,34 @@ SavingBreath: 64
 SavingSpell: 64
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2010
 elephant~
@@ -385,14 +585,34 @@ SavingBreath: 44
 SavingSpell: 44
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2011
 retiarius warrior~
@@ -421,14 +641,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2012
 murmillo gladiator~
@@ -458,14 +698,34 @@ SavingBreath: 54
 SavingSpell: 54
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2013
 lion~
@@ -494,14 +754,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2014
 tiger~
@@ -531,14 +811,34 @@ SavingBreath: 44
 SavingSpell: 44
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2015
 Gladiator~
@@ -567,14 +867,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2016
 Gaul~
@@ -602,14 +922,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2017
 Emperor Titus~
@@ -638,14 +978,34 @@ SavingBreath: 29
 SavingSpell: 29
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2018
 knight~
@@ -673,14 +1033,34 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2019
 soldier~
@@ -708,14 +1088,34 @@ SavingBreath: 59
 SavingSpell: 59
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2020
 civilian~
@@ -744,14 +1144,34 @@ SavingBreath: 69
 SavingSpell: 69
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2021
 religious official~
@@ -779,14 +1199,34 @@ SavingBreath: 64
 SavingSpell: 64
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2022
 lanista~
@@ -815,13 +1255,33 @@ SavingBreath: 49
 SavingSpell: 49
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

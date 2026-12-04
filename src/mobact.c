@@ -98,24 +98,31 @@ void mobile_activity(void)
     }
 
     /* Aggressive Mobs */
-    if (!MOB_FLAGGED(ch, MOB_HELPER) && (!AFF_FLAGGED(ch, AFF_BLIND) || !AFF_FLAGGED(ch, AFF_CHARM)))
+    if (!MOB_FLAGGED(ch, MOB_HELPER) &&
+        (!AFF_FLAGGED(ch, AFF_BLIND) || !AFF_FLAGGED(ch, AFF_CHARM)) &&
+        (MOB_FLAGGED(ch, MOB_AGGRESSIVE) || MOB_FLAGGED(ch, MOB_AGGR_EVIL) ||
+         MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL) || MOB_FLAGGED(ch, MOB_AGGR_GOOD)))
     {
+      bool aggr_all = MOB_FLAGGED(ch, MOB_AGGRESSIVE);
+      bool aggr_evil = MOB_FLAGGED(ch, MOB_AGGR_EVIL);
+      bool aggr_neut = MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL);
+      bool aggr_good = MOB_FLAGGED(ch, MOB_AGGR_GOOD);
+      bool wimpy = MOB_FLAGGED(ch, MOB_WIMPY);
+
       found = FALSE;
       for (vict = world[IN_ROOM(ch)].people; vict && !found; vict = vict->next_in_room)
       {
-
         if (IS_NPC(vict) || !CAN_SEE(ch, vict) || PRF_FLAGGED(vict, PRF_NOHASSLE))
           continue;
 
-        if (MOB_FLAGGED(ch, MOB_WIMPY) && AWAKE(vict))
+        if (wimpy && AWAKE(vict))
           continue;
 
-        if (MOB_FLAGGED(ch, MOB_AGGRESSIVE) ||
-            (MOB_FLAGGED(ch, MOB_AGGR_EVIL) && IS_EVIL(vict)) ||
-            (MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL) && IS_NEUTRAL(vict)) ||
-            (MOB_FLAGGED(ch, MOB_AGGR_GOOD) && IS_GOOD(vict)))
+        if (aggr_all ||
+            (aggr_evil && IS_EVIL(vict)) ||
+            (aggr_neut && IS_NEUTRAL(vict)) ||
+            (aggr_good && IS_GOOD(vict)))
         {
-
           /* Can a master successfully control the charmed monster? */
           if (aggressive_mob_on_a_leash(ch, ch->master, vict))
             continue;
@@ -123,7 +130,6 @@ void mobile_activity(void)
           if (IS_AFFECTED(vict, AFF_IMPROVED_INVIS))
             continue;
 
-          //send_to_char(vict, "Aggro mob trying to attack you!\n\r");
           mob_hit(ch, vict, TYPE_UNDEFINED, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
           found = TRUE;
         }

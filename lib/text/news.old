@@ -63,3 +63,45 @@ NEW COMMANDS AND NEW MUD BEHAVIOR:
 
 **  You can use the VISIBLE command to break a spell of invisibility before
     it expires.
+
+* Training Attributes (STR, INT, WIS, DEX, CON, LUCK) now has class bonuses.
+* Equipment may be 'claimed' by a character to become the owener.
+* Equipment owners my 'reclaim items' to have owned items return to their inventory.
+* Owned equipment is flagged as (Owned)
+
+* Finalized Orc Enclave Area (High Level Area)
+* Added The Empyrean Basilica (High Level Area)
+    - Includes some very interesting equipment options.
+    - Heavy uses of specs for NPCs.
+
+* Added Shepherd skill (Priest)
+    - Allows priest to auto-heal group members.
+* Added Tone Mastery skill (Bard)
+    - Bard may increase spell power with succesful skill check.
+* Added Guard skill (Fighter)
+    - Allows knight to auto-rescue group members.
+* Added Punch skill (Fighter)
+    - Alternative offensive skill for mobs that cannot be headbutted.
+* Added Garrotte skill (Rogue)
+    - Alternative offensive skill for mobs that cannot be backstabbed or circled.
+    - May be used to start fights or in combat.
+    - May silence the victim.
+* Added Bolster Allies skill (Knight)
+    - Must be upkeep every round with a mana cost.
+    - Knight provides AC and damage reduction to party members.
+* Added Focus skill (Fighter & Knight)
+    - Allows player to focus their combat and switch targets to another NPC.
+* Added Desecrate spell (Priest)
+    - Evil version of Consecrate spell.
+* Added Heal the Word spell (Priest)
+    - Priest can heal all players connected to the game.
+* Added Silence spell (Wizard)
+    - Prevents NPC from casting.
+
+* NPCs that cannot be bashed cannot be headbutted as well.
+* Some NPCs cannot be dazed.
+* Some NPCs cannot be debuffed whatsoever.
+* Some NPCs cannot be silenced.
+* Some NPCs may switch who they are attacking.
+* Builders may set NPC attack type, number of attacks, damage and targets.
+* Several NPC-only spells and skills have been added.

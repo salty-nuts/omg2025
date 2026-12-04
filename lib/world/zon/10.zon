@@ -1,12 +1,12 @@
 #10
 Salty~
 ginnungagap~
-1000 1099 5 2 0 0 0 0 1 100
+1000 1099 60 2 0 0 0 0 1 100
+M 0 1000 1 1000 	(Ymir, the first)
+O 1 1021 1 1000 	(a runestone)
 O 0 1024 1 1005 	(a High Level Runestone)
 O 0 1023 1 1004 	(a Mid Level Runestone)
 O 0 1022 1 1003 	(a Newbie Runestone)
-M 0 1000 1 1000 	(Ymir, the first)
-O 1 1021 1 1000 	(a runestone)
 M 0 1098 1 1098 	(a training dummy)
 S
 $

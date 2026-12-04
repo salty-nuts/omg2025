@@ -1042,7 +1042,7 @@ void MSDPFlush(descriptor_t *apDescriptor, variable_t aMSDP)
    {
       protocol_t *pProtocol = apDescriptor ? apDescriptor->pProtocol : NULL;
 
-      if (pProtocol->pVariables[aMSDP]->bReport)
+      if (pProtocol && pProtocol->pVariables[aMSDP]->bReport)
       {
          if (pProtocol->pVariables[aMSDP]->bDirty)
          {
@@ -1409,7 +1409,7 @@ const char *ColourRGB(descriptor_t *apDescriptor, const char *apRGB)
    protocol_t *pProtocol = apDescriptor ? apDescriptor->pProtocol : NULL;
    bool charHasColor = TRUE;
 
-   if (apDescriptor->character && !clr(apDescriptor->character, C_CMP))
+   if (apDescriptor && apDescriptor->character && !clr(apDescriptor->character, C_CMP))
       charHasColor = FALSE;
 
    if (pProtocol && pProtocol->pVariables[eMSDP_ANSI_COLORS]->ValueInt && charHasColor)

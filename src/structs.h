@@ -496,7 +496,7 @@
 #define ITEM_WORN 11      /**< Unimplemented		*/
 #define ITEM_OTHER 12     /**< Misc object			*/
 #define ITEM_TRASH 13     /**< Trash - shopkeepers won't buy	*/
-#define ITEM_BARD 14      /**< Unimplemented		*/
+#define ITEM_BARD 14      /**< Bard Instruments		*/
 #define ITEM_CONTAINER 15 /**< Item is a container		*/
 #define ITEM_NOTE 16      /**< Item is note 		*/
 #define ITEM_DRINKCON 17  /**< Item is a drink container	*/
@@ -506,8 +506,9 @@
 #define ITEM_PEN 21       /**< Item is a pen		*/
 #define ITEM_BOAT 22      /**< Item is a boat		*/
 #define ITEM_FOUNTAIN 23  /**< Item is a fountain		*/
+#define ITEM_EXPGAIN 24     /**< Item is an experience gain item	*/
 /** Total number of item types.*/
-#define NUM_ITEM_TYPES 24
+#define NUM_ITEM_TYPES 25
 
 /* Take/Wear flags: used by obj_data.obj_flags.wear_flags */
 #define ITEM_WEAR_TAKE 0      /**< Item can be taken */
@@ -717,15 +718,15 @@
 #define RL_SEC *PASSES_PER_SEC
 
 /** Controls casting speed */
-#define PULSE_CASTING 10
+#define PULSE_CASTING 20
 /** Controls when a zone update will occur. */
 #define PULSE_ZONE (10 RL_SEC)
 /** Controls when mobile (NPC) actions and updates will occur. */
 #define PULSE_MOBILE (10 RL_SEC)
 /** Controls the time between turns of combat. */
 
-#define PULSE_VIOLENCE 15
-/* #define PULSE_VIOLENCE (2 RL_SEC) */
+/* #define PULSE_VIOLENCE 15 */
+#define PULSE_VIOLENCE (2 RL_SEC)
 /** Controls when characters and houses (if implemented) will be autosaved.
  * @see CONFIG_AUTO_SAVE
  */
@@ -1154,17 +1155,13 @@ struct player_special_data_saved
   int quest_counter;                     /**< Count of targets left to get  */
   time_t lastmotd;                       /**< Last time player read motd */
   time_t lastnews;                       /**< Last time player read news */
-/*  long total_exp;                        // Total exp for ranks
-   int rank;                              // Salty, 06 JAN 2019
-  int stat_trains;                       // Number of trains for mainstat
-  int stat_trained;                      // Number of trains used
-  int hitp_regen;                        // Bonus to hitpoint regen
-  int mana_regen;                        // Bonus to mana regen
-  int move_regen;                        // Bonus to move regen
-  int spells_healing;                    // Bonus to healing spells
-  int spells_damage;                     // Bonus to damage spells
-  int spells_affects;                    // Bonus to affect spells
-  int rank_resists;                      // Bonus to resistances */
+  int hitp_regen_trains;
+  int mana_regen_trains;
+  int move_regen_trains;
+  int spells_healing_trains;
+  int spells_damage_trains;
+  int spells_affects_trains;
+  int combat_power_trains;
 };
 
 /** Specials needed only by PCs, not NPCs.  Space for this structure is

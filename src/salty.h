@@ -35,13 +35,8 @@ void mob_hit_group(struct char_data *mob, int type_attack, int num_attack, int x
 void mob_hit_attackers(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z);
 void mob_hit_room(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z);
 void mob_hit_tank(struct char_data *mob, struct char_data *victim, int type_attack, int num_attack, int x, int y, int z);
-int wtype0_count(struct char_data *mob);
-int wtype1_count(struct char_data *mob);
-int wtype2_count(struct char_data *mob);
-int wtype3_count(struct char_data *mob);
-int wtype4_count(struct char_data *mob);
+int wtype_count(struct char_data *mob, int slot);
 int compute_thaco(struct char_data *ch, struct char_data *vict);
-bool check_enhanced_parry(struct char_data *ch, struct char_data *helping);
 int perform_enhanced_parry(struct char_data *ch, struct char_data *helping);
 
 /* Combat */
@@ -55,24 +50,7 @@ void tumble_combat(struct char_data *ch, struct char_data *victim);
 void circle_combat(struct char_data *ch, struct char_data *victim);
 void bash_combat(struct char_data *ch, struct char_data *victim);
 void check_lucky_strike(struct char_data *ch, struct char_data *victim);
-void impale_combat(struct char_data *ch, struct char_data *victim);
-void rend_combat(struct char_data *ch, struct char_data *victim);
-void mince_combat(struct char_data *ch, struct char_data *victim);
-void thrust_combat(struct char_data *ch, struct char_data *victim);
 void check_acrobatics(struct char_data *ch, struct char_data *victim);
-void right_hook_combat(struct char_data *ch, struct char_data *victim);
-void left_hook_combat(struct char_data *ch, struct char_data *victim);
-void sucker_punch_combat(struct char_data *ch, struct char_data *victim);
-void uppercut_combat(struct char_data *ch, struct char_data *victim);
-void haymaker_combat(struct char_data *ch, struct char_data *victim);
-void clothesline_combat(struct char_data *ch, struct char_data *victim);
-void piledriver_combat(struct char_data *ch, struct char_data *victim);
-void palm_strike_combat(struct char_data *ch, struct char_data *victim);
-void chop_combat(struct char_data *ch, struct char_data *victim);
-void roundhouse_combat(struct char_data *ch, struct char_data *victim);
-void trip_combat(struct char_data *ch, struct char_data *victim);
-void knee_combat(struct char_data *ch, struct char_data *victim);
-void elbow_combat(struct char_data *ch, struct char_data *victim);
 void dirtkick_combat(struct char_data *ch, struct char_data *victim);
 void garrotte_combat(struct char_data *ch, struct char_data *victim);
 void weapon_punch_combat(struct char_data *ch, struct char_data *victim);
@@ -138,9 +116,9 @@ int smeta_mana_roll(struct char_data *ch);
 long meta_mana_exp(struct char_data *ch);
 void list_meta(struct char_data *ch);
 void list_train(struct char_data *ch);
-int get_max_train(struct char_data *ch);
 
 /* Rank */
+void rank_exp(struct char_data *ch, long exp);
 int rank_level(struct char_data *ch, long total);
 long rank_remaining(struct char_data *ch, long total);
 
@@ -174,7 +152,6 @@ ACMD(do_rampage);
 ACMD(do_rescue);
 ACMD(do_silent_rescue);
 ACMD(do_teleport);
-ACMD(do_testgroup);
 ACMD(do_fury);
 ACMD(do_relocate);
 ACMD(do_recall);
@@ -204,34 +181,23 @@ ACMD(do_lucifer_clone_eq);
 #define LUCIFER_CLONE_BARD 1599
 #define LUCIFER_CLONE_DEFAULT 1599
 
-#define NAME_RANK_1(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Sir" : "Dame") : "Dame")
-#define NAME_RANK_2(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Lord" : "Lady") : "Lady")
-#define NAME_RANK_3(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Baron" : "Baroness") : "Baroness")
-#define NAME_RANK_4(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Count" : "Countess") : "Countess")
-#define NAME_RANK_5(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Marquis" : "Marquise") : "Marquise")
-#define NAME_RANK_6(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Duke" : "Duchess") : "Duchess")
-#define NAME_RANK_7(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Prince" : "Princess") : "Princess ")
-#define NAME_RANK_8(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Arch Duke" : "Arch Duchess") : "Arch Duchess")
-#define NAME_RANK_9(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "King" : "Queen") : "Queen")
-#define NAME_RANK_10(ch) (GET_SEX(ch) ? (GET_SEX(ch) == SEX_MALE ? "Emperor" : "Empress") : "Empress")
-
-#define RANK1 250000000
-#define RANK2 500000000
-#define RANK3 1000000000
-#define RANK4 2000000000
-#define RANK5 4000000000
-#define RANK6 8000000000
-#define RANK7 16000000000
-#define RANK8 32000000000
-#define RANK9 64000000000
-#define RANK10 128000000000
-#define RANK11 256000000000
-#define RANK12 512000000000
-#define RANK13 1024000000000
-#define RANK14 2048000000000
-#define RANK15 4096000000000
-#define RANK16 8192000000000
-#define RANK17 16384000000000
-#define RANK18 32768000000000
-#define RANK19 65536000000000
-#define RANK20 131072000000000
+#define RANK1 250000000L
+#define RANK2 500000000L
+#define RANK3 1000000000L
+#define RANK4 2000000000L
+#define RANK5 4000000000L
+#define RANK6 8000000000L
+#define RANK7 16000000000L
+#define RANK8 32000000000L
+#define RANK9 64000000000L
+#define RANK10 128000000000L
+#define RANK11 256000000000L
+#define RANK12 512000000000L
+#define RANK13 1024000000000L
+#define RANK14 2048000000000L
+#define RANK15 4096000000000L
+#define RANK16 8192000000000L
+#define RANK17 16384000000000L
+#define RANK18 32768000000000L
+#define RANK19 65536000000000L
+#define RANK20 131072000000000L

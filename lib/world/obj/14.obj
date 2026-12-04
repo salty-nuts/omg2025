@@ -1,20 +1,487 @@
 #1400
-apple~
-a red apple~
-A red apple lays on the ground.~
+royal chainmail hauberk~
+the Royal Chainmail Hauberk~
+A beautifully crafted chainmail hauberk lies here, fit for a king.~
 ~
-12 0 0 0 0 a 0 0 0 0 0 0 0
-0 0 0 0
-1 1 0 0
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+20 0 0 0
+10 0 0 0 0 25
+A
+18 2
+A
+19 2
 #1401
-bed comfy~
-a comfy bed~
-A comfy bed is begging you to take a nap.~
+iron crown england~
+the Iron Crown of England~
+A heavy iron crown rests here, a symbol of the English throne.~
 ~
-12 0 0 0 0 0 0 0 0 0 0 0 0
+9 g 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1402
+godwinson broadsword~
+King Harold's Broadsword~
+A masterfully forged broadsword lies here, its blade gleaming.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+10 10 5 4
+10 0 0 0 0 25
+A
+18 3
+A
+19 3
+#1403
+royal signet ring~
+the Royal Signet Ring~
+A heavy gold ring bearing the royal seal lies here.~
+~
+11 g 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1404
+gyrth ash spear~
+Gyrth's Ash Spear~
+A long, sturdy ash spear lies here, ready to pierce armor.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+10 15 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 3
+#1405
+heavy oak shield~
+a Heavy Oak Shield~
+A thick wooden shield with an iron boss has been left here.~
+~
+9 g 0 0 0 aj 0 0 0 0 0 0 0
+15 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1406
+bronze bracers wessex~
+the Bronze Bracers of Wessex~
+A pair of tarnished bronze bracers sits here.~
+~
+9 g 0 0 0 am 0 0 0 0 0 0 0
+5 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1407
+gyrth drinking horn~
+Gyrth's Drinking Horn~
+A large, silver-rimmed drinking horn lies here.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-T 1413
-T 1414
-T 1415
+10 0 0 0 0 25
+A
+18 1
+#1408
+leofwine danish axe~
+Leofwine's Danish Axe~
+A massive, terrifying Danish battle axe has been dropped here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+15 20 5 4
+10 0 0 0 0 25
+A
+18 4
+A
+19 4
+#1409
+gleaming mail chausses~
+a Pair of Gleaming Mail Chausses~
+A finely linked set of chainmail leg protection lies here.~
+~
+9 g 0 0 0 af 0 0 0 0 0 0 0
+12 0 0 0
+10 0 0 0 0 25
+A
+18 2
+#1410
+intricate silver armlet~
+an Intricate Silver Armlet~
+A polished silver armlet catches the light here.~
+~
+9 g 0 0 0 ai 0 0 0 0 0 0 0
+4 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1411
+leofwine battle horn~
+the Battle Horn of Leofwine~
+An ornately carved battle horn rests in the dirt.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+A
+19 1
+#1412
+duke william masterwork hauberk~
+Duke William's Masterwork Hauberk~
+A perfectly tailored suit of Norman chainmail lies here.~
+~
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+25 0 0 0
+10 0 0 0 0 25
+A
+18 3
+A
+19 2
+#1413
+ducal command baton~
+the Ducal Command Baton~
+A stout iron baton used to direct troops lies discarded here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+8 12 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 1
+#1414
+norman riding boots~
+a Pair of Norman Riding Boots~
+Some well-worn but sturdy leather riding boots sit here.~
+~
+9 g 0 0 0 ag 0 0 0 0 0 0 0
+5 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1415
+papal banner invasion~
+the Papal Banner of Invasion~
+A pristine white banner bearing a golden cross lies here.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+A
+18 2
+A
+19 2
+#1416
+odo wooden mace~
+Bishop Odo's Wooden Mace~
+A brutal wooden club designed to crush armor without drawing blood lies here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+12 18 5 4
+10 0 0 0 0 25
+A
+18 3
+A
+19 3
+#1417
+iron ring bayeux~
+the Iron Ring of Bayeux~
+A heavy iron ring bearing a religious seal rests here.~
+~
+11 g 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1418
+bishop chainmail tunic~
+a Bishop's Chainmail Tunic~
+A long chainmail tunic lies here, offering substantial protection.~
+~
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+18 0 0 0
+10 0 0 0 0 25
+A
+18 2
+#1419
+silver holy cross~
+a Silver Holy Cross~
+A beautifully crafted silver cross lies abandoned.~
+~
+11 g 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 2
+#1420
+gold-trimmed norman helmet~
+a Gold-Trimmed Norman Helmet~
+An ostentatious, gold-trimmed Norman helmet catches your eye.~
+~
+9 g 0 0 0 ae 0 0 0 0 0 0 0
+12 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1421
+fine steel longsword~
+a Fine Steel Longsword~
+A sharp, well-balanced steel longsword has been left on the ground.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+12 15 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 2
+#1422
+nobleman silk cloak~
+a Nobleman's Silk Cloak~
+A luxurious, deep blue silk cloak is draped here.~
+~
+9 g 0 0 0 ak 0 0 0 0 0 0 0
+2 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1423
+gilded spurs mortain~
+the Gilded Spurs of Mortain~
+A pair of highly decorative golden spurs gleams in the light.~
+~
+9 g 0 0 0 ag 0 0 0 0 0 0 0
+2 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1424
+scarred kite shield~
+a Scarred Kite Shield~
+A teardrop-shaped kite shield, heavily scarred from battle, lies here.~
+~
+9 g 0 0 0 aj 0 0 0 0 0 0 0
+18 0 0 0
+10 0 0 0 0 25
+A
+18 2
+#1425
+worn leather gauntlets~
+a Pair of Worn Leather Gauntlets~
+A pair of battle-worn leather gauntlets sit here.~
+~
+9 g 0 0 0 ah 0 0 0 0 0 0 0
+4 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1426
+heavy steel broadsword~
+a Heavy Steel Broadsword~
+A rugged, dependable steel broadsword lies here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+10 12 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 2
+#1427
+fitzosbern supply ledger~
+FitzOsbern's Supply Ledger~
+A thick, leather-bound ledger recording Norman supplies lies here.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+#1428
+heavy cavalry lance~
+a Heavy Cavalry Lance~
+A long, deadly cavalry lance rests on the ground.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+15 20 5 4
+10 0 0 0 0 25
+A
+18 3
+A
+19 4
+#1429
+finely crafted spurs~
+a Pair of Finely Crafted Spurs~
+A pair of silver riding spurs glints in the dirt.~
+~
+9 g 0 0 0 ag 0 0 0 0 0 0 0
+2 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1430
+plumed norman helm~
+a Plumed Norman Helm~
+A polished iron helmet with a colorful plume lies discarded.~
+~
+9 g 0 0 0 ae 0 0 0 0 0 0 0
+10 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1431
+eustace silk surcoat~
+Eustace's Silk Surcoat~
+A brightly colored silk surcoat lies trampled in the mud.~
+~
+9 g 0 0 0 ak 0 0 0 0 0 0 0
+2 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1432
+alan rufus swift blade~
+Alan Rufus's Swift Blade~
+A swift, well-honed sword lies here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+11 14 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 2
+#1433
+red enameled shield~
+a Red Enameled Shield~
+A bright red wooden kite shield has been dropped here.~
+~
+9 g 0 0 0 aj 0 0 0 0 0 0 0
+14 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1434
+fox-fur trimmed cloak~
+a Fox-Fur Trimmed Cloak~
+A warm, fox-fur trimmed cloak is bundled here.~
+~
+9 g 0 0 0 ak 0 0 0 0 0 0 0
+3 0 0 0
+10 0 0 0 0 25
+#1435
+norman throwing axe~
+a Norman Throwing Axe~
+A small, perfectly balanced throwing axe is stuck in the ground.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+6 8 5 4
+10 0 0 0 0 25
+A
+18 1
+A
+19 2
+#1436
+eager commander blade~
+an Eager Commander's Blade~
+A gleaming, almost unused longsword lies here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+10 10 5 4
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1437
+brightly polished hauberk~
+a Brightly Polished Hauberk~
+A shining suit of chainmail armor catches the light.~
+~
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+15 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1438
+silver signet ring~
+a Silver Signet Ring~
+A small silver ring bearing a noble crest lies in the dust.~
+~
+11 g 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+#1439
+beaumont infantry standard~
+the Beaumont Infantry Standard~
+A tall standard bearing the colors of Beaumont lies fallen.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
+A
+18 1
+A
+19 1
+#1440
+seasoned lord warhammer~
+a Seasoned Lord's Warhammer~
+A heavy, armor-crushing warhammer rests here.~
+~
+5 g 0 0 0 an 0 0 0 0 0 0 0
+14 18 5 4
+10 0 0 0 0 25
+A
+18 2
+A
+19 3
+#1441
+thick leather gorget~
+a Thick Leather Gorget~
+A hardened leather gorget designed to protect the neck lies here.~
+~
+9 g 0 0 0 ac 0 0 0 0 0 0 0
+6 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1442
+heavy iron armplates~
+a Pair of Heavy Iron Armplates~
+Some sturdy iron protection for the arms lies here.~
+~
+9 g 0 0 0 ai 0 0 0 0 0 0 0
+8 0 0 0
+10 0 0 0 0 25
+A
+18 1
+#1443
+white leather bridle~
+a Bridle of White Leather~
+A fine leather bridle meant for a noble steed lies here.~
+~
+11 g 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+10 0 0 0 0 25
 $~

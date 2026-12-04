@@ -115,7 +115,7 @@ static byte reread_wizlist;           /* signal: SIGUSR1 */
 static byte emergency_unban;
 static int dg_act_check; /* toggle for act_trigger */
 static bool fCopyOver;   /* Are we booting in copyover mode? */
-static char *last_act_message = NULL;
+static char last_act_message[4096];
 
 /* static local function prototypes (current file scope only) */
 static RETSIGTYPE reread_wizlists(int sig);
@@ -379,9 +379,6 @@ int main(int argc, char **argv)
     free_list(world_events);               /* free up our global lists */
     free_list(global_lists);
   }
-
-  if (last_act_message)
-    free(last_act_message);
 
   /* probably should free the entire config here.. */
   free(CONFIG_CONFFILE);
@@ -1447,25 +1444,38 @@ size_t vwrite_to_output(struct descriptor_data *t, const char *format, va_list a
 {
   const char *text_overflow = "\r\nOVERFLOW\r\n";
   static char txt[MAX_STRING_LENGTH];
-  size_t wantsize;
-  int size;
+  const char *out;
+  int wantsize, size;
 
   /* if we're in the overflow state already, ignore this new output */
   if (t->bufspace == 0)
     return (0);
 
-  wantsize = size = vsnprintf(txt, sizeof(txt), format, args);
+  size = vsnprintf(txt, sizeof(txt), format, args);
+  if (size < 0)
+    return (t->bufspace);
 
-  strcpy(txt, ProtocolOutput(t, txt, (int *)&wantsize)); /* <--- Add this line */
-  size = wantsize;                                       /* <--- Add this line */
-  if (t->pProtocol->WriteOOB > 0)                        /* <--- Add this line */
-    --t->pProtocol->WriteOOB;                            /* <--- Add this line */
+  wantsize = (size >= (int)sizeof(txt)) ? (int)sizeof(txt) - 1 : size;
+  out = ProtocolOutput(t, txt, &wantsize);
+  if (t->pProtocol && t->pProtocol->WriteOOB > 0)
+    --t->pProtocol->WriteOOB;
 
   /* If exceeding the size of the buffer, truncate it for the overflow message */
-  if (size < 0 || wantsize >= sizeof(txt))
+  if (size >= (int)sizeof(txt) || wantsize < 0 || (size_t)wantsize >= sizeof(txt))
   {
-    size = sizeof(txt) - 1;
-    strcpy(txt + size - strlen(text_overflow), text_overflow); /* strcpy: OK */
+    size_t ovlen = strlen(text_overflow);
+    size_t outlen = (out != txt) ? strlcpy(txt, out, sizeof(txt)) : (size_t)wantsize;
+    if (outlen >= sizeof(txt))
+      outlen = sizeof(txt) - 1;
+    if (outlen + ovlen >= sizeof(txt))
+      outlen = sizeof(txt) - 1 - ovlen;
+    memcpy(txt + outlen, text_overflow, ovlen + 1);
+    size = (int)(outlen + ovlen);
+    out = txt;
+  }
+  else
+  {
+    size = wantsize;
   }
 
   /* If the text is too big to fit into even a large buffer, truncate
@@ -1474,7 +1484,6 @@ size_t vwrite_to_output(struct descriptor_data *t, const char *format, va_list a
   if (size + t->bufptr + 1 > LARGE_BUFSIZE)
   {
     size = LARGE_BUFSIZE - t->bufptr - 1;
-    txt[size] = '\0';
     buf_overflows++;
   }
 
@@ -1482,7 +1491,8 @@ size_t vwrite_to_output(struct descriptor_data *t, const char *format, va_list a
    * text just barely fits, then it's switched to a large buffer instead. */
   if (t->bufspace > size)
   {
-    strcpy(t->output + t->bufptr, txt); /* strcpy: OK (size checked above) */
+    memcpy(t->output + t->bufptr, out, size);
+    t->output[t->bufptr + size] = '\0';
     t->bufspace -= size;
     t->bufptr += size;
     return (t->bufspace);
@@ -1503,12 +1513,11 @@ size_t vwrite_to_output(struct descriptor_data *t, const char *format, va_list a
     buf_largecount++;
   }
 
-  strcpy(t->large_outbuf->text, t->output); /* strcpy: OK (size checked previously) */
+  memcpy(t->large_outbuf->text, t->output, t->bufptr);
   t->output = t->large_outbuf->text;        /* make big buffer primary */
-  strcat(t->output, txt);                   /* strcat: OK (size checked) */
-
-  /* set the pointer for the next write */
-  t->bufptr = strlen(t->output);
+  memcpy(t->output + t->bufptr, out, size);
+  t->bufptr += size;
+  t->output[t->bufptr] = '\0';
 
   /* calculate how much space is left in the buffer */
   t->bufspace = LARGE_BUFSIZE - 1 - t->bufptr;
@@ -1829,7 +1838,7 @@ static int process_output(struct descriptor_data *t)
   else
   {
     /* Not all data in buffer sent.  result < output buffersize. */
-    strcpy(t->output, t->output + result); /* strcpy: OK (overlap) */
+    memmove(t->output, t->output + result, strlen(t->output + result) + 1);
     t->bufptr -= result;
     t->bufspace += result;
   }
@@ -2756,7 +2765,8 @@ void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,
                  void *vict_obj, struct char_data *to)
 {
   const char *i = NULL;
-  char lbuf[MAX_STRING_LENGTH], *buf, *j;
+  char lbuf[4096], *buf, *j;
+  char *end = lbuf + sizeof(lbuf) - 3; /* reserve space for \r\n\0 */
   bool uppercasenext = FALSE;
   struct char_data *dg_victim = NULL;
   struct obj_data *dg_target = NULL;
@@ -2851,8 +2861,9 @@ void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,
         i = "";
         break;
       }
-      while ((*buf = *(i++)))
+      while (*i && buf < end)
       {
+        *buf = *(i++);
         if (uppercasenext && !isspace((int)*buf))
         {
           *buf = UPPER(*buf);
@@ -2862,20 +2873,25 @@ void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,
       }
       orig++;
     }
-    else if (!(*(buf++) = *(orig++)))
+    else if (!*orig || buf >= end)
     {
       break;
     }
-    else if (uppercasenext && !isspace((int)*(buf - 1)))
+    else
     {
-      *(buf - 1) = UPPER(*(buf - 1));
-      uppercasenext = FALSE;
+      *buf = *(orig++);
+      if (uppercasenext && !isspace((int)*buf))
+      {
+        *buf = UPPER(*buf);
+        uppercasenext = FALSE;
+      }
+      buf++;
     }
   }
 
-  *(--buf) = '\r';
-  *(++buf) = '\n';
-  *(++buf) = '\0';
+  *buf++ = '\r';
+  *buf++ = '\n';
+  *buf = '\0';
 
   if (to->desc)
     write_to_output(to->desc, "%s", CAP(lbuf));
@@ -2883,9 +2899,7 @@ void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,
   if ((IS_NPC(to) && dg_act_check) && (to != ch))
     act_mtrigger(to, lbuf, ch, dg_victim, obj, dg_target, dg_arg);
 
-  if (last_act_message)
-    free(last_act_message);
-  last_act_message = strdup(lbuf);
+  strlcpy(last_act_message, lbuf, sizeof(last_act_message));
 }
 
 char *act(const char *str, int hide_invisible, struct char_data *ch,
@@ -2953,7 +2967,7 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
     }
     return last_act_message;
   }
-  /* ASSUMPTION: at this point we know type must be TO_NOTVICT or TO_ROOM */
+  /* ASSUMPTION: at this point we know type must be TO_NOTVICT, TO_ROOM or TO_BRIEF */
   if (type == TO_ROOM)
   {
     if (ch && IN_ROOM(ch) != NOWHERE)
@@ -3124,7 +3138,7 @@ static void msdp_update(void)
 {
   struct descriptor_data *d;
   int PlayerCount = 0;
-  char buf[MAX_STRING_LENGTH];
+  char buf[64];
   extern const char *pc_class_types[];
 
   for (d = descriptor_list; d; d = d->next)
@@ -3132,8 +3146,12 @@ static void msdp_update(void)
     struct char_data *ch = d->character;
     if (ch && !IS_NPC(ch) && d->connected == CON_PLAYING)
     {
-      struct char_data *pOpponent = FIGHTING(ch);
       ++PlayerCount;
+
+      if (!d->pProtocol || (!d->pProtocol->bMSDP && !d->pProtocol->bATCP))
+        continue;
+
+      struct char_data *pOpponent = FIGHTING(ch);
 
       MSDPSetString(d, eMSDP_CHARACTER_NAME, GET_NAME(ch));
       MSDPSetNumber(d, eMSDP_ALIGNMENT, GET_ALIGNMENT(ch));
@@ -3154,10 +3172,11 @@ static void msdp_update(void)
       MSDPSetNumber(d, eMSDP_MOVEMENT_MAX, GET_MAX_MOVE(ch));
       MSDPSetNumber(d, eMSDP_AC, compute_armor_class(ch));
 
-      /* This would be better moved elsewhere */
       if (pOpponent != NULL)
       {
-        int hit_points = (GET_HIT(pOpponent) * 100) / GET_MAX_HIT(pOpponent);
+        int hit_points = GET_MAX_HIT(pOpponent) > 0
+                             ? (GET_HIT(pOpponent) * 100) / GET_MAX_HIT(pOpponent)
+                             : 0;
         MSDPSetNumber(d, eMSDP_OPPONENT_HEALTH, hit_points);
         MSDPSetNumber(d, eMSDP_OPPONENT_HEALTH_MAX, 100);
         MSDPSetNumber(d, eMSDP_OPPONENT_LEVEL, GET_LEVEL(pOpponent));
@@ -3172,11 +3191,7 @@ static void msdp_update(void)
 
       MSDPUpdate(d);
     }
-
-    /* Ideally this should be called once at startup, and again whenever
-     * someone leaves or joins the mud.  But this works, and it keeps the
-     * snippet simple.  Optimise as you see fit.
-     */
-    MSSPSetPlayers(PlayerCount);
   }
+
+  MSSPSetPlayers(PlayerCount);
 }

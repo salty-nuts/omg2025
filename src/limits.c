@@ -40,6 +40,19 @@ int rank_resists(struct char_data *ch)
   }
   return gain;
 }
+int combat_power(struct char_data *ch)
+{
+  int gain = 0;
+  if (IS_NPC(ch))
+    gain = 0;
+  else
+  {
+    gain += GET_COMBAT_POWER_TRAINS(ch);
+    gain += GET_COMBAT_POWER(ch);
+  }
+  return gain;
+}
+
 int spells_damage(struct char_data *ch)
 {
   int gain = (int)(GET_LEVEL(ch) / 10);
@@ -47,11 +60,12 @@ int spells_damage(struct char_data *ch)
     gain = GET_LEVEL(ch);
   else
   {
+    gain += GET_SPELLS_DAMAGE_TRAINS(ch);
     gain += GET_SPELLS_DAMAGE(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
       gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch) / 10);
+    gain += (int)(combat_power(ch) / 10);
   }
   return gain;
 }
@@ -62,11 +76,12 @@ int spells_healing(struct char_data *ch)
     gain = GET_LEVEL(ch);
   else
   {
+    gain += GET_SPELLS_HEALING_TRAINS(ch);
     gain += GET_SPELLS_HEALING(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
       gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch) / 10);
+    gain += (int)(combat_power(ch) / 10);
   }
   return gain;
 }
@@ -78,11 +93,12 @@ int spells_affects(struct char_data *ch)
     gain = GET_LEVEL(ch);
   else
   {
+    gain += GET_SPELLS_AFFECTS_TRAINS(ch);
     gain += GET_SPELLS_AFFECTS(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_SPELLS))
       gain += 50;
     gain += GET_RANK(ch);
-    gain += (int)(GET_COMBAT_POWER(ch) / 10);
+    gain += (int)(combat_power(ch) / 10);
   }
   return gain;
 }
@@ -103,6 +119,7 @@ int mana_gain(struct char_data *ch)
 
     gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MANA_REGEN(ch);
+    gain += GET_MANA_REGEN_TRAINS(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
       gain += 100;
 
@@ -205,6 +222,7 @@ int hit_gain(struct char_data *ch)
     /* Class/Level calculations */
     gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_HITP_REGEN(ch);
+    gain += GET_HITP_REGEN_TRAINS(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
       gain += 100;
 
@@ -289,6 +307,7 @@ int move_gain(struct char_data *ch)
 
     gain = GET_LEVEL(ch) + GET_RANK(ch);
     gain += GET_MOVE_REGEN(ch);
+    gain += GET_MOVE_REGEN_TRAINS(ch);
     if (PLR_FLAGGED(ch, PLR_RANK_REGENS))
       gain += 100;
 
@@ -563,6 +582,9 @@ void point_update(void)
   /* characters */
   for (i = character_list; i; i = next_char)
   {
+    int hg = 0, mg = 0, mvg = 0;
+    bool in_healing_aura = (IN_ROOM(i) != NOWHERE && ROOM_FLAGGED(IN_ROOM(i), ROOM_AURA_HEALING));
+
     next_char = i->next;
     if (GET_REAL_LEVEL(i) > LVL_MAX_MORTAL)
     {
@@ -570,65 +592,67 @@ void point_update(void)
       gain_condition(i, DRUNK, -1);
       gain_condition(i, THIRST, -1);
     }
-    /*
-     * Salty Prompt
-     * 01 FEB 2020
-     */
+
     if (IS_NPC(i))
     {
-      if (hit_gain(i) || mana_gain(i) || move_gain(i))
-        if (ROOM_FLAGGED(IN_ROOM(i), ROOM_AURA_HEALING))
-          send_to_room(IN_ROOM(i), "The healing aura greatly increases %s's regeneration!\r\n", GET_SHORT(i));
+      if (GET_POS(i) >= POS_STUNNED || in_healing_aura)
+      {
+        if (GET_HIT(i) < GET_MAX_HIT(i) || in_healing_aura)
+          hg = hit_gain(i);
+        if (GET_MANA(i) < GET_MAX_MANA(i) || (in_healing_aura && !hg))
+          mg = mana_gain(i);
+        if (GET_MOVE(i) < GET_MAX_MOVE(i) || (in_healing_aura && !hg && !mg))
+          mvg = move_gain(i);
+      }
+
+      if (in_healing_aura && (hg || mg || mvg))
+        send_to_room(IN_ROOM(i), "The healing aura greatly increases %s's regeneration!\r\n", GET_SHORT(i));
     }
-    if (!IS_NPC(i))
+    else
     {
-      if (hit_gain(i) || mana_gain(i) || move_gain(i))
+      hg = hit_gain(i);
+      mg = mana_gain(i);
+      mvg = move_gain(i);
+
+      if (hg || mg || mvg)
         send_to_char(i, "TICK!\n\r");
 
-      if (ROOM_FLAGGED(IN_ROOM(i), ROOM_AURA_HEALING))
+      if (in_healing_aura)
         send_to_char(i, "Your regeneration is greatly increased by the healing aura!\r\n");
 
       if (GET_FOCUSED(i) > 0)
-        GET_FOCUSED(i)
-        --;
-
-      else
-      {
-        if (IS_AFFECTED(i, AFF_FOCUSED))
-          REMOVE_BIT_AR(AFF_FLAGS(i), AFF_FOCUSED);
-      }
+        GET_FOCUSED(i)--;
+      else if (IS_AFFECTED(i, AFF_FOCUSED))
+        REMOVE_BIT_AR(AFF_FLAGS(i), AFF_FOCUSED);
 
       if (GET_PURGATORY(i) > 0)
-        GET_PURGATORY(i)
-        --;
-      else
-      {
-        if (IS_AFFECTED(i, AFF_PURGATORY))
-          REMOVE_BIT_AR(AFF_FLAGS(i), AFF_PURGATORY);
-      }
+        GET_PURGATORY(i)--;
+      else if (IS_AFFECTED(i, AFF_PURGATORY))
+        REMOVE_BIT_AR(AFF_FLAGS(i), AFF_PURGATORY);
     }
+
     if (GET_POS(i) >= POS_STUNNED)
     {
-      if (!IS_NPC(i) && GET_SKILL(i, SKILL_HEALTH_RECOVERY) > 0)
+      if (!IS_NPC(i))
       {
-        skill = SKILL_HEALTH_RECOVERY;
-        if (rand_number(0, 101) > GET_SKILL(i, SKILL_HEALTH_RECOVERY))
-          check_improve(i, skill, FALSE);
-        else
-          check_improve(i, skill, TRUE);
-      }
-      if (!IS_NPC(i) && GET_SKILL(i, SKILL_MAGIC_RECOVERY) > 0)
-      {
-        skill = SKILL_MAGIC_RECOVERY;
-        if (rand_number(0, 101) > GET_SKILL(i, SKILL_MAGIC_RECOVERY))
-          check_improve(i, skill, FALSE);
-        else
-          check_improve(i, skill, TRUE);
+        if (GET_SKILL(i, SKILL_HEALTH_RECOVERY) > 0)
+        {
+          skill = SKILL_HEALTH_RECOVERY;
+          check_improve(i, skill, rand_number(0, 101) <= GET_SKILL(i, SKILL_HEALTH_RECOVERY));
+        }
+        if (GET_SKILL(i, SKILL_MAGIC_RECOVERY) > 0)
+        {
+          skill = SKILL_MAGIC_RECOVERY;
+          check_improve(i, skill, rand_number(0, 101) <= GET_SKILL(i, SKILL_MAGIC_RECOVERY));
+        }
       }
 
-      GET_HIT(i) = MIN(GET_HIT(i) + hit_gain(i), GET_MAX_HIT(i));
-      GET_MANA(i) = MIN(GET_MANA(i) + mana_gain(i), GET_MAX_MANA(i));
-      GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
+      if (hg)
+        GET_HIT(i) = MIN(GET_HIT(i) + hg, GET_MAX_HIT(i));
+      if (mg)
+        GET_MANA(i) = MIN(GET_MANA(i) + mg, GET_MAX_MANA(i));
+      if (mvg)
+        GET_MOVE(i) = MIN(GET_MOVE(i) + mvg, GET_MAX_MOVE(i));
 
       if (AFF_FLAGGED(i, AFF_POISON))
         if (damage(i, i, 2, SPELL_POISON) == -1)

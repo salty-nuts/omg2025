@@ -144,8 +144,8 @@ void extract_script(void *thing, int type)
     SCRIPT(room) = NULL;
     break;
   }
-
-#if 1 /* debugging */
+/* debugging */
+/* #if 1 
   {
     struct char_data *i = character_list;
     struct obj_data *j = object_list;
@@ -162,7 +162,10 @@ void extract_script(void *thing, int type)
         assert(sc != SCRIPT(&world[k]));
     }
   }
-#endif
+#endif */
+  if (!sc)
+    return;
+
   for (trig = TRIGGERS(sc); trig; trig = next_trig)
   {
     next_trig = trig->next;

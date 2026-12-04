@@ -42,7 +42,7 @@ ferret pelt~
 a Ferret Pelt~
 A ferret skin is lying here.~
 ~
-9 p 0 0 0 ac 0 0 0 0 0 0 0
+9 gp 0 0 0 ac 0 0 0 0 0 0 0
 1 0 0 0
 2 400 50 0 0 50
 E
@@ -104,7 +104,7 @@ gloves~
 the Animators Gloves~
 A pair of black velvet gloves are lying here.~
 ~
-9 op 0 0 0 ah 0 0 0 0 0 0 0
+9 gop 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
 2 500 50 5 0 50
 E
@@ -129,7 +129,7 @@ stiletto~
 a Stiletto~
 A finely crafted stiletto is lying on the ground.~
 ~
-5 an 0 0 0 ano 0 0 0 0 0 0 0
+5 agn 0 0 0 ano 0 0 0 0 0 0 0
 5 24 2 11
 5 500 55 21 0 50
 E
@@ -151,7 +151,7 @@ corset~
 a Queen's Corset~
 A smelly and stained corset was discarded here.~
 ~
-9 jp 0 0 0 ad 0 0 0 0 0 0 0
+9 gjp 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
 10 100 10 0 0 50
 E
@@ -197,7 +197,7 @@ A
 5 2
 #2209
 zombie boots~
-the Zombie Boots~
+a Pair of Rotting Leather Zombie Boots~
 A pair of old leather boots lie here.~
 ~
 9 g 0 0 0 ag 0 0 0 0 0 0 0
@@ -234,7 +234,7 @@ grey robe~
 a Grey Robe~
 A grey robe with two lightning bolts crossed on the chest is hanging here.~
 ~
-9 0 0 0 0 ak 0 0 0 0 0 0 0
+9 g 0 0 0 ak 0 0 0 0 0 0 0
 5 0 0 0
 7 7 0 0 0 50
 E
@@ -258,7 +258,7 @@ masters sword~
 a Master's sword~
 C~
 ~
-5 kmn 0 0 0 an 0 0 0 0 0 0 0
+5 gkmn 0 0 0 an 0 0 0 0 0 0 0
 4 10 6 5
 10 900 300 30 0 50
 E
@@ -339,7 +339,7 @@ flickering candle~
 a Flickering Candle~
 A candle lies here~
 ~
-1 0 0 0 0 ao 0 0 0 0 0 0 0
+1 g 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
 3 3 0 0 0 50
 E
@@ -355,7 +355,7 @@ leg plates steel~
 a Pair of Steel Leg Plates~
 Some steel leg plates are in need of some legs to protect.~
 ~
-9 0 0 0 0 af 0 0 0 0 0 0 0
+9 g 0 0 0 af 0 0 0 0 0 0 0
 15 0 0 0
 4 300 30 20 0 50
 E
@@ -389,7 +389,7 @@ shield blackened~
 a Blackened Shield~
 A blackened shield is propped up here, waiting to be carried into battle.~
 ~
-9 0 0 0 0 aj 0 0 0 0 0 0 0
+9 g 0 0 0 aj 0 0 0 0 0 0 0
 15 0 0 0
 10 750 75 20 0 50
 E
@@ -410,7 +410,7 @@ thick braided twine~
 Some Thick Braided Twine~
 Some twine that has been braided into a belt.~
 ~
-9 0 0 0 0 al 0 0 0 0 0 0 0
+9 g 0 0 0 al 0 0 0 0 0 0 0
 4 0 0 0
 2 10 1 0 0 50
 E
@@ -429,7 +429,7 @@ leather wristguard~
 a Leather Wristguard~
 A leather wristguard lies in the dirt.~
 ~
-9 0 0 0 0 am 0 0 0 0 0 0 0
+9 g 0 0 0 am 0 0 0 0 0 0 0
 5 0 0 0
 3 30 3 0 0 50
 E

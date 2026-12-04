@@ -404,8 +404,8 @@ A Runestone of Teleportation to the Mid Level Zones~
 0 0 0 0
 1000000 0 0 0 0 100
 E
-runestone teleportation newbie~
-This Runestone can teleport you to a newbie zone.
+runestone teleportation sign mid level midlevel~
+This Runestone can teleport you to a mid level zone.
 
 Syntax:  teleport <argument>
 
@@ -413,6 +413,7 @@ Valid arguments:
    pyramid
    arena
    caves
+   tower
    ant
    
 ~
@@ -426,7 +427,7 @@ A Runestone of Teleportation to the High Level Zones~
 1000000 0 0 0 0 100
 E
 runestone teleportation newbie~
-This Runestone can teleport you to a newbie zone.
+This Runestone can teleport you to a high level zone.
 
 Syntax:  teleport <argument>
 
@@ -434,10 +435,40 @@ Valid arguments:
    nuclear
    aztec
    dragon
+   enclave
    dwarven
    wyvern
+   basilica
    
 ~
+#1025
+leather satchel~
+a Leather Satchel~
+A small leather satchel lies here.~
+~
+15 0 0 0 0 ap 0 0 0 0 0 0 0
+-1 1 -1 0
+0 0 0 0 0 0
+#1026
+godlike stats~
+Some Godlike Stats~
+Some godlike stats float here.~
+~
+9 g 0 0 0 aq 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 0
+A
+1 50
+A
+2 50
+A
+3 50
+A
+4 50
+A
+5 50
+A
+6 50
 #1089
 wooden hammer~
 a Wooden Hammer~

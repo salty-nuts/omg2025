@@ -26,15 +26,35 @@ SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
 Att_0: 11
-Num_0: 3
+Num_0: 2
+Att_0_X: 10
+Att_0_Y: 30
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 14
-Num_1: 2
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 25
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2101
 howling shaman hs~
@@ -63,15 +83,35 @@ SavingPetri: -10
 SavingBreath: -10
 SavingSpell: -10
 Att_0: 5
-Num_0: 3
+Num_0: 2
+Att_0_X: 10
+Att_0_Y: 25
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 2106
 #2102
@@ -84,7 +124,7 @@ with serpentine designs, lunges at you with a serpent-headed dagger dripping
 with venom.  His eyes are filled with fanatic zeal, and his lips move in a
 silent prayer to the feathered serpent god.
 ~
-147849288 0 0 0 25165824 512 0 0 1000 E
+142606408 0 0 0 25165824 512 0 0 1000 E
 105 57 4 1102d1102+120750 14d14+57 2645d13225+132250
 0 3422160
 8 8 1
@@ -103,15 +143,35 @@ SavingPetri: -15
 SavingBreath: -15
 SavingSpell: -15
 Att_0: 11
-Num_0: 4
+Num_0: 3
+Att_0_X: 10
+Att_0_Y: 40
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 2106
 #2103
@@ -124,7 +184,7 @@ slithers menacingly towards you.  Razor-sharp fangs drip with a potent venom,
 and its eyes, like molten gold, fixate on you with predatory hunger.  This
 minion of Quetzalcoatl, the wind serpent god, seems ready to strike.
 ~
-277872712 0 0 0 33579264 0 0 0 1000 E
+276824136 0 0 0 33579264 0 0 0 1000 E
 105 115 1 1653d1653+120750 57d28+115 2645d13225+132250
 0 342216
 8 8 1
@@ -143,15 +203,35 @@ SavingPetri: -15
 SavingBreath: -15
 SavingSpell: -15
 Att_0: 4
-Num_0: 6
+Num_0: 3
+Att_0_X: 5
+Att_0_Y: 75
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2104
 molten jaguar warrior mjw~
@@ -163,7 +243,7 @@ at you.  His obsidian spear glows with an infernal heat, radiating waves of
 searing energy.  This elite warrior, seemingly blessed (or cursed) by the fire
 god, appears unstoppable.
 ~
-282067016 0 0 0 -2055208960 0 0 0 1000 E
+276824136 0 0 0 -2055208960 0 0 0 1000 E
 105 120 -3 1800d1800+189000 60d30+120 2880d14400+144000
 0 5703600
 8 8 1
@@ -182,15 +262,35 @@ SavingPetri: -20
 SavingBreath: -20
 SavingSpell: -20
 Att_0: 11
-Num_0: 4
+Num_0: 1
+Att_0_X: 15
+Att_0_Y: 50
+Att_0_Z: 20
+Att_0_TG: 0
 Att_1: 14
 Num_1: 2
+Att_1_X: 5
+Att_1_Y: 25
+Att_1_Z: 20
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2105
 Cinders Sacrifice~
@@ -202,7 +302,7 @@ fiery elemental.  Its body flickers with an infernal glow, radiating intense
 heat that distorts the air.  This Cinder of Sacrifice, born from the sacrifices
 offered to the fire god, seems poised to consume you in its fiery wrath.
 ~
-269484104 0 0 0 256 0 0 0 0 E
+268435528 0 0 0 256 0 0 0 0 E
 105 120 -3 1800d1800+189000 60d30+120 2880d14400+144000
 0 570360
 8 8 0
@@ -222,14 +322,34 @@ SavingBreath: -20
 SavingSpell: -20
 Att_0: 12
 Num_0: 3
+Att_0_X: 12
+Att_0_Y: 40
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 10
-Num_1: 3
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 40
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2106
 Xochiquetzal goddess love flowers~
@@ -247,10 +367,10 @@ impermanence and the importance of savoring each moment.  Yet, she is also
 fiercely protective of these delicate blooms, a symbol of fertility and the
 vibrant life force that courses through the natural world.
 ~
-278921306 0 0 0 -2139070208 512 0 0 1000 E
-105 125 -7 1953d1953+262500 62d31+125 3125d15625+156250
+276824154 0 0 0 24832 512 0 0 1000 E
+105 125 -7 1953d1953+262500 62d31+125 7812d15625+1562500
 0 11407200
-8 8 1
+8 8 2
 MobMult: 20
 BareHandAttack: 8
 NumAttacks: 5
@@ -260,24 +380,45 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -25
-SavingRod: -25
-SavingPetri: -25
-SavingBreath: -25
-SavingSpell: -25
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 8
-Num_0: 5
-Att_1: 1
-Num_1: 3
+Num_0: 2
+Att_0_X: 10
+Att_0_Y: 40
+Att_0_Z: 25
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
+T 2113
 #2107
-Ehecatl wind serpent~
+Ehecatl wind serpent god~
 Ehecatl the Wind Serpent~
 A monstrous wind serpent with shimmering scales and piercing eyes whips the air into a frenzy!
 ~
@@ -287,8 +428,8 @@ air, pierce through you.  Ehecatl, the lieutenant of the final boss, controls
 the very wind around him, creating whirling cyclones that threaten to tear you
 apart.
 ~
-281018378 0 0 0 100688128 512 0 0 1000 E
-105 130 -11 2112d2112+341250 65d32+130 3380d16900+169000
+276824074 0 0 0 100688128 512 0 0 1000 E
+105 130 -11 2112d2112+5000000 65d32+130 8450d16900+1690000
 0 11407200
 8 8 0
 MobMult: 25
@@ -300,21 +441,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -30
-SavingRod: -30
-SavingPetri: -30
-SavingBreath: -30
-SavingSpell: -30
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 4
-Num_0: 4
+Num_0: 2
+Att_0_X: 18
+Att_0_Y: 36
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 12
-Num_1: 4
+Num_1: 1
+Att_1_X: 20
+Att_1_Y: 20
+Att_1_Z: 20
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2108
 Huitzilopochtli god~
@@ -328,8 +489,8 @@ power.  His eyes, burning embers of rage, fixate on you, and you feel the
 overwhelming power of a god coursing through his veins.  Prepare yourself for an
 epic battle!
 ~
-294649882 0 0 0 -2130681600 512 0 0 1000 E
-105 135 -16 2278d2278+425250 67d33+135 3645d18225+182250
+293601306 0 0 0 -2130681600 512 0 0 1000 E
+105 135 -16 2278d2278+9999999 67d33+135 9112d18225+1822500
 0 17110800
 8 8 1
 MobMult: 30
@@ -341,21 +502,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -35
-SavingRod: -35
-SavingPetri: -35
-SavingBreath: -35
-SavingSpell: -35
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 11
-Num_0: 4
+Num_0: 3
+Att_0_X: 20
+Att_0_Y: 30
+Att_0_Z: 50
+Att_0_TG: 0
 Att_1: 14
-Num_1: 4
+Num_1: 1
+Att_1_X: 10
+Att_1_Y: 40
+Att_1_Z: 20
+Att_1_TG: 1
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #2109
 Mictlantecuhtli god death~
@@ -369,36 +550,56 @@ with dark energy.  Jagged obsidian shards pierce his skeletal frame, a gruesome
 reminder of the sacrifices he claims.  His hollow eyes, burning with an eerie
 green light, seem to pierce your very soul.
 ~
-294653962 0 0 0 16802048 512 0 0 -1000 E
-105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+295702538 1 0 0 16804216 512 0 0 -1000 E
+105 205 -77 5253d5253+9999999 102d51+205 21012d25000+2500000
 0 28518000
 8 8 1
 MobMult: 100
 BareHandAttack: 7
 NumAttacks: 10
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 7
-Num_0: 5
+Num_0: 1
+Att_0_X: 20
+Att_0_Y: 35
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 10
-Num_1: 5
-Att_2: 8
-Num_2: 5
+Num_1: 2
+Att_1_X: 10
+Att_1_Y: 40
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 12
+Num_2: 2
+Att_2_X: 10
+Att_2_Y: 35
+Att_2_Z: 100
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
-T 2108
+T 2114
 #2110
 Xolotl dog headed god~
 Xolotl, the Dog-Headed God~
@@ -411,38 +612,59 @@ dead.  He stands at a crossroads, a bridge between the living and the departed.
 Xolotl's presence evokes a sense of both fear and hope.  He is a reminder of
 mortality, the inevitable journey to the underworld.
 ~
-294649866 0 0 0 -2128584448 0 0 0 -1000 E
-105 205 -77 5253d5253+2152500 102d51+205 8405d25000+250000
+295763978 1 0 0 -2120195840 0 0 0 -1000 E
+105 205 -77 5253d5253+2152500 102d51+205 21012d25000+2500000
 0 28518000
 8 8 1
 MobMult: 100
 BareHandAttack: 7
 NumAttacks: 15
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 4
-Num_0: 8
+Num_0: 2
+Att_0_X: 6
+Att_0_Y: 100
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 8
-Num_1: 4
-Att_2: 10
-Num_2: 4
+Num_1: 2
+Att_1_X: 10
+Att_1_Y: 75
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 0
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 2
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 2101
+T 2115
 #2111
-Mictecacihuatl lady dead death~
+Mictecacihuatl lady dead death goddess~
 Mictecacihuatl, Lady of the Dead~
 A skeletal form is adorned with glittering bone jewelry and a fearsome vulture headdress.
 ~
@@ -454,34 +676,121 @@ skull, embers seem to flicker, casting an eerie glow on the surrounding
 darkness.  Her gaze, devoid of pupils, seems to pierce through all illusions,
 seeing the truth that lies beneath the surface.
 ~
-92278794 0 0 0 33579264 512 0 0 -1000 E
-105 77 -16 2002d2002+813750 19d19+77 4805d24025+240250
+92278794 1 0 0 33579264 512 0 0 -1000 E
+105 77 -16 2002d2002+9999999 19d19+77 12012d24025+2402500
 0 28518000
 8 8 2
 MobMult: 50
 BareHandAttack: 7
 NumAttacks: 15
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -55
-SavingRod: -55
-SavingPetri: -55
-SavingBreath: -55
-SavingSpell: -55
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 7
-Num_0: 7
+Num_0: 1
+Att_0_X: 10
+Att_0_Y: 20
+Att_0_Z: 100
+Att_0_TG: 0
 Att_1: 10
-Num_1: 5
+Num_1: 0
+Att_1_X: 10
+Att_1_Y: 50
+Att_1_Z: 100
+Att_1_TG: 1
 Att_2: 8
-Num_2: 2
+Num_2: 0
+Att_2_X: 10
+Att_2_Y: 40
+Att_2_Z: 100
+Att_2_TG: 1
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 2110
+#2112
+quetzalcoatl god life feathered serpent~
+Quetzalcoatl, the God of Life~
+A vibrant feathered serpent uncoils, radiating light and breathing forth life!
+~
+   Behold a figure of profound, unsettling beauty and ancient grace.  He stands
+tall, with the slender, almost ethereal build of an old-growth tree, yet carries
+an underlying strength that hints at the unyielding force of the wind.  His
+skin, if glimpsed beneath his flowing garments, might possess the luminous
+quality of polished jade or the deep, rich sheen of obsidian, yet never appears
+truly human.  His most striking feature is undoubtedly his hair, which isn't
+hair at all, but a magnificent cascade of vibrant, iridescent green quetzal
+feathers, shimmering with every shift of light, like a living emerald waterfall.
+These plumes might flow down his back, or perhaps intertwine subtly with the
+very fabric of his garments, hinting at his serpent aspect.  His eyes are deep
+pools of a startling, intelligent blue or green, often calm and knowing, yet
+capable of reflecting the raw power of a storm or the sere
+~
+-1579089894 1 0 0 -1887409800 512 0 0 0 E
+105 102 -121 8405d8405+9999999 20d20+102 21012d25000+2500000
+0 0
+8 8 1
+MobMult: 100
+NumAttacks: 1
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
+Att_0: 4
+Num_0: 2
+Att_0_X: 22
+Att_0_Y: 70
+Att_0_Z: 100
+Att_0_TG: 1
+Att_1: 26
+Num_1: 1
+Att_1_X: 16
+Att_1_Y: 93
+Att_1_Z: 100
+Att_1_TG: 1
+Att_2: 4
+Num_2: 2
+Att_2_X: 63
+Att_2_Y: 36
+Att_2_Z: 100
+Att_2_TG: 0
+Att_3: 0
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
+Att_4: 0
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
+E
+T 2117
 $

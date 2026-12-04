@@ -370,13 +370,15 @@ static void print_group(struct char_data *ch)
   send_to_char(ch, "Your group consists of:\r\n");
 
   while ((k = (struct char_data *)simple_list(ch->group->members)) != NULL)
-    send_to_char(ch, "%-*s: %s[%6d/%-6d]H [%6d/%-6d]M [%6d/%-6d]V%s%s\r\n",
+    send_to_char(ch, "%-*s: %s[%6d/%-6d]H [%6d/%-6d]M [%6d/%-6d]V%s%s%s\r\n",
                  MAX_NAME_LENGTH, GET_NAME(k),
                  GROUP_LEADER(GROUP(ch)) == k ? CBGRN(ch, C_NRM) : CCGRN(ch, C_NRM),
                  GET_HIT(k), GET_MAX_HIT(k),
                  GET_MANA(k), GET_MAX_MANA(k),
                  GET_MOVE(k), GET_MAX_MOVE(k),
-                 CCNRM(ch, C_NRM), IN_ROOM(ch) == IN_ROOM(k) ? "" : " (Not Here)");
+                 CCNRM(ch, C_NRM), IN_ROOM(ch) == IN_ROOM(k) ? "" : " (Not Here)",
+                 k->desc ? "" : " (Linkless)"
+                );
 }
 
 static void display_group_list(struct char_data *ch)

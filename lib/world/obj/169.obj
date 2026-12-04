@@ -9,7 +9,7 @@ An intricate gold ring is lying here, sinking into the dirt.~
 A
 18 2
 A
-19 1
+19 2
 #16902
 gibberling shortsword bluish~
 a Bluish Shortsword~
@@ -70,7 +70,7 @@ knife~
 much more than it's share of flesh and bone.  
 ~
 A
-18 1
+18 2
 A
 19 6
 #16906
@@ -153,7 +153,7 @@ worn previously in a few battles, judging from the dried blood stains.
 A
 18 3
 A
-19 1
+19 2
 A
 2 1
 #16911
@@ -210,6 +210,8 @@ crown, and the royal seal of the gibberling chieftain on the right temple.
 ~
 A
 18 5
+A
+19 1
 #16914
 tough leather trousers~
 a Pair of Tough Leather Trousers~
@@ -226,7 +228,7 @@ sewn together with the sinew of a dragon.
 A
 18 5
 A
-19 1
+19 2
 #16915
 gibberling imperial sword~
 a Gibberling Imperial Sword~
@@ -241,9 +243,9 @@ sword imperial~
 forged by gibberling smiths, judging by the rare bluish hue of the alloy.    
 ~
 A
-18 3
+18 5
 A
-19 3
+19 5
 A
 17 -5
 #16916
@@ -287,7 +289,7 @@ a gib potion~
 A gibberling potion is lying here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 28 -1 -1
+100 28 -1 -1
 1 1 0 0 0 100
 E
 potion~

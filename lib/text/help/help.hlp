@@ -439,13 +439,6 @@ See also: SET, PROMOTION, ADMIN
 
 
 #101
-advanced-track
-
-Passive skill that automates the track command.  A well skilled rogue can
-track down almost anything in a zone.
-
-
-#0
 AEDIT-MENU ACTION-EDITOR ACREATE SOCIAL-EDITOR
 
 Syntax: aedit <action>
@@ -957,7 +950,7 @@ AUTOQUESTS QUESTS QUESTMASTERS QUESTPOINTS QUEST-POINTS QUEST-MOBS QUESTMOBS
    An autoquest is a quest that can be automatically started and completed by 
 players on the MUD without the intervention of an immortal.  Players simply 
 visit a questmaster where they join an available quest, and get rewarded on 
-it�s completion.
+it's completion.
 
 See Also: QEDIT, QUEST-FLAG
 
@@ -967,7 +960,7 @@ AUTOQUESTS QUESTS QUESTMASTERS QUEST-MOBS QUESTMOBS
 
    An autoquest is a quest that can be automatically started and completed 
 without the intervention of an immortal.  Simply visit a questmaster and join 
-an available quest, and get rewarded on it�s completion. Keep an eye out for
+an available quest, and get rewarded on it's completion. Keep an eye out for
 autoquests scattered throughout the World.
 
 See Also: QUEST-FLAG, QUESTPOINTS
@@ -1711,7 +1704,6 @@ qedit (quest editor)
 questpoints
 buildwalk
 dig
-tell m-w (an in game dictionary lookup)
 gemote
 history
 file
@@ -2528,26 +2520,6 @@ Example:
 
 See also: CONSIDER, HIT, KILL
 
-#0
-DICTIONARY DICTIONARIES THESAURUS M-W.COM DEFINITION MERRIAM-WEBSTER M-W-DEFINITION WEBSTER MW TELL-M-W BREATHER SPELLING WORDS
-
-Usage: tell m-w <word>
-
-   We have a direct link to Merriam Webster. To use the dictionary just
-tell m-w <word>
-
->tell m-w breather
-You get this feedback from Merriam-Webster:
-That means:
-1 : one that breathes
-2 : a break in activity for rest or relief
-3 : a small vent in an otherwise airtight enclosure
- 
-A few obscure definitions are not available through m-w since they are in the
-unabridged version that requires membership. They also offer a thesaurus at:
-@Chttp://m-w.com/@n
-
-
 
 #101
 DIG UNDIG RDIG RELINK RLINKS 
@@ -3120,7 +3092,7 @@ game.
    Invest in a thesaurus. Makes a world of difference, and if that doesn't 
 help, just make up your own words for things you create (just be sure to 
 describe them very well. Use @Chttp://m-w.com/@n for an online thesaurus
-and dictionary. You can @Rtell m-w <word>@n to lookup a definition.
+and dictionary.
 
 4. Where can I learn Trigedit?
    Here! Welcor is now the developer of trigedit. We have extensive help files,
@@ -5223,7 +5195,7 @@ mgoto fountain
 
 
 #101
-MHUNT %HUNT% HUNT 
+MHUNT %HUNT%  
 
 mhunt <victim>
 
@@ -6410,12 +6382,6 @@ Examples:
 See also: CHARM
 
 #0
-ORDINAL-DIRECTIONS NORTHWEST NORTHEAST SOUTHWEST SOUTHEAST NW SW SE NE STATLIST GEDIT TRUST ZDELETE MOUNTS RIDE TAME PARALYZE PARALYSE HASTE BLOCKING IGNORE COOK CAMPFIRES HORSES ZONE-DELETE IMC LINKLOAD INTERMUD
-
-   Not implemented.
-
-
-#0
 OSETVAL %SETVAL% VAL0 VAL1 VAL2 VAL3 %VAL0% %VAL1% %VAL2% %VAL3%
 
 osetval <position> <value>
@@ -7000,7 +6966,7 @@ zone will normally have 100 vnums available (
 number).  Usually, when creating the first quest in a zone, 
 #00 is used, 
 then 
-#01, etc�
+#01, etc'
 
 When you qedit <vnum> to create a new quest (or edit an existing one), you will 
 see the menu in @RHELP QEDIT-MENU@n
@@ -7013,12 +6979,12 @@ QEDIT-ACCEPT
 
     This is the text that is sent to the player when they start the quest.  It 
 should describe in detail exactly what is required to complete the quest.  The 
-text is simply output on the player�s screen, so be creative here.  An example 
+text is simply output on the player's screen, so be creative here.  An example 
 of an accept message text could be something like:
 
 The questmaster rummages in a large pile of papers.
-The questmaster says �Ah, here it is�
-The questmaster says �Bob, the local butcher has offered this quest�
+The questmaster says 'Ah, here it is'
+The questmaster says 'Bob, the local butcher has offered this quest'
 The questmaster shows you a hastily scrawled note, that reads:
 
 I am willing to offer any plucky adventurer 10 quest points if they bring me a 
@@ -7028,7 +6994,7 @@ order to fill.  I need these within 24 hours
 
 Thanks, Bob the Butcher, Midgaard
 The questmaster sighs.
-The questmaster says �A tricky quest, but it�ll cost you 5qp to back out now�
+The questmaster says 'A tricky quest, but it'll cost you 5qp to back out now'
 
 
 #101
@@ -7046,7 +7012,7 @@ all timed quests.
 QEDIT-COMPLETION
 
    Just like the accept message, this is simply text that is output on the 
-player�s screen when they successfully complete the quest.  Prizes (quest 
+player's screen when they successfully complete the quest.  Prizes (quest 
 points, gold coins, experience points or an object) are automatically 
 announced after this text is shown, so this text does not need to have that 
 information in it.
@@ -7078,7 +7044,7 @@ Quest flags: @cNOBITS@n
 Enter quest flags, 0 to quit :
 
    Currently, only one flag is available, the REPEATABLE flag.  When you have 
-finished turning this on or off, select �0� (zero) to return to the main menu.
+finished turning this on or off, select '0' (zero) to return to the main menu.
 
 
 #101
@@ -7142,14 +7108,14 @@ QEDIT-NEXT
 
    This is the quest vnum of next quest in a chain.  When a player completes 
 the current quest, the next quest will automatically be joined.  This allows 
-for long quests with a number of �steps�.
+for long quests with a number of 'steps'.
 
 
 #101
 QEDIT-PREREQUISITE
 
    This is the object vnum for a prerequisite object. The prerequisite object 
-should be in the player�s inventory in order for them to be able to join the 
+should be in the player's inventory in order for them to be able to join the 
 quest.  It is not taken from the player when the quest starts.
 
 
@@ -7164,9 +7130,9 @@ completed by the player in order to join this quest.
 QEDIT-QUANTITY
 
    This is the number of times the player needs to repeat the quest.  For 
-example, it could be the number of items the player needs to find in a �object�
-quest of the number of mobs the player should kill in a �kill mob� quest.  This
-should be used with caution, however. In an object quest �picking up� the same
+example, it could be the number of items the player needs to find in a 'object'
+quest of the number of mobs the player should kill in a 'kill mob' quest.  This
+should be used with caution, however. In an object quest 'picking up' the same
 object 20 times will also complete the quest.
 
 
@@ -7174,7 +7140,7 @@ object 20 times will also complete the quest.
 QEDIT-QUIT QEDIT-MESSAGE
 
    The quit message is sent to the player when they type quest leave.  Players 
-can lose quest points for abandoning a quest (see �Abandoned� on the next 
+can lose quest points for abandoning a quest (see 'Abandoned' on the next 
 page), so if they lose quest points, this text really should inform them of 
 that.
 
@@ -7209,16 +7175,16 @@ Room, Clear Room             - Room VNUM
 #101
 QEDIT-TIME
 
-   This is the number of �ticks� or game hours that the player has to complete 
+   This is the number of 'ticks' or game hours that the player has to complete 
 the quest.  If this is set, then the builder should really try to do the quest 
-themselves, and time how long it takes (typing �time� before and after the 
-attempt), and then giving at least one extra �tick� for players to complete it.
+themselves, and time how long it takes (typing 'time' before and after the 
+attempt), and then giving at least one extra 'tick' for players to complete it.
 
 
 #101
 QEDIT-TYPE
 
-   There are a few different quest types.  When you select option �7� from the 
+   There are a few different quest types.  When you select option '7' from the 
 main menu, you will be shown a list to choose from:
 
 0) Object         - Player needs to find a particular object.
@@ -7301,7 +7267,7 @@ Usage: quest [list | join <#> | progress | leave | history]
 
 quest          - Show usage information for the quest command.
 quest list     - Used at the questmaster to see which quests are available.
-quest join #   - Used to the questmaster to join the quest listed as number �nn� on quest list.
+quest join #   - Used to the questmaster to join the quest listed as number 'nn' on quest list.
 quest progress - Shows the player which quest they are doing, and their quest progress.
 quest leave    - Allows the player to abandon the current quest, taking the quest point penalty.
 quest history  - Shows all previously completed non-repeatable quests.
@@ -9203,19 +9169,6 @@ Hit Pnt Display: OFF              Brief: OFF         Summonable: OFF
      Pagelength: 23               Color: off     
 
 See also: DISPLAY, NOSHOUT, NOSUMM, NOTELL, QUEST, REPEAT, WIMP
-
-#0
-TRACK TRAIL 
-
-Usage: track [target]
-
-Used for finding the first step on the shortest route to a monster.
-
-Example:
-
-  > track fido
-  You sense a trail south from here!
-
 
 #0
 TRACKTHRU
@@ -12544,15 +12497,39 @@ Dodge                 10    Dirt Kick              1
 Backstab               1    Tumble                10
 Circle                20    Second Attack          5
 Dual Wield            25    Critical Hit          25
-Acrobatics            25    Dirty Tricks          25
+Acrobatics            25    Lucky Strike          25
 Impale                30    Rend                  30
 Mince                 30    Thrust                30
 Twist of Fate         50    Anatomy Lessons       50
-Third Attack         100    Double Backstab      100
-Disembowel           100
+Garrotte              50    Third Attack         100    
+Double Backstab      100    Disembowel           100
 
 #0
+GARROTTE
 
+A skilled rogue is able to get behind their target and choke them with a thin wire or cord.  
+The garrotte attack causes massive damage and debilitating effects on the victim.
+
+The garrotte skill will be employed automatically as part of the Acrobatics skill and
+may be used manually with the garrotte command.
+
+Syntax:  garrotte <target>
+
+#0
+ACROBATICS
+
+Rogues are, by nature, acrobatic due to their dexterity.  The acrobatic skillset is varied
+and allows the rogue to employ various automatic attacks during the combat round.
+
+The following attacks may be triggered automatically:
+
+Garrotte
+Dirt Kick
+Tumble
+
+NOTE:  These attacks may still be used independently with an input command.
+
+#0
 WIZARD
 
 A fragile but powerful magic user with devastating spells. Wizards
@@ -12609,7 +12586,7 @@ DUCHESS PRINCE PRINCESS ARCH-DUKE ARCH-DUCHESS KING QUEEN EMPEROR EMPRESS
 SIR DAME RANK_1 RANK1
 
 Rank 1:  Dame / Sir
-   Requires 4,074,575,000 total experience spent.
+   Requires 614,750,000 total experience spent.
    Character no longer has hunger or thirst.
 
 
@@ -12617,7 +12594,7 @@ Rank 1:  Dame / Sir
 LORD LADY RANK_2 RANK2
 
 Rank 2:  Lady / Lord
-   Requires 6,074,575,000 total experience spent.
+   Requires 864,750,000 total experience spent.
    Character gains permanent truesight.
 
 
@@ -12625,7 +12602,7 @@ Rank 2:  Lady / Lord
 BARONESS BARON RANK_3 RANK3
 
 Rank 3:  Baroness / Baron
-   Requires 10,074,575,000 total experience spent.
+   Requires 1,364,750,000 total experience spent.
    Character gains 'recall' ability.
 
 See: RECALL-ABILITY RANK_RECALL
@@ -12646,7 +12623,7 @@ Usage: recall
 COUNTESS COUNT RANK_4 RANK4
 
 Rank 4:  Countess / Count
-   Requires 18,074,575,000 total experience spent.
+   Requires 2,364,750,000 total experience spent.
    Character gains 'identify' ability.
 
 
@@ -12662,7 +12639,7 @@ Usage:  identify <target>
 MARQUISE MARQUIS RANK_5 RANK5
 
 Rank 5:  Marquise / Marquis
-   Requires 34,074,575,000 total experience spent.
+   Requires 4,364,750,000 total experience spent.
    Character gains +100 base hp / mana / move regeneration.
 
 
@@ -12670,7 +12647,7 @@ Rank 5:  Marquise / Marquis
 DUCHESS DUKE RANK_6 RANK6
 
 Rank 6:  Duchess / Duke
-   Requires 66,074,575,000 total experience spent.
+   Requires 8,364,750,000 total experience spent.
    Character gains +50 base spells damage / healing / affects.
 
 
@@ -12678,7 +12655,7 @@ Rank 6:  Duchess / Duke
 PRINCESS PRINCE RANK_7 RANK7
 
 Rank 7:  Princess / Prince
-   Requires 130,074,575,000 total experience spent.
+   Requires 16,364,750,000 total experience spent.
    Character gains +10 base resistance to all damage types.
 
 
@@ -12686,7 +12663,7 @@ Rank 7:  Princess / Prince
 ARCH-DUCHESS ARCH-DUKE ARCHDUCHESS ARCHDUKE RANK_8 RANK8
 
 Rank 8:  Arch Duchess / Arch Duke
-   Requires 258,074,575,000 total experience spent.
+   Requires 32,364,750,000 total experience spent.
    Character gains permanent sanctuary.
 
 
@@ -12694,7 +12671,7 @@ Rank 8:  Arch Duchess / Arch Duke
 QUEEN KING RANK_9 RANK9
 
 Rank 9:  Queen / King
-   Requires 514,074,575,000 total experience spent.
+   Requires 64,364,750,000 total experience spent.
    Character gains permanent haste.
    Wizards gain permament quickcast.
 
@@ -12703,7 +12680,7 @@ Rank 9:  Queen / King
 EMPRESS EMPEROR RANK_10 RANK10
 
 Rank 10: Empress / Emperor
-   Requires 1,026,074,575,000 total experience spent.
+   Requires 128,364,750,000 total experience spent.
    Character gains 'relocate' ability.
    Character gains 'fury' ability.
 
@@ -12723,6 +12700,282 @@ Usage: relocate <target>
 
 Note: If the destination or target room prohibits magical movement
 the relocate ability will not work.
+
+#0
+SHEPHERD
+
+A priest with the shepherd ability may automatically heal their group members
+when the member's hit points are less than or equal to 35%.  The priest may 
+choose which spell they will use for shepherding.
+
+Syntax:  shepherd <spellname>
+
+Note: You may only shepherd your flock with healing spells.  
+#0
+RALLY RALLY-CRY
+
+A skilled bard is able to bolster the courage of his allies in battle.
+The short burst of energy and courage lasts one combat round.  Allies
+rallied to the cause receive an additional melee attack in the round.  
+The bard leading the charge will double their melee attacks in the round.
+
+Syntax:  sing 'rallying cry'
+
+#0
+DANCE WAR-DANCE SLOW-DANCE
+
+Skilled bards are able to lead their allies in rythmic dances with their
+musical prowess.
+
+The War Dance allows the bard to automatically tumble and scorn their enemies.
+Additionally, allies of the bard get a small, stacking damroll increase during
+combat.
+
+The Slow Dance increases the regeneration and healing spells of the bard and
+their allies with a small, stacking spell affect.
+
+Syntax:  dance <war / slow>
+
+#0
+QUICKCAST
+
+Trained Wizards can increase their ability to cast every combat round with the
+quickcast spell affect.  The quickcast affect reduces the Wizard's wait state
+after casting by a factor of one half.
+
+Syntax:  cast 'quickcast'
+
+Note:  This affect stacks with the haste affect.
+
+#0
+HASTE HASTY-HYMNAL
+
+The haste spell and the hasty hymnal song both apply the haste spell affect.
+
+The haste affect reduces the combat wait state by a factor of one half.  This
+affects input combat commands and spell cooldowns.
+
+Syntax:  cast 'haste' <target>
+         sing 'hasty hymnal'
+
+Note:  This affect stacks with the quickcast affect.
+
+#0
+LUCKY-STRIKE IMPALE REND THRUST MINCE 
+
+A rogue with the lucky strike skill utilizes automatic special attacks with
+piercing type weapons. The automated attack can only hit once per combat round
+and may be an impale, rend, thrust or mince.  These automated attacks do increased
+damage due to the severity of the wound.
+
+#0
+HUNT
+
+Rogues are advanced trackers and may hunt down a target. The hunt skill automates
+the track command.  The rogue will move to the next room and track their target
+again, effectively running directly to the target.
+
+A well skilled rogue can track down almost anything in a zone.
+
+Syntax:  track <target>
+
+#0
+TRACK
+
+Players with the track skill can learn the direction to travel to their target.
+
+Syntax: track <target>
+
+#0
+RECLAIM
+
+Reclaim summons items that belong to you back into your inventory from
+around the world (rooms, containers, or other characters). Items you are
+already carrying, wearing, or storing in containers on your person are
+left untouched.
+
+When used with no argument or 'all', items stored inside containers you
+own stay inside those containers while the containers themselves are
+reclaimed.
+
+Syntax:  reclaim
+         reclaim all
+         reclaim <item>
+         reclaim <number>.<item>
+         reclaim all.<item>
+
+#0
+FOCUS
+
+Allows a Knight (level 1) or Fighter (level 15) to switch their combat
+target to another NPC in the room while already engaged in combat.
+Success scales with Focus skill, Strength, and Luck.
+
+Syntax:  focus <target>
+
+#0
+RENT
+
+There is no rent system on omgMUD. Simply use the 'quit' command to save
+your character and equipment and leave the game.
+
+Syntax:  quit
+
+#0
+CIRCLE
+
+Allows a Rogue (level 20) to circle behind an opponent during combat for a
+heavy backstab-style strike. Requires wielding a piercing weapon (pierce,
+stab, bite, sting, spike, thrust, or peck) and cannot be used on aware mobs.
+
+Syntax:  circle [target]
+
+#0
+DISEMBOWEL
+
+A passive Rogue skill (level 100). Each combat round against an NPC at or
+below 25% health, the Rogue has a chance to instantly disembowel and kill
+the target. Chance scales with Disembowel, Twist of Fate, Dexterity, and
+Luck. Some boss mobs are immune.
+
+#0
+TWIST-OF-FATE "TWIST OF FATE"
+
+A passive Rogue skill (level 50) that increases your chance to Dodge
+incoming attacks and improves your Disembowel execution chance.
+
+#0
+PUNCH
+
+A Fighter melee attack (level 1) usable while fighting. Accuracy is
+enhanced while using Offensive Stance.
+
+Syntax:  punch [target]
+
+#0
+SPINKICK SPIN-KICK "SPIN KICK"
+
+A Fighter area-of-effect attack (level 75) that strikes all hostile
+targets in the room with a sweeping kick.
+
+Syntax:  spinkick
+
+#0
+UNARMED-COMBAT "UNARMED COMBAT" TRIP CHOP ELBOW KNEE ROUNDHOUSE
+
+A passive Fighter skill (level 25). While fighting bare-handed or wielding
+fist weapons, a Fighter gains bonus unarmed attacks and automatically
+triggers martial arts maneuvers each round, including Kick, Trip, Left
+Hook, Right Hook, Sucker Punch, Uppercut, Haymaker, Clothesline,
+Piledriver, Chop, Palm Strike, Elbow, Roundhouse, and Knee.
+
+Trip, Piledriver, Palm Strike, and Roundhouse can daze targets. Haymaker,
+Clothesline, and Palm Strike can also apply combat debuffs.
+
+See also:  UNARMED-MANEUVERS
+
+#0
+UNARMED-MANEUVERS HAYMAKER CLOTHESLINE PILEDRIVER UPPERCUT
+
+Unarmed combat maneuvers automatically triggered by Fighters with the
+Unarmed Combat skill while fighting bare-handed or with fist weapons:
+  - Trip, Piledriver, Palm Strike, Roundhouse: can daze the target.
+  - Haymaker: high rolls apply the Haymaker debuff.
+  - Clothesline, Palm Strike: high rolls apply the Palm Strike debuff.
+
+See also:  UNARMED-COMBAT
+
+#0
+LEFT-HOOK "LEFT HOOK" RIGHT-HOOK "RIGHT HOOK" SUCKER-PUNCH "SUCKER PUNCH" PALM-STRIKE "PALM STRIKE"
+
+Unarmed combat maneuvers automatically triggered by Fighters with the
+Unarmed Combat skill while fighting bare-handed or with fist weapons.
+Palm Strike can daze the target and apply a debuff on high rolls.
+
+See also:  UNARMED-COMBAT
+
+#0
+GUARD
+
+A Knight toggle command (level 20). While guarding, you automatically
+attempt to rescue group members in the same room who are tanking an enemy
+(unless the target is focused by a boss). Chance scales with Guard skill,
+Dexterity, and Luck.
+
+Syntax:  guard
+
+#0
+SWORD-AND-BOARD "SWORD AND BOARD" SHIELD-SLAM "SHIELD SLAM" WEAPON-PUNCH "WEAPON PUNCH"
+
+Passive Knight combat skills (Sword and Board at level 20; Weapon Punch
+and Shield Slam at level 50). While fighting with a weapon and shield,
+Sword and Board automatically triggers Weapon Punch and Shield Slam
+attacks each round. Both maneuvers are boosted by Defensive Stance and
+can daze targets that are not bash/daze immune.
+
+#0
+SHIELD-BLOCK "SHIELD BLOCK"
+
+A passive Knight skill (level 25) granting a chance to block incoming
+melee attacks while wearing a shield. Cannot trigger while in Offensive
+Stance, and is boosted by Defensive Stance, Strength, Constitution, and
+Luck.
+
+#0
+RIPOSTE
+
+A passive Knight skill (level 25) granting a chance to immediately
+counterattack an opponent whenever you successfully Parry or Enhanced
+Parry an attack. Chance scales with Riposte skill, Strength, and Luck.
+
+#0
+RAMPAGE
+
+A Knight area-of-effect melee attack (level 100) that strikes all hostile
+targets in the room.
+
+Syntax:  rampage
+
+#0
+SCORN
+
+A Bard combat skill (level 10) that taunts an NPC into combat and
+attempts to apply a stacking saving-throw penalty against spells.
+
+Syntax:  scorn [target]
+
+#0
+BOLSTER BOLSTER-ALLIES "BOLSTER ALLIES"
+
+A Knight channeled battle skill (level 100). Costs 100 mana to start and
+100 mana periodically while fighting. Grants non-Knight allies in the
+room -100 AC and +10% damage reduction until combat ends or you run out
+of mana.
+
+Syntax:  bolster
+
+#0
+BLAST-CRITICAL "BLAST CRITICAL" SPELL-CRITICAL "SPELL CRITICAL"
+
+A passive Wizard skill (level 50) granting a chance for damage spells and
+wizard blasts to critically strike for double damage. Chance scales with
+the skill, Intelligence, and Luck.
+
+#0
+BLAST-TWINNING "BLAST TWINNING" BLAST-TRIPLING "BLAST TRIPLING"
+
+Passive Wizard skills (Blast Twinning at level 75; Blast Tripling at
+level 100). They grant additional automatic blast casts per combat round
+and a chance for single-target damage spells to twin (strike a second
+time) and chain into tripling (strike a third time). Each extra hit can
+also critically strike.
+
+#0
+SPELL-PENETRATION "SPELL PENETRATION"
+
+A passive Wizard skill (level 100) granting a chance for your spells to
+penetrate a target's magical defenses and resistances. Chance scales with
+Spell Penetration skill, Intelligence, and Luck.
 
 #0
 $~

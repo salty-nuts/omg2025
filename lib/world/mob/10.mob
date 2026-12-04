@@ -20,21 +20,41 @@ Int: 10
 Wis: 10
 Con: 10
 Luck: 10
-SavingPara: -105
-SavingRod: -105
-SavingPetri: -105
-SavingBreath: -105
-SavingSpell: -105
+SavingPara: -20
+SavingRod: -20
+SavingPetri: -20
+SavingBreath: -20
+SavingSpell: -20
 Att_0: 0
 Num_0: 25
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 6
 Num_1: 25
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 18
 Num_2: 25
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 24
 Num_3: 25
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 8
 Num_4: 25
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 1001
 T 1009
@@ -60,14 +80,34 @@ SavingBreath: 98
 SavingSpell: 98
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 #1098
 training dummy~
@@ -77,32 +117,52 @@ A training dummy
 It is a wooden pole with a shield and sword.
 ~
 8 0 0 0 0 0 0 0 0 E
-105 26 8 106d1060+11236 13d13+53 2247d11236+112360
+100 0 -10 10000d10000+9999999 0d0+0 1d1+1
 0 1
 8 8 1
 MobMult: 1
 NumAttacks: 1
-Str: 10
-Dex: 10
-Int: 10
-Wis: 10
-Con: 10
-Luck: 10
-SavingPara: -6
-SavingRod: -6
-SavingPetri: -6
-SavingBreath: -6
-SavingSpell: -6
-Att_0: 16
-Num_0: 2
-Att_1: 20
-Num_1: 2
+Str: 18
+Dex: 18
+Int: 18
+Wis: 18
+Con: 18
+Luck: 18
+SavingPara: -1
+SavingRod: -1
+SavingPetri: -1
+SavingBreath: -1
+SavingSpell: -20
+Att_0: 0
+Num_0: 1
+Att_0_X: 1
+Att_0_Y: 1
+Att_0_Z: 1
+Att_0_TG: 0
+Att_1: 0
+Num_1: 0
+Att_1_X: 1
+Att_1_Y: 1
+Att_1_Z: 1
+Att_1_TG: 1
 Att_2: 22
-Num_2: 2
+Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 17
-Num_3: 2
+Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 21
-Num_4: 2
+Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 T 1006
 #1099
@@ -113,7 +173,7 @@ An exp dummy
 It is a dummy full of experience,
 ~
 469762058 0 0 0 0 0 0 0 0 E
-105 -33 0 105d210+0 4d4+4 25000d25000+1
+105 -33 20 105d210+0 4d4+4 50000d50000+999999999
 0 1410065407
 8 8 1
 MobMult: 1
@@ -131,13 +191,33 @@ SavingBreath: -6
 SavingSpell: -6
 Att_0: 0
 Num_0: 0
+Att_0_X: 0
+Att_0_Y: 0
+Att_0_Z: 0
+Att_0_TG: 0
 Att_1: 0
 Num_1: 0
+Att_1_X: 0
+Att_1_Y: 0
+Att_1_Z: 0
+Att_1_TG: 0
 Att_2: 0
 Num_2: 0
+Att_2_X: 0
+Att_2_Y: 0
+Att_2_Z: 0
+Att_2_TG: 0
 Att_3: 0
 Num_3: 0
+Att_3_X: 0
+Att_3_Y: 0
+Att_3_Z: 0
+Att_3_TG: 0
 Att_4: 0
 Num_4: 0
+Att_4_X: 0
+Att_4_Y: 0
+Att_4_Z: 0
+Att_4_TG: 0
 E
 $

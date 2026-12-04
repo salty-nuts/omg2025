@@ -1,16 +1,3 @@
-#1200
-email list staff~
-a list of the staff's emails~
-A list of the staff's emails has been left here.~
-~
-12 0 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-1 1 0 0 0 100
-T 1205
-E
-list email staff~
-   	RHELP CONTACT	n for the most recent listing or:
-~
 #1201
 pamphlet trigedit~
 a pamphlet advertising the wonderful world of triggers~
@@ -147,6 +134,26 @@ Some bloody entrails are lying here.~
 0 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0 0 0
+#1214
+newbie flag~
+a Newbie Flag~
+A small flag lies here.~
+~
+24 bg 0 0 0 apq 0 0 0 0 0 0 0
+9999 0 0 0
+0 0 0 0 0 100
+A
+1 50
+A
+2 50
+A
+3 50
+A
+4 50
+A
+5 50
+A
+6 50
 #1218
 spring fountain water well~
 a spring well~
@@ -236,9 +243,10 @@ icy manipulator~
 the Icy Manipulator~
 A crystal ball lies here.~
 ~
-11 abgi 0 0 0 ar 0 0 0 0 0 0 0
+0 abgi 0 0 0 ap 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 0 0 0
+0 0 0 0 0 62
+T 1230
 #1233
 great zweihander~
 the Great Zweihander of the Landsknecht~
@@ -246,7 +254,7 @@ A massive sword with a cruciform guard leans up against the wall.~
 ~
 5 abu 0 0 0 an 0 0 0 0 0 0 0
 0 20 6 11
-1 1 0 1 0 41
+1 1 0 1 0 100
 A
 18 10
 A
@@ -289,6 +297,31 @@ A
 18 10
 A
 19 10
+#1236
+coins example~
+coins money~
+An unfinished object is lying here.~
+~
+20 0 0 0 0 a 0 0 0 0 0 0 0
+1000 0 0 0
+0 0 0 0 0 100
+#1237
+steel keyring~
+a Steel Keyring~
+A large, steel keyring.~
+It is a big steel keyring capable of holding many keys.
+~
+15 0 0 0 0 as 0 0 0 0 0 0 0
+-1 16 0 0
+0 0 0 0 0 100
+#1238
+test key~
+a test key~
+Testing key for keyring~
+~
+18 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+0 0 0 0 0 100
 #1266
 Black Staff of Immortality~
 the black staff of immortality~
@@ -345,7 +378,7 @@ Decaying Weapon~
 An unfinished object is lying here.~
 ~
 5 w 0 0 0 ano 0 0 0 0 0 0 0
-10 10 10 10
+10 99 99 11
 0 0 0 0 5 0
 A
 18 10
@@ -368,6 +401,30 @@ A Builder Academy uniform has been left here.~
 0 0 0 0
 1 1 0 0 0 50
 T 1230
+#1276
+skin water~
+a water skin~
+An unfinished object is lying here.~
+~
+17 0 0 0 0 a 0 0 0 0 0 0 0
+10 10 0 0
+15 0 0 0 0 0
+#1277
+test corpse~
+a Test Corpse~
+A test corpse is lying here~
+~
+15 0 0 0 0 a 0 0 0 0 0 0 0
+-1 0 -1 1
+0 0 0 0 0 0
+#1278
+experience gain flag~
+an Experience Gain Flag~
+This flag grants the user additional experience.~
+~
+24 s 0 0 0 ap 0 0 0 0 0 0 0
+9999 0 0 0
+0 0 0 0 0 100
 #1288
 dex~
 a dex buff~
@@ -409,7 +466,7 @@ american flag~
 an American flag~
 An American flag waves proudly in the wind, marking wishes for the safe return of Rumble from the foreign lands.~
 ~
-1 0 0 0 0 a 0 0 0 x 0 0 0
+1 0 0 0 0 a 0 0 0 0 e 0 0
 0 0 -1 0
 1 1 0 0 92 50
 E
@@ -429,9 +486,9 @@ notebook notes book~
 Elaseth's notebook~
 @nA book entitled "@YElaseth's Notes: A Madwoman's Account@n" lies here.~
 ~
-9 w 0 0 0 ao 0 0 0 0 0 0 0
-0 0 0 0
-1 1 0 0 5 100
+9 0 0 0 0 ao 0 0 0 0 0 0 0
+50 0 0 0
+1 1 0 0 5 50
 #1296
 lamp hanukah~
 a hanukah lamp~
@@ -447,7 +504,7 @@ A large blackened desk~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 20000 3 0 0
-0 0 0 0 0 100
+0 0 0 0 0 55
 #1298
 firework new year piece~
 a piece of fireworks~

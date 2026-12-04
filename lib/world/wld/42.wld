@@ -314,11 +314,19 @@ D5
 S
 #4217
 The Emerald Throne~
-In the heart of the cavern sits a colossal throne of twisted jade and stone.
-Green flames flicker in sconces, casting eerie shadows across the chamber.
-A powerful green dragon, regal and menacing, rests atop the throne.
-The air crackles with an aura of command, thick with the scent of venom.
-The cavern trembles with the weight of ancient power and primal fury.
+   The cavern yawns wide into a hollow choked with the stench of acid and decay.
+A broad basin of stagnant, green-tinged water fills most of the chamber, its
+surface bubbling faintly in places where submerged vents release noxious gases.
+The stone walls are warped and pitted, bearing the scars of long exposure to
+corrosive fumes.  Faint mineral veining glows an eerie green in the gloom,
+casting sickly reflections across the water.  Rivulets of condensation drip
+constantly from the jagged ceiling, feeding the shallow pool below.  A few stone
+islands jut from the mire--slick, half-melted things ringed with bones and the
+rusted remains of armor.  Thick, fibrous moss clings to the rocks, reeking of
+swamp rot and sulfur.  The air is hot and humid, clinging to the skin like
+poison.  Somewhere deep in the darkness, the soft hiss of steam and the slow
+groan of shifting stone echo faintly--like the breath of something ancient,
+slumbering.
 ~
 42 0 0 0 0 5
 D1
@@ -326,6 +334,7 @@ D1
 ~
 0 0 4216
 S
+T 4206
 #4218
 Inside a Giant Cavern~
 The cavern stretches vast and echoing, its ceiling lost in darkness.
@@ -624,6 +633,10 @@ Massive stone pillars rise like ancient sentinels, worn by time.
 The ground trembles with each distant breath of something immense.
 ~
 42 4 0 0 0 5
+D0
+~
+~
+0 0 4242
 D1
 ~
 ~
@@ -755,6 +768,148 @@ D3
 ~
 ~
 0 0 4240
+S
+#4242
+Inside a Giant Cavern~
+The cavern stretches vast and echoing, its ceiling lost in darkness.
+Glowing veins of minerals streak the walls, casting eerie reflections.
+Pools of molten rock bubble in the depths, filling the air with heat.
+Massive stone pillars rise like ancient sentinels, worn by time.
+The ground trembles with each distant breath of something immense.
+~
+42 12 0 0 0 5
+D2
+~
+~
+0 0 4234
+D3
+~
+~
+0 0 4243
+S
+#4243
+The Charged Passage~
+   The air in this passage crackles with unseen energy, tasting faintly of
+ozone.  Bolts of blue lightning occasionally arc across the smooth, wind-scoured
+walls, illuminating ancient, sand-blasted glyphs.  The ground beneath your feet
+feels strangely vibrant, a subtle hum of static electricity resonating with
+every step.
+~
+42 0 0 0 0 5
+D1
+~
+~
+0 0 4242
+D3
+~
+~
+0 0 4244
+S
+#4244
+The Charged Passage~
+   The air in this passage crackles with unseen energy, tasting faintly of
+ozone.  Bolts of blue lightning occasionally arc across the smooth, wind-scoured
+walls, illuminating ancient, sand-blasted glyphs.  The ground beneath your feet
+feels strangely vibrant, a subtle hum of static electricity resonating with
+every step.
+~
+42 8 0 0 0 5
+D1
+~
+~
+0 0 4243
+D3
+~
+~
+0 0 4245
+S
+#4245
+The Charged Passage~
+   The air in this passage crackles with unseen energy, tasting faintly of
+ozone.  Bolts of blue lightning occasionally arc across the smooth, wind-scoured
+walls, illuminating ancient, sand-blasted glyphs.  The ground beneath your feet
+feels strangely vibrant, a subtle hum of static electricity resonating with
+every step.
+~
+42 8 0 0 0 5
+D1
+~
+~
+0 0 4244
+D3
+~
+~
+0 0 4246
+S
+#4246
+The Charged Passage~
+   The air in this passage crackles with unseen energy, tasting faintly of
+ozone.  Bolts of blue lightning occasionally arc across the smooth, wind-scoured
+walls, illuminating ancient, sand-blasted glyphs.  The ground beneath your feet
+feels strangely vibrant, a subtle hum of static electricity resonating with
+every step.
+~
+42 8 0 0 0 5
+D1
+~
+~
+0 0 4245
+D3
+~
+~
+0 0 4247
+S
+#4247
+The Charged Passage~
+   The air in this passage crackles with unseen energy, tasting faintly of
+ozone.  Bolts of blue lightning occasionally arc across the smooth, wind-scoured
+walls, illuminating ancient, sand-blasted glyphs.  The ground beneath your feet
+feels strangely vibrant, a subtle hum of static electricity resonating with
+every step.
+~
+42 32780 0 0 0 0
+D1
+~
+~
+0 0 4246
+D4
+~
+~
+0 0 4248
+S
+#4248
+Before the Lightning Throne~
+   Before the Lightning Throne A vast, echoing cavern stretches before you, its
+ceiling lost in perpetual gloom.  Jagged, crystalline formations jut from the
+floor like massive teeth, and the air here thrums with raw, untamed electrical
+energy.  Ahead, a blinding blue light pulses rhythmically, illuminating a
+colossal, throne-like rock formation carved from pure lightning, awaiting its
+tyrant.  This is clearly the final antechamber to the blue dragon's domain.
+~
+42 32780 0 0 0 5
+D3
+~
+~
+0 0 4249
+D5
+~
+~
+0 0 4247
+S
+#4249
+The Lightning Throne~
+   You step into a colossal, echoing chamber, its walls a testament to raw
+electrical power, perpetually arcing with blinding blue lightning.  At its far
+end, dominating the immense space, sits a jagged, obsidian throne, crackling
+with contained fury.  The air thrums with an overwhelming ozone scent, and the
+very ground beneath your feet vibrates with untamed energy, awaiting the arrival
+of its tyrannical master.
+~
+42 16777224 0 0 0 5
+D1
+~
+~
+0 0 4248
 S
 #4299
 Immortal Room~

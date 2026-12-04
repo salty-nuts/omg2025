@@ -321,9 +321,9 @@ eval testvar %actor.eq(hold)%
 #1209
 (1209) Taylors Chair Script~
 1 c 100
-si~
+sit~
 if %cmd.mudcommand% == sit && chair /= %arg%
-  if (%actor.id% == 4891)
+  if (%actor.id% == 149)
     %echoaround% %actor% %actor.name% rest himself in the armchair.
     %send% %actor% You rest yourself comfortably in the armchair.
     %force% %actor% sit
@@ -1077,6 +1077,20 @@ if %self.worn_by%
   end
 end
 ~
+#1231
+room drop test~
+2 h 100
+~
+%echo% %actor.name% tries to drop object type: %object.type%
+if %object.type% == MONEY
+  if %object.val0% >= 1000
+    %echo% Thank you for your donation!
+  else
+    %echo% No Littering!
+    return 0
+  end
+end
+~
 #1233
 Rumble's Test Trigger~
 2 q 100
@@ -1163,6 +1177,13 @@ Commands:
 %echo% %self.name% transforms into a new mob!
 %transform% -1
 ~
+#1272
+silent_remove test~
+0 k 100
+~
+set target %self.fighting%
+%force% %target% silent_remove 6
+~
 #1280
 Mob Raid~
 2 b 100
@@ -1245,6 +1266,15 @@ else
   *for kicks let's pick a random room in the zone
   %teleport% %self.people% %randroom%
   *and send the mob that warned the players to it
+end
+~
+#1281
+actor vnum test~
+0 g 100
+~
+%echo% self is %self.vnum%
+if %self.vnum(1299)%
+  %teleport% %self% 1000
 end
 ~
 #1282
