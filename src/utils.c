@@ -1375,11 +1375,8 @@ size_t file_sizeof(FILE *file)
    * I've found says that getting a file size from ftell for text files is
    * not portable. Oh well, this method should be extremely fast for the
    * relatively small filesizes in the mud, and portable, too. */
-  while (!feof(file))
-  {
-    fgetc(file);
+  while (fgetc(file) != EOF)
     numbytes++;
-  }
 
   rewind(file);
 
@@ -1396,13 +1393,12 @@ size_t file_sizeof(FILE *file)
 int file_numlines(FILE *file)
 {
   int numlines = 0;
-  char c;
+  int c;
 
   rewind(file);
 
-  while (!feof(file))
+  while ((c = fgetc(file)) != EOF)
   {
-    c = fgetc(file);
     if (c == '\n')
     {
       numlines++;

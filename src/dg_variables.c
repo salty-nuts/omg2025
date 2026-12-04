@@ -326,7 +326,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           (vd->context == 0 || vd->context == sc->context))
         break;
 
-  if (!*field)
+  if (!field || !*field)
   {
     if (vd)
       snprintf(str, slen, "%s", vd->value);

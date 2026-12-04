@@ -2825,6 +2825,9 @@ int script_driver(void *go_adress, trig_data *trig, int type, int mode)
     return SCRIPT_ERROR_CODE;
   }
 
+  if (!sc)
+    return SCRIPT_ERROR_CODE;
+
   depth++;
 
   if (mode == TRIG_NEW)

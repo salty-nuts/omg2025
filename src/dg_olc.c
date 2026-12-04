@@ -1265,11 +1265,12 @@ int format_script(struct descriptor_data *d)
     }
 
     *line = '\0';
-    for (nlen = 0, i = 0; i < indent; i++)
+    for (nlen = 0, i = 0; i < indent && nlen + 2 < sizeof(line); i++)
     {
-      strncat(line, "  ", sizeof(line) - 1);
-      nlen += 2;
+      line[nlen++] = ' ';
+      line[nlen++] = ' ';
     }
+    line[nlen] = '\0';
 
     ret = snprintf(line + nlen, sizeof(line) - nlen, "%s\r\n", t);
     llen = (size_t)ret;

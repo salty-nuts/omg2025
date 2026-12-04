@@ -134,6 +134,11 @@ void do_dg_cast(void *go, struct script_data *sc, trig_data *trig, int type, cha
 
   if (!caster)
   {
+    if (!caster_room)
+    {
+      script_log("dg_cast: Cannot find caster room!");
+      return;
+    }
     caster = read_mobile(DG_CASTER_PROXY, VIRTUAL);
     if (!caster)
     {

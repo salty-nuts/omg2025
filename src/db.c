@@ -3317,8 +3317,11 @@ void reset_zone(zone_rnum zone)
         if (ZCMD.arg3 < 0 || ZCMD.arg3 >= NUM_WEARS)
         {
           char error[MAX_INPUT_LENGTH];
-          snprintf(error, sizeof(error), "invalid equipment pos number (mob %s, obj %d, pos %d)", GET_NAME(mob), obj_index[ZCMD.arg2].vnum, ZCMD.arg3);
+          snprintf(error, sizeof(error), "invalid equipment pos number (mob %s, obj %d, pos %d)", GET_NAME(mob), obj_index[ZCMD.arg1].vnum, ZCMD.arg3);
           ZONE_ERROR(error);
+          extract_obj(obj);
+          ZCMD.command = '*';
+          break;
         }
         rarity = rand_number(0, 99);
         if (IS_HAPPYEQ && IS_HAPPYHOUR)
