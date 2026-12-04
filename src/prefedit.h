@@ -12,11 +12,13 @@
 /* Toggle structure held for OLC purposes */
 struct prefs_data
 {
-  struct char_data *ch;         /* Pointer to char being edited   */
-  int pref_flags[PR_ARRAY_MAX]; /* Copy of player's pref flags    */
-  int wimp_level;               /* Copy of player's wimp level    */
-  int page_length;              /* Copy of player's pagelength    */
-  int screen_width;             /* Copy of player's screenwidth   */
+  struct char_data *ch;          /* Pointer to char being edited         */
+  int pref_flags[PR_ARRAY_MAX];  /* Copy of player's pref flags          */
+  int brief_flags[BRF_ARRAY_MAX]; /* Copy of player's brief filter flags */
+  int wimp_level;                /* Copy of player's wimp level          */
+  int page_length;               /* Copy of player's pagelength          */
+  int screen_width;              /* Copy of player's screenwidth         */
+  bool started_in_brief;         /* TRUE if opened via 'briefedit'       */
 };
 
 /* Prefedit utility macros */
@@ -26,6 +28,9 @@ struct prefs_data
 
 /** Get a pointer to the pref toggles of the character being edited   */
 #define PREFEDIT_GET_FLAGS OLC_PREFS(d)->pref_flags
+
+/** Get a pointer to the brief filter flags of the char being edited  */
+#define PREFEDIT_GET_BRIEF_FLAGS OLC_PREFS(d)->brief_flags
 
 /** Get the wimpy level of the character being edited                 */
 #define PREFEDIT_GET_WIMP_LEV OLC_PREFS(d)->wimp_level
@@ -40,7 +45,10 @@ struct prefs_data
 #define PREFEDIT_GET_FLAG(i) OLC_PREFS(d)->pref_flags[(i)]
 
 /** Get the state of a flag (on/off) for the character being edited   */
-#define PREFEDIT_FLAGGED(flag) IS_SET_AR(PREFEDIT_GET_FLAGS, (flag))
+#define PREFEDIT_FLAGGED(flag) (IS_SET_AR(PREFEDIT_GET_FLAGS, (flag)) != 0)
+
+/** Get the state of a brief filter flag for the char being edited    */
+#define PREFEDIT_BRIEF_FLAGGED(flag) (IS_SET_AR(PREFEDIT_GET_BRIEF_FLAGS, (flag)) != 0)
 
 /* Prefedit OLC sub-modes */
 #define PREFEDIT_MAIN_MENU 0
@@ -52,8 +60,10 @@ struct prefs_data
 #define PREFEDIT_CONFIRM_SAVE 6
 #define PREFEDIT_SYSLOG 7
 #define PREFEDIT_TOGGLE_MENU 8
+#define PREFEDIT_BRIEF_MENU 9
 
 /* External Functions in prefedit.c */
 void prefedit_Restore_Defaults(struct descriptor_data *d);
 void prefedit_parse(struct descriptor_data *d, char *arg);
 ACMD(do_oasis_prefedit);
+ACMD(do_oasis_briefedit);

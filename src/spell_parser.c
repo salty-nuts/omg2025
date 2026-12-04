@@ -185,6 +185,8 @@ static void say_spell(struct char_data *ch, int spellnum, struct char_data *tch,
     {
       if (i == ch || i == tch || !i->desc || !AWAKE(i))
         continue;
+      if (BRIEF_FLAGGED(i, BRIEF_OWN_SYLLABLES))
+        continue;
       if (GET_CLASS(ch) == GET_CLASS(i))
         perform_act(buf1, ch, tobj, tch, i);
       else
@@ -192,7 +194,7 @@ static void say_spell(struct char_data *ch, int spellnum, struct char_data *tch,
     }
   }
 
-  if (notify_vict)
+  if (notify_vict && !BRIEF_FLAGGED(tch, BRIEF_OWN_SYLLABLES))
   {
     snprintf(buf1, sizeof(buf1), "$n stares at you and utters the words, '%s'.",
              GET_CLASS(ch) == GET_CLASS(tch) ? sname : buf);

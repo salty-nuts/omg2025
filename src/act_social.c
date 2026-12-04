@@ -1,5 +1,5 @@
 /**************************************************************************
- *  File: act.social.c                                      Part of tbaMUD *
+ *  File: act_social.c                                      Part of tbaMUD *
  *  Usage: Functions to handle socials.                                    *
  *                                                                         *
  *  All rights reserved.  See license for complete information.            *
@@ -43,7 +43,7 @@ ACMD(do_action)
   if (!argument || !*argument)
   {
     send_to_char(ch, "%s\r\n", action->char_no_arg);
-    act(action->others_no_arg, action->hide, ch, 0, 0, TO_ROOM);
+    act(action->others_no_arg, action->hide, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SOCIALS));
     return;
   }
 
@@ -74,7 +74,7 @@ ACMD(do_action)
       if (targ)
       {
         act(action->char_obj_found, action->hide, ch, targ, 0, TO_CHAR);
-        act(action->others_obj_found, action->hide, ch, targ, 0, TO_ROOM);
+        act(action->others_obj_found, action->hide, ch, targ, 0, TO_ROOM | ACT_CAT(BRIEF_SOCIALS));
         return;
       }
     }
@@ -91,7 +91,7 @@ ACMD(do_action)
       send_to_char(ch, "%s\r\n", action->char_auto);
     else
       send_to_char(ch, "Erm, no.\r\n");
-    act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM);
+    act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SOCIALS));
     return;
   }
 
@@ -102,13 +102,13 @@ ACMD(do_action)
     if (*part)
     {
       act(action->char_body_found, 0, ch, (struct obj_data *)part, vict, TO_CHAR | TO_SLEEP);
-      act(action->others_body_found, action->hide, ch, (struct obj_data *)part, vict, TO_NOTVICT);
+      act(action->others_body_found, action->hide, ch, (struct obj_data *)part, vict, TO_NOTVICT | ACT_CAT(BRIEF_SOCIALS));
       act(action->vict_body_found, action->hide, ch, (struct obj_data *)part, vict, TO_VICT);
     }
     else
     {
       act(action->char_found, 0, ch, 0, vict, TO_CHAR | TO_SLEEP);
-      act(action->others_found, action->hide, ch, 0, vict, TO_NOTVICT);
+      act(action->others_found, action->hide, ch, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_SOCIALS));
       act(action->vict_found, action->hide, ch, 0, vict, TO_VICT);
     }
   }

@@ -339,8 +339,9 @@ int load_char(const char *name, struct char_data *ch)
       PLR_FLAGS(ch)
     [i] = PFDEF_PLRFLAGS;
     for (i = 0; i < PR_ARRAY_MAX; i++)
-      PRF_FLAGS(ch)
-    [i] = PFDEF_PREFFLAGS;
+      PRF_FLAGS(ch)[i] = PFDEF_PREFFLAGS;
+    for (i = 0; i < BRF_ARRAY_MAX; i++)
+      BRIEF_FLAGS(ch)[i] = 0;
 
     while (get_line(fl, line))
     {
@@ -399,7 +400,17 @@ int load_char(const char *name, struct char_data *ch)
         else if (!strcmp(tag, "Bank"))
           GET_BANK_GOLD(ch) = atol(line);
         else if (!strcmp(tag, "Blas"))
-          GET_BLAST(ch) = atoi(line);          
+          GET_BLAST(ch) = atoi(line);
+        else if (!strcmp(tag, "Brf "))
+        {
+          if (sscanf(line, "%s %s", f1, f2) == 2)
+          {
+            BRIEF_FLAGS(ch)[0] = asciiflag_conv(f1);
+            BRIEF_FLAGS(ch)[1] = asciiflag_conv(f2);
+          }
+          else
+            BRIEF_FLAGS(ch)[0] = asciiflag_conv(line);
+        }
         else if (!strcmp(tag, "Brth"))
           ch->player.time.birth = atol(line);
         break;
@@ -829,6 +840,13 @@ void save_char(struct char_data *ch)
   sprintascii(bits3, PRF_FLAGS(ch)[2]);
   sprintascii(bits4, PRF_FLAGS(ch)[3]);
   fprintf(fl, "Pref: %s %s %s %s\n", bits, bits2, bits3, bits4);
+
+  if (BRIEF_FLAGS(ch)[0] || BRIEF_FLAGS(ch)[1])
+  {
+    sprintascii(bits, BRIEF_FLAGS(ch)[0]);
+    sprintascii(bits2, BRIEF_FLAGS(ch)[1]);
+    fprintf(fl, "Brf : %s %s\n", bits, bits2);
+  }
 
   fprintf(fl, "Thr1: %d\n", GET_SAVE(ch, 0));
   fprintf(fl, "Thr2: %d\n", GET_SAVE(ch, 1));

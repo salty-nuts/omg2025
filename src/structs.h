@@ -334,6 +334,24 @@
 /** Total number of available PRF flags */
 #define NUM_PRF_FLAGS 43
 
+/* Per-category brief message filter flags (set = hidden, clear = shown) */
+#define BRIEF_COMBAT_OTHER 0   /**< Hide others' melee weapon hits and misses */
+#define BRIEF_DEFENSE_OTHER 1  /**< Hide others' dodges, parries, evades, blocks, shields */
+#define BRIEF_BOSS 2           /**< Hide boss telegraphs and target/focus switches */
+#define BRIEF_RESCUE_TAUNT 3   /**< Hide rescues, taunts, and movement blocks */
+#define BRIEF_OWN_MISS 4       /**< Hide your own weapon and skill misses */
+#define BRIEF_OWN_DEFENSE 5    /**< Hide own/opponent dodges, parries, blocks, shields */
+#define BRIEF_OWN_PROCS 6      /**< Hide combat proc, barrage, and passive flavor spam */
+#define BRIEF_SPELLS_OTHER 7   /**< Hide others' spellcasting and spell effects */
+#define BRIEF_HEALS_OTHER 8    /**< Hide others' healing prayers and heals */
+#define BRIEF_SONGS 9          /**< Hide bard songs, dances, and proclamations */
+#define BRIEF_OWN_SYLLABLES 10 /**< Hide spellcasting syllable utterances */
+#define BRIEF_MOVEMENT 11      /**< Hide room arrivals and departures */
+#define BRIEF_ITEMS 12         /**< Hide others' get/drop/wear/remove/give/loot */
+#define BRIEF_SOCIALS 13       /**< Hide room emotes and socials from others */
+#define BRIEF_SKILLS_OTHER 14  /**< Hide others' active combat skills (circle, backstab, etc.) */
+#define NUM_BRIEF_FLAGS 15
+
 /* Infonet levels */
 #define INFONET_IMP 0
 #define INFONET_IMM 1
@@ -667,7 +685,8 @@
 /* Settings for Bit Vectors */
 #define RF_ARRAY_MAX 4 /**< # Bytes in Bit vector - Room flags */
 #define PM_ARRAY_MAX 4 /**< # Bytes in Bit vector - Act and Player flags */
-#define PR_ARRAY_MAX 4 /**< # Bytes in Bit vector - Player Pref Flags */
+#define PR_ARRAY_MAX 4  /**< # Bytes in Bit vector - Player Pref Flags */
+#define BRF_ARRAY_MAX 2 /**< # Ints in Bit vector - Player Brief Filter Flags */
 #define AF_ARRAY_MAX 4 /**< # Bytes in Bit vector - Affect flags */
 #define TW_ARRAY_MAX 4 /**< # Bytes in Bit vector - Obj Wear Locations */
 #define EF_ARRAY_MAX 4 /**< # Bytes in Bit vector - Obj Extra Flags */
@@ -1140,6 +1159,7 @@ struct player_special_data_saved
   sh_int invis_level;                    /**< level of invisibility */
   room_vnum load_room;                   /**< Which room to load PC into */
   int pref[PR_ARRAY_MAX];                /**< preference flags */
+  int brief[BRF_ARRAY_MAX];              /**< per-category brief message filter flags */
   ubyte bad_pws;                         /**< number of bad login attempts */
   sbyte conditions[3];                   /**< Drunk, hunger, and thirst */
   struct txt_block *comm_hist[NUM_HIST]; /**< Communication history */

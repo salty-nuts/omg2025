@@ -12978,4 +12978,26 @@ penetrate a target's magical defenses and resistances. Chance scales with
 Spell Penetration skill, Intelligence, and Luck.
 
 #0
+BRIEFEDIT "BRIEF FILTERS"
+
+Usage:  briefedit
+
+Opens an interactive menu (also accessible via 'B' inside PREFEDIT) to
+individually show or hide categories of combat, magic, and room messages:
+
+  Combat (Others) : Others' melee hits/misses, active combat skills
+                    (circle, backstab, headbutt, tumble, etc.), defenses,
+                    boss telegraphs/focus switches, rescues/taunts/blocks
+  Combat (Own)    : Your own misses, own/opponent defenses, proc spam
+  Magic & Music   : Others' spells/effects, heals, bard songs/dances,
+                    and spellcasting syllable lines
+  World & Room    : Room descriptions (same as BRIEF), arrivals/departures,
+                    others' item actions, and others' emotes/socials
+
+Built-in presets let you quickly switch between Show All (A), Combat Brief
+(C), and Minimal/Quiet (M). Your settings are saved to your player file.
+
+See also: BRIEF, PREFEDIT, TOGGLE
+
+#0
 $~

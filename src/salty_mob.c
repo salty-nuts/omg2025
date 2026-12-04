@@ -185,7 +185,7 @@ int perform_enhanced_parry(struct char_data *ch, struct char_data *helping)
   {
     snprintf(buf, sizeof(buf), "%s lunges and parries %s's attack directed at %s!",
              GET_NAME(ch), GET_NAME(mob), GET_NAME(helping));
-    act(buf, FALSE, ch, 0, mob, TO_NOTVICT);
+    act(buf, FALSE, ch, 0, mob, TO_NOTVICT | ACT_CAT(BRIEF_COMBAT_OTHER));
     act("$n group parries your attack!", FALSE, ch, 0, mob, TO_VICT);
     snprintf(buf, sizeof(buf), "You lunge and parry the attack directed at %s!",
              GET_NAME(helping));
@@ -311,9 +311,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
             {
               if (aff->modifier > 0)
               {
-                act("$N is fooled and attacks a mirror image of $n!", FALSE, victim, 0, ch, TO_NOTVICT);
-                act("You are fooled by another of $n's mirror images!", FALSE, victim, 0, ch, TO_VICT);
-                act("You smile and watch $N attack a mirror image of you!", FALSE, victim, 0, ch, TO_CHAR);
+                act("$N is fooled and attacks a mirror image of $n!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+                act("You are fooled by another of $n's mirror images!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+                act("You smile and watch $N attack a mirror image of you!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
                 aff->modifier--;
                 check_improve(victim, SPELL_MIRROR_IMAGE, TRUE);
               }
@@ -337,9 +337,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
         test = rand_number(50, 1000) - GET_INT(victim) - GET_LUCK(victim);
         if (skill >= test)
         {
-          act("$n evades $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT);
-          act("$n evades your attack!", FALSE, victim, 0, ch, TO_VICT);
-          act("You evade $N's attack!", FALSE, victim, 0, ch, TO_CHAR);
+          act("$n evades $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n evades your attack!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You evade $N's attack!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_EVADE, TRUE);
@@ -357,9 +357,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
         test = rand_number(50, 1000);
         if (skill >= test)
         {
-          act("$n blocks $N's attack with $s shield!", FALSE, victim, 0, ch, TO_NOTVICT);
-          act("$n blocks your attack with $s shield!", FALSE, victim, 0, ch, TO_VICT);
-          act("You block $N's attack with your shield!", FALSE, victim, 0, ch, TO_CHAR);
+          act("$n blocks $N's attack with $s shield!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n blocks your attack with $s shield!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You block $N's attack with your shield!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_SHIELD_BLOCK, TRUE);
@@ -377,9 +377,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
         test = rand_number(50, 1000);
         if (skill >= test)
         {
-          act("$n parries $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT);
-          act("$n parries your attack!", FALSE, victim, 0, ch, TO_VICT);
-          act("You parry $N's attack!", FALSE, victim, 0, ch, TO_CHAR);
+          act("$n parries $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n parries your attack!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You parry $N's attack!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_PARRY, TRUE);
@@ -415,9 +415,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
         test = rand_number(50, 1000) - GET_DEX(victim) - GET_LUCK(victim) - tof;
         if (skill >= test)
         {
-          act("$n dodges $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT);
-          act("$n dodges your attack!", FALSE, victim, 0, ch, TO_VICT);
-          act("You dodge $N's attack!", FALSE, victim, 0, ch, TO_CHAR);
+          act("$n dodges $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n dodges your attack!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You dodge $N's attack!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           check_improve(victim, SKILL_DODGE, TRUE);
@@ -478,9 +478,9 @@ void mob_hit(struct char_data *ch, struct char_data *victim, int type, int x, in
       if (GET_MANA(victim) >= dam)
       {
         GET_MANA(victim) -= dam;
-        act("$n's mana shield absorbs $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT);
-        act("$n absorbs your attack with $s mana shield!", FALSE, victim, 0, ch, TO_VICT);
-        act("You absorb $N's attack with your mana shield!", FALSE, victim, 0, ch, TO_CHAR);
+        act("$n's mana shield absorbs $N's attack!", FALSE, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+        act("$n absorbs your attack with $s mana shield!", FALSE, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+        act("You absorb $N's attack with your mana shield!", FALSE, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
         if (GET_POS(victim) != POS_FIGHTING)
           set_fighting(victim, ch);
         check_improve(victim, SKILL_EVADE, TRUE);
@@ -528,7 +528,7 @@ ACMD(do_npcdisarm)
   if (GET_MOB_VNUM(ch) == 2110) /* Xolotl */
   {
     send_to_char(victim, "%s%s savagely bites your arm, resulting in a fountain of blood!%s\n\r", CCRED(victim, C_SPR), GET_SHORT(ch), CCNRM(victim, C_SPR));
-    act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_BRIEF);
+    act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
   }
   else
     send_to_char(victim, "NPC DISARM\r\n");
@@ -550,7 +550,7 @@ void check_mob_switch(struct char_data *ch)
     {
       send_to_char(ch, "You switch your target to %s!\r\n", GET_NAME(victim));
       send_to_char(victim, "%s%s begins attacking you instead!%s\r\n", CBRED(victim, C_NRM), GET_SHORT(ch), CCNRM(victim, C_NRM));
-      act("$n switches $s target to $N.", FALSE, ch, NULL, victim, TO_BRIEF);
+      act("$n switches $s target to $N.", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
       FIGHTING(victim) = ch;
       FIGHTING(ch) = victim;
       mob_hit(ch, victim, TYPE_UNDEFINED, NPC_ATTACK_X(ch, 0), NPC_ATTACK_Y(ch, 0), NPC_ATTACK_Z(ch, 0));

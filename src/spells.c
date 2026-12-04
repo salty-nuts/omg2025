@@ -78,7 +78,7 @@ ASPELL(spell_fear)
   if (to_char != NULL)
     act(to_char, FALSE, ch, 0, 0, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, FALSE, ch, 0, victim, TO_BRIEF);
+    act(to_room, FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
   if (to_vict != NULL)
     act(to_vict, FALSE, ch, 0, victim, TO_VICT);
   if (ch == victim)
@@ -93,7 +93,7 @@ ASPELL(spell_fear)
     if (IS_NPC(victim))
       send_to_char(ch, "%s resists the urge to flee!\r\n", GET_SHORT(victim));
     else
-      act("$N resists the urge to flee from the evil spirits!", FALSE, ch, NULL, victim, TO_BRIEF);
+      act("$N resists the urge to flee from the evil spirits!", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
     return;
   }
   else
@@ -150,7 +150,7 @@ ASPELL(spell_npc_disarm)
     {
       dam = dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2)) * 543;
       send_to_char(victim, "%s%s savagely bites your arm, resulting in a fountain of blood!%s\n\r", CCRED(victim, C_SPR), GET_SHORT(ch), CCNRM(victim, C_SPR));
-      act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_BRIEF);
+      act("$n savagely bites $N's arm, resulting in a fountain of blood!", FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
       damage(ch, victim, dam, TYPE_BITE);
     }
     obj_to_char(unequip_char(victim, WEAR_WIELD), victim);

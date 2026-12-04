@@ -2907,10 +2907,14 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
           struct obj_data *obj, void *vict_obj, int type)
 {
   struct char_data *to;
-  int to_sleeping;
+  int to_sleeping, brief_cat;
 
   if (!str || !*str)
     return NULL;
+
+  /* Extract optional brief message category (if any) before inspecting type */
+  brief_cat = GET_ACT_CAT(type);
+  type &= ~ACT_BRIEF_MASK;
 
   /* Warning: the following TO_SLEEP code is a hack. I wanted to be able to tell
    * act to deliver a message regardless of sleep without adding an additional
@@ -2933,6 +2937,8 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
   {
     if (ch && SENDOK(ch))
     {
+      if (brief_cat >= 0 && BRIEF_FLAGGED(ch, brief_cat))
+        return NULL;
       perform_act(str, ch, obj, vict_obj, ch);
       return last_act_message;
     }
@@ -2943,6 +2949,8 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
   {
     if ((to = vict_obj) != NULL && SENDOK(to))
     {
+      if (brief_cat >= 0 && BRIEF_FLAGGED(to, brief_cat))
+        return NULL;
       perform_act(str, ch, obj, vict_obj, to);
       return last_act_message;
     }
@@ -2969,7 +2977,7 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
     return last_act_message;
   }
   /* ASSUMPTION: at this point we know type must be TO_NOTVICT, TO_ROOM or TO_BRIEF */
-  if (type == TO_ROOM)
+  if (type == TO_ROOM || type == TO_NOTVICT || type == TO_BRIEF)
   {
     if (ch && IN_ROOM(ch) != NOWHERE)
       to = world[IN_ROOM(ch)].people;
@@ -2989,55 +2997,7 @@ char *act(const char *str, int hide_invisible, struct char_data *ch,
         continue;
       if (type != TO_ROOM && to == vict_obj)
         continue;
-      perform_act(str, ch, obj, vict_obj, to);
-    }
-    return last_act_message;
-  }
-  if (type == TO_NOTVICT)
-  {
-    if (ch && IN_ROOM(ch) != NOWHERE)
-      to = world[IN_ROOM(ch)].people;
-    else if (obj && IN_ROOM(obj) != NOWHERE)
-      to = world[IN_ROOM(obj)].people;
-    else
-    {
-      log("SYSERR: no valid target to act()!");
-      return NULL;
-    }
-
-    for (; to; to = to->next_in_room)
-    {
-      if (!SENDOK(to) || (to == ch))
-        continue;
-      if (hide_invisible && ch && !CAN_SEE(to, ch))
-        continue;
-      if (type != TO_ROOM && to == vict_obj)
-        continue;
-      if (!IS_NPC(to) && PRF_FLAGGED(to, PRF_BRIEF))
-        continue;
-      perform_act(str, ch, obj, vict_obj, to);
-    }
-    return last_act_message;
-  }
-  if (type == TO_BRIEF)
-  {
-    if (ch && IN_ROOM(ch) != NOWHERE)
-      to = world[IN_ROOM(ch)].people;
-    else if (obj && IN_ROOM(obj) != NOWHERE)
-      to = world[IN_ROOM(obj)].people;
-    else
-    {
-      log("SYSERR: no valid target to act()!");
-      return NULL;
-    }
-
-    for (; to; to = to->next_in_room)
-    {
-      if (!SENDOK(to) || (to == ch))
-        continue;
-      if (hide_invisible && ch && !CAN_SEE(to, ch))
-        continue;
-      if (type != TO_ROOM && to == vict_obj)
+      if (brief_cat >= 0 && BRIEF_FLAGGED(to, brief_cat))
         continue;
       perform_act(str, ch, obj, vict_obj, to);
     }

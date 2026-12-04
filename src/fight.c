@@ -83,8 +83,6 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
 static void make_corpse(struct char_data *ch);
 /* static void make_player_dead(struct char_data *ch); */
 static void change_alignment(struct char_data *ch, struct char_data *victim);
-static void group_gain(struct char_data *ch, struct char_data *victim);
-static void solo_gain(struct char_data *ch, struct char_data *victim);
 /** @todo refactor this function name */
 static char *replace_string(const char *str, const char *weapon_singular, const char *weapon_plural);
 void fight_sanity(struct char_data *ch, struct char_data *victim);
@@ -448,7 +446,7 @@ static void perform_group_gain(struct char_data *ch, long base, struct char_data
   ++;
 }
 
-static void group_gain(struct char_data *ch, struct char_data *victim)
+void group_gain(struct char_data *ch, struct char_data *victim)
 {
   int tot_members = 0;
   long tot_gain = 0, base = 0;
@@ -517,7 +515,7 @@ static void group_gain(struct char_data *ch, struct char_data *victim)
     remove_iterator(&Iterator);
   }
 }
-static void solo_gain(struct char_data *ch, struct char_data *victim)
+void solo_gain(struct char_data *ch, struct char_data *victim)
 {
   long exp, happy_exp;
   int mult = 1;
@@ -680,15 +678,18 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
   // damage message to onlookers
   buf = replace_string(dam_weapons[msgnum].to_room,
                        attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
-  act(buf, FALSE, ch, NULL, victim, TO_NOTVICT);
+  act(buf, FALSE, ch, NULL, victim, TO_NOTVICT | ACT_CAT(BRIEF_COMBAT_OTHER));
 
   // damage message to damager
-  buf = replace_string(dam_weapons[msgnum].to_char, attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
-  sprintf(val, " [%d]", dam);
-  strcat(buf, val);
-  send_to_char(ch, QGRN);
-  act(buf, FALSE, ch, NULL, victim, TO_CHAR);
-  send_to_char(ch, QNRM);
+  if (dam != 0 || !BRIEF_FLAGGED(ch, BRIEF_OWN_MISS))
+  {
+    buf = replace_string(dam_weapons[msgnum].to_char, attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
+    sprintf(val, " [%d]", dam);
+    strcat(buf, val);
+    send_to_char(ch, QGRN);
+    act(buf, FALSE, ch, NULL, victim, TO_CHAR);
+    send_to_char(ch, QNRM);
+  }
 
   // damage message to damagee
   buf = replace_string(dam_weapons[msgnum].to_victim,
@@ -705,11 +706,20 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
 int skill_message(int dam, struct char_data *ch, struct char_data *vict,
                   int attacktype)
 {
-  int i, j, nr;
+  int i, j, nr, room_cat;
   struct message_type *msg;
   char buf[MAX_STRING_LENGTH];
   char ddam[MAX_STRING_LENGTH];
   struct obj_data *weap = GET_EQ(ch, WEAR_WIELD);
+
+  if (IS_WEAPON(attacktype))
+    room_cat = BRIEF_COMBAT_OTHER;
+  else if (attacktype > 0 && attacktype <= MAX_SPELLS)
+    room_cat = BRIEF_SPELLS_OTHER;
+  else if (attacktype > MAX_SPELLS && attacktype <= MAX_SONGS)
+    room_cat = BRIEF_SONGS;
+  else
+    room_cat = BRIEF_SKILLS_OTHER;
 
   // @todo restructure the messages library to a pointer based system as
   // opposed to the current cyclic location system.
@@ -725,7 +735,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
       {
         act(msg->god_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
         act(msg->god_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT);
-        act(msg->god_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
+        act(msg->god_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT | ACT_CAT(room_cat));
       }
       else if (dam != 0)
       {
@@ -751,7 +761,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           send_to_char(vict, CCNRM(vict, C_CMP));
 
           strcpy(buf, msg->die_msg.room_msg);
-          act(buf, FALSE, ch, weap, vict, TO_NOTVICT);
+          act(buf, FALSE, ch, weap, vict, TO_NOTVICT | ACT_CAT(room_cat));
         }
         else /* POS not dead */
         {
@@ -773,12 +783,12 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           send_to_char(vict, CCNRM(vict, C_CMP));
 
           strcpy(buf, msg->hit_msg.room_msg);
-          act(buf, FALSE, ch, weap, vict, TO_NOTVICT);
+          act(buf, FALSE, ch, weap, vict, TO_NOTVICT | ACT_CAT(room_cat));
         }
       }
       else if (ch != vict)
       { // Dam == 0
-        if (msg->miss_msg.attacker_msg)
+        if (msg->miss_msg.attacker_msg && !BRIEF_FLAGGED(ch, BRIEF_OWN_MISS))
         {
           strcpy(buf, msg->miss_msg.attacker_msg);
           sprintf(ddam, " [%d]", dam);
@@ -796,7 +806,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
         send_to_char(vict, CCNRM(vict, C_CMP));
 
         strcpy(buf, msg->miss_msg.room_msg);
-        act(buf, FALSE, ch, weap, vict, TO_NOTVICT);
+        act(buf, FALSE, ch, weap, vict, TO_NOTVICT | ACT_CAT(room_cat));
       }
       return (1);
     }
@@ -1165,7 +1175,7 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
           af.duration = 0;
           SET_BIT_AR(af.bitvector, AFF_SILENCE);
           affect_to_char(victim, &af);
-          act("$N is silenced by $n's garrotte!", TRUE, ch, 0, victim, TO_NOTVICT);
+          act("$N is silenced by $n's garrotte!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
           act("You choke the voice out of $N's throat!", FALSE, ch, 0, victim, TO_CHAR);
         }
       }
@@ -1344,9 +1354,9 @@ Salty 04 JAN 2019
         test = rand_number(50, 400);
         if (skill >= test)
         {
-          act("$n dodges $N's attack!", false, victim, 0, ch, TO_NOTVICT);
-          act("$n dodges your attack!", false, victim, 0, ch, TO_VICT);
-          act("You dodge $N's attack!", false, victim, 0, ch, TO_CHAR);
+          act("$n dodges $N's attack!", false, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n dodges your attack!", false, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You dodge $N's attack!", false, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           return;
@@ -1365,9 +1375,9 @@ Salty 04 JAN 2019
         test = rand_number(50, 400);
         if (skill >= test)
         {
-          act("$n evades $N's attack!", false, victim, 0, ch, TO_NOTVICT);
-          act("$n evades your attack!", false, victim, 0, ch, TO_VICT);
-          act("You evade $N's attack!", false, victim, 0, ch, TO_CHAR);
+          act("$n evades $N's attack!", false, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n evades your attack!", false, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You evade $N's attack!", false, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           return;
@@ -1385,9 +1395,9 @@ Salty 04 JAN 2019
         test = rand_number(50, 400);
         if (skill >= test)
         {
-          act("$n parries $N's attack!", false, victim, 0, ch, TO_NOTVICT);
-          act("$n parries your attack!", false, victim, 0, ch, TO_VICT);
-          act("You parry $N's attack!", false, victim, 0, ch, TO_CHAR);
+          act("$n parries $N's attack!", false, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+          act("$n parries your attack!", false, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+          act("You parry $N's attack!", false, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
           if (GET_POS(victim) != POS_FIGHTING)
             set_fighting(victim, ch);
           return;
@@ -1407,9 +1417,9 @@ Salty 04 JAN 2019
               if (aff->modifier > 0)
               {
 
-                act("$N is fooled and attacks a mirror image of $n!", false, victim, 0, ch, TO_NOTVICT);
-                act("You are fooled by another of $n's mirror images!", false, victim, 0, ch, TO_VICT);
-                act("You smile and watch $N attack a mirror image of you!", false, victim, 0, ch, TO_CHAR);
+                act("$N is fooled and attacks a mirror image of $n!", false, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+                act("You are fooled by another of $n's mirror images!", false, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+                act("You smile and watch $N attack a mirror image of you!", false, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
                 aff->modifier--;
               }
               else
@@ -1429,9 +1439,9 @@ Salty 04 JAN 2019
               if (aff->modifier > 0)
               {
 
-                act("A refracted image of $n's disappears as $N attacks $m!", false, victim, 0, ch, TO_NOTVICT);
-                act("Your attack passes straight through a refracted image of $n!", false, victim, 0, ch, TO_VICT);
-                act("You smile and watch $N attack a mirror image of you!", false, victim, 0, ch, TO_CHAR);
+                act("A refracted image of $n's disappears as $N attacks $m!", false, victim, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_DEFENSE_OTHER));
+                act("Your attack passes straight through a refracted image of $n!", false, victim, 0, ch, TO_VICT | ACT_CAT(BRIEF_OWN_DEFENSE));
+                act("You smile and watch $N attack a mirror image of you!", false, victim, 0, ch, TO_CHAR | ACT_CAT(BRIEF_OWN_DEFENSE));
                 aff->modifier--;
               }
               else
@@ -2082,35 +2092,4 @@ void perform_violence(void)
     }
     // End of !IS_NPC(ch)
   }
-}
-/*
- * Rework of disembowel ?
- * 
- * 
-*/
-void disembowel(struct char_data *ch, struct char_data *victim)
-{
-  if (!IS_NPC(victim))
-    return;
-  if (!IS_ROGUE(ch))
-    return;
-  if (MOB_FLAGGED(victim, MOB_NO_DISEMBOWEL))
-    return; 
-  if (GET_POS(victim) < POS_STUNNED)
-    return;
-  if (GET_POS(ch) != POS_FIGHTING)
-    return;
-
-  stop_fighting(ch);
-  stop_fighting(victim);
-  update_pos(victim);
-  raw_kill(victim, ch);
-
-  if (ch != victim && IS_NPC(victim))
-  {
-    if (GROUP(ch))
-      group_gain(ch, victim);
-    else
-      solo_gain(ch, victim);
-  }    
 }

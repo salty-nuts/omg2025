@@ -513,7 +513,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   if (to_char != NULL)
     act(to_char, FALSE, ch, 0, victim, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, FALSE, ch, 0, victim, TO_BRIEF);
+    act(to_room, FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
   if (to_vict != NULL)
     act(to_vict, FALSE, ch, 0, victim, TO_VICT);
 
@@ -738,6 +738,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     accum_duration = TRUE;
     to_vict = "Your body is enfeebled by magic!!";
     to_char = "Your magic enfeebles $N!";
+    to_room = "$n's magic enfeebles $N!";
     break;
 
   case SPELL_ANGELIC_AURA:
@@ -768,6 +769,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       accum_duration = FALSE;
       accum_affect = TRUE;
       to_vict = "$N's holy aura burns the evil from your soul!";
+      to_room = "$n's holy aura burns the evil from $N's soul!";
       send_to_char(ch, "%sYou sunder %s's soul!%s\r\n", BBLU, GET_NAME(victim), KNRM);
       GET_ALIGNMENT(victim) += 100;
       break;
@@ -797,6 +799,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       accum_duration = FALSE;
       accum_affect = TRUE;
       to_vict = "$N's holy aura draws you closer to the Most High!";
+      to_room = "$n's holy aura draws $N closer to the Most High!";
       send_to_char(ch, "%sYou sunder %s's soul!%s\r\n", BBLU, GET_NAME(victim), KNRM);
       GET_ALIGNMENT(victim) += 50;
       break;
@@ -831,6 +834,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       accum_duration = FALSE;
       accum_affect = TRUE;
       to_vict = "$N's holy aura makes you want to repent!";
+      to_room = "$n's holy aura makes $N want to repent!";
       send_to_char(ch, "%sYou sunder %s's soul!%s\r\n", BBLU, GET_NAME(victim), KNRM);
       break;
     }
@@ -850,6 +854,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       SET_BIT_AR(af[0].bitvector, AFF_FLAMES_INSIGHT);
       accum_affect = TRUE;
       to_vict = "You are burning with insightful fire!";
+      to_room = "$n is enveloped in a shield of fire!";
       break;
     }
     break;
@@ -872,6 +877,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       SET_BIT_AR(af[0].bitvector, AFF_DISRUPT);
       accum_affect = TRUE;
       to_vict = "Your soul is disrupted!";
+      to_room = "$n's magic disrupts $N's soul!";
       send_to_char(ch, "%sYou disrupt %s's soul!%s\r\n", BBLU, GET_SHORT(victim), KNRM);
       break;
     }
@@ -884,6 +890,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_RITUAL);
     accum_duration = TRUE;
     to_vict = "The battle ritual heightens your senses.";
+    to_room = "$n is filled with the spirit of battle!";
     break;
 
   case SPELL_BARD_REGEN:
@@ -985,6 +992,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].duration = level;
     accum_duration = TRUE;
     to_vict = "You feel someone protecting you.";
+    to_room = "$n is enveloped in a shield of magical power!";
     break;
 
   case SPELL_BLESS:
@@ -998,6 +1006,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
     accum_duration = TRUE;
     to_vict = "You feel righteous.";
+    to_room = "$n looks more confident.";
     break;
 
   case SPELL_BLINDNESS:
@@ -1223,6 +1232,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_DETECT_ALIGN);
     accum_duration = TRUE;
     to_vict = "Your eyes tingle.";
+    to_room = "$n's eyes briefly glow red.";
     break;
 
   case SPELL_DETECT_INVIS:
@@ -1230,6 +1240,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_DETECT_INVIS);
     accum_duration = TRUE;
     to_vict = "Your eyes tingle.";
+    to_room = "$n's eyes briefly glow red.";
     break;
 
   case SPELL_DETECT_MAGIC:
@@ -1237,6 +1248,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_DETECT_MAGIC);
     accum_duration = TRUE;
     to_vict = "Your eyes tingle.";
+    to_room = "$n's eyes briefly glow red.";
     break;
 
   case SPELL_TRUESIGHT:
@@ -1244,6 +1256,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       break;
     accum_duration = TRUE;
     to_vict = "Your eyes tingle.";
+    to_room = "$n's eyes briefly glow yellow.";
     break;
 
   case SPELL_BARD_HASTE:
@@ -1262,6 +1275,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
         SET_BIT_AR(af[0].bitvector, AFF_HASTE);
       accum_duration = TRUE;
       to_vict = "You feel yourself speed up.";
+      to_room = "$n feels more agile.";
       break;
     }
     break;
@@ -1337,6 +1351,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_FLYING);
     accum_duration = TRUE;
     to_vict = "You float above the ground.";
+    to_room = "$n floats above the ground.";
     break;
 
   case SPELL_FURY:
@@ -1353,6 +1368,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       SET_BIT_AR(af[0].bitvector, AFF_FURY);
       accum_duration = TRUE;
       to_vict = "You are filled with godly fury.";
+      to_room = "$n is filled with godly fury.";
       break;
     }
     break;
@@ -1370,6 +1386,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       af[2].modifier = 5;
       accum_duration = TRUE;
       to_vict = "Your battle prowess is amplified by a furious bard.";
+      to_room = "$n is filled with the fury of the bards.";
       break;
     }
     else
@@ -1385,6 +1402,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       af[2].modifier = 5;
       accum_duration = TRUE;
       to_vict = "The fury of the bards overtakes you.";
+      to_room = "$n is filled with the fury of the bards.";
       SET_BIT_AR(af[0].bitvector, AFF_FURY);
       break;
     }
@@ -1479,6 +1497,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_PASS_DOOR);
     accum_duration = TRUE;
     to_vict = "You can pass through UNLOCKED doors.";
+    to_room = "$n can now pass through UNLOCKED doors.";
     break;
 
   case SPELL_IMP_PASS_DOOR:
@@ -1486,6 +1505,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_IMP_PASS_DOOR);
     accum_duration = TRUE;
     to_vict = "You can pass through LOCKED doors.";
+    to_room = "$n can now pass through LOCKED doors.";
     break;
 
   case SPELL_REGENERATION:
@@ -1506,6 +1526,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
     accum_duration = TRUE;
     to_vict = "You briefly glow yellow as you begin to regenerate.";
+    to_room = "$n briefly glows yellow as $e begins to regenerate.";
     break;
 
   case SPELL_INFRAVISION:
@@ -1513,6 +1534,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_INFRAVISION);
     accum_duration = TRUE;
     to_vict = "Your eyes glow red.";
+    to_room = "$n's eyes briefly glow red.";
     break;
 
   case SPELL_INVISIBLE:
@@ -1612,12 +1634,14 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_RESIST_GOOD);
     accum_duration = TRUE;
     to_vict = "You are warded with holy magic!";
+    to_room = "$n is surrounded by a holy aura.";
     break;
   case SPELL_RESIST_EVIL:
     af[0].duration = level;
     SET_BIT_AR(af[0].bitvector, AFF_RESIST_EVIL);
     accum_duration = TRUE;
     to_vict = "You are warded with evil magic!";
+    to_room = "$n is surrounded by an evil aura.";
     break;
 
   case SPELL_SANCTUARY:
@@ -1631,6 +1655,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       af[0].duration = level;
       accum_duration = TRUE;
       to_vict = "A white aura momentarily surrounds you.";
+      to_room = "$n is surrounded by a white aura.";
       SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
     }
     break;
@@ -1725,6 +1750,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       SET_BIT_AR(af[0].bitvector, AFF_QUICKCAST);
       accum_duration = TRUE;
       to_vict = "Your mental alacrity increases.";
+      to_room = "$n's mental alacrity increases.";
       break;
     }
     break;
@@ -1758,10 +1784,12 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     accum_duration = TRUE;
     accum_affect = TRUE;
     to_vict = "You feel stronger!";
+    to_room = "$n looks stronger!";
     break;
 
   case SPELL_SENSE_LIFE:
     to_vict = "Your feel your awareness improve.";
+    to_room = "$n's awareness improves.";
     af[0].duration = level;
     SET_BIT_AR(af[0].bitvector, AFF_SENSE_LIFE);
     accum_duration = TRUE;
@@ -1772,6 +1800,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_WATERWALK);
     accum_duration = TRUE;
     to_vict = "You feel webbing between your toes.";
+    to_room = "$n's feet seem to glide across the surface of the water.";
     break;
 
   case SPELL_STONE_SKIN:
@@ -1784,6 +1813,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[1].duration = level;
     accum_duration = TRUE;
     to_vict = "Your skin turns hard as stone.";
+    to_room = "$n's skin turns hard as stone.";
     break;
 
   case SPELL_STEEL_SKIN:
@@ -1797,6 +1827,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
     accum_duration = TRUE;
     to_vict = "Your skin turns hard as steel.";
+    to_room = "$n's skin turns hard as steel.";
     break;
 
   case SPELL_MAGE_ARMOR:
@@ -1805,6 +1836,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].duration = level;
     accum_duration = TRUE;
     to_vict = "You are armored in robes of magic.";
+    to_room = "$n is armored in robes of magic.";
     break;
 
   case SPELL_REFRACTED_IMAGE:
@@ -1829,6 +1861,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     accum_duration = TRUE;
     to_char = "You envelope $n in a shield of fire.";
     to_vict = "You are enveloped in a shield of fire!";
+    to_room = "$n is enveloped in a shield of fire!";
     SET_BIT_AR(af[0].bitvector, AFF_FIRESHIELD);
     break;
 
@@ -1838,6 +1871,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].duration = level;
     accum_duration = TRUE;
     send_to_char(ch, "You extend your magical power into a protective shield!\n\r");
+    to_room = "$n is enveloped in a shield of magical power!";
     SET_BIT_AR(af[0].bitvector, AFF_MANASHIELD);
     break;
 
@@ -1857,28 +1891,9 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       af[0].modifier = level;
       af[0].duration = level;
       send_to_char(ch, "You are surrounded by %d mirror images of yourself!\n\r", level);
+      to_room = "$n is surrounded by many mirror images of $mself!";
     }
     break;
-
-    /*     if (IS_NPC(ch))
-        {
-          af[0].modifier = GET_LEVEL(ch) + ch->mob_specials.mob_mult;
-          af[0].duration = GET_LEVEL(ch) + ch->mob_specials.mob_mult;
-          SET_BIT_AR(af[0].bitvector, AFF_MIRROR_IMAGES);
-          accum_duration = TRUE;
-          break;
-        }
-        else
-        {
-          af[0].location = APPLY_MIRROR_IMAGE;
-          af[0].modifier = level;
-          af[0].duration = level;
-          send_to_char(ch, "You are surrounded by %d mirror images of yourself!\n\r", level);
-          SET_BIT_AR(af[0].bitvector, AFF_MIRROR_IMAGES);
-          accum_duration = TRUE;
-          accum_affect = TRUE;
-          break;
-        } */
   case SPELL_PARALYZE:
     if (MOB_FLAGGED(victim, MOB_NO_DEBUFF))
     {
@@ -1976,7 +1991,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   if (to_vict != NULL)
     act(to_vict, FALSE, victim, 0, ch, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, TRUE, victim, 0, ch, TO_ROOM);
+    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
 }
 
 /* This function is used to provide services to mag_groups.  This function is
@@ -2098,7 +2113,7 @@ void mag_bard(int level, struct char_data *ch, int spellnum, int savetype, bool 
   if (spellnum == SPELL_BARD_RALLY)
   {
     send_to_char(ch, "You shout a courageous rallying cry and charge the enemy!\r\n");
-    act("You are encouraged by $n's heroic rallying cry!", FALSE, ch, 0, NULL, TO_BRIEF);
+    act("You are encouraged by $n's heroic rallying cry!", FALSE, ch, 0, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
   }
 
   if (!IS_NPC(ch))
@@ -2106,28 +2121,28 @@ void mag_bard(int level, struct char_data *ch, int spellnum, int savetype, bool 
     {
     case SPELL_BARD_HEAL:
       send_to_char(ch, "You play a soft minuet of mending on %s\r\n", GET_OBJ_SHORT(inst));
-      act("$n plays a soft minuet on $p.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("$n plays a soft minuet on $p.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     case SPELL_BARD_HEAL2:
       send_to_char(ch, "You play a hymn of healing on %s\r\n", GET_OBJ_SHORT(inst));
-      act("$n plays a hymn of healing on $p.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("$n plays a hymn of healing on $p.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     case SPELL_BARD_HEAL3:
       send_to_char(ch, "You play a march of miracle on %s\r\n", GET_OBJ_SHORT(inst));
-      act("$n plays a march of miracle on $p.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("$n plays a march of miracle on $p.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     }
   else
     switch (spellnum)
     {
     case SPELL_BARD_HEAL:
-      act("A soft minuet emanates from $n.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("A soft minuet emanates from $n.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     case SPELL_BARD_HEAL2:
-      act("A hymn of healing emanates from $n.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("A hymn of healing emanates from $n.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     case SPELL_BARD_HEAL3:
-      act("A march of miracle emanates from $n.", FALSE, ch, inst, NULL, TO_BRIEF);
+      act("A march of miracle emanates from $n.", FALSE, ch, inst, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
       break;
     }
   if (tone)
@@ -2277,7 +2292,7 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   case SPELL_DIVINE_DECREE:
     //    inst = GET_EQ(ch, WEAR_HOLD);
     to_char = "Your voice booms a divine decree from the Most High!";
-    act("Fanfare erupts as $n issues a divine proclaimation.", FALSE, ch, NULL, NULL, TO_BRIEF);
+    act("Fanfare erupts as $n issues a divine proclaimation.", FALSE, ch, NULL, NULL, TO_NOTVICT | ACT_CAT(BRIEF_SONGS));
     break;
   default:
     break;
@@ -2286,7 +2301,7 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   if (to_char != NULL)
     act(to_char, FALSE, ch, inst, 0, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, FALSE, ch, inst, 0, TO_BRIEF);
+    act(to_room, FALSE, ch, inst, 0, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
 
   for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch)
   {
@@ -2437,7 +2452,7 @@ void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
       mob->player.short_descr = strdup(GET_NAME(ch));
       mob->player.long_descr = strdup(desc);
     }
-    act(mag_summon_msgs[msg], FALSE, ch, 0, mob, TO_ROOM);
+    act(mag_summon_msgs[msg], FALSE, ch, 0, mob, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
     load_mtrigger(mob);
     add_follower(mob, ch);
 
@@ -2497,19 +2512,19 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   {
   case SPELL_HEAL:
     modifier = 15;
-    act("$n utters a prayer and $N is healed!", FALSE, ch, 0, victim, TO_NOTVICT);
+    act("$n utters a prayer and $N is healed!", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
     act("You utter a prayer and $N is healed!", FALSE, ch, 0, victim, TO_CHAR);
     send_to_char(victim, "Your wounds are healed!\n\r");
     break;
   case SPELL_POWERHEAL:
     modifier = 25;
-    act("$n utters a prayer and $N is powerfully healed!", FALSE, ch, 0, victim, TO_NOTVICT);
+    act("$n utters a prayer and $N is powerfully healed!", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
     act("You utter a prayer and $N is powerfully healed!", FALSE, ch, 0, victim, TO_CHAR);
     send_to_char(victim, "Your wounds are powerfully healed!\n\r");
     break;
   case SPELL_MIRACLE:
     modifier = 50;
-    act("$n utters a prayer and $N is miraculously healed!", FALSE, ch, 0, victim, TO_NOTVICT);
+    act("$n utters a prayer and $N is miraculously healed!", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
     act("You utter a prayer and $N is miraculously healed!", FALSE, ch, 0, victim, TO_CHAR);
     send_to_char(victim, "Your wounds are miraculously healed!\n\r");
     break;
@@ -2530,7 +2545,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     break;
   case SPELL_HAND_OF_GOD:
     modifier = 1;
-    act("The hand of God descends from heaven and bathes $N in healing light.", FALSE, ch, 0, victim, TO_NOTVICT);
+    act("The hand of God descends from heaven and bathes $N in healing light.", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
     act("You call upon the hand of God to touch $N with healing!", FALSE, ch, 0, victim, TO_CHAR);
     send_to_char(victim, "The hand of God descends from heaven and bathes you in healing light.\r\n");
     break;
@@ -2750,7 +2765,7 @@ void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
   if (to_vict != NULL)
     act(to_vict, FALSE, victim, 0, ch, TO_CHAR);
   if (to_room != NULL)
-    act(to_room, TRUE, victim, 0, ch, TO_ROOM);
+    act(to_room, TRUE, victim, 0, ch, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
 }
 
 void mag_alter_objs(int level, struct char_data *ch, struct obj_data *obj,
@@ -2858,7 +2873,7 @@ void mag_creations(int level, struct char_data *ch, int spellnum)
     return;
   }
   obj_to_char(tobj, ch);
-  act("$n creates $p.", FALSE, ch, tobj, 0, TO_ROOM);
+  act("$n creates $p.", FALSE, ch, tobj, 0, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
   act("You create $p.", FALSE, ch, tobj, 0, TO_CHAR);
   load_otrigger(tobj);
 }

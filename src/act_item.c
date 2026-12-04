@@ -1,5 +1,5 @@
 /**************************************************************************
- *  File: act.item.c                                        Part of tbaMUD *
+ *  File: act_item.c                                        Part of tbaMUD *
  *  Usage: Object handling routines -- get/drop and container handling.    *
  *                                                                         *
  *  All rights reserved.  See license for complete information.            *
@@ -90,7 +90,7 @@ static void perform_put(struct char_data *ch, struct obj_data *obj, struct obj_d
     obj_from_char(obj);
     obj_to_obj(obj, cont);
 
-    act("$n puts $p in $P.", TRUE, ch, obj, cont, TO_ROOM);
+    act("$n puts $p in $P.", TRUE, ch, obj, cont, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
 
     /* Yes, I realize this is strange until we have auto-equip on rent. -gg */
     if (OBJ_FLAGGED(obj, ITEM_NODROP) && !OBJ_FLAGGED(cont, ITEM_NODROP))
@@ -252,7 +252,7 @@ static void perform_get_from_container(struct char_data *ch, struct obj_data *ob
       obj_from_obj(obj);
       obj_to_char(obj, ch);
       act("You get $p from $P.", FALSE, ch, obj, cont, TO_CHAR);
-      act("$n gets $p from $P.", TRUE, ch, obj, cont, TO_ROOM);
+      act("$n gets $p from $P.", TRUE, ch, obj, cont, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
       get_check_money(ch, obj);
     }
   }
@@ -327,7 +327,7 @@ static int perform_get_from_room(struct char_data *ch, struct obj_data *obj)
     obj_from_room(obj);
     obj_to_char(obj, ch);
     act("You get $p.", FALSE, ch, obj, 0, TO_CHAR);
-    act("$n gets $p.", TRUE, ch, obj, 0, TO_ROOM);
+    act("$n gets $p.", TRUE, ch, obj, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
     get_check_money(ch, obj);
     return (1);
   }
@@ -554,7 +554,7 @@ static int perform_drop(struct char_data *ch, struct obj_data *obj,
   act(buf, FALSE, ch, obj, 0, TO_CHAR);
 
   snprintf(buf, sizeof(buf), "$n %ss $p.%s", sname, VANISH(mode));
-  act(buf, TRUE, ch, obj, 0, TO_ROOM);
+  act(buf, TRUE, ch, obj, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
 
   obj_from_char(obj);
 
@@ -745,7 +745,7 @@ static void perform_give(struct char_data *ch, struct char_data *vict,
   obj_to_char(obj, vict);
   act("You give $p to $N.", FALSE, ch, obj, vict, TO_CHAR);
   act("$n gives you $p.", FALSE, ch, obj, vict, TO_VICT);
-  act("$n gives $p to $N.", TRUE, ch, obj, vict, TO_NOTVICT);
+  act("$n gives $p to $N.", TRUE, ch, obj, vict, TO_NOTVICT | ACT_CAT(BRIEF_ITEMS));
 
   autoquest_trigger_check(ch, vict, obj, AQ_OBJ_RETURN);
 }
@@ -795,7 +795,7 @@ static void perform_give_gold(struct char_data *ch, struct char_data *vict, long
     act(buf, FALSE, ch, 0, vict, TO_VICT);
 
     snprintf(buf, sizeof(buf), "$n gives %s to $N.", money_desc(amount));
-    act(buf, TRUE, ch, 0, vict, TO_NOTVICT);
+    act(buf, TRUE, ch, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_ITEMS));
 
     if (IS_NPC(ch) || (GET_LEVEL(ch) < LVL_GOD))
       decrease_gold(ch, amount);
@@ -1088,7 +1088,7 @@ ACMD(do_drink)
   }
   else
   {
-    act("$n sips from $p.", TRUE, ch, temp, 0, TO_ROOM);
+    act("$n sips from $p.", TRUE, ch, temp, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
     send_to_char(ch, "It tastes like %s.\r\n", drinks[GET_OBJ_VAL(temp, 2)]);
     amount = 1;
   }
@@ -1198,12 +1198,12 @@ ACMD(do_eat)
   if (subcmd == SCMD_EAT)
   {
     act("You eat $p.", FALSE, ch, food, 0, TO_CHAR);
-    act("$n eats $p.", TRUE, ch, food, 0, TO_ROOM);
+    act("$n eats $p.", TRUE, ch, food, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
   }
   else
   {
     act("You nibble a little bit of $p.", FALSE, ch, food, 0, TO_CHAR);
-    act("$n tastes a little bit of $p.", TRUE, ch, food, 0, TO_ROOM);
+    act("$n tastes a little bit of $p.", TRUE, ch, food, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
   }
 
   amount = (subcmd == SCMD_EAT ? GET_OBJ_VAL(food, 0) : 1);
@@ -1480,7 +1480,7 @@ static void wear_message(struct char_data *ch, struct obj_data *obj, int where)
         "You slide $p around your wrist."}
   };
 
-  act(wear_messages[where][0], TRUE, ch, obj, 0, TO_ROOM);
+  act(wear_messages[where][0], TRUE, ch, obj, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
   act(wear_messages[where][1], FALSE, ch, obj, 0, TO_CHAR);
 }
 
@@ -1930,7 +1930,7 @@ static void perform_remove(struct char_data *ch, int pos, bool silent)
 
       obj_to_char(unequip_char(ch, pos), ch);
       act("You stop using $p.", FALSE, ch, obj, 0, TO_CHAR);
-      act("$n stops using $p.", TRUE, ch, obj, 0, TO_ROOM);
+      act("$n stops using $p.", TRUE, ch, obj, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
     }
   }
   if (silent == TRUE)
@@ -2065,7 +2065,7 @@ ACMD(do_sac)
     return;
   }
 
-  act("$n sacrifices $p.", FALSE, ch, j, 0, TO_ROOM);
+  act("$n sacrifices $p.", FALSE, ch, j, 0, TO_ROOM | ACT_CAT(BRIEF_ITEMS));
 
   /*
   Updated by Salty

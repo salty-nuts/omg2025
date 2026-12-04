@@ -22,17 +22,18 @@
 #include "screen.h"
 
 /* Internal (static) functions */
-static void prefedit_setup(struct descriptor_data *d, struct char_data *vict);
+static void prefedit_setup(struct descriptor_data *d, struct char_data *vict, bool start_in_brief);
 static void prefedit_save_to_char(struct descriptor_data *d);
 static void prefedit_disp_main_menu(struct descriptor_data *d);
 static void prefedit_disp_toggles_menu(struct descriptor_data *d);
+static void prefedit_disp_brief_menu(struct descriptor_data *d);
 static void prefedit_disp_prompt_menu(struct descriptor_data *d);
 static void prefedit_disp_color_menu(struct descriptor_data *d);
 static void prefedit_disp_syslog_menu(struct descriptor_data *d);
 
 /* Note: there is no setup_new, as you can ONLY edit an existing player */
 /*       vict is normally = d->character, except when imps edit players */
-static void prefedit_setup(struct descriptor_data *d, struct char_data *vict)
+static void prefedit_setup(struct descriptor_data *d, struct char_data *vict, bool start_in_brief)
 {
   int i;
   struct prefs_data *toggles;
@@ -46,17 +47,23 @@ static void prefedit_setup(struct descriptor_data *d, struct char_data *vict)
   /* no strings to allocate space for */
   for (i = 0; i < PR_ARRAY_MAX; i++)
     toggles->pref_flags[i] = PRF_FLAGS(vict)[i];
+  for (i = 0; i < BRF_ARRAY_MAX; i++)
+    toggles->brief_flags[i] = BRIEF_FLAGS(vict)[i];
 
   toggles->wimp_level = GET_WIMP_LEV(vict);
   toggles->page_length = GET_PAGE_LENGTH(vict);
   toggles->screen_width = GET_SCREEN_WIDTH(vict);
+  toggles->started_in_brief = start_in_brief;
 
   toggles->ch = vict;
 
   /*. Attach toggles copy to editors descriptor .*/
   OLC_PREFS(d) = toggles;
   OLC_VAL(d) = 0;
-  prefedit_disp_main_menu(d);
+  if (start_in_brief)
+    prefedit_disp_brief_menu(d);
+  else
+    prefedit_disp_main_menu(d);
 }
 
 static void prefedit_save_to_char(struct descriptor_data *d)
@@ -69,8 +76,9 @@ static void prefedit_save_to_char(struct descriptor_data *d)
   if (vict && vict->desc && IS_PLAYING(vict->desc))
   {
     for (i = 0; i < PR_ARRAY_MAX; i++)
-      PRF_FLAGS(vict)
-      [i] = OLC_PREFS(d)->pref_flags[i];
+      PRF_FLAGS(vict)[i] = OLC_PREFS(d)->pref_flags[i];
+    for (i = 0; i < BRF_ARRAY_MAX; i++)
+      BRIEF_FLAGS(vict)[i] = OLC_PREFS(d)->brief_flags[i];
 
     GET_WIMP_LEV(vict) = OLC_PREFS(d)->wimp_level;
     GET_PAGE_LENGTH(vict) = OLC_PREFS(d)->page_length;
@@ -154,6 +162,8 @@ static void prefedit_disp_main_menu(struct descriptor_data *d)
                PREFEDIT_GET_WIMP_LEV, CCCYN(d->character, C_NRM), CCNRM(d->character, C_NRM));
 
   send_to_char(d->character, "%sT%s) Toggle Preferences...\r\n",
+               CBYEL(d->character, C_NRM), CCNRM(d->character, C_NRM));
+  send_to_char(d->character, "%sB%s) Brief Message Filters...\r\n",
                CBYEL(d->character, C_NRM), CCNRM(d->character, C_NRM));
 
   /* Imm Prefs */
@@ -310,6 +320,84 @@ static void prefedit_disp_toggles_menu(struct descriptor_data *d)
                CBYEL(d->character, C_NRM), CCNRM(d->character, C_NRM));
 
   OLC_MODE(d) = PREFEDIT_TOGGLE_MENU;
+}
+
+static const char *brief_state_tag(struct char_data *ch, unsigned int hidden)
+{
+  static char tag[64];
+  snprintf(tag, sizeof(tag), "%s[%s%s%s]%s",
+           CCCYN(ch, C_NRM),
+           hidden ? CBRED(ch, C_NRM) : CBGRN(ch, C_NRM),
+           hidden ? "HIDDEN" : "SHOWN ",
+           CCCYN(ch, C_NRM),
+           CCNRM(ch, C_NRM));
+  return tag;
+}
+
+static void prefedit_disp_brief_menu(struct descriptor_data *d)
+{
+  struct char_data *ch = d->character;
+  struct char_data *vict = PREFEDIT_GET_CHAR;
+  const char *yel = CBYEL(ch, C_NRM);
+  const char *wht = CBWHT(ch, C_NRM);
+  const char *nrm = CCNRM(ch, C_NRM);
+
+  send_to_char(ch,
+               "\r\n%sBrief Message Filters for %s%s\r\n"
+               "  %s[SHOWN ]%s = displayed   %s[HIDDEN]%s = suppressed\r\n\r\n",
+               CCYEL(ch, C_NRM), GET_NAME(vict), nrm,
+               CBGRN(ch, C_NRM), nrm, CBRED(ch, C_NRM), nrm);
+
+  send_to_char(ch, "%sCombat (Others):%s\r\n", wht, nrm);
+  send_to_char(ch, "  %s 1%s) Others' Auto Melee Attacks : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_COMBAT_OTHER)));
+  send_to_char(ch, "   %s 2%s) Others' Active Skills     : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SKILLS_OTHER)));
+  send_to_char(ch, "  %s 3%s) Others' Defenses           : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_DEFENSE_OTHER)));
+  send_to_char(ch, "   %s 4%s) Boss Telegraphs/Focus     : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_BOSS)));
+  send_to_char(ch, "  %s 5%s) Rescues/Taunts/Blocks      : %s\r\n\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_RESCUE_TAUNT)));
+
+  send_to_char(ch, "%sCombat (Own):%s\r\n", wht, nrm);
+  send_to_char(ch, "  %s 6%s) Own Weapon/Skill Misses    : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_MISS)));
+  send_to_char(ch, "   %s 7%s) Own/Opponent Defenses     : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_DEFENSE)));
+  send_to_char(ch, "  %s 8%s) Combat Proc/Flavor Spam    : %s\r\n\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_PROCS)));
+
+  send_to_char(ch, "%sMagic & Music:%s\r\n", wht, nrm);
+  send_to_char(ch, "  %s 9%s) Others' Spells/Effects     : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SPELLS_OTHER)));
+  send_to_char(ch, "   %s10%s) Others' Heals             : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_HEALS_OTHER)));
+  send_to_char(ch, "  %s11%s) Bard Songs & Dances        : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SONGS)));
+  send_to_char(ch, "   %s12%s) Spell Syllables           : %s\r\n\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_OWN_SYLLABLES)));
+
+  send_to_char(ch, "%sWorld & Room:%s\r\n", wht, nrm);
+  send_to_char(ch, "  %s13%s) Room Descriptions (brief)  : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_FLAGGED(PRF_BRIEF)));
+  send_to_char(ch, "   %s14%s) Arrivals & Departures     : %s\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_MOVEMENT)));
+  send_to_char(ch, "  %s15%s) Others' Item Actions       : %s",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_ITEMS)));
+  send_to_char(ch, "   %s16%s) Others' Emotes/Socials    : %s\r\n\r\n",
+               yel, nrm, brief_state_tag(ch, PREFEDIT_BRIEF_FLAGGED(BRIEF_SOCIALS)));
+
+  send_to_char(ch,
+               "%sPresets:%s\r\n"
+               "  %sA%s) Show All   %sC%s) Combat Brief   %sM%s) Minimal (Quiet)\r\n"
+               "  %sQ%s) %s\r\n\r\n"
+               "Enter choice (1-16, A/C/M, Q) : ",
+               wht, nrm,
+               yel, nrm, yel, nrm, yel, nrm,
+               yel, nrm, OLC_PREFS(d)->started_in_brief ? "Quit" : "Back to Preferences Menu");
+
+  OLC_MODE(d) = PREFEDIT_BRIEF_MENU;
 }
 
 static void prefedit_disp_prompt_menu(struct descriptor_data *d)
@@ -471,6 +559,11 @@ void prefedit_parse(struct descriptor_data *d, char *arg)
     case 't':
     case 'T':
       prefedit_disp_toggles_menu(d);
+      return;
+
+    case 'b':
+    case 'B':
+      prefedit_disp_brief_menu(d);
       return;
 
     case 'd':
@@ -860,6 +953,111 @@ void prefedit_parse(struct descriptor_data *d, char *arg)
     }
     prefedit_disp_prompt_menu(d);
     return;
+
+  case PREFEDIT_BRIEF_MENU:
+    switch (*arg)
+    {
+    case 'q':
+    case 'Q':
+      if (OLC_PREFS(d)->started_in_brief)
+      {
+        if (OLC_VAL(d))
+        {
+          send_to_char(d->character, "Do you wish to save these brief filter settings? : ");
+          OLC_MODE(d) = PREFEDIT_CONFIRM_SAVE;
+        }
+        else
+          cleanup_olc(d, CLEANUP_ALL);
+      }
+      else
+        prefedit_disp_main_menu(d);
+      return;
+
+    case 'a':
+    case 'A':
+    {
+      int i;
+      for (i = 0; i < BRF_ARRAY_MAX; i++)
+        PREFEDIT_GET_BRIEF_FLAGS[i] = 0;
+      REMOVE_BIT_AR(PREFEDIT_GET_FLAGS, PRF_BRIEF);
+      OLC_VAL(d) = 1;
+      prefedit_disp_brief_menu(d);
+      return;
+    }
+
+    case 'c':
+    case 'C':
+    {
+      int i;
+      for (i = 0; i < BRF_ARRAY_MAX; i++)
+        PREFEDIT_GET_BRIEF_FLAGS[i] = 0;
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_COMBAT_OTHER);
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_DEFENSE_OTHER);
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_OWN_MISS);
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_SPELLS_OTHER);
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_HEALS_OTHER);
+      SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, BRIEF_OWN_SYLLABLES);
+      OLC_VAL(d) = 1;
+      prefedit_disp_brief_menu(d);
+      return;
+    }
+
+    case 'm':
+    case 'M':
+    {
+      int i;
+      for (i = 0; i < BRF_ARRAY_MAX; i++)
+        PREFEDIT_GET_BRIEF_FLAGS[i] = 0;
+      for (i = 0; i < NUM_BRIEF_FLAGS; i++)
+      {
+        if (i != BRIEF_BOSS && i != BRIEF_RESCUE_TAUNT)
+          SET_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, i);
+      }
+      SET_BIT_AR(PREFEDIT_GET_FLAGS, PRF_BRIEF);
+      OLC_VAL(d) = 1;
+      prefedit_disp_brief_menu(d);
+      return;
+    }
+
+    default:
+    {
+      static const int brief_menu_flags[16] = {
+          BRIEF_COMBAT_OTHER,  /* 1 */
+          BRIEF_SKILLS_OTHER,  /* 2 */
+          BRIEF_DEFENSE_OTHER, /* 3 */
+          BRIEF_BOSS,          /* 4 */
+          BRIEF_RESCUE_TAUNT,  /* 5 */
+          BRIEF_OWN_MISS,      /* 6 */
+          BRIEF_OWN_DEFENSE,   /* 7 */
+          BRIEF_OWN_PROCS,     /* 8 */
+          BRIEF_SPELLS_OTHER,  /* 9 */
+          BRIEF_HEALS_OTHER,   /* 10 */
+          BRIEF_SONGS,         /* 11 */
+          BRIEF_OWN_SYLLABLES, /* 12 */
+          -1,                  /* 13: PRF_BRIEF */
+          BRIEF_MOVEMENT,      /* 14 */
+          BRIEF_ITEMS,         /* 15 */
+          BRIEF_SOCIALS        /* 16 */
+      };
+      number = atoi(arg);
+      if (number == 13)
+      {
+        TOGGLE_BIT_AR(PREFEDIT_GET_FLAGS, PRF_BRIEF);
+        OLC_VAL(d) = 1;
+      }
+      else if (number >= 1 && number <= 16)
+      {
+        TOGGLE_BIT_AR(PREFEDIT_GET_BRIEF_FLAGS, brief_menu_flags[number - 1]);
+        OLC_VAL(d) = 1;
+      }
+      else
+        send_to_char(d->character, "%sInvalid choice!%s\r\n", CBRED(d->character, C_NRM), CCNRM(d->character, C_NRM));
+
+      prefedit_disp_brief_menu(d);
+      return;
+    }
+    }
+
   default:
     /* we should never get here */
     mudlog(BRF, LVL_BUILDER, TRUE, "SYSERR: Reached default case in parse_prefedit");
@@ -1009,29 +1207,29 @@ void prefedit_Restore_Defaults(struct descriptor_data *d)
   if (PREFEDIT_FLAGGED(PRF_AUTODOOR))
     SET_BIT_AR(PREFEDIT_GET_FLAGS, PRF_AUTODOOR);
 
+  /* Clear all per-category brief message filters (show all by default) */
+  {
+    int i;
+    for (i = 0; i < BRF_ARRAY_MAX; i++)
+      PREFEDIT_GET_BRIEF_FLAGS[i] = 0;
+  }
+
   /* Other (non-toggle) options */
   PREFEDIT_GET_WIMP_LEV = 0;     /* Wimpy off by default */
   PREFEDIT_GET_PAGELENGTH = 22;  /* Default telnet screen is 22 lines   */
   PREFEDIT_GET_SCREENWIDTH = 80; /* Default telnet screen is 80 columns */
 }
 
-ACMD(do_oasis_prefedit)
+static void start_prefedit(struct char_data *ch, char *argument, bool start_in_brief)
 {
   struct descriptor_data *d;
   struct char_data *vict;
-  char buf[MAX_STRING_LENGTH];
-  char buf1[MAX_STRING_LENGTH];
-  char buf2[MAX_STRING_LENGTH];
+  char buf[MAX_INPUT_LENGTH];
+  char buf1[MAX_INPUT_LENGTH];
+  char buf2[MAX_INPUT_LENGTH];
 
-  /****************************************************************************/
-  /** Parse any arguments.                                                   **/
-  /****************************************************************************/
   two_arguments(argument, buf1, buf2);
 
-  /****************************************************************************/
-  /** If there aren't any arguments...well...they can only modify their      **/
-  /** own toggles, can't they?                                               **/
-  /****************************************************************************/
   if (!*buf1)
   {
     vict = ch;
@@ -1056,9 +1254,6 @@ ACMD(do_oasis_prefedit)
     return;
   }
 
-  /****************************************************************************/
-  /** Check that whatever it is isn't already being edited.                  **/
-  /****************************************************************************/
   for (d = descriptor_list; d; d = d->next)
   {
     if (STATE(d) == CON_PREFEDIT)
@@ -1068,24 +1263,21 @@ ACMD(do_oasis_prefedit)
         if (ch == vict)
           send_to_char(ch, "Your preferences are currently being edited by %s.\r\n", PERS(d->character, ch));
         else
-          sprintf(buf, "$S$u preferences are currently being edited by %s.", PERS(d->character, ch));
-        act(buf, FALSE, ch, 0, vict, TO_CHAR);
+        {
+          snprintf(buf, sizeof(buf), "$S$u preferences are currently being edited by %s.", PERS(d->character, ch));
+          act(buf, FALSE, ch, 0, vict, TO_CHAR);
+        }
         return;
       }
     }
   }
 
-  /****************************************************************************/
-  /** Point d to the builder's descriptor (for easier typing later).         **/
-  /****************************************************************************/
   d = ch->desc;
 
-  /****************************************************************************/
-  /** Give the descriptor an OLC structure.                                  **/
-  /****************************************************************************/
   if (d->olc)
   {
-    mudlog(BRF, LVL_IMMORT, TRUE, "SYSERR: do_oasis_prefedit: Player already had olc structure.");
+    mudlog(BRF, LVL_IMMORT, TRUE, "SYSERR: %s: Player already had olc structure.",
+           start_in_brief ? "do_oasis_briefedit" : "do_oasis_prefedit");
     free(d->olc);
   }
 
@@ -1093,23 +1285,21 @@ ACMD(do_oasis_prefedit)
 
   OLC_NUM(d) = 0;
 
-  /****************************************************************************/
-  /** If this is a new quest, setup a new quest, otherwise setup the       **/
-  /** existing quest.                                                       **/
-  /****************************************************************************/
-  prefedit_setup(d, vict);
+  prefedit_setup(d, vict, start_in_brief);
 
   STATE(d) = CON_PREFEDIT;
 
-  /****************************************************************************/
-  /** Send the OLC message to the players in the same room as the builder.   **/
-  /****************************************************************************/
-  act("$n starts editing toggles.", TRUE, d->character, 0, 0, TO_ROOM);
+  act(start_in_brief ? "$n starts editing brief message filters." : "$n starts editing toggles.",
+      TRUE, d->character, 0, 0, TO_ROOM);
   SET_BIT_AR(PLR_FLAGS(ch), PLR_WRITING);
+}
 
-  /****************************************************************************/
-  /** Log the OLC message.                                                   **/
-  /****************************************************************************/
-  /* No need - done elsewhere */
-  //  mudlog(CMP, LVL_IMMORT, TRUE, "OLC: (prefedit) %s starts editing toggles for %s", GET_NAME(ch), GET_NAME(vict));
+ACMD(do_oasis_prefedit)
+{
+  start_prefedit(ch, argument, FALSE);
+}
+
+ACMD(do_oasis_briefedit)
+{
+  start_prefedit(ch, argument, TRUE);
 }

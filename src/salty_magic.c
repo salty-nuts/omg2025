@@ -130,7 +130,7 @@ ACMD(do_dance)
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_SLOW_DANCE);
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_WAR_DANCE);
     send_to_char(ch, "You stop dancing.\n\r");
-    act("$n is no longer dancing.", TRUE, ch, 0, 0, TO_ROOM);
+    act("$n is no longer dancing.", TRUE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SONGS));
     save_char(ch);
   }
 }
@@ -170,7 +170,7 @@ ACMD(do_ritual)
   }
 
   act("You begin the battle ritual!", FALSE, ch, 0, NULL, TO_CHAR);
-  act("$n begins an ancient skaldic ritual!", FALSE, ch, 0, 0, TO_ROOM);
+  act("$n begins an ancient skaldic ritual!", FALSE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SONGS));
 
   GET_MANA(ch) -= cost;
   NEW_EVENT(eRITUAL, ch, NULL, 3 * PASSES_PER_SEC);
@@ -196,20 +196,20 @@ EVENTFUNC(event_ritual)
   if (GET_POS(ch) != POS_FIGHTING)
   {
     send_to_char(ch, "The battle is over, no need for the ritual!\n\r");
-    act("$n stops $s ritual as combat ends.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("$n stops $s ritual as combat ends.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SONGS));
     return 0;
   }
   if (GET_MANA(ch) < cost)
   {
     send_to_char(ch, "You are exhausted from performing the ritual.\n\r");
-    act("$n suddenly stops the ritual due to exhaustion.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("$n suddenly stops the ritual due to exhaustion.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SONGS));
     return 0;
   }
 
   if (rand_number(1, 101) > prob)
   {
     send_to_char(ch, "You lost your place, you must restart the ritual.\r\n");
-    act("$n seems to have lost $s place in the ritual.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("$n seems to have lost $s place in the ritual.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SONGS));
     check_improve(ch, SKILL_BARD_RITUAL, FALSE);
     return 0;
   }
@@ -268,7 +268,7 @@ ACMD(do_bolster)
   }
 
   act("You begin bolstering your allies!", FALSE, ch, 0, NULL, TO_CHAR);
-  act("$n begins bolstering $s allies!", FALSE, ch, 0, 0, TO_ROOM);
+  act("$n begins bolstering $s allies!", FALSE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
 
   GET_MANA(ch) -= cost;
   NEW_EVENT(eBOLSTER, ch, NULL, 3 * PASSES_PER_SEC);
@@ -294,20 +294,20 @@ EVENTFUNC(event_bolster)
   if (GET_POS(ch) != POS_FIGHTING)
   {
     send_to_char(ch, "The battle is over, no need to bolster your allies!\n\r");
-    act("$n stops bolstering $s allies as combat ends.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("$n stops bolstering $s allies as combat ends.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
     return 0;
   }
   if (GET_MANA(ch) < cost)
   {
     send_to_char(ch, "You are mentally exhausted from bolstering your allies.\n\r");
-    act("$n suddenly stops bolstering $s allies due to mental exhaustion.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("$n suddenly stops bolstering $s allies due to mental exhaustion.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
     return 0;
   }
 
   if (rand_number(1, 101) > prob)
   {
     send_to_char(ch, "In the heat of battle you forget to bolster your allies.\r\n");
-    act("Intently focused on the battle at hand, $n forgets to bolster $s allies.", FALSE, ch, 0, NULL, TO_ROOM);
+    act("Intently focused on the battle at hand, $n forgets to bolster $s allies.", FALSE, ch, 0, NULL, TO_ROOM | ACT_CAT(BRIEF_SPELLS_OTHER));
     check_improve(ch, SKILL_BOLSTER_ALLIES, FALSE);
     return 0;
   }

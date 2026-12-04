@@ -126,7 +126,7 @@ void add_follower(struct char_data *ch, struct char_data *leader);
 void stop_follower(struct char_data *ch);
 bool circle_follow(struct char_data *ch, struct char_data *victim);
 
-/* in act.informative.c */
+/* in act_informative.c */
 void look_at_room(struct char_data *ch, int mode);
 void add_history(struct char_data *ch, char *msg, int type);
 
@@ -189,7 +189,7 @@ void char_from_furniture(struct char_data *ch);
 
 /** Number of real life seconds per mud hour.
  * @todo The definitions based on SECS_PER_MUD_HOUR should be configurable.
- * See act.informative.c and utils.c for other places to change. */
+ * See act_informative.c and utils.c for other places to change. */
 #define SECS_PER_MUD_HOUR 60
 /** Real life seconds in one mud day.
  * Current calculation = 30 real life minutes. */
@@ -399,6 +399,8 @@ void char_from_furniture(struct char_data *ch);
 #define PLR_FLAGS(ch) ((ch)->char_specials.saved.act)
 /** Preference flags on a player (not to be used on mobs). */
 #define PRF_FLAGS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.pref))
+/** Per-category brief message filter flags on a player (not to be used on mobs). */
+#define BRIEF_FLAGS(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.brief))
 /** Affect flags on the NPC or PC. */
 #define AFF_FLAGS(ch) ((ch)->char_specials.saved.affected_by)
 /** Room flags.
@@ -435,6 +437,8 @@ void char_from_furniture(struct char_data *ch);
 #define AFF_FLAGGED(ch, flag) (IS_SET_AR(AFF_FLAGS(ch), (flag)))
 /** 1 if flag is set in the preferences bitarray, 0 if not. */
 #define PRF_FLAGGED(ch, flag) (IS_SET_AR(PRF_FLAGS(ch), (flag)))
+/** 1 if ch is a PC and brief message filter flag is set, 0 if not. */
+#define BRIEF_FLAGGED(ch, flag) (!IS_NPC(ch) && IS_SET_AR(BRIEF_FLAGS(ch), (flag)))
 /** 1 if flag is set in the room of loc, 0 if not. */
 #define ROOM_FLAGGED(loc, flag) (IS_SET_AR(ROOM_FLAGS(loc), (flag)))
 /** 1 if flag is set in the zone of rnum, 0 if not. */

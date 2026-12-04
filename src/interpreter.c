@@ -114,6 +114,7 @@ cpp_extern const struct command_info cmd_info[] = {
     {"blast", "blas", POS_FIGHTING, do_blast, 1,0},
     {"bolster", "bol", POS_FIGHTING, do_bolster, 1, 0},
     {"brief", "br", POS_DEAD, do_gen_tog, 0, SCMD_BRIEF},
+    {"briefedit", "briefe", POS_DEAD, do_oasis_briefedit, 0, 0},
     {"buildwalk", "buildwalk", POS_STANDING, do_gen_tog, LVL_BUILDER, SCMD_BUILDWALK},
     {"buy", "bu", POS_STANDING, do_not_here, 0, 0},
     {"bug", "bug", POS_DEAD, do_ibt, 0, SCMD_BUG},

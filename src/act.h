@@ -21,7 +21,7 @@
 #include "utils.h" /* for the ACMD macro */
 
 /*****************************************************************************
- * Begin Functions and defines for act.comm.c
+ * Begin Functions and defines for act_comm.c
  ****************************************************************************/
 /* functions with subcommands */
 /* do_gen_comm */
@@ -48,7 +48,7 @@ ACMD(do_reply);
 ACMD(do_tell);
 ACMD(do_write);
 /*****************************************************************************
- * Begin Functions and defines for act.informative.c
+ * Begin Functions and defines for act_informative.c
  ****************************************************************************/
 /* Utility Functions */
 /** @todo Move to a utility library */
@@ -106,7 +106,7 @@ ACMD(do_who);
 ACMD(do_whois);
 ACMD(do_affect);
 /*****************************************************************************
- * Begin Functions and defines for act.item.c
+ * Begin Functions and defines for act_item.c
  ****************************************************************************/
 /* Utility Functions */
 /** @todo Compare with needs of find_eq_pos_script. */
@@ -148,7 +148,7 @@ ACMD(do_claim);
 bool claim_obj(struct obj_data *obj, struct char_data *ch);
 
 /*****************************************************************************
- * Begin Functions and defines for act.movement.c
+ * Begin Functions and defines for act_movement.c
  ****************************************************************************/
 /* Functions with subcommands */
 /* do_gen_door */
@@ -169,31 +169,26 @@ ACMD(do_sleep);
 ACMD(do_stand);
 ACMD(do_unfollow);
 ACMD(do_wake);
-/* Global variables from act.movement.c */
+/* Global variables from act_movement.c */
 extern const char *cmd_door[];
 
 /*****************************************************************************
- * Begin Functions and defines for act.offensive.c
+ * Begin Offensive / Combat Functions (merged into salty_combat.c)
  ****************************************************************************/
 /* Functions with subcommands */
 /* do_hit */
 ACMD(do_hit);
-ACMD(do_improve);
 #define SCMD_HIT 0
 /* Functions without subcommands */
 ACMD(do_assist);
 ACMD(do_bash);
-// ACMD(do_backstab);
 ACMD(do_flee);
-// ACMD(do_kick);  Moved by Salty
 ACMD(do_kill);
 ACMD(do_order);
-// ACMD(do_rescue);  Moved by Salty
 ACMD(do_whirlwind);
 ACMD(do_bandage);
-ACMD(do_berserk);
 /*****************************************************************************
- * Begin Functions and defines for act.other.c
+ * Begin Functions and defines for act_other.c
  ****************************************************************************/
 /* Functions with subcommands */
 /* do_gen_tog */
@@ -261,7 +256,7 @@ ACMD(do_title);
 ACMD(do_visible);
 
 /*****************************************************************************
- * Begin Functions and defines for act.social.c
+ * Begin Functions and defines for act_social.c
  ****************************************************************************/
 /* Utility Functions */
 void free_social_messages(void);
@@ -276,7 +271,7 @@ ACMD(do_action);
 ACMD(do_gmote);
 
 /*****************************************************************************
- * Begin Functions and defines for act.wizard.c
+ * Begin Functions and defines for act_wizard.c
  ****************************************************************************/
 /* Utility Functions */
 /** @todo should probably be moved to a more general file handler module */

@@ -1,5 +1,5 @@
 /**************************************************************************
- *  File: act.movement.c                                    Part of tbaMUD *
+ *  File: act_movement.c                                    Part of tbaMUD *
  *  Usage: Movement commands, door handling, & sleep/rest/etc state.       *
  *                                                                         *
  *  All rights reserved.  See license complete information.                *
@@ -176,7 +176,7 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
     if (MOB_FLAGGED(mob, MOB_BLOCK))
     {
       send_to_char(ch, "%s steps in front of you and blocks your way!\r\n", GET_SHORT(mob));
-      act("$n steps in front of $N and blocks $S way!", TRUE, mob, 0, ch, TO_BRIEF);
+      act("$n steps in front of $N and blocks $S way!", TRUE, mob, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
       return (0);
     }
   }
@@ -299,7 +299,7 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   if (!AFF_FLAGGED(ch, AFF_SNEAK))
   {
     snprintf(leave_message, sizeof(leave_message), "$n leaves %s.", dirs[dir]);
-    act(leave_message, TRUE, ch, 0, 0, TO_ROOM);
+    act(leave_message, TRUE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_MOVEMENT));
   }
 
   char_from_room(ch);
@@ -322,7 +322,7 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
 
   /* Display arrival information to anyone in the destination room... */
   if (!AFF_FLAGGED(ch, AFF_SNEAK))
-    act("$n has arrived.", TRUE, ch, 0, 0, TO_ROOM);
+    act("$n has arrived.", TRUE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_MOVEMENT));
 
   /* ... and the room description to the character. */
   if (ch->desc != NULL)

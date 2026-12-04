@@ -1,5 +1,5 @@
 /**************************************************************************
- *  File: act.comm.c                                        Part of tbaMUD *
+ *  File: act_comm.c                                        Part of tbaMUD *
  *  Usage: Player-level communication commands.                            *
  *                                                                         *
  *  All rights reserved.  See license for complete information.            *
@@ -54,7 +54,7 @@ ACMD(do_say)
       parse_at(argument);
 
     snprintf(buf, sizeof(buf), "$n\tn says, '%s%s%s'", CCCYN(ch, C_NRM), argument, CCNRM(ch, C_NRM));
-    msg = act(buf, FALSE, ch, 0, 0, TO_ROOM | DG_NO_TRIG);
+    msg = act(buf, FALSE, ch, 0, 0, TO_ROOM | DG_NO_TRIG | ACT_CAT(BRIEF_SOCIALS));
 
     for (vict = world[IN_ROOM(ch)].people; vict; vict = vict->next_in_room)
       if (vict != ch && GET_POS(vict) > POS_SLEEPING)

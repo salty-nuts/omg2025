@@ -21,6 +21,7 @@
 #include "fight.h"
 #include "shop.h"
 #include "dg_scripts.h"
+#include "mud_event.h"
 #include "salty.h"
 
 void assign_wait(struct char_data *ch)
@@ -468,9 +469,9 @@ void headbutt_combat(struct char_data *ch, struct char_data *victim)
   tot = skl + stat;
   if (chance > skl)
   {
-    act("You try to headbutt $N but miss.  How embarassing!", false, ch, 0, victim, TO_CHAR);
+    act("You try to headbutt $N but miss.  How embarassing!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_MISS));
     act("You evade a grab and $n misses $s headbutt.", false, ch, 0, victim, TO_VICT);
-    act("$n tries to grab $N for a headbutt, but misses and hits the ground.", false, ch, 0, victim, TO_NOTVICT);
+    act("$n tries to grab $N for a headbutt, but misses and hits the ground.", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
     check_improve(ch, SKILL_HEADBUTT, FALSE);
   }
   else
@@ -485,12 +486,12 @@ void headbutt_combat(struct char_data *ch, struct char_data *victim)
       {
         if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
           SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
-        act("You noticed the dazed look on $N's face and grin.", false, ch, 0, victim, TO_CHAR);
+        act("You noticed the dazed look on $N's face and grin.", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
         act("$n looks you square in the face and smiles...", false, ch, 0, victim, TO_VICT);
-        act("$N looks dazed for a moment as $n studies $S face.", false, ch, 0, victim, TO_NOTVICT);
-        act("You look at the spot between $N's eyes and headbutt it again!", false, ch, 0, victim, TO_CHAR);
+        act("$N looks dazed for a moment as $n studies $S face.", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
+        act("You look at the spot between $N's eyes and headbutt it again!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
         act("BAMM!!!! What was the license plate of that truck?!", false, ch, 0, victim, TO_VICT);
-        act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", false, ch, 0, victim, TO_NOTVICT);
+        act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
         hit(ch, victim, SKILL_HEADBUTT2);
       }
     }
@@ -586,29 +587,29 @@ void tumble_combat(struct char_data *ch, struct char_data *victim)
     {
       if (chance > 125 && FIGHTING(ch))
       {
-        act("You follow up on your attack with a swift blow!", false, ch, 0, victim, TO_CHAR);
-        act("$n follows up with a swift blow!", false, ch, 0, victim, TO_NOTVICT);
+        act("You follow up on your attack with a swift blow!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
+        act("$n follows up with a swift blow!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
         hit(ch, victim, SKILL_TUMBLE);
         acro = TRUE;
       }
       if (chance > 150 && FIGHTING(ch))
       {
-        act("With $N still reeling, you unleash another furious attack!", false, ch, 0, victim, TO_CHAR);
-        act("With $N still reeling, $n unleashes another furious attack!", false, ch, 0, victim, TO_NOTVICT);
+        act("With $N still reeling, you unleash another furious attack!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
+        act("With $N still reeling, $n unleashes another furious attack!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
         hit(ch, victim, SKILL_TUMBLE);
         acro = TRUE;
       }
       if (chance > 175 && FIGHTING(ch))
       {
-        act("...and another!", false, ch, 0, victim, TO_CHAR);
-        act("...and yet another!", false, ch, 0, victim, TO_NOTVICT);
+        act("...and another!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
+        act("...and yet another!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
         hit(ch, victim, SKILL_TUMBLE);
         acro = TRUE;
       }
       if (chance > 199 && FIGHTING(ch))
       {
-        act("Chest heaving, you finish your amazing barrage with a thundering blow!", false, ch, 0, victim, TO_CHAR);
-        act("Chest heaving, $n finishes $s amazing barrage with a thundering blow!", false, ch, 0, victim, TO_NOTVICT);
+        act("Chest heaving, you finish your amazing barrage with a thundering blow!", false, ch, 0, victim, TO_CHAR | ACT_CAT(BRIEF_OWN_PROCS));
+        act("Chest heaving, $n finishes $s amazing barrage with a thundering blow!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
         hit(ch, victim, SKILL_TUMBLE);
         acro = TRUE;
         if (!AFF_FLAGGED(victim, AFF_DAZED) && !MOB_FLAGGED(victim, MOB_NO_DAZE))
@@ -744,7 +745,7 @@ ACMD(do_taunt)
 
     act("$n's taunt provokes you to anger!", FALSE, ch, 0, 0, TO_VICT);
     act("$N is provoked to anger and attacks you!", FALSE, ch, 0, tmp_ch, TO_CHAR);
-    act("$n is provoked to anger by $N's taunt!", FALSE, tmp_ch, 0, ch, TO_BRIEF);
+    act("$n is provoked to anger by $N's taunt!", FALSE, tmp_ch, 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
 
     if (FIGHTING(tmp_ch))
     {
@@ -1765,7 +1766,7 @@ void dirtkick_combat(struct char_data *ch, struct char_data *victim)
   if (percent > prob)
   {
     act("You try to kick dirt in $N's eyes, but slip and fall!", FALSE, ch, 0, victim, TO_CHAR);
-    act("$n tries to kick dirt in $N's eyes, but slips and falls to the ground!", TRUE, ch, 0, victim, TO_NOTVICT);
+    act("$n tries to kick dirt in $N's eyes, but slips and falls to the ground!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
     damage(ch, victim, 0, TYPE_UNDEFINED);
     check_improve(ch, SKILL_DIRT_KICK, FALSE);
   }
@@ -1872,7 +1873,7 @@ ACMD(do_rescue)
   }
   send_to_char(ch, "Banzai!  To the rescue...\r\n");
   act("You are rescued by $n, you are confused!", FALSE, ch, 0, vict, TO_VICT);
-  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_BRIEF);
+  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
   check_improve(ch, SKILL_RESCUE, TRUE);
   if (FIGHTING(vict) == tmp_ch)
     stop_fighting(vict);
@@ -1933,7 +1934,7 @@ ACMD(do_silent_rescue)
   }
   send_to_char(ch, "Banzai!  To the rescue...\r\n");
   act("You are rescued by $n, you are confused!", FALSE, ch, 0, vict, TO_VICT);
-  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_BRIEF);
+  act("$n heroically rescues $N!", FALSE, ch, 0, vict, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
   check_improve(ch, SKILL_RESCUE, TRUE);
   if (FIGHTING(vict) == tmp_ch)
     stop_fighting(vict);
@@ -2044,6 +2045,33 @@ int check_block(struct char_data *ch, struct char_data *victim)
   return (FALSE);
 }
 
+void disembowel(struct char_data *ch, struct char_data *victim)
+{
+  if (!IS_NPC(victim))
+    return;
+  if (!IS_ROGUE(ch))
+    return;
+  if (MOB_FLAGGED(victim, MOB_NO_DISEMBOWEL))
+    return;
+  if (GET_POS(victim) < POS_STUNNED)
+    return;
+  if (GET_POS(ch) != POS_FIGHTING)
+    return;
+
+  stop_fighting(ch);
+  stop_fighting(victim);
+  update_pos(victim);
+  raw_kill(victim, ch);
+
+  if (ch != victim && IS_NPC(victim))
+  {
+    if (GROUP(ch))
+      group_gain(ch, victim);
+    else
+      solo_gain(ch, victim);
+  }
+}
+
 void check_disembowel(struct char_data *ch, struct char_data *victim)
 {
   if (!IS_NPC(victim))
@@ -2070,7 +2098,7 @@ void check_disembowel(struct char_data *ch, struct char_data *victim)
     if (disem_skill > disem_chance)
     {
       act("You jam your blade into $N's stomach and disembowel $M!", false, ch, 0, victim, TO_CHAR);
-      act("$n rips out $N's entrails, blood and guts everywhere!", TRUE, ch, 0, victim, TO_ROOM);
+      act("$n rips out $N's entrails, blood and guts everywhere!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
       disembowel(ch, victim);
     }
     else
@@ -2381,12 +2409,14 @@ void check_rallying_cry(struct char_data *ch, struct char_data *victim, int rc_n
 
   if (!IS_BARD(ch))
   {
-    send_to_char(ch, "Your courage is boosted by a rallying cry!\r\n");
+    if (!BRIEF_FLAGGED(ch, BRIEF_OWN_PROCS))
+      send_to_char(ch, "Your courage is boosted by a rallying cry!\r\n");
     hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
   }
   else
   {
-    send_to_char(ch, "You charge forward while screaming a rallying cry!\r\n");
+    if (!BRIEF_FLAGGED(ch, BRIEF_OWN_PROCS))
+      send_to_char(ch, "You charge forward while screaming a rallying cry!\r\n");
     do
     {
       if (rc_num_attack > 0)
@@ -2479,7 +2509,7 @@ ACMD(do_cleave)
   victim = FIGHTING(ch);
 
   act("You cleave into $N with a mighty blow!", false, ch, 0, victim, TO_CHAR);
-  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT);
+  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
   act("$n cleaves into you with a mighty blow!", false, ch, 0, victim, TO_VICT);
 
   hit(ch, victim, TYPE_UNDEFINED);
@@ -2504,7 +2534,7 @@ void cleave_combat(struct char_data *ch, struct char_data *victim)
   }
 
   act("You cleave into $N with a mighty blow!", false, ch, 0, victim, TO_CHAR);
-  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT);
+  act("$n cleaves into $N with a mighty blow!", false, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SKILLS_OTHER));
   act("$n cleaves into you with a mighty blow!", false, ch, 0, victim, TO_VICT);
 
   hit(ch, victim, TYPE_UNDEFINED);
@@ -2518,5 +2548,536 @@ int get_weapon_damage(struct char_data *ch)
   wdam += GET_DAMROLL(ch);
   wdam += IS_NPC(ch) ? ch->mob_specials.mob_mult : combat_power(ch);
   return wdam;
+}
+
+/**************************************************************************
+ * Core Offensive & Combat Commands (merged from act.offensive.c & salty.c)
+ **************************************************************************/
+
+/* main engine for assist mechanic */
+void perform_assist(struct char_data *ch, struct char_data *helpee)
+{
+  struct char_data *opponent = NULL;
+
+  if (!ch)
+    return;
+
+  /* hit same opponent as person you are helping */
+  if (FIGHTING(helpee))
+    opponent = FIGHTING(helpee);
+  else
+    for (opponent = world[IN_ROOM(ch)].people;
+         opponent && (FIGHTING(opponent) != helpee);
+         opponent = opponent->next_in_room)
+      ;
+
+  if (!opponent)
+    act("But nobody is fighting $N!", FALSE, ch, 0, helpee, TO_CHAR);
+  /* prevent accidental pkill */
+  else if (!CONFIG_PK_ALLOWED && !IS_NPC(opponent))
+    send_to_char(ch, "You cannot kill other players.\r\n");
+  else
+  {
+    send_to_char(ch, "You join the fight!\r\n");
+    act("$N assists you!", 0, helpee, 0, ch, TO_CHAR);
+    act("$n assists $N.", FALSE, ch, 0, helpee, TO_NOTVICT);
+    set_fighting(ch, opponent);
+  }
+}
+
+ACMD(do_assist)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *helpee;
+
+  if (FIGHTING(ch))
+  {
+    send_to_char(ch, "You're already fighting!  How can you assist someone else?\r\n");
+    return;
+  }
+  one_argument(argument, arg);
+
+  if (!*arg)
+    send_to_char(ch, "Whom do you wish to assist?\r\n");
+  else if (!(helpee = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+    send_to_char(ch, "%s", CONFIG_NOPERSON);
+  else if (helpee == ch)
+    send_to_char(ch, "You can't help yourself any more than this!\r\n");
+  else
+    perform_assist(ch, helpee);
+}
+
+ACMD(do_hit)
+{
+  char arg[MAX_INPUT_LENGTH];
+  char buf[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+  struct obj_data *wpn;
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    send_to_char(ch, "Hit who?\r\n");
+  else if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+    send_to_char(ch, "That player is not here.\r\n");
+  else if (vict == ch)
+  {
+    send_to_char(ch, "You hit yourself...OUCH!.\r\n");
+    act("$n hits $mself, and says OUCH!", FALSE, ch, 0, vict, TO_ROOM);
+  }
+  else if (AFF_FLAGGED(ch, AFF_CHARM) && (ch->master == vict))
+    act("$N is just such a good friend, you simply can't hit $M.", FALSE, ch, 0, vict, TO_CHAR);
+  else
+  {
+    if (!CONFIG_PK_ALLOWED && !IS_NPC(vict) && !IS_NPC(ch))
+      return;
+    /* PVE Priority, Salty 05 JAN 2019 */
+    if ((GET_POS(ch) == POS_STANDING) && (vict != FIGHTING(ch)))
+    {
+      if (GET_EQ(ch, WEAR_WIELD))
+      {
+        wpn = GET_EQ(ch, WEAR_WIELD);
+        if (wpn->action_description)
+        {
+          snprintf(buf, sizeof(buf), "%s's %s", GET_NAME(ch), wpn->action_description);
+          act(buf, false, ch, 0, 0, TO_ROOM);
+          snprintf(buf, sizeof(buf), "Your %s", wpn->action_description);
+          act(buf, false, ch, 0, 0, TO_CHAR);
+        }
+      }
+
+      if (GET_DEX(ch) > GET_DEX(vict) || (GET_DEX(ch) == GET_DEX(vict) && rand_number(1, 2) == 1))
+        hit(ch, vict, TYPE_UNDEFINED);
+      else
+        hit(vict, ch, TYPE_UNDEFINED);
+
+      GET_WAIT_STATE(ch) = PULSE_VIOLENCE;
+    }
+    else
+      send_to_char(ch, "You're fighting the best you can!\r\n");
+  }
+}
+
+ACMD(do_kill)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+
+  if (GET_LEVEL(ch) < LVL_GRGOD || IS_NPC(ch) || !PRF_FLAGGED(ch, PRF_NOHASSLE))
+  {
+    do_hit(ch, argument, cmd, subcmd);
+    return;
+  }
+  one_argument(argument, arg);
+
+  if (!*arg)
+  {
+    send_to_char(ch, "Kill who?\r\n");
+  }
+  else
+  {
+    if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+      send_to_char(ch, "That player is not here.\r\n");
+    else if (ch == vict)
+      send_to_char(ch, "Your mother would be so sad.. :(\r\n");
+    else
+    {
+      act("You chop $M to pieces!  Ah!  The blood!", FALSE, ch, 0, vict, TO_CHAR);
+      act("$N chops you to pieces!", FALSE, vict, 0, ch, TO_CHAR);
+      act("$n brutally slays $N!", FALSE, ch, 0, vict, TO_NOTVICT);
+      raw_kill(vict, ch);
+    }
+  }
+}
+
+ACMD(do_order)
+{
+  char name[MAX_INPUT_LENGTH], message[MAX_INPUT_LENGTH];
+  bool found = FALSE;
+  struct char_data *vict;
+  struct follow_type *k;
+
+  half_chop(argument, name, message);
+
+  if (!*name || !*message)
+    send_to_char(ch, "Order who to do what?\r\n");
+  else if (!(vict = get_char_vis(ch, name, NULL, FIND_CHAR_ROOM)) && !is_abbrev(name, "followers"))
+    send_to_char(ch, "That person isn't here.\r\n");
+  else if (ch == vict)
+    send_to_char(ch, "You obviously suffer from skitzofrenia.\r\n");
+  else
+  {
+    if (AFF_FLAGGED(ch, AFF_CHARM))
+    {
+      send_to_char(ch, "Your superior would not aprove of you giving orders.\r\n");
+      return;
+    }
+    if (vict)
+    {
+      char buf[MAX_INPUT_LENGTH + 64];
+
+      snprintf(buf, sizeof(buf), "$N orders you to '%s'", message);
+      act(buf, FALSE, vict, 0, ch, TO_CHAR);
+      act("$n gives $N an order.", FALSE, ch, 0, vict, TO_ROOM);
+
+      if ((vict->master != ch) || !AFF_FLAGGED(vict, AFF_CHARM))
+        act("$n has an indifferent look.", FALSE, vict, 0, 0, TO_ROOM);
+      else
+      {
+        send_to_char(ch, "%s", CONFIG_OK);
+        command_interpreter(vict, message);
+      }
+    }
+    else
+    { /* This is order "followers" */
+      char buf[MAX_INPUT_LENGTH + 64];
+
+      snprintf(buf, sizeof(buf), "$n issues the order '%s'.", message);
+      act(buf, FALSE, ch, 0, 0, TO_ROOM);
+
+      for (k = ch->followers; k; k = k->next)
+      {
+        if (IN_ROOM(ch) == IN_ROOM(k->follower))
+          if (AFF_FLAGGED(k->follower, AFF_CHARM))
+          {
+            found = TRUE;
+            command_interpreter(k->follower, message);
+          }
+      }
+      if (found)
+        send_to_char(ch, "%s", CONFIG_OK);
+      else
+        send_to_char(ch, "Nobody here is a loyal subject of yours!\r\n");
+    }
+  }
+}
+
+ACMD(do_flee)
+{
+  int i, attempt, loss;
+  struct char_data *was_fighting;
+  struct char_data *tmp_kn, *next_tmp_kn;
+
+  if (GET_POS(ch) < POS_FIGHTING)
+  {
+    send_to_char(ch, "You are in pretty bad shape, unable to flee!\r\n");
+    return;
+  }
+  if (IS_NPC(ch) && GET_MOVE(ch) < 10)
+  {
+    send_to_char(ch, "You are exhausted!\r\n");
+    return;
+  }
+  for (i = 0; i < 6; i++)
+  {
+    attempt = rand_number(0, DIR_COUNT - 1); /* Select a random direction */
+    if (CAN_GO(ch, attempt) &&
+        !ROOM_FLAGGED(EXIT(ch, attempt)->to_room, ROOM_DEATH))
+    {
+      act("$n panics, and attempts to flee!", TRUE, ch, 0, 0, TO_ROOM);
+      was_fighting = FIGHTING(ch);
+
+      if (IS_NPC(ch))
+      {
+        for (tmp_kn = world[IN_ROOM(ch)].people; tmp_kn; tmp_kn = next_tmp_kn)
+        {
+          next_tmp_kn = tmp_kn->next_in_room;
+
+          if (tmp_kn == ch)
+            continue;
+          if (IS_NPC(tmp_kn))
+            continue;
+          if (!GET_SKILL(tmp_kn, SKILL_SHIELD_BLOCK))
+            continue;
+          if (!IS_KNIGHT(tmp_kn))
+            continue;
+          if (FIGHTING(tmp_kn) != ch)
+            continue;
+          if (check_block(tmp_kn, ch))
+            return;
+        }
+      }
+      if (!IS_NPC(ch))
+      {
+        if (FIGHTING(ch) && MOB_FLAGGED(FIGHTING(ch), MOB_BLOCK))
+        {
+          act("$N tried to flee, but $n blocked $S way!", false, FIGHTING(ch), 0, ch, TO_NOTVICT | ACT_CAT(BRIEF_RESCUE_TAUNT));
+          act("You tried to flee, but $N blocked your way!", false, ch, 0, FIGHTING(ch), TO_CHAR);
+          act("$N tried to flee, and you blocked $S way!", false, FIGHTING(ch), 0, ch, TO_CHAR);
+          return;
+        }
+        if (do_simple_move(ch, attempt, TRUE))
+        {
+          send_to_char(ch, "You flee head over heels.\r\n");
+          if (was_fighting && !IS_NPC(ch))
+          {
+            loss = GET_MAX_HIT(was_fighting) - GET_HIT(was_fighting);
+            loss *= GET_LEVEL(was_fighting);
+            gain_exp(ch, -loss);
+          }
+          if (FIGHTING(ch))
+            stop_fighting(ch);
+          if (was_fighting && ch == FIGHTING(was_fighting))
+            stop_fighting(was_fighting);
+        }
+        else
+        {
+          act("$n tries to flee, but can't!", TRUE, ch, 0, 0, TO_ROOM);
+        }
+      }
+      return;
+    }
+  }
+  send_to_char(ch, "PANIC!  You couldn't escape!\r\n");
+}
+
+EVENTFUNC(event_whirlwind)
+{
+  struct char_data *ch, *tch, *next_tch;
+  struct mud_event_data *pMudEvent;
+
+  if (event_obj == NULL)
+    return 0;
+
+  pMudEvent = (struct mud_event_data *)event_obj;
+  ch = (struct char_data *)pMudEvent->pStruct;
+
+  send_to_char(ch, "You deliver a vicious WHIRLWIND!!!\n\r");
+  for (tch = world[IN_ROOM(ch)].people; tch != NULL; tch = next_tch)
+  {
+    next_tch = tch->next_in_room;
+    if (ch != tch && IS_NPC(tch))
+      hit(ch, tch, SKILL_WHIRLWIND);
+  }
+  if (GET_POS(ch) != POS_FIGHTING)
+  {
+    send_to_char(ch, "You must be fighting in order to whirlwind!\n\r");
+    return 0;
+  }
+
+  if (GET_SKILL(ch, SKILL_WHIRLWIND) < rand_number(1, 101))
+  {
+    send_to_char(ch, "You stop spinning.\r\n");
+    return 0;
+  }
+  else
+    return 1.5 * PASSES_PER_SEC;
+}
+
+ACMD(do_whirlwind)
+{
+  int prob, percent, atk;
+  struct char_data *tch, *next_tch;
+  struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_WHIRLWIND))
+  {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
+  {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+
+  if (GET_POS(ch) < POS_FIGHTING)
+  {
+    send_to_char(ch, "You must be on your feet to perform a whirlwind.\r\n");
+    return;
+  }
+
+  if (!wielded)
+  {
+    send_to_char(ch, "You need to wield a weapon to make this a success.\n\r");
+    return;
+  }
+
+  send_to_char(ch, "You begin to whirl rapidly around the room.\r\n");
+  act("$n begins to whirl around the room rapidly!!", FALSE, ch, 0, 0, TO_ROOM | ACT_CAT(BRIEF_SKILLS_OTHER));
+
+  for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch)
+  {
+    next_tch = tch->next_in_room;
+
+    if (tch == ch)
+      continue;
+    if (!IS_NPC(tch) && GET_LEVEL(tch) >= LVL_IMMORT)
+      continue;
+    if (!CONFIG_PK_ALLOWED && !IS_NPC(ch) && !IS_NPC(tch))
+      continue;
+    if (!IS_NPC(ch) && IS_NPC(tch) && AFF_FLAGGED(tch, AFF_CHARM))
+      continue;
+    hit(ch, tch, SKILL_WHIRLWIND);
+
+    if (IN_ROOM(ch) != IN_ROOM(tch) || GET_POS(tch) <= POS_DEAD)
+      continue;
+
+    prob = GET_SKILL(ch, SKILL_WHIRLWIND);
+    atk = (prob / 25) + rand_number(0, 3);
+    percent = rand_number(1, 101);
+
+    if (prob >= percent)
+    {
+      send_to_char(ch, "You whirl about %s, enabling you to strike %d times!\n\r", GET_NAME(tch), atk);
+      for (int i = 0; i < atk && IN_ROOM(ch) == IN_ROOM(tch) && GET_POS(tch) > POS_DEAD; i++)
+        hit(ch, tch, SKILL_WHIRLWIND);
+      check_improve(ch, SKILL_WHIRLWIND, TRUE);
+    }
+    else
+      check_improve(ch, SKILL_WHIRLWIND, FALSE);
+  }
+  assign_wait(ch);
+}
+
+ACMD(do_bandage)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+  int percent, prob;
+
+  if (!GET_SKILL(ch, SKILL_BANDAGE))
+  {
+    send_to_char(ch, "You are unskilled in the art of bandaging.\r\n");
+    return;
+  }
+
+  if (GET_POS(ch) != POS_STANDING)
+  {
+    send_to_char(ch, "You are not in a proper position for that!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)))
+  {
+    send_to_char(ch, "Who do you want to bandage?\r\n");
+    return;
+  }
+
+  if (GET_HIT(vict) >= 0)
+  {
+    send_to_char(ch, "You can only bandage someone who is close to death.\r\n");
+    return;
+  }
+
+  assign_wait(ch);
+  percent = rand_number(1, 101); /* 101% is a complete failure */
+  prob = GET_SKILL(ch, SKILL_BANDAGE);
+
+  if (percent <= prob)
+  {
+    act("Your attempt to bandage fails.", FALSE, ch, 0, 0, TO_CHAR);
+    act("$n tries to bandage $N, but fails miserably.", TRUE, ch,
+        0, vict, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
+    damage(vict, vict, 2, TYPE_SUFFERING);
+    check_improve(ch, SKILL_BANDAGE, FALSE);
+    return;
+  }
+
+  act("You successfully bandage $N.", FALSE, ch, 0, vict, TO_CHAR);
+  act("$n bandages $N, who looks a bit better now.", TRUE, ch, 0,
+      vict, TO_NOTVICT | ACT_CAT(BRIEF_HEALS_OTHER));
+  act("Someone bandages you, and you feel a bit better now.",
+      FALSE, ch, 0, vict, TO_VICT);
+  check_improve(ch, SKILL_BANDAGE, TRUE);
+  GET_HIT(vict) = 0;
+}
+
+ACMD(do_fury)
+{
+  if (IS_NPC(ch) || !PLR_FLAGGED(ch, PLR_RANK_FURY))
+  {
+    send_to_char(ch, "You are not powerful enough to fury.\r\n");
+    return;
+  }
+  if (IS_AFFECTED(ch, AFF_FURY))
+    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_FURY);
+  if (!IS_AFFECTED(ch, AFF_RANK_FURY))
+  {
+    send_to_char(ch, "Your face turns red as you become furious!\n\r");
+    act("$n becomes furious!", false, ch, 0, 0, TO_ROOM);
+    SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
+    return;
+  }
+  if (IS_AFFECTED(ch, AFF_RANK_FURY))
+  {
+    if (FIGHTING(ch) != NULL)
+    {
+      act("You cannot think right now, you are furious!", false, ch, 0, 0, TO_CHAR);
+      return;
+    }
+    else
+    {
+      act("You calm down.", false, ch, 0, 0, TO_CHAR);
+      act("$n calms down.", false, ch, 0, 0, TO_ROOM);
+      REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
+      return;
+    }
+  }
+}
+
+ACMD(do_focus)
+{
+  struct char_data *new_victim;
+  char buf[MAX_INPUT_LENGTH];
+  one_argument(argument, buf);
+
+  if (!(new_victim = get_char_vis(ch, buf, NULL, FIND_CHAR_ROOM)))
+  {
+    send_to_char(ch, "There is nobody to focus!\r\n");
+    return;
+  }
+
+  if (IS_NPC(ch))
+  {
+    if (!FIGHTING(new_victim))
+      return;
+    if (FIGHTING(ch) != new_victim)
+    {
+      send_to_char(ch, "You switch your focus to %s!\r\n", GET_NAME(new_victim));
+      send_to_char(new_victim, "%s%s switches %s focus to you!%s\r\n", CBRED(new_victim, C_NRM), GET_SHORT(ch), HSHR(ch), CCNRM(new_victim, C_NRM));
+      act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
+      FIGHTING(new_victim) = ch;
+      FIGHTING(ch) = new_victim;
+      hit(ch, new_victim, TYPE_UNDEFINED);
+      fight_sanity(ch, new_victim);
+
+      if (!IS_AFFECTED(new_victim, AFF_FOCUSED))
+        SET_BIT_AR(AFF_FLAGS(new_victim), AFF_FOCUSED);
+      GET_FOCUSED(new_victim) = 3;
+    }
+  }
+  else
+  {
+    int skill = GET_SKILL(ch, SKILL_FOCUS) + GET_LUCK(ch) + GET_STR(ch);
+    int prob = rand_number(1, 200);
+
+    if (!IS_NPC(new_victim))
+    {
+      send_to_char(ch, "You cannot focus on players!\r\n");
+      return;
+    }
+    if (FIGHTING(ch) && new_victim != FIGHTING(ch))
+    {
+      if (skill > prob)
+      {
+        send_to_char(ch, "You switch your focus to %s!\r\n", GET_SHORT(new_victim));
+        act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
+        FIGHTING(new_victim) = ch;
+        FIGHTING(ch) = new_victim;
+        hit(ch, new_victim, TYPE_UNDEFINED);
+        set_fighting(ch, new_victim);
+      }
+      else
+      {
+        send_to_char(ch, "You fail to switch your focus to %s!\r\n", GET_SHORT(new_victim));
+        act("$n fails to switch $s focus to $N.", FALSE, ch, NULL, new_victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
+      }
+      assign_wait(ch);
+    }
+  }
 }
 

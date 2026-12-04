@@ -297,38 +297,6 @@ ACMD(do_identify)
   }
 }
 
-ACMD(do_fury)
-{
-  if (IS_NPC(ch) || !PLR_FLAGGED(ch, PLR_RANK_FURY))
-  {
-    send_to_char(ch, "You are not powerful enough to fury.\r\n");
-    return;
-  }
-  if (IS_AFFECTED(ch, AFF_FURY))
-    REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_FURY);
-  if (!IS_AFFECTED(ch, AFF_RANK_FURY))
-  {
-    send_to_char(ch, "Your face turns red as you become furious!\n\r");
-    act("$n becomes furious!", false, ch, 0, 0, TO_ROOM);
-    SET_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
-    return;
-  }
-  if (IS_AFFECTED(ch, AFF_RANK_FURY))
-  {
-    if (FIGHTING(ch) != NULL)
-    {
-      act("You cannot think right now, you are furious!", false, ch, 0, 0, TO_CHAR);
-      return;
-    }
-    else
-    {
-      act("You calm down.", false, ch, 0, 0, TO_CHAR);
-      act("$n calms down.", false, ch, 0, 0, TO_ROOM);
-      REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_RANK_FURY);
-      return;
-    }
-  }
-}
 ACMD(do_relocate)
 {
 
@@ -377,7 +345,7 @@ ACMD(do_relocate)
       char_from_room(ch);
       char_to_room(ch, target);
       act("$n relocates $mself to you.", true, ch, 0, victim, TO_VICT);
-      act("$n relocates to $N!", true, ch, 0, victim, TO_BRIEF);
+      act("$n relocates to $N!", true, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_SPELLS_OTHER));
       act("You relocate to $N!", false, ch, 0, victim, TO_CHAR);
       do_look(ch, "", 0, 0);
       return;
@@ -406,67 +374,6 @@ ACMD(do_recall)
   entry_memory_mtrigger(ch);
   greet_mtrigger(ch, -1);
   greet_memory_mtrigger(ch);
-}
-ACMD(do_focus)
-{
-  struct char_data *new_victim;
-  char buf[MAX_INPUT_LENGTH];
-  one_argument(argument, buf);
-
-  if (!(new_victim = get_char_vis(ch, buf, NULL, FIND_CHAR_ROOM)))
-  {
-    send_to_char(ch, "There is nobody to focus!\r\n");
-    return;
-  }
-
-  if (IS_NPC(ch))
-  {
-    if (!FIGHTING(new_victim))
-      return;
-    if (FIGHTING(ch) != new_victim)
-    {
-      send_to_char(ch, "You switch your focus to %s!\r\n", GET_NAME(new_victim));
-      send_to_char(new_victim, "%s%s switches %s focus to you!%s\r\n", CBRED(new_victim, C_NRM), GET_SHORT(ch), HSHR(ch), CCNRM(new_victim, C_NRM));
-      act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
-      FIGHTING(new_victim) = ch;
-      FIGHTING(ch) = new_victim;
-      hit(ch, new_victim, TYPE_UNDEFINED);
-      fight_sanity(ch, new_victim);
-
-      if (!IS_AFFECTED(new_victim, AFF_FOCUSED))
-        SET_BIT_AR(AFF_FLAGS(new_victim), AFF_FOCUSED);
-      GET_FOCUSED(new_victim) = 3;
-    }
-  }
-  else
-  {
-    int skill = GET_SKILL(ch, SKILL_FOCUS) + GET_LUCK(ch) + GET_STR(ch);
-    int prob = rand_number(1, 200);
-
-    if (!IS_NPC(new_victim))
-    {
-      send_to_char(ch, "You cannot focus on players!\r\n");
-      return;
-    }
-    if (FIGHTING(ch) && new_victim != FIGHTING(ch))
-    {
-      if (skill > prob)
-      {
-        send_to_char(ch, "You switch your focus to %s!\r\n", GET_SHORT(new_victim));
-        act("$n switches $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
-        FIGHTING(new_victim) = ch;
-        FIGHTING(ch) = new_victim;
-        hit(ch, new_victim, TYPE_UNDEFINED);
-        set_fighting(ch, new_victim);
-      }
-      else
-      {
-        send_to_char(ch, "You fail to switch your focus to %s!\r\n", GET_SHORT(new_victim));
-        act("$n fails to switch $s focus to $N.", FALSE, ch, NULL, new_victim, TO_BRIEF);
-      }
-      assign_wait(ch);
-    }
-  }
 }
 
 static bool is_obj_on_char(const struct obj_data *obj, const struct char_data *ch)

@@ -48,7 +48,7 @@ ACMD(do_xtgmichaelxtg)
   switch (rand_number(1, 7))
   {
   case 1:
-    act("$n charges $N while lowering $s shield for a powerful bash!", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n charges $N while lowering $s shield for a powerful bash!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_BASH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     if (GET_LUCK(ch) > rand_number(1, 100))
     {
@@ -59,27 +59,27 @@ ACMD(do_xtgmichaelxtg)
     break;
 
   case 2:
-    act("$n raises the hilt of $s sword, aiming at $N's skull!", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n raises the hilt of $s sword, aiming at $N's skull!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_WEAPON_PUNCH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     break;
 
   case 3:
-    act("$n pivots, looking for an opening to slam $s shield into into $N's chest!", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n pivots, looking for an opening to slam $s shield into into $N's chest!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_SHIELD_SLAM, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     break;
 
   case 4:
-    act("$n switches stances before $e thrusts a kick at $N's solar plexus! ", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n switches stances before $e thrusts a kick at $N's solar plexus! ", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_KICK, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     break;
 
   case 5:
-    act("$n sidesteps and sends a quick punch directly at $N's temple!", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n sidesteps and sends a quick punch directly at $N's temple!", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_PUNCH, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     break;
 
   case 6:
-    act("$n steps forward and quickly grabs $N's head in $s hands.", TRUE, ch, 0, victim, TO_BRIEF);
+    act("$n steps forward and quickly grabs $N's head in $s hands.", TRUE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     mob_hit(ch, victim, SKILL_HEADBUTT, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     if (rand_number(1, 400) < level + GET_LUCK(ch) + GET_STR(ch))
     {
@@ -87,16 +87,16 @@ ACMD(do_xtgmichaelxtg)
         SET_BIT_AR(AFF_FLAGS(victim), AFF_DAZED);
       act("You noticed the dazed look on $N's face and grin.", FALSE, ch, 0, victim, TO_CHAR);
       act("$n looks you square in the face and smiles...", FALSE, ch, 0, victim, TO_VICT);
-      act("$N looks dazed for a moment as $n studies $S face.", FALSE, ch, 0, victim, TO_BRIEF);
+      act("$N looks dazed for a moment as $n studies $S face.", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
       act("You look at the spot between $N's eyes and headbutt it again!", FALSE, ch, 0, victim, TO_CHAR);
       act("BAMM!!!! What was the license plate of that truck?!", FALSE, ch, 0, victim, TO_VICT);
-      act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", FALSE, ch, 0, victim, TO_BRIEF);
+      act("$n takes $N and crushes $M with $s head,...Blood Everywhere!!", FALSE, ch, 0, victim, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
       mob_hit(ch, victim, SKILL_HEADBUTT2, ch->mob_specials.damnodice, ch->mob_specials.damsizedice, GET_DAMROLL(ch));
     }
     break;
 
   case 7:
-    act("$n switches stances and unleashes a powerful spin kick!", TRUE, ch, 0, NULL, TO_BRIEF);
+    act("$n switches stances and unleashes a powerful spin kick!", TRUE, ch, 0, NULL, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
     for (victim = world[IN_ROOM(ch)].people; victim; victim = next_victim)
     {
       next_victim = victim->next_in_room;
@@ -153,7 +153,7 @@ ACMD(do_xtgtargetxtg)
 
   send_to_char(ch, "You switch your focus to %s!\r\n", GET_NAME(weakest));
   send_to_char(weakest, "%s%s switches %s focus to you!%s\r\n", CBRED(weakest, C_NRM), GET_SHORT(ch), HSHR(ch), CCNRM(weakest, C_NRM));
-  act("$n switches $s focus to $N.", FALSE, ch, NULL, weakest, TO_BRIEF);
+  act("$n switches $s focus to $N.", FALSE, ch, NULL, weakest, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
 
   stop_fighting(ch);
   stop_fighting(weakest);
@@ -179,7 +179,7 @@ ACMD(do_xtgjesusxtg)
   act("\r\n\r\n\r\nThe Most High answeres the prayer for His grace and forgiveness for your sins and trespasses.\r\n\r\n"
       "The brilliant light of the cathedral twists into an unnatural, suffocating darkness.\r\n"
       "The air grows impossibly still, charged with an oppressive silence that crushes all sound.\r\n",
-      FALSE, ch, 0, 0, TO_BRIEF);
+      FALSE, ch, 0, 0, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
 
   for (vict = world[IN_ROOM(ch)].people; vict; vict = next_v)
   {
@@ -192,14 +192,14 @@ ACMD(do_xtgjesusxtg)
   act("All combat ceases, frozen in the heavy gloom.\r\n\r\n"
       "The form $n begins to glow with an inner, ethereal radiance.\r\n\r\n"
       "The darkness retreats, and $n's mortal flesh begins to dim.\r\n",
-      FALSE, ch, 0, 0, TO_BRIEF);
+      FALSE, ch, 0, 0, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
 
   send_to_room(IN_ROOM(ch), "%s says, '\tcFather, into your hands, I commit my spirit.\tn'\r\n\r\n", GET_SHORT(ch));
 
 
 
   act("The radiant essence of the Son of the Most High ascends to Heaven in a blinding flash of pure spirit.\r\n\r\n",
-      FALSE, ch, 0, 0, TO_BRIEF);
+      FALSE, ch, 0, 0, TO_NOTVICT | ACT_CAT(BRIEF_BOSS));
 }
 
 ACMD(do_lucifer)
